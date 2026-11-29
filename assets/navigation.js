@@ -421,3 +421,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
 })();
+(()=>{const s=document.currentScript;if(!s||document.querySelector("script[src*=resource-menu]"))return;const a=document.createElement("script");a.src=new URL("resource-menu.js?v=20261129-1",s.src).href;document.head.append(a);})();
