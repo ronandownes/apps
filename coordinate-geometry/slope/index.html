@@ -1,22 +1,583 @@
-<!doctype html><html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Slope | Well Connected Maths Apps</title><style>
-*{box-sizing:border-box}body{margin:0;font:18px system-ui,sans-serif;background:white;color:#18212a}header{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;border-bottom:3px solid #45976b;gap:10px}a{color:#286b46;text-decoration:none}button{font:inherit;cursor:pointer;padding:8px 15px;border:1px solid #aeb9c1;border-radius:6px;color:#18212a;background:#fff}button.primary{background:#286b46;color:white;border-color:#286b46}button:focus-visible,a:focus-visible{outline:3px solid #e49d26;outline-offset:3px}button:disabled{opacity:.5;cursor:default}main{width:min(1160px,100%);margin:auto;padding:12px 20px}h1{font-size:20px;margin:0 0 12px}.task,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.task{justify-content:space-between}.prompt{font-size:clamp(22px,3vw,34px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}.fraction{display:inline-grid;text-align:center;line-height:1.15;min-width:1.2em;font-family:Georgia,serif;font-size:1.2em}.fraction span:first-child{border-bottom:1.5px solid;padding:0 .15em .08em}.fraction span:last-child{padding:.08em .15em 0}.graph{width:100%;max-height:calc(100dvh - 220px);display:block;border:1px solid #c4cdd4;border-radius:4px;touch-action:none;user-select:none;background:white}.point{cursor:grab;outline:none}.point:focus-visible .halo{stroke:#1e62a5;stroke-width:2;fill:none}.point:active{cursor:grabbing}.note{font-size:13px;color:#536471;margin:8px 0}.feedback{font-weight:600}.good{color:#176638}.bad{color:#9b4218}body:fullscreen header{display:flex}body:fullscreen main{width:min(1450px,100%)}body:fullscreen .graph{max-height:calc(100dvh - 180px)}@media(max-width:600px){main,header{padding:10px}.graph{max-height:none}.prompt{font-size:21px}button{padding:8px 11px}}
-body{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;min-height:0;width:min(1400px,100%);display:flex;flex-direction:column;gap:5px;padding:8px 14px}.task,.controls{margin:2px 0}.prompt{font-size:clamp(20px,2.5vw,31px)}.graph{flex:1;min-height:0;height:auto;max-height:none;width:100%}.note{margin:3px 0;font-size:12px}body:fullscreen .graph{max-height:none}@media(min-width:700px) and (min-height:430px){body{height:100dvh;overflow:hidden}.graph{height:0}}@media(max-width:699px){.graph{flex:none;height:auto;aspect-ratio:924/504}}</style></head><body><header data-wcm-nav data-topic="Coordinate Geometry"><button id="full" aria-label="Full screen" title="Full screen">⛶</button></header><main><div class="wcm-crumb"><a class="wcm-back" href="../../index.html?topic=Coordinate%20Geometry">‹ Coordinate Geometry</a><span aria-hidden="true">/</span><strong>Slope</strong></div><div class="task"><div class="prompt">Move the red points so that the slope is <span class="fraction" id="target"></span></div><span id="score">Marks: 0</span></div><div class="controls"><button class="primary" id="check">Check</button><button id="next">Next</button><button id="hint" aria-pressed="false">Show hint</button><span class="feedback" id="feedback" role="status"></span></div><svg id="graph" class="graph" viewBox="0 0 924 504" role="group" aria-label="Coordinate plane with two movable red points"></svg><p class="note">Drag either point, or use Tab and the arrow keys. · Independent implementation of an activity idea by <a href="https://www.geogebra.org/m/vnsKJkj3">Alex CHIK (GeoGebra)</a>.</p></main><script>
-'use strict';
-const $=id=>document.getElementById(id),svg=$('graph'),NS='http://www.w3.org/2000/svg',W=924,H=504,S=42,X=462,Y=252;let pts=[[1,1],[4,3]],target=[-3,10],marks=0,solved=false,hint=false,drag=null;
-const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),xy=([x,y])=>[X+x*S,Y-y*S],clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-function make(tag,attrs,parent=svg){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e}
-function line(a,b,attrs,parent){const [x1,y1]=xy(a),[x2,y2]=xy(b);return make('line',{x1,y1,x2,y2,...attrs},parent)}
-const grid=make('g',{'aria-hidden':'true'});for(let x=-10;x<=10;x++)line([x,-6],[x,6],{stroke:'#c9cdd1'},grid);for(let y=-5;y<=5;y++)line([-11,y],[11,y],{stroke:'#c9cdd1'},grid);line([-11,0],[11,0],{stroke:'#3384bc','stroke-width':1.6},grid);line([0,-6],[0,6],{stroke:'#3384bc','stroke-width':1.6},grid);
-for(let x=-10;x<=10;x++)make('text',{x:X+x*S-3,y:Y+17,'text-anchor':'middle',fill:'#356b96','font-size':13},grid).textContent=x;
-for(let y=-5;y<=5;y++)if(y)make('text',{x:X-8,y:Y-y*S+4,'text-anchor':'end',fill:'#356b96','font-size':13},grid).textContent=y;
-make('text',{x:W-15,y:Y-8,fill:'#356b96','font-size':16},grid).textContent='x';make('text',{x:X+8,y:16,fill:'#356b96','font-size':16},grid).textContent='y';
-const clip=make('clipPath',{id:'plotclip'},make('defs',{}));make('rect',{x:0,y:0,width:W,height:H},clip);const plot=make('g',{'clip-path':'url(#plotclip)'}),l=make('line',{stroke:'#171717','stroke-width':2.3},plot),tri=make('path',{fill:'none',stroke:'#307fb0','stroke-width':3,'stroke-dasharray':'8 5'},plot),labels=[0,1].map(()=>make('text',{fill:'#235d87','font-size':18,'paint-order':'stroke',stroke:'white','stroke-width':4},plot));
-const handles=pts.map((p,i)=>{const g=make('g',{class:'point',tabindex:0,role:'button'});make('circle',{r:18,fill:'transparent',class:'halo'},g);make('circle',{r:6.5,fill:'#df282d',stroke:'#a71920','stroke-width':1.4},g);g.addEventListener('pointerdown',e=>{if(solved)return;drag=i;svg.setPointerCapture(e.pointerId);e.preventDefault()});g.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d&&!solved){e.preventDefault();move(i,pts[i][0]+d[0],pts[i][1]+d[1])}});return g});
-function draw(){const [a,b]=pts,dx=b[0]-a[0],dy=b[1]-a[1],m=Math.max(Math.abs(dx),Math.abs(dy));l.setAttribute('visibility',m?'visible':'hidden');if(m){const [x1,y1]=xy([a[0]-30*dx/m,a[1]-30*dy/m]),[x2,y2]=xy([a[0]+30*dx/m,a[1]+30*dy/m]);for(const [k,v] of Object.entries({x1,y1,x2,y2}))l.setAttribute(k,v)}handles.forEach((g,i)=>{g.setAttribute('transform','translate('+xy(pts[i]).join(' ')+')');g.setAttribute('aria-label','Point '+(i+1)+', x '+pts[i][0]+', y '+pts[i][1])});const [p,q]=a[0]<=b[0]?[a,b]:[b,a],[ax,ay]=xy(p),[bx,by]=xy(q);tri.setAttribute('d','M'+ax+' '+ay+'H'+bx+'V'+by);[tri,...labels].forEach(e=>e.setAttribute('visibility',hint?'visible':'hidden'));labels[0].setAttribute('x',(ax+bx)/2-24);labels[0].setAttribute('y',ay-10);labels[0].textContent='run '+(q[0]-p[0]);labels[1].setAttribute('x',bx+(bx>W-100?-85:10));labels[1].setAttribute('y',(ay+by)/2);labels[1].textContent='rise '+(q[1]-p[1])}
-function move(i,x,y){pts[i]=[clamp(x,-10,10),clamp(y,-5,5)];$('feedback').textContent='';draw()}
-svg.addEventListener('pointermove',e=>{if(drag===null||solved)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());move(drag,Math.round((p.x-X)/S),Math.round((Y-p.y)/S))});for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,()=>drag=null);
-function showTarget(){const [n,d]=target;$('target').replaceChildren();$('target').setAttribute('aria-label',n+' over '+d);for(const v of [n,d]){const el=document.createElement('span');el.textContent=String(v).replace('-','−');$('target').append(el)}}
-function check(){if(solved)return;const dx=pts[1][0]-pts[0][0],dy=pts[1][1]-pts[0][1],ok=dx!==0&&dy*target[1]===dx*target[0];$('feedback').className='feedback '+(ok?'good':'bad');$('feedback').textContent=ok?'Correct!':dx===0?'Try again — the run must not be zero.':'Not quite. Try again.';if(ok){marks++;solved=true;$('score').textContent='Marks: '+marks;$('check').disabled=true}}
-function next(){let n,d,g;do{n=Math.floor(Math.random()*21)-10;d=1+Math.floor(Math.random()*10);g=gcd(n,d)||1;n/=g;d/=g}while(n===target[0]&&d===target[1]);target=[n,d];pts=2*d===3*n?[[0,0],[1,0]]:[[1,1],[4,3]];solved=false;hint=false;$('hint').textContent='Show hint';$('hint').setAttribute('aria-pressed','false');$('check').disabled=false;$('feedback').textContent='';showTarget();draw()}
-$('check').onclick=check;$('next').onclick=next;$('hint').onclick=()=>{hint=!hint;$('hint').textContent=hint?'Hide hint':'Show hint';$('hint').setAttribute('aria-pressed',String(hint));draw()};$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.body.requestFullscreen()}catch(e){$('feedback').textContent='Full screen is unavailable in this browser.'}};showTarget();draw();
-</script><script src="../../assets/wcm-nav.js"></script></body></html>
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slope Construction | Well Connected Maths Apps</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; }
+    body {
+      min-height: 100dvh; margin: 0; display: flex; flex-direction: column;
+      font: 17px/1.4 system-ui, sans-serif; color: #18212a; background: #fff;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 9px 18px; border-bottom: 3px solid #45976b;
+    }
+    a { color: #286b46; text-decoration: none; }
+    a:focus-visible, button:focus-visible, select:focus-visible {
+      outline: 3px solid #e49d26; outline-offset: 3px;
+    }
+    button, select {
+      min-height: 40px; padding: 7px 12px; border: 1px solid #aeb9c1;
+      border-radius: 6px; color: #18212a; background: #fff; font: inherit;
+    }
+    button { cursor: pointer; }
+    button:disabled { opacity: .55; cursor: default; }
+    button.primary { color: #fff; background: #286b46; border-color: #286b46; }
+    button.primary:disabled { background: #286b46; }
+    main {
+      width: min(1400px, 100%); flex: 1; min-height: 0; margin: 0 auto;
+      padding: 8px 14px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .wcm-crumb { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+    .task {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin: 2px 0;
+    }
+    .prompt {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 9px;
+      font-size: clamp(21px, 2.5vw, 31px);
+    }
+    .target {
+      display: inline-grid; min-width: 1.15em; text-align: center;
+      line-height: 1.05; font: 1.13em Georgia, serif;
+    }
+    .target span:first-child { padding: 0 .15em .07em; border-bottom: 1.5px solid; }
+    .target span:last-child { padding: .07em .15em 0; }
+    .target.single { display: inline-block; }
+    .level-note { margin-top: 3px; color: #526271; font-size: 14px; }
+    .score-panel {
+      flex: 0 0 190px; padding: 7px 10px; border: 1px solid #d7dfe5;
+      border-radius: 8px; transition: background .2s ease, border-color .2s ease;
+    }
+    .score-panel.is-correct { color: #14532d; background: #ecfdf3; border-color: #22a447; }
+    .score-row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .score-count { font-weight: 700; }
+    .goal-text { color: #536471; font-size: 13px; text-align: right; }
+    .is-correct .goal-text { color: #176638; }
+    .progress-track {
+      height: 7px; margin-top: 6px; overflow: hidden; border-radius: 99px; background: #e8edf0;
+    }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: #22a447; transition: width .2s ease; }
+    .controls {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 2px 0;
+    }
+    .control-label { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+    .scale-controls { display: inline-flex; align-items: center; gap: 4px; }
+    .scale-label { color: #364653; font-size: 14px; }
+    .scale-controls button { min-width: 39px; padding: 5px 9px; font-weight: 700; }
+    .toggle-group { display: inline-flex; gap: 5px; }
+    button.toggle[aria-pressed="false"] { color: #536471; background: #f5f7f8; }
+    .feedback { min-height: 1.4em; font-weight: 700; }
+    .good { color: #176638; }
+    .bad { color: #9b4218; }
+    .graph-stage {
+      position: relative; flex: 1; min-height: 0; width: 100%;
+      overflow: hidden; border: 1px solid #c4cdd4; border-radius: 5px;
+      background: #fff;
+    }
+    .graph {
+      display: block; width: 100%; height: 100%; min-height: 0;
+      touch-action: none; user-select: none;
+    }
+    .graph-stage.is-correct { border: 2px solid #22a447; background: #f0fdf4; }
+    .graph-stage.is-correct .graph { background: #f0fdf4; }
+    .point { cursor: grab; outline: none; }
+    .point:focus-visible .halo { stroke: #1e62a5; stroke-width: 2; fill: none; }
+    .point:active { cursor: grabbing; }
+    .note { margin: 3px 0; color: #536471; font-size: 12px; }
+    .celebration-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .confetti {
+      position: absolute; left: var(--left); top: var(--top); width: 10px; height: 15px;
+      border-radius: 2px; background: var(--colour); opacity: 0;
+      animation: confetti-pop var(--duration) cubic-bezier(.15,.7,.25,1) var(--delay) forwards;
+    }
+    @keyframes confetti-pop {
+      0% { opacity: 1; transform: translate(0,0) rotate(0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.45); }
+    }
+    body:fullscreen header { display: flex; }
+    body:fullscreen main { width: min(1500px,100%); }
+    @media (min-width: 700px) and (min-height: 430px) {
+      body { height: 100dvh; overflow: hidden; }
+      .graph-stage { height: 0; }
+    }
+    @media (max-width: 699px) {
+      header, main { padding: 9px 10px; }
+      .task { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .score-panel { flex: none; width: min(100%, 290px); }
+      .graph-stage { flex: none; height: auto; aspect-ratio: 924 / 504; }
+      .graph { height: 100%; }
+      .controls { gap: 6px; }
+      .toggle-group { width: 100%; }
+      .prompt { font-size: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .confetti { display: none; animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header data-wcm-nav data-topic="Coordinate Geometry">
+    <button id="full" type="button" aria-label="Full screen" title="Full screen">⛶</button>
+  </header>
+  <main>
+    <div class="wcm-crumb">
+      <a class="wcm-back" href="../../index.html?topic=Coordinate%20Geometry">‹ Coordinate Geometry</a>
+      <span aria-hidden="true">/</span><strong>Slope construction</strong>
+    </div>
+    <div class="task">
+      <div>
+        <div class="prompt">Move the red points to construct a line with slope <span id="target" class="target"></span></div>
+        <div id="levelDescription" class="level-note" aria-live="polite"></div>
+      </div>
+      <div id="scorePanel" class="score-panel">
+        <div class="score-row">
+          <span id="score" class="score-count">Score: 0</span>
+          <span id="goalText" class="goal-text">Suggested target: 6</span>
+        </div>
+        <div id="scoreProgress" class="progress-track" role="progressbar" aria-label="Progress towards the suggested target of six" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+          <div id="scoreFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="control-label" for="level">Level
+        <select id="level">
+          <option value="1">1 · Positive slopes</option>
+          <option value="2">2 · Negative slopes and zero</option>
+          <option value="3">3 · Larger rises and vertical</option>
+        </select>
+      </label>
+      <button class="primary" id="check" type="button">Check</button>
+      <button id="next" type="button">Next question</button>
+      <button id="hint" type="button" aria-pressed="false">Show hint</button>
+      <div class="scale-controls" role="group" aria-label="Adjust graph scale">
+        <span class="scale-label">Graph scale: <strong id="scaleLabel">±4</strong></span>
+        <button id="scaleDown" type="button" aria-label="Zoom in to show fewer coordinate values">−</button>
+        <button id="scaleUp" type="button" aria-label="Zoom out to show more coordinate values">+</button>
+      </div>
+      <div class="toggle-group" role="group" aria-label="Success feedback options">
+        <button class="toggle" id="celebrationToggle" type="button" aria-pressed="true">Celebration: on</button>
+        <button class="toggle" id="applauseToggle" type="button" aria-pressed="true">Applause: on</button>
+      </div>
+      <span class="feedback" id="feedback" role="status" aria-live="polite"></span>
+    </div>
+    <div class="graph-stage" id="graphStage">
+      <svg id="graph" class="graph" viewBox="0 0 924 504" role="group" aria-label="Coordinate plane with two movable red points"></svg>
+      <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
+    </div>
+    <p class="note">Drag either point, or focus it and use the arrow keys. Adjust the scale with +, − or the mouse wheel. <a href="https://www.geogebra.org/m/vnsKJkj3">Activity idea by Alex CHIK (GeoGebra)</a>.</p>
+  </main>
+  <script>
+    'use strict';
+
+    const $ = id => document.getElementById(id);
+    const svg = $('graph');
+    const NS = 'http://www.w3.org/2000/svg';
+    const W = 924, H = 504, CX = W / 2, CY = H / 2;
+    const banks = {
+      1: [{ n: 1, d: 1 }, { n: 1, d: 2 }, { n: 2, d: 3 }],
+      2: [{ n: 1, d: 1 }, { n: -1, d: 1 }, { n: 1, d: 2 }, { n: -1, d: 2 }, { n: 2, d: 3 }, { n: -2, d: 3 }, { n: 0, d: 1 }],
+      3: [{ n: 5, d: 3 }, { n: -5, d: 3 }, { n: 3, d: 5 }, { n: -4, d: 5 }, { n: 5, d: 2 }, { n: -2, d: 5 }, { n: 0, d: 1 }, { vertical: true }]
+    };
+    const descriptions = {
+      1: 'Start with positive slopes: 1:1, 1:2 and 2:3.',
+      2: 'Practise positive and negative slopes, then a horizontal line with slope 0.',
+      3: 'Try larger rises and runs, slope 0, and an undefined slope: a vertical line.'
+    };
+    const levelRanges = { 1: 4, 2: 5, 3: 6 };
+    const scaleValues = [3, 4, 5, 6, 8, 10, 12];
+    let level = 1, range = 4, scale = 54, xLimit = 7, yLimit = 4;
+    let questionIndex = { 1: 0, 2: 0, 3: 0 };
+    let target = banks[1][0], points = [[-1, 0], [1, 0]];
+    let score = 0, solved = false, hint = false, dragIndex = null;
+    let celebrationEnabled = true, applauseEnabled = true, audioContext = null, applauseBuffer = null;
+
+    function make(tag, attrs, parent = svg) {
+      const node = document.createElementNS(NS, tag);
+      for (const key of Object.keys(attrs)) node.setAttribute(key, String(attrs[key]));
+      parent.appendChild(node);
+      return node;
+    }
+    function xy(point) {
+      return [CX + point[0] * scale, CY - point[1] * scale];
+    }
+    function clamp(value, low, high) {
+      return Math.max(low, Math.min(high, value));
+    }
+    function plotGrid() {
+      const left = CX - xLimit * scale, right = CX + xLimit * scale;
+      const top = CY - yLimit * scale, bottom = CY + yLimit * scale;
+      grid.replaceChildren();
+      for (let x = -xLimit; x <= xLimit; x++) {
+        const [px] = xy([x, 0]);
+        make('line', { x1: px, y1: top, x2: px, y2: bottom, stroke: '#c9cdd1', 'stroke-width': 1 }, grid);
+        make('text', { x: px, y: CY + 17, 'text-anchor': 'middle', fill: '#356b96', 'font-size': 13 }, grid).textContent = String(x);
+      }
+      for (let y = -yLimit; y <= yLimit; y++) {
+        const [, py] = xy([0, y]);
+        make('line', { x1: left, y1: py, x2: right, y2: py, stroke: '#c9cdd1', 'stroke-width': 1 }, grid);
+        if (y !== 0) make('text', { x: CX - 8, y: py + 4, 'text-anchor': 'end', fill: '#356b96', 'font-size': 13 }, grid).textContent = String(y);
+      }
+      make('line', { x1: left, y1: CY, x2: right, y2: CY, stroke: '#3384bc', 'stroke-width': 1.8 }, grid);
+      make('line', { x1: CX, y1: top, x2: CX, y2: bottom, stroke: '#3384bc', 'stroke-width': 1.8 }, grid);
+      make('text', { x: right - 5, y: CY - 8, fill: '#356b96', 'font-size': 16 }, grid).textContent = 'x';
+      make('text', { x: CX + 8, y: top + 17, fill: '#356b96', 'font-size': 16 }, grid).textContent = 'y';
+    }
+
+    const grid = make('g', { 'aria-hidden': 'true' });
+    const defs = make('defs', {});
+    const clip = make('clipPath', { id: 'plotclip' }, defs);
+    make('rect', { x: 0, y: 0, width: W, height: H }, clip);
+    const plot = make('g', { 'clip-path': 'url(#plotclip)' });
+    const line = make('line', { stroke: '#171717', 'stroke-width': 2.5 }, plot);
+    const triangle = make('path', { fill: 'none', stroke: '#307fb0', 'stroke-width': 3, 'stroke-dasharray': '8 5' }, plot);
+    const hintLabels = [
+      make('text', { fill: '#235d87', 'font-size': 17, 'paint-order': 'stroke', stroke: 'white', 'stroke-width': 4 }, plot),
+      make('text', { fill: '#235d87', 'font-size': 17, 'paint-order': 'stroke', stroke: 'white', 'stroke-width': 4 }, plot)
+    ];
+    const handles = points.map((point, index) => {
+      const handle = make('g', { class: 'point', tabindex: 0, role: 'button' });
+      make('circle', { r: 18, fill: 'transparent', class: 'halo' }, handle);
+      const core = make('circle', { r: 7, fill: '#df282d', stroke: '#a71920', 'stroke-width': 1.4 }, handle);
+      handle.addEventListener('pointerdown', event => {
+        if (solved) return;
+        dragIndex = index;
+        svg.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+      handle.addEventListener('keydown', event => {
+        const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
+        if (!step || solved) return;
+        event.preventDefault();
+        movePoint(index, points[index][0] + step[0], points[index][1] + step[1]);
+      });
+      return { handle, core };
+    });
+
+    function clipLine(a, b) {
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const candidates = [];
+      function add(x, y) {
+        if (x < -xLimit - 0.001 || x > xLimit + 0.001 || y < -yLimit - 0.001 || y > yLimit + 0.001) return;
+        if (!candidates.some(point => Math.abs(point[0] - x) < 0.001 && Math.abs(point[1] - y) < 0.001)) candidates.push([x, y]);
+      }
+      if (dx !== 0) {
+        add(-xLimit, a[1] + (-xLimit - a[0]) * dy / dx);
+        add(xLimit, a[1] + (xLimit - a[0]) * dy / dx);
+      }
+      if (dy !== 0) {
+        add(a[0] + (-yLimit - a[1]) * dx / dy, -yLimit);
+        add(a[0] + (yLimit - a[1]) * dx / dy, yLimit);
+      }
+      return candidates.slice(0, 2);
+    }
+    function drawHint() {
+      if (!hint) {
+        triangle.setAttribute('visibility', 'hidden');
+        hintLabels.forEach(label => label.setAttribute('visibility', 'hidden'));
+        return;
+      }
+      let first = points[0], second = points[1];
+      if (first[0] > second[0] || (first[0] === second[0] && first[1] > second[1])) [first, second] = [second, first];
+      const [ax, ay] = xy(first), [bx, by] = xy(second);
+      if (first[0] === second[0]) {
+        triangle.setAttribute('d', 'M' + ax + ' ' + ay + 'L' + bx + ' ' + by);
+        hintLabels[0].setAttribute('x', ax + 10);
+        hintLabels[0].setAttribute('y', (ay + by) / 2 - 8);
+        hintLabels[0].textContent = 'run = 0';
+        hintLabels[1].setAttribute('x', ax + 10);
+        hintLabels[1].setAttribute('y', (ay + by) / 2 + 14);
+        hintLabels[1].textContent = 'vertical';
+      } else {
+        triangle.setAttribute('d', 'M' + ax + ' ' + ay + 'H' + bx + 'V' + by);
+        hintLabels[0].setAttribute('x', (ax + bx) / 2 - 21);
+        hintLabels[0].setAttribute('y', ay - 9);
+        hintLabels[0].textContent = 'run ' + (second[0] - first[0]);
+        hintLabels[1].setAttribute('x', bx + (bx > W - 100 ? -82 : 10));
+        hintLabels[1].setAttribute('y', (ay + by) / 2);
+        hintLabels[1].textContent = 'rise ' + (second[1] - first[1]);
+      }
+      triangle.setAttribute('visibility', 'visible');
+      hintLabels.forEach(label => label.setAttribute('visibility', 'visible'));
+    }
+    function draw() {
+      const colour = solved ? '#16833a' : '#171717';
+      line.setAttribute('stroke', colour);
+      line.setAttribute('stroke-width', solved ? 3.3 : 2.5);
+      const ends = clipLine(points[0], points[1]);
+      if (ends.length === 2) {
+        const [a, b] = ends.map(xy);
+        line.setAttribute('x1', a[0]); line.setAttribute('y1', a[1]);
+        line.setAttribute('x2', b[0]); line.setAttribute('y2', b[1]);
+        line.setAttribute('visibility', 'visible');
+      } else {
+        line.setAttribute('visibility', 'hidden');
+      }
+      handles.forEach((item, index) => {
+        const point = points[index], [px, py] = xy(point);
+        item.handle.setAttribute('transform', 'translate(' + px + ' ' + py + ')');
+        item.handle.setAttribute('aria-label', 'Movable point ' + (index + 1) + ', x ' + point[0] + ', y ' + point[1] + '. Use the arrow keys to move it.');
+        item.core.setAttribute('fill', solved ? '#16833a' : '#df282d');
+        item.core.setAttribute('stroke', solved ? '#11632c' : '#a71920');
+      });
+      drawHint();
+    }
+    function movePoint(index, x, y) {
+      points[index] = [clamp(x, -xLimit, xLimit), clamp(y, -yLimit, yLimit)];
+      $('feedback').textContent = '';
+      $('feedback').className = 'feedback';
+      draw();
+    }
+    function setScale(value) {
+      range = value;
+      scale = Math.min((H - 68) / (2 * range), (W - 60) / (4 * range));
+      xLimit = Math.max(3, Math.floor((CX - 28) / scale));
+      yLimit = Math.max(2, Math.floor((CY - 26) / scale));
+      points = points.map(point => [clamp(point[0], -xLimit, xLimit), clamp(point[1], -yLimit, yLimit)]);
+      $('scaleLabel').textContent = '±' + range;
+      $('graph').setAttribute('aria-label', 'Coordinate plane. Vertical axis from ' + (-yLimit) + ' to ' + yLimit + '. Two movable red points.');
+      plotGrid();
+      draw();
+    }
+    function resetPoints() {
+      if (target.vertical) points = [[-1, -1], [1, 1]];
+      else if (target.n === 0) points = [[-1, 0], [1, 1]];
+      else points = [[-1, 0], [1, 0]];
+    }
+    function showTarget() {
+      const targetEl = $('target');
+      targetEl.replaceChildren();
+      targetEl.classList.remove('single');
+      if (target.vertical) {
+        targetEl.classList.add('single');
+        targetEl.textContent = 'undefined';
+        targetEl.setAttribute('aria-label', 'undefined, a vertical line');
+        return;
+      }
+      targetEl.setAttribute('aria-label', target.n + ' over ' + target.d);
+      for (const value of [target.n, target.d]) {
+        const part = document.createElement('span');
+        part.textContent = String(value).replace('-', '−');
+        targetEl.appendChild(part);
+      }
+    }
+    function renderScore() {
+      $('score').textContent = 'Score: ' + score;
+      const progress = Math.min(score, 6);
+      $('scoreProgress').setAttribute('aria-valuenow', String(progress));
+      $('scoreFill').style.width = (progress / 6 * 100) + '%';
+      $('goalText').textContent = score >= 6 ? 'Target of 6 reached' : 'Suggested target: 6';
+    }
+    function chooseQuestion(index) {
+      questionIndex[level] = index;
+      target = banks[level][index % banks[level].length];
+      resetPoints();
+      solved = false;
+      hint = false;
+      $('hint').textContent = 'Show hint';
+      $('hint').setAttribute('aria-pressed', 'false');
+      $('check').disabled = false;
+      $('next').classList.remove('primary');
+      $('feedback').textContent = '';
+      $('feedback').className = 'feedback';
+      $('graphStage').classList.remove('is-correct');
+      $('scorePanel').classList.remove('is-correct');
+      $('celebrationLayer').replaceChildren();
+      showTarget();
+      draw();
+    }
+    function updateLevel() {
+      level = Number($('level').value);
+      $('levelDescription').textContent = descriptions[level];
+      setScale(levelRanges[level]);
+      chooseQuestion(0);
+    }
+    function nextQuestion() {
+      chooseQuestion(questionIndex[level] + 1);
+    }
+    function createApplauseBuffer(context) {
+      const duration = 2.05, sampleRate = context.sampleRate;
+      const buffer = context.createBuffer(2, Math.floor(duration * sampleRate), sampleRate);
+      const channels = [buffer.getChannelData(0), buffer.getChannelData(1)];
+      for (let clap = 0; clap < 54; clap++) {
+        const start = Math.floor(Math.random() * duration * .72 * sampleRate);
+        const length = Math.floor((.035 + Math.random() * .105) * sampleRate);
+        const decay = .018 + Math.random() * .075;
+        const pitch = 700 + Math.random() * 1500;
+        const phase = Math.random() * Math.PI * 2;
+        const pan = Math.random() * 2 - 1;
+        const leftGain = Math.sqrt((1 - pan) * .5);
+        const rightGain = Math.sqrt((1 + pan) * .5);
+        for (let j = 0; j < length && start + j < channels[0].length; j++) {
+          const time = j / sampleRate;
+          const envelope = (1 - Math.exp(-time / .0014)) * Math.exp(-time / decay);
+          const noise = Math.random() * 2 - 1;
+          const ring = Math.sin(2 * Math.PI * pitch * time + phase) * .18;
+          const sample = (noise * .78 + ring) * envelope * (.28 + Math.random() * .28);
+          channels[0][start + j] += sample * leftGain;
+          channels[1][start + j] += sample * rightGain;
+        }
+      }
+      for (const channel of channels) {
+        const dry = channel.slice();
+        const echoes = [[.027, .17], [.054, .09], [.091, .045]];
+        for (const echo of echoes) {
+          const offset = Math.floor(echo[0] * sampleRate);
+          for (let i = offset; i < channel.length; i++) channel[i] += dry[i - offset] * echo[1];
+        }
+      }
+      let peak = 0;
+      channels.forEach(channel => channel.forEach(sample => { peak = Math.max(peak, Math.abs(sample)); }));
+      const gain = peak ? .86 / peak : 1;
+      channels.forEach(channel => {
+        for (let i = 0; i < channel.length; i++) channel[i] *= gain;
+      });
+      return buffer;
+    }
+    function playApplause() {
+      if (!applauseEnabled) return;
+      try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+        if (!audioContext) audioContext = new Audio();
+        if (!applauseBuffer) applauseBuffer = createApplauseBuffer(audioContext);
+        const play = () => {
+          const source = audioContext.createBufferSource();
+          const volume = audioContext.createGain();
+          volume.gain.value = .32;
+          source.buffer = applauseBuffer;
+          source.connect(volume);
+          volume.connect(audioContext.destination);
+          source.start();
+        };
+        if (audioContext.state === 'suspended') audioContext.resume().then(play);
+        else play();
+      } catch (error) {
+        /* The visual feedback still works if this browser blocks audio. */
+      }
+    }
+    function celebrate() {
+      if (!celebrationEnabled) return;
+      const layer = $('celebrationLayer');
+      layer.replaceChildren();
+      const colours = ['#16833a', '#80d94d', '#3086c5', '#ffb82e', '#ee5965', '#8a64c5'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.style.setProperty('--left', (8 + Math.random() * 84) + '%');
+        piece.style.setProperty('--top', (4 + Math.random() * 72) + '%');
+        piece.style.setProperty('--dx', (Math.random() * 300 - 150) + 'px');
+        piece.style.setProperty('--dy', (100 + Math.random() * 190) + 'px');
+        piece.style.setProperty('--turn', (180 + Math.random() * 540) + 'deg');
+        piece.style.setProperty('--duration', (1.1 + Math.random() * .6) + 's');
+        piece.style.setProperty('--delay', (Math.random() * .14) + 's');
+        piece.style.setProperty('--colour', colours[Math.floor(Math.random() * colours.length)]);
+        layer.appendChild(piece);
+      }
+    }
+    function checkAnswer() {
+      if (solved) return;
+      const dx = points[1][0] - points[0][0];
+      const dy = points[1][1] - points[0][1];
+      const correct = target.vertical ? dx === 0 && dy !== 0 : dx !== 0 && dy * target.d === dx * target.n;
+      const feedback = $('feedback');
+      if (!correct) {
+        feedback.className = 'feedback bad';
+        if (target.vertical && dx !== 0) feedback.textContent = 'Try again — place one point directly above the other.';
+        else if (!target.vertical && dx === 0) feedback.textContent = 'Try again — the run cannot be zero for this slope.';
+        else feedback.textContent = 'Not quite. Adjust the rise and run, then check again.';
+        return;
+      }
+      solved = true;
+      score++;
+      renderScore();
+      feedback.className = 'feedback good';
+      feedback.textContent = '✓ Correct!';
+      $('graphStage').classList.add('is-correct');
+      $('scorePanel').classList.add('is-correct');
+      $('check').disabled = true;
+      $('next').classList.add('primary');
+      draw();
+      celebrate();
+      playApplause();
+      if (score === 6) {
+        $('goalText').textContent = 'Target of 6 reached!';
+        feedback.textContent = '✓ Correct! You reached the suggested target of six.';
+      }
+    }
+
+    $('check').addEventListener('click', checkAnswer);
+    $('next').addEventListener('click', nextQuestion);
+    $('level').addEventListener('change', updateLevel);
+    $('hint').addEventListener('click', () => {
+      hint = !hint;
+      $('hint').textContent = hint ? 'Hide hint' : 'Show hint';
+      $('hint').setAttribute('aria-pressed', String(hint));
+      draw();
+    });
+    $('scaleDown').addEventListener('click', () => {
+      const index = scaleValues.indexOf(range);
+      if (index > 0) setScale(scaleValues[index - 1]);
+    });
+    $('scaleUp').addEventListener('click', () => {
+      const index = scaleValues.indexOf(range);
+      if (index < scaleValues.length - 1) setScale(scaleValues[index + 1]);
+    });
+    svg.addEventListener('wheel', event => {
+      event.preventDefault();
+      const index = scaleValues.indexOf(range);
+      const next = event.deltaY < 0 ? Math.max(0, index - 1) : Math.min(scaleValues.length - 1, index + 1);
+      if (scaleValues[next] !== range) setScale(scaleValues[next]);
+    }, { passive: false });
+    svg.addEventListener('pointermove', event => {
+      if (dragIndex === null || solved) return;
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      movePoint(dragIndex, Math.round((point.x - CX) / scale), Math.round((CY - point.y) / scale));
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(name => svg.addEventListener(name, () => { dragIndex = null; }));
+    function setToggle(buttonId, enabled, label, persistKey) {
+      const button = $(buttonId);
+      button.setAttribute('aria-pressed', String(enabled));
+      button.textContent = label + ': ' + (enabled ? 'on' : 'off');
+      try { localStorage.setItem(persistKey, String(enabled)); } catch (error) { /* Preferences remain available for this visit. */ }
+      return enabled;
+    }
+    try {
+      celebrationEnabled = localStorage.getItem('wcm-slope-celebration') !== 'false';
+      applauseEnabled = localStorage.getItem('wcm-slope-applause') !== 'false';
+    } catch (error) {
+      celebrationEnabled = true;
+      applauseEnabled = true;
+    }
+    setToggle('celebrationToggle', celebrationEnabled, 'Celebration', 'wcm-slope-celebration');
+    setToggle('applauseToggle', applauseEnabled, 'Applause', 'wcm-slope-applause');
+    $('celebrationToggle').addEventListener('click', () => {
+      celebrationEnabled = setToggle('celebrationToggle', !celebrationEnabled, 'Celebration', 'wcm-slope-celebration');
+      if (!celebrationEnabled) $('celebrationLayer').replaceChildren();
+    });
+    $('applauseToggle').addEventListener('click', () => {
+      applauseEnabled = setToggle('applauseToggle', !applauseEnabled, 'Applause', 'wcm-slope-applause');
+    });
+    $('full').addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.body.requestFullscreen();
+      } catch (error) {
+        $('feedback').textContent = 'Full screen is unavailable in this browser.';
+      }
+    });
+
+    $('levelDescription').textContent = descriptions[level];
+    renderScore();
+    setScale(range);
+    showTarget();
+  </script>
+  <script src="../../assets/wcm-nav.js"></script>
+</body>
+</html>
+
