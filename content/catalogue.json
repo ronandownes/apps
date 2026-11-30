@@ -3,6 +3,13 @@
     "introduction": "Numbers, sets, operations, proportional reasoning and numerical structure.",
     "topics": [
       {
+        "slug": "skip-counting",
+        "title": "Skip counting and multiples",
+        "ready": true,
+        "app": "apps/number/number-investigations/index.html?mode=skip-counting",
+        "description": "Explore equal groups as vertical arrays, adjust the number of groups, and predict the next multiple."
+      },
+      {
         "slug": "sets",
         "title": "Sets",
         "ready": true
