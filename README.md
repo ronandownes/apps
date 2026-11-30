@@ -1,3 +1,11 @@
+# Well Connected Maths Apps
+
+The active student-facing site is the standalone root `index.html`. Its small `apps` catalogue lists only reviewed activities; Slope is the first. Add new activities alongside the book, using a topic and a learning intention. Older activities, lessons and assets remain in place but are not listed in the new menu.
+
+**Do not run the legacy `build_site.py` to rebuild the current homepage.** Its original generated homepage is recoverable in Git history, and the generator refuses to overwrite the new standalone homepage. The notes below document the parked site, not the active navigation.
+
+---
+
 # Maths — Ronan Downes
 
 **One mathematics site.** Number, Algebra, Functions, Geometry, Trigonometry, Statistics, Probability and Combinatorics are the main menus. Every mathematical topic is in its relevant section, regardless of school year or exam level. This is not divided into separate JC, TY and LC books.
