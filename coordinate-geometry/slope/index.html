@@ -53,6 +53,11 @@
       border-radius: 8px; transition: background .2s ease, border-color .2s ease;
     }
     .score-panel.is-correct { color: #14532d; background: #ecfdf3; border-color: #22a447; }
+    .score-panel.goal-reached { animation: goal-pulse 1.25s ease-in-out 2; box-shadow: 0 0 0 5px #fbbf24; }
+    @keyframes goal-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 10px #fde68a; }
+    }
     .score-row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
     .score-count { font-weight: 700; }
     .goal-text { color: #536471; font-size: 13px; text-align: right; }
@@ -71,6 +76,7 @@
     .toggle-group { display: inline-flex; gap: 5px; }
     button.toggle[aria-pressed="false"] { color: #536471; background: #f5f7f8; }
     .feedback { min-height: 1.4em; font-weight: 700; }
+    .feedback.target-reached { font-size: clamp(17px, 1.8vw, 22px); }
     .good { color: #176638; }
     .bad { color: #9b4218; }
     .graph-stage {
@@ -99,10 +105,10 @@
       position: absolute; left: var(--left); top: var(--top); width: 0; height: 0;
     }
     .firework-spark {
-      position: absolute; left: -2px; top: -9px; width: 5px; height: 19px;
+      position: absolute; left: -3px; top: -13px; width: 7px; height: 27px;
       border-radius: 999px; background: var(--colour);
-      box-shadow: 0 0 8px var(--colour); opacity: 0; transform-origin: center;
-      animation: firework-burst 1.65s cubic-bezier(.15,.7,.25,1) var(--delay) forwards;
+      box-shadow: 0 0 13px var(--colour); opacity: 0; transform-origin: center;
+      animation: firework-burst 2.1s cubic-bezier(.15,.7,.25,1) var(--delay) forwards;
     }
     @keyframes confetti-pop {
       0% { opacity: 1; transform: translate(0,0) rotate(0) scale(1); }
@@ -413,6 +419,7 @@
       $('feedback').className = 'feedback';
       $('graphStage').classList.remove('is-correct');
       $('scorePanel').classList.remove('is-correct');
+      $('scorePanel').classList.remove('goal-reached');
       $('celebrationLayer').replaceChildren();
       showTarget();
       draw();
@@ -432,29 +439,29 @@
       layer.replaceChildren();
       const colours = ['#16833a', '#80d94d', '#3086c5', '#ffb82e', '#ee5965', '#8a64c5'];
       if (targetReached) {
-        const centres = [[18, 30], [50, 22], [82, 30], [33, 59], [67, 59]];
-        for (const [left, top] of centres) {
+        const centres = [[18, 30], [50, 20], [82, 30], [27, 62], [50, 64], [73, 62]];
+        for (const [burstIndex, [left, top]] of centres.entries()) {
           const burst = document.createElement('span');
           burst.className = 'firework';
           burst.style.setProperty('--left', left + '%');
           burst.style.setProperty('--top', top + '%');
-          for (let i = 0; i < 22; i++) {
-            const angle = i * (360 / 22) + Math.random() * 5;
+          for (let i = 0; i < 28; i++) {
+            const angle = i * (360 / 28) + Math.random() * 5;
             const radians = angle * Math.PI / 180;
-            const distance = 72 + Math.random() * 82;
+            const distance = 92 + Math.random() * 86;
             const spark = document.createElement('span');
             spark.className = 'firework-spark';
             spark.style.setProperty('--angle', angle + 'deg');
             spark.style.setProperty('--dx', (Math.cos(radians) * distance) + 'px');
             spark.style.setProperty('--dy', (Math.sin(radians) * distance) + 'px');
-            spark.style.setProperty('--delay', (Math.random() * .18) + 's');
+            spark.style.setProperty('--delay', (burstIndex * .16 + Math.random() * .14) + 's');
             spark.style.setProperty('--colour', colours[Math.floor(Math.random() * colours.length)]);
             burst.appendChild(spark);
           }
           layer.appendChild(burst);
         }
       }
-      const pieces = targetReached ? 78 : 42;
+      const pieces = targetReached ? 110 : 42;
       for (let i = 0; i < pieces; i++) {
         const piece = document.createElement('span');
         piece.className = targetReached ? 'confetti confetti-big' : 'confetti';
@@ -497,7 +504,9 @@
       celebrate(targetReached);
       if (targetReached) {
         $('goalText').textContent = 'Target of 6 reached!';
-        feedback.textContent = '✓ Correct! You reached the suggested target of six.';
+        $('scorePanel').classList.add('goal-reached');
+        feedback.textContent = 'Target reached! Six slopes built.';
+        feedback.classList.add('target-reached');
       }
     }
 
