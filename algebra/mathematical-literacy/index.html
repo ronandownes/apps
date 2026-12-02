@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mathematical Literacy | Well Connected Maths Apps</title><link rel="icon" href="../../assets/favicon.svg"><style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#fff;color:#18212a}main{max-width:900px;margin:auto;padding:20px}h1{font-size:clamp(25px,4vw,36px);margin:0}h2{font-size:21px;margin:0 0 .6rem}p{margin:.5rem 0 1rem}a{color:inherit}button,select{font:inherit;padding:.6rem .8rem;border:1px solid #9aa8b7;background:white;color:inherit;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#e2edfb;border-color:#4278bc;font-weight:650}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}.orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.order,.step{border:1px solid #c9d4de;border-radius:9px;padding:1rem;margin:0 0 .7rem}.order .items{font-size:1.55rem;letter-spacing:1px;line-height:1.65;overflow-wrap:anywhere}.price{font-size:1.6rem;font-weight:700}.prompt{font-size:1.13rem;font-weight:650}.equation{font-family:Georgia,serif;font-size:clamp(19px,4vw,25px);font-variant-numeric:tabular-nums;white-space:pre-wrap;overflow-wrap:anywhere;padding:.6rem .1rem}.term{color:#175b9d;font-weight:700}.step{border-left:4px solid #4784cb}.cues{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem;margin:1rem 0}.cue{text-align:center;border:1px solid #c9d4de;border-radius:8px;padding:.65rem;line-height:1.3}.cue b{display:block}.cue span{font-size:1.8rem;display:block;margin-bottom:.3rem}.muted{color:#536471}.nav{display:flex;gap:12px;align-items:center;margin-bottom:1rem}.brand{font-weight:700;letter-spacing:.02em}.dots{display:inline-flex;gap:3px;align-items:center}.dots i{display:block;width:8px;height:8px;border-radius:50%}[hidden]{display:none!important}@media print{.controls,.nav,select,label,button{display:none!important}.order,.step,.cues{break-inside:avoid}main{padding:0}}
+</style></head><body><main>
+<div class="nav"><a href="../../index.html" class="brand"><span class="dots" aria-hidden="true"><i style="background:#d64b55"></i><i style="background:#45976b"></i><i style="background:#4784cb"></i><i style="background:#222"></i><i style="background:#aaa"></i></span> Well Connected Apps</a></div>
+<h1>Mathematical Literacy</h1><p class="muted">From everyday language to mathematical reasoning, vocabulary and notation.</p>
+<label for="context"><b>Choose a familiar context</b></label> <select id="context"><option value="0">The chipper</option><option value="1">School concert</option><option value="2">School canteen</option></select>
+<div class="controls" role="group" aria-label="Learning stage"><button data-mode="visual" aria-pressed="true">1. Visual touchstones</button><button data-mode="guided" aria-pressed="false">2. Guided expansion</button><button data-mode="formal" aria-pressed="false">3. Full mathematical expansion</button></div>
+<div class="cues"><div class="cue"><span aria-hidden="true">💬</span><b>Everyday language</b></div><div class="cue"><span aria-hidden="true">🧠</span><b>Reasoning</b></div><div class="cue"><span aria-hidden="true">📖</span><b>Vocabulary</b></div><div class="cue"><span aria-hidden="true">✏️</span><b>Notation</b></div></div>
+<section aria-label="The story"><h2 id="story-title"></h2><p id="story"></p><div class="orders" id="orders"></div><p class="prompt" id="question"></p></section>
+<section id="guided" hidden><h2>Develop the reasoning</h2><p>We don't know the price of either item. Could we make the number of the second item the same in both orders?</p><div id="steps"></div><button id="next" type="button">Reveal next step</button></section>
+<section id="formal" hidden><h2>Connect to mathematical language</h2><div id="terms"></div></section>
+<p class="muted">A learning intention: explain why elimination works and translate between everyday language and simultaneous linear equations.</p>
+</main><script>
+const data=[
+{title:"Saturday night at the chipper",story:"Two families order burgers and chips from the same chipper. The price of each burger and each portion of chips is the same for both families.",one:"burger",many:"burgers",two:"portion of chips",manyTwo:"portions of chips",emoji1:"🍔",emoji2:"🍟",x:"b",y:"c",a:3,b:4,c:2,d:7,p:5,q:2},
+{title:"The school concert",story:"Two groups buy adult and student tickets for the school concert. Each type of ticket has a fixed price.",one:"adult ticket",many:"adult tickets",two:"student ticket",manyTwo:"student tickets",emoji1:"🎟️",emoji2:"🎫",x:"a",y:"s",a:3,b:2,c:2,d:5,p:8,q:4},
+{title:"Lunch in the school canteen",story:"Two groups buy sandwiches and drinks. All sandwiches cost the same, and all drinks cost the same.",one:"sandwich",many:"sandwiches",two:"drink",manyTwo:"drinks",emoji1:"🥪",emoji2:"🧃",x:"s",y:"d",a:2,b:3,c:3,d:4,p:4,q:2}
+];
+const el=id=>document.getElementById(id);let mode="visual",revealed=0;
+function gcd(a,b){return b?gcd(b,a%b):a}
+function money(n){return new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(n)}
+function order(d,a,b,total){return '<div class="order"><div class="items" aria-hidden="true">'+Array(a).fill(d.emoji1).join(" ")+'<br>'+Array(b).fill(d.emoji2).join(" ")+'</div><p>'+a+' '+(a===1?d.one:d.many)+' and '+b+' '+(b===1?d.two:d.manyTwo)+'</p><div class="price">'+money(total)+'</div></div>'}
+function step(title,body){return '<div class="step"><b>'+title+'</b><p>'+body+'</p></div>'}
+function render(){
+const d=data[Number(el("context").value)], t1=d.a*d.p+d.b*d.q,t2=d.c*d.p+d.d*d.q,g=gcd(d.b,d.d),m=d.d/g,n=d.b/g,A=d.a*m,C=d.c*n,B=d.b*m,T=t1*m,U=t2*n;
+el("story-title").textContent=d.title;el("story").textContent=d.story;el("orders").innerHTML=order(d,d.a,d.b,t1)+order(d,d.c,d.d,t2);
+el("question").textContent="Can we work out the individual price of a "+d.one+" and a "+d.two+"?";
+el("guided").hidden=mode==="visual";el("formal").hidden=mode!=="formal";
+const diff=Math.abs(A-C),cost=Math.abs(T-U);
+const steps=[
+step("1. Scale both orders","Imagine ordering the first group’s order "+m+" times and the second group’s order "+n+" times. Now both contain "+B+" "+d.manyTwo+".")+ '<div class="orders">'+order(d,A,B,T)+order(d,C,B,U)+'</div>',
+step("2. Remove what is the same","Subtract the cheaper scaled order from the dearer one. The "+d.manyTwo+" cancel because both groups have the same number. "+diff+" "+(diff===1?d.one:d.many)+" cost "+money(cost)+"."),
+step("3. Find the first price","Divide "+money(cost)+" by "+diff+". Each "+d.one+" costs "+money(d.p)+"."),
+step("4. Find the second price","Go back to the first original order. Subtract the cost of the "+d.many+" and divide what remains by "+d.b+". Each "+d.two+" costs "+money(d.q)+"."),
+step("5. Check","Use both prices in the second original order. "+d.c+" × "+money(d.p)+" + "+d.d+" × "+money(d.q)+" = "+money(t2)+". Both orders agree.")
+];
+el("steps").innerHTML=steps.slice(0,mode==="formal"?steps.length:revealed).join("");el("next").hidden=mode==="formal"||revealed>=steps.length;
+el("terms").innerHTML=step("Unknown quantities","Let "+d.x+" be the price in euro of a "+d.one+", and "+d.y+" the price in euro of a "+d.two+".")+step("Simultaneous linear equations",'<div class="equation">'+d.a+d.x+' + '+d.b+d.y+' = '+t1+'<br>'+d.c+d.x+' + '+d.d+d.y+' = '+t2+'</div>')+step("Scaling and elimination",'<div class="equation">'+A+d.x+' + '+B+d.y+' = '+T+'<br>'+C+d.x+' + '+B+d.y+' = '+U+'<br>Subtract smaller from larger:<br>'+diff+d.x+' = '+cost+'<br>'+d.x+' = '+d.p+'</div>')+step("Substitution",'<div class="equation">'+d.a+'('+d.p+') + '+d.b+d.y+' = '+t1+'<br>'+d.b+d.y+' = '+(t1-d.a*d.p)+'<br>'+d.y+' = '+d.q+'</div>')+step("Independent equations","The orders must not be just multiples of each other. Otherwise they do not supply two independent pieces of price information.");
+document.querySelectorAll('button[data-mode]').forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+}
+document.querySelectorAll('button[data-mode]').forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;revealed=0;render()}));el("context").addEventListener("change",()=>{revealed=0;render()});el("next").addEventListener("click",()=>{revealed++;render()});render();
+</script></body></html>
