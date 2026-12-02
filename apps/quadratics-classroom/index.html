@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Six classroom boards connecting quadratic expansion, factorisation and graphs, with guided working and printable practice.">
+  <meta name="theme-color" content="#17645d">
+  <title>Quadratics classroom · Well Connected</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#lesson">Skip to the lesson</a>
+  <header class="site-header screen-only">
+    <a class="brand" href="../../index.html" aria-label="Well Connected Maths Apps">
+      <svg viewBox="0 0 42 42" width="34" height="34" aria-hidden="true"><circle cx="9" cy="9" r="5" fill="#e63329"/><circle cx="33" cy="9" r="5" fill="#3fae49"/><circle cx="9" cy="33" r="5" fill="#2d7dd2"/><circle cx="33" cy="33" r="5" fill="#1a1a1a"/><circle cx="21" cy="21" r="5" fill="#858585"/></svg>
+      <span>Well Connected <span class="brand-subtitle">Quadratics classroom</span></span>
+    </a>
+    <nav aria-label="Resources"><a href="https://ronandownes.github.io/book/algebra-factorisation-intro.html#quadratics-classroom" target="_top">Book section</a><a href="../../index.html" target="_top">Maths apps</a><a id="open-separately" href="index.html" target="_blank" rel="noopener" hidden>Open separately</a></nav>
+  </header>
+
+  <main id="lesson" class="screen-only">
+    <div id="loading" class="loading"><h1>Quadratics classroom</h1><p>Loading the question boards…</p><noscript><p>Turn on JavaScript to use the graph and guided working. You can also <a href="https://ronandownes.github.io/book/algebra-factorisation-intro.html">read the factorisation chapter</a>.</p></noscript></div>
+    <div id="app" hidden>
+      <section class="lesson-toolbar" aria-label="Lesson controls">
+        <div class="board-navigation">
+          <button type="button" class="icon-button" id="previous-board" aria-label="Previous board" title="Previous board">‹</button>
+          <label class="select-label" for="board-select"><span>Lesson board</span><select id="board-select"></select></label>
+          <button type="button" class="icon-button" id="next-board" aria-label="Next board" title="Next board">›</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Direction of the mathematics"><button type="button" id="mode-expand" aria-pressed="true">Expand</button><button type="button" id="mode-factorise" aria-pressed="false">Factorise</button></div>
+        <label class="select-label signs-label" for="sign-select"><span>Question set</span><select id="sign-select"><option value="paired">Paired signs</option><option value="positive">All positive</option></select></label>
+        <div class="utility-buttons"><button type="button" id="print-button">Print worksheet</button><button type="button" id="fullscreen-button">Full screen</button></div>
+      </section>
+
+      <section class="lesson-intro">
+        <div><p class="eyebrow" id="board-number">Board 1 of 6</p><h1 id="board-title">Unit firsts</h1></div>
+        <div class="learning-intention"><span class="small-label">Learning intention</span><p id="learning-intention"></p></div>
+      </section>
+
+      <div class="view-row">
+        <div class="segmented view-switch" role="group" aria-label="Lesson view"><button type="button" id="view-board" aria-pressed="true">Six questions</button><button type="button" id="view-explore" aria-pressed="false">Graph &amp; working</button></div>
+        <p id="pattern-note" class="pattern-note"></p>
+      </div>
+
+      <section id="board-view" aria-labelledby="board-instruction">
+        <div class="board-heading"><p id="board-instruction"></p><label class="check-label"><input type="checkbox" id="show-answers"> Show answers</label></div>
+        <div class="question-grid" id="question-grid"></div>
+        <aside class="extension"><span class="extension-label">Extension</span><p id="board-extension"></p></aside>
+        <p class="board-footnote" id="board-footnote">Choose a question to open its graph and working.</p>
+      </section>
+
+      <section id="explore-view" hidden aria-label="Graph and guided working">
+        <div id="question-selector" class="question-selector" role="group" aria-label="Choose a question"></div>
+        <div class="explore-heading"><div><p class="small-label" id="selected-label">Question 1</p><h2 class="math" id="selected-question"></h2></div><div class="explore-options"><label class="select-label" id="method-label" for="method-select"><span>Expansion method</span><select id="method-select"><option value="direct">Direct distribution</option><option value="common-first">Common factors first</option></select></label><button type="button" id="reset-question" hidden>Restore question</button></div></div>
+
+        <div class="workspace" id="workspace">
+          <section class="panel graph-panel" aria-labelledby="graph-heading">
+            <header class="panel-header"><h3 id="graph-heading">See the graph</h3><div class="graph-buttons"><button type="button" id="zoom-in" class="icon-button" aria-label="Zoom in on graph">+</button><button type="button" id="zoom-out" class="icon-button" aria-label="Zoom out on graph">−</button><button type="button" id="fit-graph">Fit</button></div></header>
+            <p class="graph-equation math" id="graph-equation"></p>
+            <div class="plot" id="graph-container"></div>
+            <div class="graph-footer"><label class="check-label"><input type="checkbox" id="show-coordinates"> Roots &amp; turning point</label><p class="point-readout" id="point-readout">Move across the graph to trace a point.</p><label class="trace-label" for="trace-x">Trace <i>x</i><input id="trace-x" type="range" min="-5" max="5" step="0.01" value="0"><output id="trace-value" for="trace-x">0</output></label></div>
+          </section>
+          <div class="divider" id="panel-divider" role="separator" tabindex="0" aria-label="Resize graph and working panels" aria-orientation="vertical" aria-valuemin="28" aria-valuemax="72" aria-valuenow="48"><span></span></div>
+          <section class="panel working-panel" aria-labelledby="working-heading">
+            <header class="panel-header"><h3 id="working-heading">Explain the steps</h3><span class="step-count" id="step-count">0 of 6</span></header>
+            <div class="steps-scroll" id="steps-scroll"><div class="prediction-prompt" id="prediction-prompt"><span class="small-label">Think first</span><p id="prediction-text"></p></div><ol class="steps-list" id="steps-list"></ol></div>
+            <div class="step-controls"><button type="button" id="previous-step">Back</button><button type="button" class="primary" id="next-step">Show first step</button><button type="button" id="all-steps">Show all</button><button type="button" id="reset-steps" class="text-button">Hide working</button></div>
+          </section>
+        </div>
+
+        <div class="workspace-footer"><label class="height-control" for="panel-height">Panel height<input id="panel-height" type="range" min="340" max="760" step="20" value="500"><output id="height-value" for="panel-height">500 px</output></label><p>Drag the divider to make more room for either panel.</p></div>
+        <details class="custom-controls" id="coefficient-details"><summary>Explore your own coefficients</summary><form id="coefficient-form"><p class="math coefficient-formula">(<i>a</i><i>x</i> + <i>b</i>)(<i>c</i><i>x</i> + <i>d</i>)</p><div class="coefficient-fields"><label><i>a</i><input id="coefficient-a" type="number" min="-12" max="12" step="1" required></label><label><i>b</i><input id="coefficient-b" type="number" min="-12" max="12" step="1" required></label><label><i>c</i><input id="coefficient-c" type="number" min="-12" max="12" step="1" required></label><label><i>d</i><input id="coefficient-d" type="number" min="-12" max="12" step="1" required></label><button type="submit" class="primary">Update</button></div><p id="coefficient-error" class="form-error" role="alert"></p><p class="control-note">Use whole numbers from −12 to 12. The two coefficients of <i>x</i> must be non-zero.</p></form></details>
+        <aside class="extension explore-extension"><span class="extension-label">Extension</span><p id="explore-extension"></p></aside>
+      </section>
+
+      <footer class="lesson-footer"><label class="check-label"><input type="checkbox" id="print-solutions"> Include a separate solutions page when printing</label><p>“Unit” describes a coefficient of magnitude 1 in these lesson patterns. Use the same distributive law with positive and negative terms.</p></footer>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+  <section id="print-sheet" class="print-only" aria-label="Printable worksheet"></section>
+</body>
+</html>
