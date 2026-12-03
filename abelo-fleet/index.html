@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abelo Turboprop Fleet Explorer — Education Edition</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 system-ui,Arial,sans-serif;color:#17283c;background:#f3f6fa}*{box-sizing:border-box}
+body{margin:0}header{background:#122c46;color:#fff;padding:30px max(24px,calc((100vw - 1140px)/2))}h1{font-size:clamp(1.7rem,3vw,2.5rem);margin:.1rem 0}header p{max-width:760px;margin:.4rem 0;color:#d4e4f2}
+main{max-width:1180px;margin:auto;padding:20px}a{color:#1766aa}header a{color:#bbdcff}.note{border-left:4px solid #6c8caa;background:#fff;padding:14px 18px;margin:12px 0 20px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.metric{background:#fff;border:1px solid #dfe7ef;border-radius:12px;padding:17px}.metric strong{display:block;font-size:2rem;color:#153b5c}.metric span{color:#53677c}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:18px 0}label{display:block;font-weight:650}select,input{font:inherit;width:100%;margin-top:5px;border:1px solid #9aafbf;border-radius:8px;padding:10px;background:white}
+section{margin:24px 0}h2{font-size:1.2rem}table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e4ecf1;vertical-align:top}th{background:#e5edf5;position:sticky;top:0}tbody tr:hover{background:#f4faff}.tablewrap{overflow:auto;max-height:650px;border:1px solid #dbe5ed;border-radius:12px}
+.bar{margin:8px 0}.barname{display:flex;justify-content:space-between;gap:14px}.track{height:12px;border-radius:8px;background:#dfe8ef;overflow:hidden}.fill{height:100%;background:#286d9b;border-radius:8px}#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+small,.foot{color:#526477}footer{margin:24px 0 60px}button{border:1px solid #98b3c9;border-radius:8px;padding:9px 14px;background:white;cursor:pointer}
+</style></head>
+<body><header><h1>Abelo turboprop fleet explorer</h1><p>Interactive educational reconstruction of public aircraft-leasing information · counts, aircraft types, lessees and countries</p></header>
+<main><div class="note"><strong>Research dataset — not an official fleet register.</strong> This is a preserved copy of a public-data research dataset from <a href="https://github.com/ErikDownes/ErikDownes.github.io">Erik Downes's original GitHub project</a>, adapted into a standalone classroom explorer for Ronan Downes. Some placements are historical or inferred, and aircraft identities may be unresolved. Counts represent research records, not necessarily aircraft currently on lease.</div>
+<div class="metrics"><div class="metric"><strong id="records">—</strong><span>Filtered aircraft records</span></div><div class="metric"><strong id="lessees">—</strong><span>Lessees represented</span></div><div class="metric"><strong id="countries">—</strong><span>Countries represented</span></div><div class="metric"><strong id="unresolved">—</strong><span>Records with unresolved airframe identity</span></div></div>
+<section class="filters"><label>Country<select id="country"><option value="">All countries</option></select></label><label>Lessee<select id="lessee"><option value="">All lessees</option></select></label><label>Aircraft model<select id="model"><option value="">All models</option></select></label><label>Search<input id="search" placeholder="Registration, operator, notes…"></label></section>
+<button id="reset">Reset filters</button><section><h2>Portfolio breakdown</h2><div id="groups"><div><h3>By aircraft type</h3><div id="byModel"></div></div><div><h3>By country</h3><div id="byCountry"></div></div><div><h3>By lessee</h3><div id="byLessee"></div></div></div></section>
+<section><h2>Aircraft-level research records</h2><p id="summary" class="foot"></p><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Model</th><th>Lessee</th><th>Country</th><th>Period</th><th>Verification</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer><small>Research source: <a href="https://erikdownes.github.io/fleet-map.html">Erik Downes — original Abelo fleet map</a>. Source data retained with its original slot IDs, evidence levels, links and notes. No live flight positions are represented.</small></footer></main>
+<script>
+(async function(){
+let all;try{const r=await fetch('./abelo-airframes.json');if(!r.ok)throw Error(r.status);all=await r.json()}catch(e){document.getElementById('summary').textContent='Dataset could not be loaded: '+e.message;return}
+const $=id=>document.getElementById(id), str=x=>String(x??''), uniq=arr=>[...new Set(arr.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+for(const [id,key] of [['country','country'],['lessee','lessee'],['model','model']]){for(const v of uniq(all.map(x=>x[key]))){const o=document.createElement('option');o.value=v;o.textContent=v;$(id).append(o)}}
+function put(el,tag,txt){let e=document.createElement(tag);e.textContent=str(txt);el.append(e);return e}
+function bars(id,key,data){const node=$(id);node.replaceChildren();let counts=new Map();for(let x of data){let k=str(x[key]||'Not specified');counts.set(k,(counts.get(k)||0)+1)}
+let max=Math.max(1,...counts.values());for(const [name,n] of [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))){const wrap=put(node,'div','');wrap.className='bar';const line=put(wrap,'div','');line.className='barname';put(line,'span',name);put(line,'strong',n);const track=put(wrap,'div','');track.className='track';const fill=put(track,'div','');fill.className='fill';fill.style.width=(100*n/max)+'%'}}
+function draw(){const q=$('search').value.toLowerCase().trim();const data=all.filter(x=>(!$('country').value||x.country===$('country').value)&&(!$('lessee').value||x.lessee===$('lessee').value)&&(!$('model').value||x.model===$('model').value)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+$('records').textContent=data.length;$('lessees').textContent=uniq(data.map(x=>x.lessee)).length;$('countries').textContent=uniq(data.map(x=>x.country)).length;$('unresolved').textContent=data.filter(x=>!x.registration||!x.msn).length;$('summary').textContent=data.length+' of '+all.length+' research records displayed. Unresolved means missing a registration or manufacturer serial number in this dataset.';
+bars('byModel','model',data);bars('byCountry','country',data);bars('byLessee','lessee',data);
+let tbody=$('rows');tbody.replaceChildren();for(const x of data){const tr=document.createElement('tr');for(const v of [x.slot_id,x.model,x.lessee,x.country,x.placement_date,x.verification_status])put(tr,'td',v||'—');const td=put(tr,'td','');if(x.source_url_1){const a=put(td,'a','Source');a.href=x.source_url_1;a.target='_blank';a.rel='noopener noreferrer'}tbody.append(tr)}}
+for(const id of ['country','lessee','model','search'])$(id).addEventListener('input',draw);
+$('reset').addEventListener('click',()=>{for(const id of ['country','lessee','model','search'])$(id).value='';draw()});draw();
+})();
+</script></body></html>
