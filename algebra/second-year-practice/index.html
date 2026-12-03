@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second-year practice | Well Connected Apps</title>
+<link rel="icon" href="../../assets/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.53 system-ui,sans-serif;background:#fff;color:#18212a}main{max-width:780px;margin:auto;padding:20px}a{color:#174a7b}h1{font-size:clamp(28px,5vw,39px);line-height:1.15;margin:1rem 0 .45rem}h2{font-size:1.35rem;margin:0 0 .45rem}p{margin:.5rem 0 .9rem}.muted{color:#49606f}.links{display:flex;gap:.45rem 1rem;flex-wrap:wrap;font-size:.95rem}.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.5rem;padding:0;list-style:none}button,input{font:inherit;color:inherit}button{border:1px solid #aeb9c4;background:white;border-radius:6px;padding:.52rem .7rem;min-height:44px;cursor:pointer}button:disabled{opacity:.52;cursor:default}.stages button{width:100%;text-align:left}button[aria-current=step]{background:#e8f2ff;border-color:#4278bc;font-weight:650}button:hover:not(:disabled){background:#f0f5fb}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #286bb0;outline-offset:3px}.card{padding:clamp(14px,4vw,25px);border:1px solid #c8d6e0;border-radius:9px;margin-top:1rem}.problem{font-weight:650;font-size:1.08rem}.controls,form{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}form label{width:100%;font-weight:650}input{min-height:44px;border:1px solid #aeb9c4;padding:.5rem;border-radius:6px;max-width:100%;width:13rem}#status{min-height:1.6em;margin:.2rem 0}.steps{padding-left:1.5rem;margin:.5rem 0}.steps li{padding:.25rem .25rem .25rem .15rem}.steps li::marker{font-weight:700;color:#174a7b}#visual:not(:empty){margin:.6rem 0}svg.math{max-width:100%;height:auto;width:330px}.example-links{border-top:1px solid #d5dfe6;margin-top:1.4rem;padding-top:1rem}.f{display:inline-grid;text-align:center;line-height:1.28;vertical-align:middle;padding:0 .2ch}.f span:first-child{border-bottom:1px solid currentColor}.equation{display:inline-flex;align-items:center;gap:.2em}@media(max-width:425px){main{padding:14px}.card{margin-top:.7rem}.links{font-size:.92rem}}
+</style>
+</head>
+<body>
+<header data-wcm-nav data-topic="Algebra"></header>
+<main>
+<h1>Second-year practice</h1>
+<p class="muted">Try the question, check your answer, then reveal one step at a time.</p>
+<nav class="links" aria-label="Related resources"><a href="../../">Apps catalogue</a> <a href="https://ronandownes.github.io/book/mathematics-book.html">Maths book</a></nav>
+<ol class="stages" id="stages" aria-label="Practice sequence"></ol>
+<section class="card" aria-labelledby="title">
+<p id="progress" class="muted"></p><h2 id="title" tabindex="-1"></h2>
+<p id="problem" class="problem"></p><div id="visual"></div>
+<form id="answer"><label for="entry" id="entry-label">Your answer</label><input id="entry" required autocomplete="off"><button type="submit">Check</button></form>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="controls"><button id="reveal" type="button" aria-controls="steps">Reveal next step</button><button id="hide" type="button" aria-controls="steps" disabled>Hide steps</button></div>
+<ol id="steps" class="steps" aria-live="polite"></ol>
+<div class="controls"><button id="previous" type="button">Previous question</button><button id="next" type="button">Next question</button></div>
+</section>
+<p class="example-links"><a href="../../apps/quadratics-classroom/">More expansion and factorising practice</a></p>
+<noscript><p>Turn on JavaScript to check answers and reveal the steps.</p></noscript>
+</main>
+<script>
+'use strict';
+const frac=(a,b)=>'<span class="f"><span>'+a+'</span><span>'+b+'</span></span>';
+const eq=(a,b,c,d)=>'<span class="equation">'+frac(a,b)+' = '+frac(c,d)+'</span>';
+const diagram=(label,body)=>'<svg class="math" viewBox="0 0 330 155" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg"><g stroke="#163c5c" stroke-width="2" fill="#dfedfa">'+body+'</g></svg>';
+const circle=(line,caption,alt)=>diagram(alt,'<circle cx="107" cy="72" r="52"/>'+line+'<text x="174" y="77" fill="#18212a" stroke="none">'+caption+'</text>');
+const tri=diagram('Right triangle with perpendicular sides 8 centimetres and 6 centimetres','<path d="M56 19v102h117z"/><path d="M56 109h12v12" fill="none"/><text x="13" y="75" fill="#18212a" stroke="none">8 cm</text><text x="91" y="144" fill="#18212a" stroke="none">6 cm</text>');
+const grass=diagram('Garden 20 by 12 metres, with patio 6 by 4, dog house 2 by 2, and flower bed 5 by 2 metres','<rect x="31" y="10" width="264" height="120" fill="#dcebd8"/><path d="M31 10h79v41H31ZM268 10h27v21h-27ZM31 109h66v21H31Z" fill="#fff"/><g fill="#18212a" stroke="none" style="font-size:11px"><text x="37" y="28">Patio: 6 × 4</text><text x="243" y="49">Dog: 2 × 2</text><text x="37" y="124">Flowers: 5 × 2</text><text x="139" y="147">20 m</text><text x="299" y="78">12 m</text></g>');
+const groups=[
+{title:'Distribute',items:[
+{q:'Expand 5x(x − 3).',label:'Expanded expression',a:'5x^2-15x',s:['Multiply 5x by both terms inside the bracket.','5x × x = 5x²; 5x × (−3) = −15x.','5x(x − 3) = 5x² − 15x.']},
+{q:'Expand −2x(3x + 4).',label:'Expanded expression',a:'-6x^2-8x',s:['Multiply −2x by 3x, then by +4.','The two products are −6x² and −8x.','The expansion is −6x² − 8x.']}
+]},
+{title:'Solve one-variable equations',items:[
+{q:'Solve 3(x + 2) = 7.',label:'Value of x',a:1/3,s:['Distribute: 3x + 6 = 7. Distributing keeps fractions out until the last line. Dividing first also works.','Subtract 6 from both sides: 3x = 1.','Divide both sides by 3: x = ⅓.']},
+{q:'Solve 2(x + 4) + x = 5(x − 2) + 2.',label:'Value of x',a:8,s:['Expand each side: 2x + 8 + x = 5x − 10 + 2.','Collect like terms on both sides: 3x + 8 = 5x − 8.','Subtract 3x from both sides to keep a positive x coefficient on the right. Add 8 to both sides: 16 = 2x.','Divide by 2: x = 8.']}
+]},
+{title:'Model with one variable',items:[
+{q:'A son and his father are 50 years old in total. His father is 26 years older. How old is the son?',label:'Son’s age in years',a:12,s:['Let R be the son’s age, the smaller age. The father is R + 26.','R + (R + 26) = 50, so 2R + 26 = 50.','Subtract 26 from both sides, then divide by 2: R = 12. The father is 38.']},
+{q:'Two consecutive even numbers have sum 38. What is the smaller number?',label:'Smaller number',a:18,s:['Let x be the smaller number. Consecutive even numbers are two apart, so the next is x + 2. The same two-step gap holds for consecutive odd numbers.','x + (x + 2) = 38. Subtract 2 from both sides: 2x = 36.','The numbers are 18 and 20.']}
+]},
+{title:'Ratios in four positions',items:[
+{q:'Find x: '+eq('x',12,3,4),label:'Value of x',a:9,s:['Read both ratios in the same order.','The diagonal products are equal: 4x = 12 × 3.','Divide by 4: x = 9.']},
+{q:'Find x: '+eq(8,'x',4,7),label:'Value of x',a:14,s:['Flip both ratios if you want x at the top left.','The diagonal products are equal: 4x = 8 × 7.','Cancel 4 against 8 before multiplying: x = 2 × 7 = 14.']},
+{q:'Find x: '+eq(5,10,'x',16),label:'Value of x',a:8,s:['Swap the two sides if you want x at the top left.','10x = 5 × 16.','Divide by 10: x = 8.']},
+{q:'Find x: '+eq(2,3,8,'x'),label:'Value of x',a:12,s:['Swap the two sides and flip both ratios to put x at the top left.','2x = 3 × 8.','Divide by 2: x = 12.']},
+{q:'Find x: '+eq('4x + 5',6,7,2),label:'Value of x',a:4,s:['Both denominators share a factor of 2. Multiply both sides by 2 to get '+eq('4x + 5',3,7,1)+'.','Multiply by 3: 4x + 5 = 21.','Subtract 5 and divide by 4: x = 4.']}
+]},
+{title:'Areas and circles',items:[
+{q:'The diameter is 12 cm. What is the coefficient of π in the area?',label:'Coefficient of π',a:36,v:circle('<path d="M55 72h104"/>','Diameter = 12 cm','Circle with diameter 12 centimetres'),s:['The radius is half the diameter: 6 cm.','A = πr² = π × 6².','A = 36π cm².']},
+{q:'The circumference is 10π cm. Find the radius.',label:'Radius in cm',a:5,v:circle('<path d="M107 72h52"/>','C = 10π cm','Circle with circumference 10 pi centimetres'),s:['C = πd. Divide by π to get d = 10 cm.','Divide the diameter by 2: r = 5 cm.']},
+{q:'Find the area of the right triangle.',label:'Area in cm²',a:24,v:tri,s:['The two labelled sides meet at a right angle. Use them as the base and perpendicular height.','A = ½ × 6 × 8 = 24 cm².']},
+{q:'Find the area of grass. All four shapes are rectangles.',label:'Grass area in m²',a:202,v:grass,s:['The entire garden is 20 × 12 = 240 m².','Patio: 6 × 4 = 24 m². Dog house: 2 × 2 = 4 m². Flowers: 5 × 2 = 10 m².','Grass: 240 − 24 − 4 − 10 = 202 m².']}
+]},
+{title:'Percentages',items:[
+{q:'A €40 coat is reduced by 17%. Find its sale price.',label:'Sale price in euro',a:33.2,s:['Sale price is an amount in euro.','A 17% discount leaves 83% of the original price.','40 × 0.83 = €33.20.']},
+{q:'A bag costs a shop €50. It sells for €62. Find the percentage markup.',label:'Markup as a percentage',a:24,s:['The increase is €62 − €50 = €12.','Compare the increase with the original cost: 12 ÷ 50 = 0.24.','The markup is 24%.']}
+]},
+{title:'Compound interest (extension)',items:[
+{q:'€100 grows by 15% each year. What is it worth after two years?',label:'Amount in euro',a:132.25,s:['Find the multiplier: 1 + 15 ÷ 100 = 1.15.','First year: €100 × 1.15 = €115. The second year starts at €115.','100 × 1.15² = €132.25.']},
+{q:'€500 earns 3.2% each year. What is it worth after two years? Round to cent.',label:'Amount in euro',a:532.51,s:['3.2% is 0.032, so the multiplier is 1.032.','Apply the same multiplier for each year: 500 × 1.032².','The exact amount is €532.512; rounded to cent, it is €532.51.']}
+]}];
+const $=id=>document.getElementById(id);
+const state={group:0,item:0,shown:0};
+const stageEls=groups.map((g,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+g.title; b.addEventListener('click',()=>{state.group=i;state.item=0;render(true)});li.append(b);$('stages').append(li);return b});
+function current(){return groups[state.group].items[state.item]}
+function render(focus=false){
+const g=groups[state.group],q=current();state.shown=0;
+$('title').textContent=g.title;$('problem').innerHTML=q.q;$('visual').innerHTML=q.v||'';$('entry-label').textContent=q.label;$('entry').inputMode=typeof q.a==='number'?'decimal':'text';
+$('entry').value='';$('status').textContent='';$('steps').replaceChildren();$('reveal').disabled=false;$('hide').disabled=true;
+$('previous').disabled=state.group===0&&state.item===0;
+$('next').disabled=state.group===groups.length-1&&state.item===g.items.length-1;
+$('progress').textContent='Stage '+(state.group+1)+' of '+groups.length+' · question '+(state.item+1)+' of '+g.items.length;
+stageEls.forEach((b,i)=>i===state.group?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+if(focus)$('title').focus();
+}
+function move(d){
+const g=groups[state.group];state.item+=d;
+if(state.item>=g.items.length){state.group++;state.item=0}else if(state.item<0){state.group--;state.item=groups[state.group].items.length-1}
+render(true);
+}
+function number(s){
+s=s.trim().replace(/[€%]/g,'').trim().replace('−','-').replace(',','.');
+if(s==='⅓')return 1/3;
+const p=s.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
+return p?Number(p[1])/Number(p[2]):/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)?Number(s):NaN;
+}
+function expr(s){return s.toLowerCase().replace(/\s|\*/g,'').replace(/−/g,'-').replace(/²/g,'^2')}
+$('answer').addEventListener('submit',e=>{e.preventDefault();const q=current(),typed=$('entry').value;let good;
+if(typeof q.a==='number'){const v=number(typed);good=Number.isFinite(v)&&Math.abs(v-q.a)<.00001}
+else{
+const got=expr(typed),want=expr(q.a);
+const two=want.match(/^(-?\d+x\^2)([+-]\d+x)$/);
+const reverse=two?two[2].replace(/^\+/,'')+(two[1][0]==='-'?'':'+')+two[1]:'';
+good=got===want||got===reverse;
+}
+$('status').textContent=good?'Correct.':'Not yet. Try again or reveal the next step.';
+});
+$('reveal').addEventListener('click',()=>{const q=current();if(state.shown>=q.s.length)return;const li=document.createElement('li');li.innerHTML=q.s[state.shown++];$('steps').append(li);$('hide').disabled=false;$('reveal').disabled=state.shown===q.s.length});
+$('hide').addEventListener('click',()=>{state.shown=0;$('steps').replaceChildren();$('hide').disabled=true;$('reveal').disabled=false;$('reveal').focus()});
+$('previous').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
+render();
+</script>
+<script src="../../assets/wcm-nav.js?v=20261130-2"></script>
+</body>
+</html>
