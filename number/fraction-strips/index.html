@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-IE"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Fractions With Strips | Well Connected Maths</title><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#16354b;font:1rem/1.5 system-ui,sans-serif}main{max-width:48rem;margin:auto;padding:1.25rem}h1{line-height:1.15;margin:.45em 0}article{background:#fff;border:1px solid #becdd7;border-radius:1rem;padding:clamp(.7rem,3vw,1.4rem)}nav,.controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}button{font:inherit;font-weight:650;color:#16354b;background:#fff;border:2px solid #45667e;border-radius:.5rem;padding:.5rem .75rem;min-height:44px;cursor:pointer}button[aria-pressed=true]{background:#16354b;color:white}button:focus-visible,a:focus-visible{outline:3px solid #995019;outline-offset:3px}h2{font-size:clamp(1.25rem,4vw,1.75rem);margin:.4em 0}#strips{display:grid;gap:.65rem}.label{font-weight:680;display:block;margin-bottom:.17rem}.strip{display:grid;grid-template-columns:repeat(var(--n),1fr);height:2.2rem;border:2px solid #49667a;border-radius:.25rem;overflow:hidden}.cell+.cell{border-left:1px solid #49667a}.a{background:#7cbded}.b{background:repeating-linear-gradient(135deg,#a8d7b3 0 7px,#d1edda 7px 12px)}.wrong{background:repeating-linear-gradient(45deg,#f7c693 0 6px,#ffedd9 6px 12px)}.note{color:#37566b;margin:.55em 0}.result{border-left:.25rem solid #486b85;padding:.55rem .75rem;background:#edf5fa;font-weight:600;min-height:2.7rem}footer{margin-top:1rem}a{color:#184e79}
+</style><main><a href="../../?topic=Number">All Number apps</a><h1>Add fractions with strips</h1><p>Keep the whole the same size. Make the pieces the same size before you add.</p>
+<nav aria-label="Choose a task"><button type="button" id="worked" aria-pressed="true">Worked example</button><button type="button" id="fresh" aria-pressed="false">Try independently</button></nav>
+<article aria-labelledby="problem"><h2 id="problem"></h2><p id="prompt"></p><div id="strips"></div><div class="controls"><button type="button" id="compare" aria-pressed="false">Compare 2/5</button><button type="button" id="partition" aria-pressed="false">Make sixths</button><button type="button" id="solution" aria-pressed="false">Reveal the sum</button></div><p id="result" class="result" aria-live="polite"></p></article><footer>Well Connected Maths • Ronan Downes</footer></main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const tasks={worked:{b:3,n:6,prompt:'Predict the sum. Would 2/5 be bigger or smaller than the half we started with?'},fresh:{b:5,n:10,prompt:'Work it out on paper first. What size pieces fit both strips?'}};
+let mode='worked',comp=false,split=false,reveal=false;
+function strip(label,n,first=0,second=0,comparison=false){
+ const wrap=document.createElement('div'),lab=document.createElement('span'),row=document.createElement('div');
+ lab.className='label';lab.textContent=label;row.className='strip';row.style.setProperty('--n',n);row.setAttribute('aria-hidden','true');
+ for(let i=0;i<n;i++){const c=document.createElement('span');c.className='cell '+(i<first?(comparison?'wrong':'a'):i<first+second?'b':'');row.append(c);}
+ wrap.append(lab,row);return wrap;
+}
+function render(){
+ const {b,n,prompt}=tasks[mode],a=n/2,k=n/b,showSplit=split||reveal,part=n===6?'sixths':'tenths';
+ byId('problem').textContent='1/2 + 1/'+b;
+ byId('prompt').textContent=prompt;
+ const root=byId('strips');root.replaceChildren(strip('One whole',1),strip(showSplit?'1/2 = '+a+'/'+n:'1/2',showSplit?n:2,showSplit?a:1),strip(showSplit?'1/'+b+' = '+k+'/'+n:'1/'+b,showSplit?n:b,0,showSplit?k:1));
+ if(comp)root.append(strip('Compare: 2/5',5,2,0,true));
+ if(reveal)root.append(strip('Sum: '+(a+k)+'/'+n,n,a,k));
+ byId('result').textContent=reveal?'1/2 + 1/'+b+' = '+a+'/'+n+' + '+k+'/'+n+' = '+(a+k)+'/'+n+'. Add the '+part+', because the pieces are now the same size.':comp?'2/5 is less than 1/2. Adding a positive fraction cannot make 1/2 smaller.':split?'Count the equal-size '+part+' in each strip. What is the sum?':'';
+ byId('compare').hidden=mode!=='worked';byId('partition').hidden=mode==='fresh'&&!reveal;
+ byId('partition').textContent=(showSplit?'Show original pieces':'Make '+part);byId('solution').textContent=reveal?'Hide the sum':'Reveal the sum';
+ for(const [id,on] of [['worked',mode==='worked'],['fresh',mode==='fresh'],['compare',comp],['partition',showSplit],['solution',reveal]])byId(id).setAttribute('aria-pressed',String(on));
+}
+for(const name of Object.keys(tasks))byId(name).addEventListener('click',()=>{mode=name;comp=false;split=false;reveal=false;render();});
+byId('compare').addEventListener('click',()=>{comp=!comp;render();});
+byId('partition').addEventListener('click',()=>{if(reveal){reveal=false;split=false;}else split=!split;render();});
+byId('solution').addEventListener('click',()=>{reveal=!reveal;render();});render();
+</script></html>
