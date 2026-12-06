@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solving quadratic equations · Well Connected Maths</title>
+<meta name="description" content="Factorise an easy quadratic, find its roots and sketch its graph. Two six-question banks with worked examples, class questions and independent practice.">
+<meta name="theme-color" content="#183c48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='5' r='4' fill='%232d7dd2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23329862'/%3E%3Ccircle cx='16' cy='27' r='4' fill='%23c74f41'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172e36;--muted:#4b6269;--line:#cbd9dc;--paper:#f4f7f7;--green:#145b4e;--blue:#164b9a}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.49 "Inter","Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-underline-offset:.18em}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:1px solid #aebfc2;background:#fff;border-radius:7px;min-height:43px;padding:.44rem .87rem;font-weight:600}
+button:hover:not(:disabled),select:hover{background:#edf4f2}
+button:disabled{opacity:.42;cursor:default}
+.primary{color:#fff;border-color:var(--green);background:var(--green)}
+.primary:hover:not(:disabled){background:#10483d}
+:focus-visible{outline:3px solid #2468bb;outline-offset:3px}
+[hidden]{display:none!important}
+.mast{border-bottom:1px solid var(--line);background:#fff}
+.mast-in{max-width:1220px;margin:auto;padding:.66rem clamp(1rem,3vw,2.4rem);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:750;display:flex;gap:.55rem;align-items:center;letter-spacing:-.025em;font-size:1.04rem}
+.mark{display:grid;gap:3px}.mark b{width:7px;height:7px;display:block;border-radius:50%;background:#286cbb}.mark b:nth-child(2){background:#25845b}.mark b:nth-child(3){background:#cd5147}
+.mast-meta{color:var(--muted);font-size:.9rem}
+main{max-width:1220px;margin:0 auto;padding:clamp(1.05rem,3vw,2.3rem) clamp(1rem,3vw,2.4rem) 2rem}
+h1,h2,h3,p{margin:0}
+h1,h2,.book-section h3{font-family:"STIX Two Text","Baskerville",Georgia,serif;letter-spacing:-.035em;font-weight:500;line-height:1.12}
+h1{font-size:clamp(2.1rem,4.2vw,3.8rem)}
+.top-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:1.15rem}
+.modes{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.modes button{min-height:37px;border:0;background:transparent;font-size:.94rem;padding:.38rem .74rem;white-space:nowrap}
+.modes button[aria-pressed=true]{color:white;background:#254b55}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
+.panel-heading{padding:1rem clamp(1rem,2.4vw,1.8rem);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.equation,.display-math,.math,math{font-family:"Cambria Math","STIX Two Text",Georgia,serif;font-variant-numeric:lining-nums}
+.equation{font-size:clamp(1.6rem,3vw,2.45rem);line-height:1.25;color:#1c3e4d}
+.math{white-space:nowrap}
+math{font-size:1.08em}
+.equation-factored{display:block;color:var(--blue);font:1.04rem/1.35 "Cambria Math",Georgia,serif;margin-top:.24rem}.counter{font-size:.87rem;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+.work-area{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.18fr)}
+.words{padding:clamp(1rem,2.3vw,1.85rem);display:flex;flex-direction:column;justify-content:flex-start;gap:.85rem}
+.phase{font-size:.81rem;font-weight:750;letter-spacing:.085em;text-transform:uppercase;color:#256a5b}
+.words h2{font-size:clamp(1.58rem,2.9vw,2.5rem)}
+.words p{max-width:47ch}
+.display-math{font-size:clamp(1.28rem,2vw,1.74rem);line-height:1.6;color:var(--blue)}
+.display-math:empty{display:none}
+.display-math div+div{margin-top:.18rem}
+.figure{margin:0;padding:clamp(.65rem,1.45vw,1.15rem);border-left:1px solid var(--line);background:#f9fbfb;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.graphbox{background:#fff;border:1px solid #d5e0e3;border-radius:6px;overflow:hidden}
+.quad-graph{display:block;width:100%;height:auto}
+.figcap{font-size:.93rem;color:var(--muted);padding-top:.56rem;min-height:2.1rem}
+.controls{border-top:1px solid var(--line);padding:.8rem clamp(.9rem,2.4vw,1.8rem);display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.controls .play{margin-left:auto}
+.controls .spacer{flex:1}
+.intro-prompt{font-size:1.06rem}
+.field-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.field-row label,.selector-label{display:flex;flex-direction:column;gap:.26rem;font-size:.89rem;font-weight:650}
+input,select{max-width:100%;border:1px solid #9eb4b6;border-radius:5px;background:white;min-height:42px;padding:.35rem .5rem}
+input{width:100%;font-variant-numeric:tabular-nums}
+fieldset{padding:0;margin:0;border:0}
+.practice-form{display:grid;gap:.7rem}
+.formhint,.position-label,.feedback{font-size:.92rem;color:var(--muted)}
+.position-label{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:.7rem;font-weight:600}
+.position-label select{min-height:35px;font-size:.9rem;padding:.22rem .45rem}
+.feedback:empty{display:none}.feedback{background:#eef4f7;border-left:3px solid #456f88;padding:.55rem .68rem;color:#203e49}.feedback.success{background:#e8f4ec;border-color:#1c7555;color:#164e3e}
+.form-buttons{display:flex;gap:.5rem;flex-wrap:wrap}.form-buttons button{font-size:.94rem}
+.answer{border-top:1px solid var(--line);padding-top:.65rem}
+.answer p+p{margin-top:.25rem}
+#pr-equation{display:block}
+.book-section{padding:clamp(1rem,4vw,3rem);margin:auto;max-width:880px}
+.book-section h2{font-size:clamp(1.8rem,3.2vw,2.8rem)}
+.book-section h3{font-size:1.5rem;margin:1.55rem 0 .4rem}
+.book-section p{margin:.5rem 0;max-width:64ch}
+.book-section .book-eq{font:1.45rem/1.6 "Cambria Math",Georgia,serif;color:var(--blue)}
+.book-section details{border-top:1px solid var(--line);padding:.5rem 0}
+.book-section summary{cursor:pointer;color:var(--blue);font-weight:600}
+.book-section .definition-unit{border-left:4px solid #247a69;background:#f0f7f3;padding:.55rem 1rem;margin:1rem 0}
+.book-section figure{max-width:570px;margin:1rem 0}.book-section figcaption{font-size:.91rem;color:var(--muted)}
+.book-section .lesson-kicker{color:var(--green);font-weight:650;font-size:.85rem;letter-spacing:.045em}
+@media(min-width:1350px){body{font-size:18px}}
+@media(max-width:770px){.top-row{align-items:flex-start;gap:13px}.work-area{grid-template-columns:1fr}.figure{border-left:0;border-top:1px solid var(--line)}.words{gap:.65rem}.quad-graph{max-height:360px}.mast-in{padding-block:.5rem}.panel-heading{padding-block:.66rem}.figcap{min-height:0}.controls{gap:.45rem}}
+@media(max-width:430px){main{padding:.8rem .65rem 1.2rem}.mast-meta{font-size:.82rem}.modes button{padding:.36rem .63rem}.controls button{font-size:.92rem;padding:.4rem .59rem}.controls .play{margin-left:0}.counter{font-size:.78rem}.words{padding:1rem}.panel-heading{padding:.7rem .95rem}.field-row{gap:.35rem}.field-row label{font-size:.82rem}.figure{padding:.55rem}.figcap{font-size:.86rem}}
+@media print{body{background:white;color:black}.mast,.modes,.controls,.position-label,.form-buttons{display:none!important}main{padding:0}.panel{border:0}.work-area{display:block}.figure{border:0}.words{padding-left:0}figure,fieldset{break-inside:avoid}.quad-graph{max-height:350px}.book-section{padding:0}details::details-content{display:contents}}
+@media(max-width:430px){.modes{display:grid;grid-template-columns:1.28fr .75fr 1.05fr;width:100%;min-width:0}.modes button{min-width:0;padding:.3rem .19rem;font-size:.81rem}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="mast-in"><span class="brand"><span class="mark" aria-hidden="true"><b></b><b></b><b></b></span>Well Connected</span><span class="mast-meta">Second Year Maths · Algebra</span></div></header>
+<main>
+<div class="top-row"><h1>Solving quadratic equations</h1>
+<nav class="modes" aria-label="Lesson view"><button type="button" id="mode-lesson" aria-pressed="true" aria-controls="lesson">Worked example</button><button type="button" id="mode-practice" aria-pressed="false" aria-controls="practice">Practise</button><button type="button" id="mode-book" aria-pressed="false" aria-controls="book">Book section</button></nav></div>
+<section class="panel" id="lesson" aria-label="Worked example">
+<div class="panel-heading"><div><span class="equation">y = 2x² + 7x + 5</span><span id="factor-reminder" class="equation-factored" hidden>y = (2x + 5)(x + 1)</span></div><span id="step-count" class="counter"></span></div>
+<div class="work-area"><div class="words" aria-live="polite" aria-atomic="true"><div class="phase" id="phase"></div><h2 id="step-title"></h2><p class="intro-prompt" id="prompt"></p><div id="step-maths" class="display-math"></div><p id="step-note"></p></div>
+<figure class="figure"><div class="graphbox" id="worked-plot"></div><figcaption class="figcap" id="worked-cap"></figcaption></figure></div>
+<div class="controls"><button id="back" type="button">Back</button><button class="primary" id="next" type="button">Next step</button><button id="play" class="play" type="button" aria-pressed="false">Play walkthrough</button></div>
+</section>
+<section class="panel" id="practice" aria-label="Practice questions" hidden>
+<div class="panel-heading"><span id="pr-equation" class="equation"></span><label class="selector-label" for="question">Practice question <select id="question"></select></label></div>
+<div class="work-area"><div class="words"><div class="phase" id="question-role"></div><h2>Find the intercepts</h2><p id="practice-directions">Factorise and sketch on paper. Enter your two roots and the value of <i>y</i> where the curve meets the <i>y</i>-axis.</p>
+<form class="practice-form" id="practice-form"><div class="field-row"><label>One root<input autocomplete="off" id="root-one" aria-describedby="entry-hint"></label><label>Other root<input autocomplete="off" id="root-two" aria-describedby="entry-hint"></label><label><span><i>y</i>-intercept</span><input autocomplete="off" id="intercept" aria-describedby="entry-hint"></label></div>
+<p class="formhint" id="entry-hint">Either root can go first. Use a fraction or a decimal.</p>
+<div class="form-buttons"><button type="submit" class="primary">Plot and check</button><button type="button" id="reveal">Show solution</button></div>
+<p id="feedback" class="feedback" role="status"></p><div id="answer" class="answer" hidden></div></form></div>
+<figure class="figure"><div id="practice-plot" class="graphbox"></div><figcaption class="figcap" id="practice-cap"></figcaption><label class="position-label" for="position">Graph paper <select id="position"><option value="both">Room on both sides</option><option value="left">More room on the left</option><option value="right">More room on the right</option></select></label></figure></div>
+<div class="controls"><button type="button" id="previous-question">Previous question</button><button type="button" id="next-question" class="primary">Next question</button></div>
+</section>
+<article class="panel book-section" id="book" aria-label="Book section" hidden><p class="lesson-kicker">First Steps in Maths · Algebra</p>
+<h2 id="quadratic-section-title">Solving quadratic equations</h2>
+<p>Imagine the curve <span class="math"><i>y</i> = 2<i>x</i>² + 7<i>x</i> + 5</span> has rubbed off the board. The horizontal line <span class="math"><i>y</i> = 0</span> is still there. Where would you put the two crossing points before drawing the curve?</p>
+<h3>Understand the problem</h3>
+<p>Every point on the <i>x</i>-axis has height zero. A crossing point has coordinates <span class="math">(<i>x</i>, 0)</span>. We need the values of <i>x</i> that make <span class="math">2<i>x</i>² + 7<i>x</i> + 5 = 0</span>. These values are the <strong>roots</strong>.</p>
+<h3>Make a plan</h3>
+<p>Write the left-hand side as a product. Try <span class="math">(2<i>x</i> + 5)(<i>x</i> + 1)</span>. The first terms give 2<i>x</i>², the constants give 5 and the two middle terms give 2<i>x</i> + 5<i>x</i> = 7<i>x</i>. So our equation is</p>
+<p class="working math book-eq">(2<i>x</i> + 5)(<i>x</i> + 1) = 0.</p>
+<aside class="definition-unit"><strong>The zero-product rule</strong><p>If two real numbers multiply to zero, at least one of them must be zero. In symbols, <i>AB</i> = 0 exactly when <i>A</i> = 0 or <i>B</i> = 0 (or both).</p></aside>
+<h3>Carry out the plan</h3>
+<p>Either bracket can make the product zero. Solve each small equation.</p>
+<p class="working math book-eq">2<i>x</i> + 5 = 0 &nbsp;⇒&nbsp; 2<i>x</i> = −5 &nbsp;⇒&nbsp; <i>x</i> = <math><mfrac><mn>−5</mn><mn>2</mn></mfrac></math><br><i>x</i> + 1 = 0 &nbsp;⇒&nbsp; <i>x</i> = −1</p>
+<p><strong>Transpose the constant, then divide by the coefficient of <i>x</i>.</strong> In the first bracket, subtract 5 from both sides, then divide both sides by 2. In general, <span class="math"><i>ax</i> + <i>b</i> = 0</span> gives <span class="math"><i>x</i> = <math><mfrac><mrow><mo>−</mo><mi>b</mi></mrow><mi>a</mi></mfrac></math></span> for <i>a</i> ≠ 0.</p>
+<p>Both roots are negative. Draw the <i>y</i>-axis towards the right of the page to leave room on the left. Mark −5/2 halfway between −3 and −2, then mark −1. When <i>x</i> = 0, the original expression gives <i>y</i> = 5. Mark (0, 5). The positive coefficient of <i>x</i>² tells us the parabola opens upwards.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" class="quad-graph" style="display:block;width:100%;height:auto;max-width:570px" viewBox="0 0 560 315" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="book-quadratic-title book-quadratic-desc"><title id="book-quadratic-title">Graph of y = 2x² + 7x + 5</title><desc id="book-quadratic-desc">The roots are −5/2 and −1. The y-intercept is (0, 5). The parabola opens upwards.</desc><defs><clipPath id="book-quadratic-clip"><rect x="19" y="21" width="522" height="270"/></clipPath></defs><rect width="560" height="315" fill="white"/><line x1="19" y1="21" x2="19" y2="291" stroke="#d9e3e7" stroke-width="1" /><line x1="56.29" y1="21" x2="56.29" y2="291" stroke="#eef2f4" stroke-width="0.8" /><line x1="93.57" y1="21" x2="93.57" y2="291" stroke="#d9e3e7" stroke-width="1" /><line x1="130.86" y1="21" x2="130.86" y2="291" stroke="#eef2f4" stroke-width="0.8" /><line x1="168.14" y1="21" x2="168.14" y2="291" stroke="#d9e3e7" stroke-width="1" /><line x1="205.43" y1="21" x2="205.43" y2="291" stroke="#eef2f4" stroke-width="0.8" /><line x1="242.71" y1="21" x2="242.71" y2="291" stroke="#d9e3e7" stroke-width="1" /><line x1="280" y1="21" x2="280" y2="291" stroke="#eef2f4" stroke-width="0.8" /><line x1="317.29" y1="21" x2="317.29" y2="291" stroke="#d9e3e7" stroke-width="1" /><line x1="354.57" y1="21" x2="354.57" y2="291" stroke="#eef2f4" stroke-width="0.8" /><line x1="391.86" y1="21" x2="391.86" y2="291" stroke="#d9e3e7" stroke-width="1" /><line x1="429.14" y1="21" x2="429.14" y2="291" stroke="#eef2f4" stroke-width="0.8" /><line x1="466.43" y1="21" x2="466.43" y2="291" stroke="#d9e3e7" stroke-width="1" /><line x1="503.71" y1="21" x2="503.71" y2="291" stroke="#eef2f4" stroke-width="0.8" /><line x1="541" y1="21" x2="541" y2="291" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="291" x2="541" y2="291" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="264" x2="541" y2="264" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="237" x2="541" y2="237" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="210" x2="541" y2="210" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="183" x2="541" y2="183" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="156" x2="541" y2="156" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="129" x2="541" y2="129" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="102" x2="541" y2="102" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="75" x2="541" y2="75" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="48" x2="541" y2="48" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="21" x2="541" y2="21" stroke="#d9e3e7" stroke-width="1" /><line x1="19" y1="210" x2="541" y2="210" stroke="#51616c" stroke-width="1.6" /><line x1="391.86" y1="291" x2="391.86" y2="21" stroke="#51616c" stroke-width="1.6" /><path d="M535 206.6l5.5 3.4 -5.5 3.4 M388.46 27l3.4 -5.5 3.4 5.5" fill="none" stroke="#51616c" stroke-width="1.7"/><path d="M 19 -330 Q 280 898.5 541 -519" fill="none" stroke="#2456ae" stroke-width="3.4" clip-path="url(#book-quadratic-clip)"/><line x1="93.57" y1="207" x2="93.57" y2="213" stroke="#51616c" stroke-width="1.1" /><text x="93.57" y="231" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">−4</text><line x1="168.14" y1="207" x2="168.14" y2="213" stroke="#51616c" stroke-width="1.1" /><text x="168.14" y="231" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">−3</text><line x1="242.71" y1="207" x2="242.71" y2="213" stroke="#51616c" stroke-width="1.1" /><text x="242.71" y="231" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">−2</text><line x1="317.29" y1="207" x2="317.29" y2="213" stroke="#51616c" stroke-width="1.1" /><line x1="391.86" y1="207" x2="391.86" y2="213" stroke="#51616c" stroke-width="1.1" /><line x1="466.43" y1="207" x2="466.43" y2="213" stroke="#51616c" stroke-width="1.1" /><text x="466.43" y="231" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">1</text><line x1="388.86" y1="264" x2="394.86" y2="264" stroke="#51616c" stroke-width="1.1" /><text x="399.86" y="268" text-anchor="start" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">−2</text><line x1="388.86" y1="237" x2="394.86" y2="237" stroke="#51616c" stroke-width="1.1" /><text x="399.86" y="241" text-anchor="start" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">−1</text><line x1="388.86" y1="183" x2="394.86" y2="183" stroke="#51616c" stroke-width="1.1" /><text x="399.86" y="187" text-anchor="start" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">1</text><line x1="388.86" y1="156" x2="394.86" y2="156" stroke="#51616c" stroke-width="1.1" /><text x="399.86" y="160" text-anchor="start" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">2</text><line x1="388.86" y1="129" x2="394.86" y2="129" stroke="#51616c" stroke-width="1.1" /><text x="399.86" y="133" text-anchor="start" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">3</text><line x1="388.86" y1="102" x2="394.86" y2="102" stroke="#51616c" stroke-width="1.1" /><text x="399.86" y="106" text-anchor="start" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">4</text><line x1="388.86" y1="75" x2="394.86" y2="75" stroke="#51616c" stroke-width="1.1" /><line x1="388.86" y1="48" x2="394.86" y2="48" stroke="#51616c" stroke-width="1.1" /><text x="399.86" y="52" text-anchor="start" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">6</text><text x="398.86" y="227" text-anchor="start" font-family="Arial, sans-serif" font-size="14" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">0</text><text x="539" y="201" text-anchor="end" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">x</text><text x="399.86" y="23" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">y</text><circle cx="205.43" cy="210" r="5" fill="#2456ae" stroke="white" stroke-width="1.6"/><text x="205.43" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#133e87" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">−5/2</text><circle cx="317.29" cy="210" r="5" fill="#2456ae" stroke="white" stroke-width="1.6"/><text x="317.29" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#133e87" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">−1</text><path d="M391.86 69l6 6 -6 6 -6 -6z" fill="#15715e" stroke="white" stroke-width="1.3"/><text x="401.86" y="68" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#095845" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">(0, 5)</text><rect x="239.21" y="233.5" width="7" height="7" fill="#384856" stroke="white" stroke-width="1"/><text x="242.71" y="261" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#384856" stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">(−2, −1)</text></svg><figcaption>The two marked circles have height zero. The diamond is the <i>y</i>-intercept. The small square checks the curve between the roots.</figcaption></figure>
+<h3>Look back</h3>
+<p>At <i>x</i> = −5/2 the first bracket is zero. At <i>x</i> = −1 the second bracket is zero. At <i>x</i> = −2 the brackets are 1 and −1, so the curve passes through (−2, −1). Does your sketch dip below the axis there?</p>
+<p>For two positive roots, leave more paper to the right of zero. For roots of opposite signs, leave room on both sides. The <i>y</i>-axis always represents <i>x</i> = 0.</p>
+<h3>Try it on your own</h3>
+<p>Solve <span class="math">2<i>x</i>² + 5<i>x</i> + 2 = 0</span>. Sketch its graph and label all three intercepts. Where will you put the vertical axis on your paper?</p>
+<details class="check"><summary>Check your sketch</summary><p>(2<i>x</i> + 1)(<i>x</i> + 2) = 0, so <i>x</i> = −1/2 or <i>x</i> = −2. The intercepts are (−2, 0), (−1/2, 0) and (0, 2). Both roots lie to the left of zero.</p></details>
+<details class="check"><summary>Which quadratic has roots −5 and −1/2 and a <i>y</i>-intercept of 5?</summary><p>The factors are (<i>x</i> + 5) and (2<i>x</i> + 1). Expanding gives <span class="math">2<i>x</i>² + 11<i>x</i> + 5</span>. Compare the middle term with the opening example.</p></details>
+<p><a href="https://ronandownes.github.io/jcmaths/#solving-quadratic-equations">Read this section in First Steps in Maths</a></p>
+</article>
+<noscript><p>Open this activity in a browser with JavaScript enabled to reveal the example and check your graphs.</p></noscript>
+<p style="margin-top:1rem"><a href="Second-Year-Quadratics-LaTeX.zip">Worksheet, solutions and editable LaTeX (ZIP)</a> · <a href="Quadratics-Worked-Example.mp4">Play the classroom film</a></p></main>
+<script>
+const worked = makeExample(2, 5, 1, 1);
+const examples = [
+  [2, 5, 1, 1], [2, 1, 1, 5], [1, -2, 1, -7],
+  [1, -4, 1, -6], [1, -3, 1, -8], [1, -2, 1, -6],
+  [1, 1, 1, 3], [1, -1, 1, -3], [1, 1, 1, -2],
+  [1, 2, 1, -2], [2, 1, 1, 2], [2, 1, 1, -2]
+].map(f => makeExample(...f));
+function questionName(index) {
+  return (index < 6 ? 'A' : 'B') + (index % 6 + 1);
+}
+function questionRole(index) {
+  return ['Worked', 'Together', 'Independent', 'Independent', 'Independent', 'Independent'][index % 6];
+}
+
+function makeExample(p, q, r, s) {
+  const a = p * r, b = p * s + q * r, c = q * s;
+  return {p, q, r, s, a, b, c, roots: [-q / p, -s / r].sort((u,v) => u-v),
+          value: x => (p*x + q)*(r*x + s)};
+}
+function numberText(value) {
+  if (!Number.isInteger(value) && Number.isInteger(value * 2)) {
+    return (value < 0 ? '−' : '') + Math.abs(value * 2) + '/2';
+  }
+  return String(Number(value.toFixed(5))).replace('-', '−');
+}
+function term(coefficient, symbol, first) {
+  if (coefficient === 0) return '';
+  const sign = coefficient < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + ');
+  return sign + (Math.abs(coefficient) === 1 && symbol ? '' : Math.abs(coefficient)) + symbol;
+}
+function polynomial(e) { return term(e.a, 'x²', true)+term(e.b,'x',false)+term(e.c,'',false); }
+function factor(a,b) { return '('+term(a,'x',true)+term(b,'',false)+')'; }
+function factors(e) { return factor(e.p,e.q)+factor(e.r,e.s); }
+function mathText(s) { return s.replace(/([−]?\d+)\/(\d+)/g, (_,a,b) => '<math><mfrac><mn>'+a+'</mn><mn>'+b+'</mn></mfrac></math>'); }
+function axisRoom(e) { return e.roots[1] < 0 ? 'left' : e.roots[0] > 0 ? 'right' : 'both'; }
+
+function graphSVG(e, options = {}) {
+  const {stage=6, position=axisRoom(e), width=640, height=400, points=[], solution=true, compact=false, prefix='plot', checkPoint=false} = options;
+  const lineOnly = stage < 4, showRoots = solution && stage >= 4, showIntercept = solution && stage >= 5;
+  const showCurve = solution && stage >= 6;
+  const W=width, H=height, L=compact?13:19, T=compact?16:21, R=W-(compact?15:19), B=H-(compact?18:24);
+  const reach = Math.ceil(Math.max(3, ...e.roots.map(Math.abs))) + 1;
+  let lo, hi;
+  if (position === 'both') { lo=-reach; hi=reach; }
+  else if (position === 'left') { lo=-reach-1; hi=2; }
+  else { lo=-2; hi=reach+1; }
+  const xv=-e.b/(2*e.a);
+  const ymin=Math.floor(Math.min(0,e.value(xv),e.c))-1;
+  const ymax=Math.ceil(Math.max(2,e.c))+2;
+  const x = t=> L+(t-lo)/(hi-lo)*(R-L);
+  const y = t=> B-(t-ymin)/(ymax-ymin)*(B-T);
+  const f = n=> Number(n.toFixed(2));
+  const gx=x(0), gy=lineOnly ? T+(B-T)*0.63 : y(0);
+  const svg=[];
+  const ln=(x1,y1,x2,y2,stroke,w=1,extra='')=>svg.push('<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" stroke="'+stroke+'" stroke-width="'+w+'" '+extra+'/>');
+  const label=(px,py,txt,config={})=>{
+    const {size=compact?13:15,anchor='middle',colour='#384856',bold=false,halo=true}=config;
+    svg.push('<text x="'+f(px)+'" y="'+f(py)+'" text-anchor="'+anchor+'" font-family="Arial, sans-serif" font-size="'+size+'" '+(bold?'font-weight="700" ':'')+'fill="'+colour+'" '+(halo?'stroke="white" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"':'')+'>'+txt+'</text>');
+  };
+  const title = lineOnly ? 'The horizontal line y = 0' : showCurve ? 'Graph of y = '+polynomial(e) : 'Coordinate axes';
+  const desc = (showRoots?'The roots are '+e.roots.map(numberText).join(' and ')+'. ':'')+
+               (showIntercept?'The y-intercept is (0, '+numberText(e.c)+'). ':'')+
+               (showCurve?'The parabola opens upwards.':'');
+  svg.push('<svg xmlns="http://www.w3.org/2000/svg" class="quad-graph" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="'+prefix+'-title '+prefix+'-desc"><title id="'+prefix+'-title">'+title+'</title><desc id="'+prefix+'-desc">'+desc+'</desc><defs><clipPath id="'+prefix+'-clip"><rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'"/></clipPath></defs>');
+  svg.push('<rect width="'+W+'" height="'+H+'" fill="white"/>');
+  if (lineOnly) {
+    ln(L,gy,R-2,gy,'#394d59',2);
+    svg.push('<path d="M'+(R-7)+' '+f(gy-3.5)+'l6 3.5 -6 3.5" fill="none" stroke="#394d59" stroke-width="2"/>');
+    label(R-3,gy-13,'x',{anchor:'end',bold:true});
+    label((L+R)/2,gy-15,'y = 0',{colour:'#274c69',bold:true,size:compact?17:23});
+    svg.push('</svg>');
+    return svg.join('');
+  }
+  const dx=x(1)-gx;
+  const dy=gy-y(1);
+  const yStep=[1,2,5,10,20].find(n=>n*dy >= (compact?16:21)) || 25;
+  for(let n=lo;n<=hi;n++) {
+    ln(x(n),T,x(n),B,'#d9e3e7',1);
+    if(dx>44 && n<hi) ln(x(n+.5),T,x(n+.5),B,'#eef2f4',.8);
+  }
+  for(let n=ymin;n<=ymax;n++) ln(L,y(n),R,y(n),n%yStep===0?'#d9e3e7':'#eff3f5',1);
+  ln(L,gy,R,gy,'#51616c',1.6); ln(gx,B,gx,T,'#51616c',1.6);
+  svg.push('<path d="M'+(R-6)+' '+f(gy-3.4)+'l5.5 3.4 -5.5 3.4 M'+f(gx-3.4)+' '+(T+6)+'l3.4 -5.5 3.4 5.5" fill="none" stroke="#51616c" stroke-width="1.7"/>');
+  if(showCurve) {
+    // A quadratic Bézier with the tangent intersection as control point is the exact parabola.
+    const mid=(lo+hi)/2, control=e.value(lo)+(hi-lo)/2*(2*e.a*lo+e.b);
+    svg.push('<path d="M '+f(x(lo))+' '+f(y(e.value(lo)))+' Q '+f(x(mid))+' '+f(y(control))+' '+f(x(hi))+' '+f(y(e.value(hi)))+'" fill="none" stroke="#2456ae" stroke-width="'+(compact?2.8:3.4)+'" clip-path="url(#'+prefix+'-clip)"/>');
+  }
+  const labelY=gy+(compact?17:21), tickSize=compact?12:14;
+  for(let n=lo+1;n<hi;n++) {
+    ln(x(n),gy-3,x(n),gy+3,'#51616c',1.1);
+    if(n===0) continue;
+    if(showRoots && e.roots.includes(n)) continue;
+    if(dx<29 && n%2!==0) continue;
+    label(x(n),labelY,numberText(n),{size:tickSize});
+  }
+  for(let n=ymin+1;n<ymax;n++) {
+    if(n===0||n%yStep!==0) continue;
+    ln(gx-3,y(n),gx+3,y(n),'#51616c',1.1);
+    if(showIntercept && Math.abs(y(n)-y(e.c))<15) continue;
+    if(Math.abs(y(n)-(gy+13))<9) continue;
+    label(gx+8,y(n)+4,numberText(n),{anchor:'start',size:tickSize});
+  }
+  label(gx+7,gy+(compact?16:17),'0',{anchor:'start',size:tickSize});
+  label(R-2,gy-9,'x',{anchor:'end',bold:true});label(gx+8,T+2,'y',{anchor:'start',bold:true});
+  if(showRoots) e.roots.forEach(root=>{
+    if(root<=lo||root>=hi)return;
+    svg.push('<circle cx="'+f(x(root))+'" cy="'+f(gy)+'" r="'+(compact?4:5)+'" fill="#2456ae" stroke="white" stroke-width="1.6"/>');
+    label(x(root),gy-(compact?10:12),numberText(root),{colour:'#133e87',bold:true,size:compact?14:17});
+  });
+  if(showIntercept) {
+    const cx=gx, cy=y(e.c), d=compact?5.2:6;
+    svg.push('<path d="M'+f(cx)+' '+f(cy-d)+'l'+d+' '+d+' -'+d+' '+d+' -'+d+' -'+d+'z" fill="#15715e" stroke="white" stroke-width="1.3"/>');
+    label(cx+10,cy-7,'(0, '+numberText(e.c)+')',{anchor:'start',colour:'#095845',bold:true,size:compact?13:16});
+  }
+  if(showCurve && checkPoint){
+    const cx=x(-2),cy=y(-1);
+    svg.push('<rect x="'+f(cx-3.5)+'" y="'+f(cy-3.5)+'" width="7" height="7" fill="#384856" stroke="white" stroke-width="1"/>');
+    label(cx,cy+(compact?18:24),'(−2, −1)',{colour:'#384856',size:compact?12:15});
+  }
+  for(const [px,py] of points) {
+    if(px<lo||px>hi||py<ymin||py>ymax)continue;
+    svg.push('<circle cx="'+f(x(px))+'" cy="'+f(y(py))+'" r="6" fill="white" fill-opacity=".72" stroke="#934c11" stroke-width="2.8"/>');
+  }
+  svg.push('</svg>');return svg.join('');
+}
+
+const steps = [
+  {phase:'Understand the problem',title:'Where does the curve cross this line?',
+   prompt:'Imagine the curve has been rubbed off the board. Only the x-axis is left. What is the height of every point on it?',
+   maths:'',note:'Pause here. Can you find the crossings before you draw the curve?',
+   cap:'Start with the horizontal line.'},
+  {phase:'Make a plan',title:'Turn the equation into a product.',
+   prompt:'At a crossing, y = 0. Factorise the quadratic. Which two middle terms make 7x?',
+   maths:'2x² + 7x + 5 = 0|(2x + 5)(x + 1) = 0',
+   note:'Expand to check. The middle terms are 2x and 5x.',cap:'The line has height zero.'},
+  {phase:'Carry out the plan',title:'What makes a product zero?',
+   prompt:'If two real numbers multiply to zero, at least one of them must be zero. This is the zero-product rule.',
+   maths:'2x + 5 = 0   or   x + 1 = 0',note:'Either bracket can do the job.',
+   cap:'We are looking for inputs that give a height of zero.'},
+  {phase:'Carry out the plan',title:'Transpose, then divide.',
+   prompt:'Transpose the constant. Divide by the coefficient of x. Keep the two equations separate.',
+   maths:'2x + 5 = 0 ⇒ 2x = −5 ⇒ x = −5/2|x + 1 = 0 ⇒ x = −1',
+   note:'The +5 gives −5 in the numerator. The 2 multiplying x gives the denominator.',
+   cap:'Where will these two negative roots sit?'},
+  {phase:'Carry out the plan',title:'Make room for both roots.',
+   prompt:'Both roots are negative. Put the y-axis towards the right of the paper. Leave more space to the left of zero.',
+   maths:'(−5/2, 0)   and   (−1, 0)',note:'−5/2 is −2½, halfway between −3 and −2.',
+   cap:'The two circles mark the roots on the x-axis.'},
+  {phase:'Carry out the plan',title:'Read the constant term.',
+   prompt:'On the y-axis, x = 0. The terms containing x vanish. What is left?',
+   maths:'y = 2(0)² + 7(0) + 5 = 5',note:'Mark the y-intercept at (0, 5).',
+   cap:'The diamond marks the y-intercept.'},
+  {phase:'Look back',title:'Sketch the curve and check it.',
+   prompt:'The coefficient of x² is positive, so the parabola opens upwards. Draw a smooth curve through the three intercepts.',
+   maths:'x = −2 ⇒ y = (1)(−1) = −1',
+   note:'The check point (−2, −1) sits below the x-axis, between the roots. Does your sketch pass through it?',
+   cap:'Two roots, one y-intercept and a check between the roots.'}
+];
+const $ = id => document.getElementById(id);
+let step=0, question=1, mode='lesson', timer=null;
+const memory=new Map();
+const fields=[$('root-one'),$('root-two'),$('intercept')];
+const stageSeconds=[9,9,10,12,10,8,11];
+
+function fitPlot(id) {
+  const width=Math.max(280,Math.min(800,Math.round($(id).clientWidth || 640)));
+  return {width,height:Math.round(width*(width<460?.74:.61)),compact:width<380};
+}
+function drawWorkedGraph() {
+  $('worked-plot').innerHTML=graphSVG(worked,{...fitPlot('worked-plot'),stage:step,checkPoint:step===6,prefix:'worked'});
+}
+function drawWorked() {
+  const item=steps[step];
+  $('step-count').textContent='Step '+(step+1)+' of '+steps.length;
+  $('phase').textContent=item.phase;$('step-title').textContent=item.title;
+  $('prompt').textContent=item.prompt;$('step-note').textContent=item.note;
+  $('step-maths').innerHTML=item.maths?item.maths.split('|').map(s=>'<div>'+mathText(s)+'</div>').join(''):'';
+  $('factor-reminder').hidden=step<2;drawWorkedGraph();
+  $('worked-cap').textContent=item.cap;$('back').disabled=step===0;
+  $('next').textContent=step===steps.length-1?'Go to practice':'Next step';
+}
+function stopPlay() {
+  window.clearTimeout(timer);timer=null;
+  $('play').setAttribute('aria-pressed','false');
+  $('play').textContent=step===steps.length-1?'Replay walkthrough':'Play walkthrough';
+}
+function schedule() {
+  $('play').setAttribute('aria-pressed','true');$('play').textContent='Pause walkthrough';
+  timer=window.setTimeout(()=>{
+    if(step===steps.length-1){stopPlay();return;}
+    step++;drawWorked();schedule();
+  },stageSeconds[step]*1000);
+}
+function setMode(m) {
+  stopPlay();mode=m;
+  for(const name of ['lesson','practice','book']) {
+    $(name).hidden=name!==m;
+    $('mode-'+name).setAttribute('aria-pressed',String(name===m));
+  }
+  if(m==='practice')drawPractice();
+}
+for(const m of ['lesson','practice','book']) $('mode-'+m).addEventListener('click',()=>setMode(m));
+$('back').addEventListener('click',()=>{step=Math.max(0,step-1);stopPlay();drawWorked()});
+$('next').addEventListener('click',()=>{
+  if(step===steps.length-1){setMode('practice');$('root-one').focus();return;}
+  step++;stopPlay();drawWorked();
+});
+$('play').addEventListener('click',()=>{
+  if(timer!==null){stopPlay();return;}
+  if(step===steps.length-1){step=0;drawWorked();}
+  schedule();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlay()});
+
+function currentState() {
+  if(!memory.has(question))memory.set(question,{entries:['','',''],position:'both',result:question%6===0?'revealed':'',message:'',points:[]});
+  return memory.get(question);
+}
+function readNumber(raw) {
+  const str=raw.trim().replace(/−/g,'-').replace(/⁄/g,'/').replace(/\s*\/\s*/g,'/');
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?(?:\d+(?:\.\d*)?|\.\d+))?$/.test(str))return null;
+  const [num,den='1']=str.split('/'),v=Number(num)/Number(den);
+  return Number.isFinite(v) && Math.abs(v)<=1000000?v:null;
+}
+function equalValue(a,b) { return Math.abs(a-b)<1e-8; }
+function comparisonText(value) {
+  if(Math.abs(value)>=1e5)return String(Number(value.toPrecision(5))).replace('-', '−');
+  return numberText(value);
+}
+function drawPracticeGraph() {
+  const s=currentState(),hasSolution=['correct','revealed'].includes(s.result);
+  const given=question===1&&!hasSolution;
+  $('practice-plot').innerHTML=graphSVG(examples[question],{...fitPlot('practice-plot'),stage:hasSolution?6:given?5:4,position:s.position,solution:hasSolution||given,points:s.points,prefix:'practice'});
+}
+function drawPractice() {
+  const e=examples[question],s=currentState();
+  $('question').value=String(question);$('question-role').textContent='Bank '+(question<6?'A':'B')+' · '+questionName(question)+' · '+questionRole(question);
+  $('practice-directions').textContent=question===1?'The points at −5, −½ and the y-intercept 5 are marked. Factorise together, explain each point and sketch the curve.':'Factorise and sketch on paper. Enter your two roots and the value of y where the curve meets the y-axis.';
+  $('pr-equation').textContent='y = '+polynomial(e);
+  fields.forEach((f,i)=>{if(f.value!==s.entries[i])f.value=s.entries[i]});
+  $('position').value=s.position;
+  const hasSolution=['correct','revealed'].includes(s.result);
+  drawPracticeGraph();
+  let caption=hasSolution?'Circles mark the roots. The diamond marks the y-intercept.':s.points.length?'Open rings show your entries within the visible grid.':'Choose where to put the y-axis on your graph paper.';
+  if(hasSolution && ((s.position==='right'&&e.roots[0]<=-2)||(s.position==='left'&&e.roots[1]>=2)))caption='Choose room on both sides to bring all the intercepts into view.';
+  if(question===1&&!hasSolution&&!s.points.length)caption='Given for the class question: (−5, 0), (−½, 0) and (0, 5).';
+  $('practice-cap').textContent=caption;
+  $('feedback').textContent=s.message;$('feedback').classList.toggle('success',s.result==='correct');
+  $('answer').hidden=!hasSolution;
+  if(hasSolution){
+    $('answer').innerHTML='<p class="display-math">'+factors(e)+' = 0</p><p>'+mathText('x = '+numberText(-e.q/e.p)+' or x = '+numberText(-e.s/e.r))+'</p><p>The y-intercept is (0, '+numberText(e.c)+').</p>';
+  }
+  $('reveal').textContent=hasSolution?'Try again':'Show solution';
+  $('previous-question').disabled=question===0;
+  $('next-question').textContent=question===examples.length-1?'Back to question 1':'Next question';
+}
+function resetResult(){
+  const s=currentState();s.result='';s.message='';s.points=[];
+}
+fields.forEach((f,i)=>f.addEventListener('input',()=>{
+  const s=currentState();s.entries[i]=f.value;
+  if(s.result||s.message){resetResult();drawPractice();}
+}));
+$('practice-form').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const e=examples[question],s=currentState();
+  resetResult();
+  s.entries=fields.map(f=>f.value);
+  const values=s.entries.map(readNumber);
+  const missing=values.indexOf(null);
+  if(missing>=0){
+    s.message='Enter a number in each box. Fractions such as −1/2 and decimals such as −0.5 both work.';
+    drawPractice();fields[missing].focus();return;
+  }
+  const [u,v,h]=values;
+  const hits=[u,v].map(t=>e.roots.some(r=>equalValue(t,r)));
+  const both=hits.every(Boolean)&&!equalValue(u,v),heightOK=equalValue(h,e.c);
+  if(both&&heightOK){
+    s.result='correct';s.message='All three intercepts are correct. Compare the curve with your sketch.';
+    s.position=axisRoom(e);
+  }else{
+    s.result='attempt';s.points=[[u,0],[v,0],[0,h]];
+    const remarks=[];
+    if(both)remarks.push('Both roots are correct.');
+    else if(equalValue(u,v))remarks.push('You entered the same root twice. Find the root from the other bracket.');
+    else {
+      const wrong=hits[0]?v:u;
+      remarks.push((hits.some(Boolean)?'One root is correct. ':'')+'At x = '+comparisonText(wrong)+', the height is '+comparisonText(e.value(wrong))+'. Which input makes each bracket zero?');
+    }
+    remarks.push(heightOK?'Your y-intercept is correct.':'For the y-intercept, put zero in for every x in the original equation.');
+    s.message=remarks.join(' ');
+  }
+  drawPractice();
+});
+$('reveal').addEventListener('click',()=>{
+  const e=examples[question],s=currentState();
+  if(['correct','revealed'].includes(s.result)){
+    resetResult();s.entries=['','',''];s.position='both';drawPractice();fields[0].focus();return;
+  }
+  s.result='revealed';s.message='Use the factorisation to check your paper sketch.';s.points=[];s.position=axisRoom(e);drawPractice();
+});
+examples.forEach((e,i)=>{
+  const o=document.createElement('option');o.value=String(i);o.textContent=questionName(i)+' · '+questionRole(i)+' · '+polynomial(e);$('question').append(o);
+});
+$('question').addEventListener('change',()=>{question=Number($('question').value);drawPractice()});
+$('position').addEventListener('change',()=>{currentState().position=$('position').value;drawPractice()});
+$('previous-question').addEventListener('click',()=>{question=Math.max(0,question-1);drawPractice()});
+$('next-question').addEventListener('click',()=>{question=(question+1)%examples.length;drawPractice()});
+drawWorked();if(location.hash==='#book')setMode('book');else if(location.hash==='#practice')setMode('practice');
+
+if('ResizeObserver' in window) {
+  const widths=new Map();
+  const observer=new ResizeObserver(entries=>{
+    for(const entry of entries){
+      const id=entry.target.id, width=Math.round(entry.contentRect.width);
+      if(!width||widths.get(id)===width)continue;
+      widths.set(id,width);
+      if(id==='worked-plot'&&mode==='lesson')drawWorkedGraph();
+      if(id==='practice-plot'&&mode==='practice')drawPracticeGraph();
+    }
+  });
+  observer.observe($('worked-plot'));observer.observe($('practice-plot'));
+}
+
+</script>
+</body></html>
