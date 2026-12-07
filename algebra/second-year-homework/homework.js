@@ -15,6 +15,15 @@ const GROUPS=[
  ['Find the equation: inverted, scaled','graph',[[-5,-1,-10],[2,4,-24],[-3,2,30],[-4,-2,-40],[1,5,-10],[-1,4,12]]]
 ];
 const EXTRA=[['One repeated root','expand',[[1,-10,25],[1,4,4]]]];
+const V14=[
+ ...GROUPS.slice(0,8),
+ ['Expand cubics (no sketch)','cubexpand',GROUPS[8][2]],
+ ['Construct from two roots','fromroots',[[-2,-5],[1,7],[-3,4],[-1,-6],[3,8],[-5,2]]],
+ ['Find the scale factor','graph',[[-3,-1,6],[1,4,12],[-2,3,-30],[-4,-2,-8],[2,5,20],[-4,1,4]],true],
+ ['Find negative scale factors','graph',[[-4,-1,-8],[1,3,-9],[-2,4,40],[-3,-2,-30],[2,5,-20],[-5,2,30]],true],
+ ['Find mixed scale factors','graph',[[-5,-1,15],[2,4,-40],[-3,2,12],[-4,-2,-24],[1,5,25],[-1,4,-8]],true]
+];
+const V14Extra=[['Inverted and scaled (V17 Q14)','graph',GROUPS[13][2]],...EXTRA];
 const NMINUS='−', FONTS=['','x','x²','x³'];
 const S=(x)=>String(x).replaceAll('-',NMINUS);
 const fraction=(value)=>{
@@ -47,7 +56,7 @@ function factoring([a,b,c]) {
  throw new Error('Quadratic from worksheet did not factor: '+[a,b,c]);
 }
 function problem(group,index) {
- const [title,type,examples]=group,d=examples[index];
+ const [title,type,examples,askScale=false]=group,d=examples[index];
  if(!d)return {title,type:'symbolic',source:'y = ax + b',coeff:null};
  let factors,coeff,scale=1;
  if(type==='expand'){coeff=d;factors=factoring(d);}
@@ -55,9 +64,9 @@ function problem(group,index) {
  else {factors=type==='linear'?[d]:d;coeff=multiply(factors);}
  const roots=factors.map(([p,r])=>-r/p).sort((a,b)=>a-b);
  const rootform=roots.map(r=>fraction(r)).join(', ');
- const source=type==='graph'?'Find the equation of the parabola.':type==='fromroots'?'Roots: '+rootform:('y = '+(type==='expand'||type==='linear'?poly(coeff):factform(factors)));
+ const source=type==='graph'?(askScale?'Find the scale factor.':'Find the equation of the parabola.'):type==='fromroots'?'Roots: '+d.map(fraction).join(', '):('y = '+(type==='expand'||type==='linear'?poly(coeff):factform(factors)));
  const fn=x=>coeff.reduce((z,c)=>z*x+c,0);
- return {title,type,factors,coeff,roots,rootform,source,fn,scale,mid:roots.length===2?(roots[0]+roots[1])/2:null,c:coeff.at(-1),degree:coeff.length-1,answer:type==='graph'||type==='fromroots'?coeff:[...roots,coeff.at(-1)]};
+ return {title,type,factors,coeff,roots,rootform,source,fn,scale,askScale,mid:roots.length===2?(roots[0]+roots[1])/2:null,c:coeff.at(-1),degree:coeff.length-1,answer:type==='graph'||type==='fromroots'?coeff:[...roots,coeff.at(-1)]};
 }
 function number(raw){
  const s=raw.trim().replaceAll('−','-');
@@ -66,8 +75,12 @@ function number(raw){
 }
 
 const $=id=>document.getElementById(id);
-const sets=GROUPS.concat(EXTRA);
-const requested=Number(new URLSearchParams(location.search).get('q'));
+const parameters=new URLSearchParams(location.search);
+let version=parameters.get('worksheet')==='17'?'17':'14';
+const allSets=()=>version==='17'?GROUPS.concat(EXTRA):V14.concat(V14Extra);
+const worksheetCount=()=>version==='17'?GROUPS.length:V14.length;
+let sets=allSets();
+const requested=Number(parameters.get('q'));
 let qi=Number.isInteger(requested)&&requested>=1&&requested<=sets.length?requested-1:6;
 let ei=0, step=0, p;
 let fields=[];
@@ -94,6 +107,11 @@ function stages(z){
   'Sketch the line. '+(coeff[0]>0?'It rises left to right.':'It falls left to right.'),
   intercept
  ];
+ if(type==='cubexpand')return [
+  'Multiply the first two factors: '+factform(factors.slice(0,2))+' = '+poly(multiply(factors.slice(0,2)))+'.',
+  'Multiply that quadratic by '+factform(factors.slice(2))+'. Distribute every term and collect like terms.',
+  'Expanded form: y = '+poly(coeff)+'. This worksheet question does not ask for a sketch.'
+ ];
  if(degree===3)return [
   'Set each factor equal to zero. A cubic has no vertical mirror line. Its graph has half-turn symmetry about the inflection point.',
   'Mark the three roots: '+rootform+'. These simple roots are crossings.',
@@ -112,9 +130,10 @@ function stages(z){
 }
 function renderGraph(){
  const graph=$('graph'),caption=$('caption');
- graph.hidden=p.type==='symbolic';
- caption.hidden=graph.hidden;
- if(graph.hidden)return;
+ graph.classList.toggle('no-graph',p.type==='symbolic'||p.type==='cubexpand');
+ graph.toggleAttribute('hidden',p.type==='symbolic'||p.type==='cubexpand');
+ caption.hidden=graph.hasAttribute('hidden');
+ if(caption.hidden)return;
  const useAll=p.type==='graph';
  const {roots,degree,mid,fn,c}=p;
  const lo=Math.min(0,...roots), hi=Math.max(0,...roots), range=Math.max(.15,hi-lo);
@@ -167,11 +186,11 @@ function renderGraph(){
 function showSteps(update){
  const pieces=stages(p);
  const forms=$('forms');forms.replaceChildren();
- const supplied=p.type==='expand'?'expanded':p.type==='fact'||p.type==='cubic'?'factored':'';
+ const supplied=p.type==='expand'?'expanded':['fact','cubic','cubexpand'].includes(p.type)?'factored':'';
  if(p.coeff&&p.degree>=2){
   const put=(key,text)=>{const para=document.createElement('p'),label=document.createElement('strong');label.textContent=key+': ';para.append(label,document.createTextNode(text));forms.append(para);};
   if((supplied==='expanded'&&step>0)||(step>=1&&p.type==='fromroots')||(step>=2&&p.type==='graph')||(supplied==='factored'&&step>0))put('Factored form','y = '+(p.type==='graph'&&step<3?'a'+factform(p.factors):factform(p.factors,p.scale)));
-  if((supplied==='expanded'&&step>0)||(step>=4))put('Expanded form','y = '+poly(p.coeff));
+  if((supplied==='expanded'&&step>0)||(step>=4)||(p.type==='cubexpand'&&step>=3))put('Expanded form','y = '+poly(p.coeff));
  }
  forms.hidden=!forms.childElementCount;
  if(update){
@@ -190,25 +209,33 @@ function updateButtons(){
 function select(q,i,focus=false){
  qi=q;ei=i;step=0;p=problem(sets[q],i);
  $('questions').value=q;
- $('review').classList.toggle('active',q<6);$('continue').classList.toggle('active',q>=6&&q<9);$('reverse').classList.toggle('active',q>=9&&q<14);$('extension').classList.toggle('active',q===14);
+ $('review').classList.toggle('active',q<6);$('continue').classList.toggle('active',q>=6&&q<9);$('reverse').classList.toggle('active',q>=9&&q<14);$('extension').classList.toggle('active',q===sets.length-1);
  const tag=String.fromCharCode(97+i);
- $('tag').textContent=(q<14?'Worksheet Q'+(q+1)+tag:'Extra practice · '+tag);
+ $('tag').textContent=(q<worksheetCount()?'V'+version+' · Worksheet Q'+(q+1)+tag:'Extra practice · '+tag);
  $('heading').textContent=p.title;$('source').textContent=p.source;
  $('examples').replaceChildren(...sets[q][2].map((_,j)=>{const b=document.createElement('button');b.type='button';b.textContent=String.fromCharCode(97+j);b.setAttribute('aria-label','Example '+b.textContent);b.setAttribute('aria-current',String(i===j));b.addEventListener('click',()=>select(q,j));return b;}));
  $('answer').hidden=p.type==='symbolic';$('feedback').textContent='';
- const coefficients=p.type==='fromroots'||p.type==='graph';
- const labels=p.type==='symbolic'?[]:coefficients?['a','b','c']:p.roots.map((_,j)=>'Root '+(j+1)).concat('y-intercept');
+ const coefficients=p.type==='fromroots'||p.type==='graph'||p.type==='cubexpand';
+ const labels=p.type==='symbolic'?[]:p.askScale?['Scale factor a']:p.type==='cubexpand'?['x³ coefficient','x² coefficient','x coefficient','Constant']:coefficients?['a','b','c']:p.roots.map((_,j)=>'Root '+(j+1)).concat('y-intercept');
  if(p.type!=='symbolic'&&!coefficients&&p.roots.length===2&&p.roots[0]===p.roots[1])labels.splice(1,1);
  fields=labels.map((text,j)=>{const label=document.createElement('label'),input=document.createElement('input');label.textContent=text;input.autocomplete='off';input.required=true;label.append(input);return {label,input};});
  $('fields').replaceChildren(...fields.map(f=>f.label));
- $('answer-help').textContent=coefficients?'Enter the coefficients in y = ax² + bx + c.':'Enter the root'+(p.roots?.length>1&&p.roots[0]!==p.roots.at(-1)?'s (in either order)':'')+' and the y-intercept. Fractions are welcome.';
+ $('answer-help').textContent=p.askScale?'Use the roots and the y-intercept to find a.':p.type==='cubexpand'?'Enter the four expanded coefficients, including zeros.':coefficients?'Enter the coefficients in y = ax² + bx + c.':'Enter the root'+(p.roots?.length>1&&p.roots[0]!==p.roots.at(-1)?'s (in either order)':'')+' and the y-intercept. Fractions are welcome.';
  showSteps(true);updateButtons();
  if(focus)$('heading').scrollIntoView({block:'nearest'});
 }
-sets.forEach(([title],i)=>{const op=document.createElement('option');op.value=i;op.textContent=(i<14?'Q'+(i+1)+' · ':'Extra · ')+title;$('questions').append(op);});
+function fillQuestions(){
+ $('questions').replaceChildren();$('worksheet-version').value=version;
+ $('worksheet-note').textContent=version==='14'?'V14 ends at Question 13. Inverted and scaled V17 Question 14 and repeated roots are marked as extra practice.':'V17 adds Question 14 as a numbered worksheet exercise and includes a sketch in Question 9.';
+ sets.forEach(([title],i)=>{const op=document.createElement('option');op.value=i;op.textContent=(i<worksheetCount()?'Q'+(i+1)+' · ':'Extra · ')+title;$('questions').append(op);});
+}
+fillQuestions();
+$('worksheet-version').addEventListener('change',()=>{
+ version=$('worksheet-version').value;sets=allSets();fillQuestions();select(Math.min(qi,12),0);
+});
 $('questions').addEventListener('change',()=>select(Number($('questions').value),0));
 $('review').addEventListener('click',()=>select(0,0));$('continue').addEventListener('click',()=>select(6,0));
-$('reverse').addEventListener('click',()=>select(9,0));$('extension').addEventListener('click',()=>select(14,0));
+$('reverse').addEventListener('click',()=>select(9,0));$('extension').addEventListener('click',()=>select(sets.length-1,0));
 $('reveal').addEventListener('click',()=>{step++;showSteps(true);});
 $('reset').addEventListener('click',()=>{step=0;showSteps(true);$('reveal').focus();});
 $('next').addEventListener('click',()=>ei+1<sets[qi][2].length?select(qi,ei+1,true):select(qi+1,0,true));
@@ -217,8 +244,9 @@ const same=(a,b)=>Math.abs(a-b)<.00001;
 $('answer').addEventListener('submit',e=>{
  e.preventDefault();const inputs=fields.map(f=>number(f.input.value));
  if(inputs.some(n=>!Number.isFinite(n))){$('feedback').textContent='Use a number or a fraction in each box.';return;}
- const coefficients=p.type==='fromroots'||p.type==='graph';
- if(coefficients){$('feedback').textContent=inputs.every((v,i)=>same(v,p.coeff[i]))?'Correct. y = '+poly(p.coeff)+'.':'Not yet. Start with the factors, then check the scale using the y-intercept.';return;}
+ if(p.askScale){$('feedback').textContent=same(inputs[0],p.scale)?'Correct. The scale factor is '+fraction(p.scale)+'.':'Not yet. Substitute x = 0 and use the given y-intercept.';return;}
+ const coefficients=p.type==='fromroots'||p.type==='graph'||p.type==='cubexpand';
+ if(coefficients){$('feedback').textContent=inputs.every((v,i)=>same(v,p.coeff[i]))?'Correct. y = '+poly(p.coeff)+'.':p.type==='cubexpand'?'Not yet. Multiply the first two factors, then distribute the third.':'Not yet. Start with the factors, then check the scale using the y-intercept.';return;}
  const c=inputs.pop(),actual=[...new Set(p.roots)];
  const rootsOK=inputs.sort((a,b)=>a-b).every((v,i)=>same(v,actual[i]));
  $('feedback').textContent=rootsOK&&same(c,p.c)?'Correct. Now sketch it on paper and compare.':rootsOK?'The roots are right. Set x = 0 to check the y-intercept.':'Check your roots: which x makes each factor zero?';
