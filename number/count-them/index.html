@@ -7,10 +7,10 @@
   <meta name="description" content="Count forwards and backwards from one to eleven, name the unit and match each object to a dot.">
   <title>Count them · Well Connected Maths</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=unit9">
-  <script defer src="themes.js?v=unit9"></script>
-  <script defer src="layout.js?v=unit9"></script>
-  <script defer src="game.js?v=unit9"></script>
+  <link rel="stylesheet" href="style.css?v=unit10">
+  <script defer src="themes.js?v=unit10"></script>
+  <script defer src="layout.js?v=unit10"></script>
+  <script defer src="game.js?v=unit10"></script>
 </head>
 <body>
   <header class="top">
@@ -31,19 +31,6 @@
       </div>
       <button id="new-scene" class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M5 8a7.5 7.5 0 0 1 12.5-2.2L20 9M4 15l2.5 3.2A7.5 7.5 0 0 0 19 16"/></svg>New scene</button>
     </div>
-    <div class="round-heading" id="round-heading">
-      <h1 id="question">How many?</h1>
-      <dl id="answer-parts" class="answer-parts" hidden>
-        <div><dt>Number</dt><dd id="answer-number"></dd></div>
-        <div><dt>Unit</dt><dd id="answer-unit"></dd></div>
-      </dl>
-      <div id="notation-output" aria-live="polite" hidden></div>
-      <p id="instruction">Count each unit once. Say the number.</p>
-    </div>
-    <section class="board" id="board" aria-label="Counting board">
-      <svg id="setting" aria-hidden="true" focusable="false" hidden></svg>
-      <div id="play-area" class="play-area" role="group" aria-label="Presents to count"></div>
-    </section>
     <form id="answer-form" class="tool-group" hidden>
       <label for="answer-input">How many, and of what?</label>
       <input id="answer-input" required autocomplete="off" placeholder="Number and unit">
@@ -59,8 +46,9 @@
         <button id="count-step" class="line-button" type="button" hidden>Count again</button>
         <button id="rearrange" class="plain-button" type="button">Rearrange</button>
       </div>
-      <div class="unit-tool"><button id="dots" class="plain-button" type="button" aria-pressed="false" hidden>Show as dots</button><button id="tally" class="plain-button" type="button" aria-pressed="false">Show tally</button><button id="roman" class="plain-button" type="button" aria-pressed="false">Show Roman numerals</button><button id="unit" class="plain-button" type="button" aria-expanded="false" aria-controls="unit-answer">What is a unit?</button><span id="unit-answer" hidden></span></div>
+      <div class="unit-tool"><button id="dots" class="plain-button" type="button" aria-pressed="false" hidden>Show as dots</button><button id="tally" class="plain-button" type="button" aria-pressed="false">Show tally</button><button id="roman" class="plain-button" type="button" aria-pressed="false">Show Roman numerals</button><button id="unit" class="plain-button" type="button" aria-expanded="false" aria-controls="unit-answer">What is a unit?</button></div>
     </div>
+    <aside id="unit-answer" class="unit-callout" hidden></aside>
     <div class="footnotes">
       <details id="options"><summary>Options</summary><div class="preferences"><label class="pace" id="pace-label">Thinking time <select id="pace" aria-label="Thinking time"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="8">8 seconds</option><option value="12">12 seconds</option></select></label>
         <label class="mix-option" id="speak-label" hidden><input type="checkbox" id="speak">Read the count aloud</label>
@@ -69,12 +57,26 @@
       <summary>Learning intention</summary>
       <div><p>I can count forwards and backwards, say how many units I counted and show what one unit is.</p>
       <p>A unit is what we count as one. If we count socks, one sock is a unit. If we count pairs of socks, one pair is a unit.</p>
+      <p>In Tap to count, use the right arrow to count forward. Once all objects are counted, the left arrow takes an object away. One unit stays, whichever object is last.</p>
       <p>Try <b>Rearrange</b> in <b>Tap to count</b>. Tap empty space to tidy counted units to the lower left. The count stays the same.</p>
       <p>We use the natural-number sequence <b>one, two, three, …</b>. These are the positive multiples of one. Adding one gives the <b>successor</b>. Going back one gives the <b>predecessor</b>. One is the first counting number and has no predecessor in this sequence. The successor idea is part of Peano’s axioms.</p>
       <p>The Stone Age scenes imagine collections people could see and count. Counting a herd starts with one mammoth. There is no single invention date for zero. In 628 CE, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/">Brahmagupta wrote rules for calculating with zero in India</a>. Our counting starts at one; we’ll come back to zero later.</p>
       <p class="sources"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/">History of zero</a> · <a href="https://www.jerriais.org.je/wp-content/uploads/2026/06/Reference-grammar-for-Jerriais.pdf#page=143">Jèrriais counting words</a> · <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Nine_chapters/">Negative numbers in ancient China</a></p></div>
     </details>
     </div>
+    <div class="round-heading" id="round-heading">
+      <h1 id="question">How many?</h1>
+      <dl id="answer-parts" class="answer-parts" hidden>
+        <div><dt>Number</dt><dd id="answer-number"></dd></div>
+        <div><dt>Unit</dt><dd id="answer-unit"></dd></div>
+      </dl>
+      <div id="notation-output" aria-live="polite" hidden></div>
+      <p id="instruction">Count each unit once. Say the number.</p>
+    </div>
+    <section class="board" id="board" aria-label="Counting board">
+      <svg id="setting" aria-hidden="true" focusable="false" hidden></svg>
+      <div id="play-area" class="play-area" role="group" aria-label="Presents to count"></div>
+    </section>
     <p id="announce" class="visually-hidden" role="status" aria-atomic="true"></p>
     <noscript>Turn on JavaScript to play Count them.</noscript>
   </main>

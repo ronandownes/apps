@@ -37,7 +37,7 @@ let scene = firstScene;
 let queue = selection().filter(s => s !== firstScene);
 let mode = query.get('mode')==='tap' ? 'tap' : 'look';
 let phase;
-let items = [], extras = [], places = [], countOrder = [];
+let items = [], extras = [], places = [], countOrder = [], removedOrder = [];
 let mixed = query.get('mix') === '1';
 let roundSeed, counted, dots, escaped, unitOpen, grouped = false, paused = false;
 const clock = { timer: null, end: 0, left: 0 };
@@ -154,7 +154,7 @@ function placeObjects() {
 function resetInteraction() {
   if (canSpeak && $('speak').checked) speech.cancel();
   phase = mode === 'warm' ? 'auto' : mode === 'look' ? 'look' : 'forward'; autoCount = 1; notation='';
-  dots = false; counted = 0; countOrder = []; escaped = false; grouped = false; unitOpen = false;
+  dots = false; counted = 0; countOrder = []; removedOrder = []; escaped = false; grouped = false; unitOpen = false;
   $('answer-input').value = ''; $('answer-feedback').textContent = '';
   for (const item of items) { item.counted = false; item.gone = false; item.countLabel=0; }
   buildFigures(); render();
@@ -211,7 +211,8 @@ function tapObject(item, keyboard = false) {
   if (mode !== 'tap' || !item || item.gone || phase === 'floor') return;
   if (phase === 'forward' && counted === items.length) phase = 'backward';
   if (phase === 'backward') {
-    if (item.countLabel===1) { render(); $('announce').textContent='Keep the first unit. Choose another object to take away.'; return; }
+    if (countOrder.length <= 1) return;
+    removedOrder.push(item);
     item.gone = true; item.element.hidden = true;
     countOrder = countOrder.filter(other => other !== item);
     if (countOrder.length === 1) phase = 'floor';
@@ -222,6 +223,7 @@ function tapObject(item, keyboard = false) {
     item.countLabel=countOrder.length;
   }
   counted = countOrder.length;
+  if(phase==='backward'||phase==='floor') countOrder.forEach((unit,i)=>unit.countLabel=i+1);
   unitOpen = false;
   render();
   if (phase === 'floor' || phase === 'backward') placeObjects();
@@ -229,6 +231,22 @@ function tapObject(item, keyboard = false) {
   speakCount();
 }
 
+function arrowCount(direction) {
+  if (mode!=='tap') return;
+  if(direction==='left'){
+    if(phase==='forward' && counted<items.length){
+      $('announce').textContent='Count all the objects before taking one away.';return;
+    }
+    if(counted>1)tapObject(countOrder.at(-1),false);
+    return;
+  }
+  if(removedOrder.length && (phase==='backward'||phase==='floor')){
+    const next=removedOrder.pop();next.gone=false;next.element.hidden=false;next.counted=true;
+    countOrder.push(next);counted=countOrder.length;next.countLabel=counted;
+    phase=removedOrder.length?'backward':'forward';placeObjects();render();speakCount();return;
+  }
+  if(phase==='forward'&&counted<items.length)tapObject(items.find(item=>!item.gone&&!item.counted),false);
+}
 function rearrange() {
   if (mode !== 'tap' || alive().length + extras.length < 2) return;
   roundSeed = freshSeed();
@@ -310,9 +328,9 @@ function render() {
     if(item.counted && item.countLabel) item.element.dataset.word=countWord(item.countLabel); else delete item.element.dataset.word;
     item.element.setAttribute('aria-pressed', String(item.counted));
     const reversing = (phase === 'forward' && counted === items.length) || (phase === 'backward' && counted > 0);
-    const alreadyCounted = phase === 'floor' || phase === 'backward' && item.countLabel===1 || phase === 'forward' && item.counted && !reversing;
+    const alreadyCounted = phase === 'floor' || phase === 'forward' && item.counted && !reversing;
     item.element.setAttribute('aria-disabled', String(alreadyCounted));
-    item.element.setAttribute('aria-label', phase === 'backward' && item.countLabel===1 ? `First ${scene.unit}, kept as the unit` : reversing ? `One ${scene.unit}, count back`
+    item.element.setAttribute('aria-label', phase === 'floor' ? `Last ${scene.unit}; keep one unit` : reversing ? `One ${scene.unit}, count back`
       : alreadyCounted ? `One ${scene.unit}, counted` : `Count one ${scene.unit}`);
   }
   $('look-mode').setAttribute('aria-pressed',String(mode==='look')); $('warm-mode').setAttribute('aria-pressed',String(mode==='warm')); $('tap-mode').setAttribute('aria-pressed',String(mode==='tap'));
@@ -435,6 +453,12 @@ for(const kind of ['tally','roman']) $(kind).addEventListener('click',()=>{notat
 $('speak').addEventListener('change', () => { if (canSpeak && !$('speak').checked) speech.cancel(); });
 $('dots').addEventListener('click', toggleDots);
 $('rearrange').addEventListener('click', rearrange);
+document.addEventListener('keydown',event=>{
+ if(mode!=='tap' || !['ArrowLeft','ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+ if(event.target?.closest?.('input,select,textarea,[contenteditable="true"],summary'))return;
+ event.preventDefault();
+ arrowCount(event.key==='ArrowLeft'?'left':'right');
+});
 $('unit').addEventListener('click', () => {
   unitOpen = !unitOpen; render(); if (unitOpen) $('announce').textContent = unitDefinition;
 });

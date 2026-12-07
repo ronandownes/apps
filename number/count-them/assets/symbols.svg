@@ -307,18 +307,7 @@
       </g>
     </g>
   </symbol>
-  <symbol id="shape-sheep" viewBox="0 0 96 96">
-    <g stroke="#292b29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M40 53l2 18-3 9h6l4-9 1-15m14-3 4 17-1 9h6l2-12-3-15" fill="#a6a8a2"/>
-      <path d="M29 53l-2 17 2 11h6l-2-12 6-14m35-4 4 14-1 15h6l2-17-4-16" fill="#e3e3df"/>
-      <path d="M19 32q2-9 12-9 4-6 13-3 6-6 15-1 8-3 15 3 10 0 12 9 5 5 0 12l2 8q-4 4-8-1-2 8-12 8-5 5-12 1-7 5-13 0-8 2-12-5-7 1-10-6z" fill="#fff"/>
-      <path d="M28 34q-3 9-9 11L9 49q-5-2-2-7l9-13q5-6 12-3" fill="#a6a8a2"/>
-      <path d="M15 31q2-10 9-11 5-1 9 4-1 5-7 8-5-4-11-1z" fill="#fff"/>
-      <path d="M24 33q8-4 12-.5-2 5-10 5" fill="#5b5e59"/>
-      <circle cx="16.8" cy="36.7" r="1.2" fill="#292b29" stroke="none"/>
-      <path d="M41 32q3-4 7-1m11 10q5 3 8-2" stroke="#a6a8a2" stroke-width="1.7"/>
-    </g>
-  </symbol>
+  <symbol id="shape-sheep" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 57q-10-7-5-16-3-10 7-12 4-8 13-7 6-7 15-2 10-1 16 7 9 0 12 7l8-5 5 5-4 6q9 15-3 22-7 6-16 0l-4 11h-7l-3-12H38l-3 13h-7l-3-13z" fill="#f4eee5"/><path d="M73 40q9-6 17 1l2 14q-4 12-16 9l-7-8z" fill="#a69b90"/><path d="M74 43q-9-3-10 0 3 6 8 5m9 10q4 2 7-1" fill="none"/><circle cx="85" cy="48" r="2" fill="#292b29"/></g></symbol>
   <symbol id="shape-apple" viewBox="0 0 96 96">
     <g stroke="#292b29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
       <path d="M47 29c-9-7-21-6-27 4-8 14-2 31 8 44 5 7 11 8 18 5 4-2 6-2 11 0 7 3 12 0 16-6 10-14 15-32 6-45-7-9-19-9-28-3z" fill="#e3e3df"/>
@@ -450,8 +439,8 @@
   <symbol id="shape-theatre-mask" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18q26 10 52 0v30Q69 68 48 78 27 68 22 48z" fill="#e1cce8"/><path d="M29 40q8-5 15 0m8 0q8-5 15 0M34 52q14 17 28 0-14 6-28 0Z" fill="#fff"/></g></symbol>
   <symbol id="shape-newspaper" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19h58v60H19q-7 0-7-8V37h10" fill="#f3eddd"/><path d="M22 22v50q0 8-6 7m13-42h37M30 30h33M30 45h16v13H30zm23 1h13m-13 6h13m-13 6h13m-36 8h36m-36 6h33"/></g></symbol>
   <symbol id="shape-bronze-axe" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M49 32l-7 51-9-1 7-51" fill="#d6b99c"/><path d="M29 29q18 5 35-13 10 12 6 27-16-8-43-5z" fill="#c99768"/></g></symbol>
-  <symbol id="shape-kangaroo" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 70q14 5 30-10-3-13 7-19l9-7 2-18 5 9 2-13 6 15 9 7-4 8-11 0-1 10 9 10-5 6-9-7-3 10 20 9-2 6-23-8q-8-3-10-10-16 12-32 8z" fill="#d9b48c"/><circle cx="74" cy="34" r="1.7" fill="#292b29"/></g></symbol>
-  <symbol id="shape-dog" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 65q3-18 17-17l6-12 8 4 2-12 9 2 6 13 13 4 6 9-9 5H62l-4 19h-9l-3-13H33L28 80h-9l2-18-8-7-5-13 6 4 8 13z" fill="#dbb58c"/><circle cx="64" cy="50" r="2" fill="#292b29"/></g></symbol>
+  <symbol id="shape-kangaroo" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 73q24 0 35-13-4-12 2-23l10-12 1-13 5 9 2-13 7 17 10 8q1 7-6 7l-10-2-2 10 11 8-4 5-11-7-3 14 17 10q5 4 1 7l-15-5-12-8-4-6q-14 14-36 12z" fill="#d4aa7e"/><path d="M49 42q6 4 7 12l-3 12-6-2q3-11 0-19" fill="#edcba9"/><circle cx="72" cy="32" r="1.8" fill="#252722"/></g></symbol>
+  <symbol id="shape-dog" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M23 50c-6-4-10-10-11-18-5 4-6 10-2 17 2 4 6 8 11 10l-2 17h10l4-13h19l4 14h10l-2-22c12 0 19-4 22-12l-12-5-7-11-10-2-6 14-9 10z" fill="#d2a176"/><path d="M56 27q-11-3-12 8l2 18q3 7 11 2l5-16" fill="#9e684e"/><path d="M31 58q3-10 15-12l7 16z" fill="#f3e5d6"/><path d="M72 48q5 5 10 0" fill="none"/><circle cx="69" cy="37" r="2" fill="#252722"/><path d="M82 40l6 3-5 3" fill="#252722"/></g></symbol>
   <symbol id="shape-cat" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 72q-8-13 5-26l9-10 2-17 12 11 13-1 11-11 0 23q5 14-7 19l-4 19H31q-15 7-22-7-5-10 3-17 2 17 15 17z" fill="#d4b8db"/><path d="M50 46h2m17 0h2m-13 7h5m5 1l14-4m-13 9l13 3m-31-8-13-4m13 9-13 3"/></g></symbol>
   <symbol id="shape-pet-fish" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 48q18-28 43-16l19 11 11-11-2 32-13-9Q34 80 14 48Z" fill="#edb584"/><circle cx="32" cy="45" r="2.5"/><path d="M45 40q7 8 0 17"/></g></symbol>
   <symbol id="shape-tortoise" viewBox="0 0 96 96"><g fill="none" stroke="#292b29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 57q3-27 30-29 26 0 33 25l9-2 5 7-4 9H73l-6 10h-8l-1-8H36l-3 8h-8l-4-10-12-4z" fill="#c0d0a1"/><path d="m43 31-10 13 10 10 13-10-13-13M13 60h63m-43-16-12 4m35-4 14 5"/><circle cx="84" cy="58" r="1.4"/></g></symbol>
