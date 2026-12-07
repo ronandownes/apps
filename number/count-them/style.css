@@ -118,6 +118,10 @@ summary { width: fit-content; min-height: 44px; padding: .62rem 0; cursor: point
 }
 
 #answer-form { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin:.65rem 0; }
-#answer-choice { font:inherit; max-width:100%; min-height:2.5rem; border:1px solid #93978d; border-radius:4px; background:white; padding:.25rem .4rem; }
+#answer-input { font:inherit; max-width:100%; min-height:2.5rem; border:1px solid #93978d; border-radius:4px; background:white; padding:.25rem .4rem; }
 
 .round-heading h1.count-word { font-size:clamp(3.55rem, 11vw, 8rem); line-height:1; }
+
+#notation-output{display:flex;justify-content:center;align-items:center;gap:.45rem;min-height:1em;font:600 clamp(3rem,10vw,7.3rem)/1 Georgia,serif;color:#262825;margin:.3rem 0}
+#notation-output svg{display:block;width:clamp(2.9rem,12vw,6.6rem);height:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#unit-answer{display:inline-flex;align-items:center;gap:.55rem;flex-wrap:wrap}

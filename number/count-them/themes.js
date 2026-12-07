@@ -29,7 +29,7 @@ const themes = [
     { art: 'surfboard', unit: 'surfboard', plural: 'surfboards' },
     { art: 'beach-ball', unit: 'beach ball', plural: 'beach balls' }
   ] },
-  { id: 'mountains', name: 'Climbing a mountain', objects: [
+  { id: 'mountains', name: 'Out for a walk', objects: [
     { art: 'rucksack', unit: 'rucksack', plural: 'rucksacks' },
     { art: 'boot', unit: 'boot', plural: 'boots' },
     { art: 'trail-sign', unit: 'trail sign', plural: 'trail signs' },
@@ -53,9 +53,10 @@ const themes = [
     { art: 'bead', unit: 'shell bead', plural: 'shell beads' }
   ] },
   { id: 'geography', name: 'Geography', objects: [
-    { art: 'island', unit: 'island', plural: 'islands', question: 'How many islands are on the map?', context: 'Trace the coastline of each island.' },
     { art: 'map-pin', unit: 'map pin', plural: 'map pins', question: 'How many map pins?', context: 'Each pin marks a fieldwork site.' },
     { art: 'volcano', unit: 'volcano', plural: 'volcanoes' },
+    { art: 'compass', unit: 'compass', plural: 'compasses' },
+    { art: 'eiffel-tower', unit: 'Eiffel Tower model', plural: 'Eiffel Tower models' },
     { art: 'rain-gauge', unit: 'rain gauge', plural: 'rain gauges', context: 'A rain gauge collects rainfall at one location.' }
   ] },
   { id: 'cross-curricular', name: 'Cross-curricular', objects: [
@@ -64,6 +65,23 @@ const themes = [
     { art: 'music-note', unit: 'note', plural: 'notes', context: 'Music. Count each note once.' },
     { art: 'paintbrush', unit: 'paintbrush', plural: 'paintbrushes', context: 'Art. Count the brushes laid out for painting.' },
     { art: 'dongle', unit: 'USB dongle', plural: 'USB dongles', context: 'Computing. Each dongle plugs into a USB port.' }
+  ] },
+  { id: 'english', name: 'English', objects: [
+    { art: 'poetry-book', unit: 'poetry book', plural: 'poetry books', first: 6 },
+    { art: 'theatre-mask', unit: 'theatre mask', plural: 'theatre masks' },
+    { art: 'newspaper', unit: 'newspaper', plural: 'newspapers' }
+  ] },
+  { id: 'bronze', name: 'Bronze Age', objects: [
+    { art: 'bronze-axe', unit: 'bronze axe', plural: 'bronze axes' },
+    { art: 'bead', unit: 'shell bead', plural: 'shell beads' }
+  ] },
+  { id: 'renaissance', name: 'Renaissance', objects: [
+    { art: 'paintbrush', unit: 'paintbrush', plural: 'paintbrushes' },
+    { art: 'poetry-book', unit: 'book', plural: 'books' },
+    { art: 'compass', unit: 'compass', plural: 'compasses' }
+  ] },
+  { id: 'australia', name: 'Australia', objects: [
+    { art: 'kangaroo', unit: 'kangaroo', plural: 'kangaroos', first: 5 }
   ] },
   { id: 'everyday', name: 'Everyday', objects: [
     { art: 'mobile', unit: 'mobile', plural: 'mobiles', first: 6 },
