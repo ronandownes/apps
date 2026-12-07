@@ -68,8 +68,8 @@ const themes = [
   { id: 'everyday', name: 'Everyday', objects: [
     { art: 'mobile', unit: 'mobile', plural: 'mobiles', first: 6 },
     { art: 'sheep', unit: 'sheep', plural: 'sheep', question: 'How many sheep are in the field?', first: 5 },
-    { art: 'apple', unit: 'apple', plural: 'apples', question: 'How many apples are in the bucket?', first: 3, max: 6 },
-    { art: 'mackerel', unit: 'mackerel', plural: 'mackerel', question: 'How many mackerel are on the line?', first: 4, max: 5 },
+    { art: 'apple', unit: 'apple', plural: 'apples', question: 'How many apples are in the bucket?', first: 3 },
+    { art: 'mackerel', unit: 'mackerel', plural: 'mackerel', question: 'How many mackerel are on the line?', first: 4 },
     { art: 'bird', unit: 'bird', plural: 'birds', question: 'How many birds are in the sky?' },
     { art: 'potato', unit: 'potato', plural: 'potatoes', first: 5 },
     { art: 'controller', unit: 'controller', plural: 'controllers' },

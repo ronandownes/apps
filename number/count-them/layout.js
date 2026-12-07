@@ -53,7 +53,7 @@ function scatter(sizes, width, height, seed) {
 }
 
 const svgNS = 'http://www.w3.org/2000/svg';
-const symbolSheet = 'assets/symbols.svg';
+const symbolSheet = 'assets/symbols.svg?v=units5';
 function svgNode(tag, attributes = {}) {
   const node = document.createElementNS(svgNS, tag);
   for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
@@ -63,18 +63,24 @@ function symbolUse(art, attributes = {}) {
   return svgNode('use', { href: `${symbolSheet}#shape-${art}`, ...attributes });
 }
 function bucketBounds(width, height) {
-  const rx = Math.min(width * .449, height * .76);
+  const rx = Math.min(width * .449, height * 1.10);
   const ry = Math.min(height * .435, rx * .81);
   return { x: width / 2, y: height * .54, rx, ry };
 }
 function layoutCollection(items, width, height, scene, seed) {
   if (scene.art === 'mackerel') {
     const random = seededRandom(seed);
-    const margin = Math.min(42, width * .04);
+    const margin = Math.min(42, Math.max(19, width * .045));
     const step = (width - 2 * margin) / items.length;
+    const rows = Math.max(1, Math.ceil(50 / step));
+    const size = Math.min(145, Math.max(44, Math.min(height * .76 / rows, step * rows * .88)));
+    const top = height * .21 + size * .29;
+    const bottom = height - size / 2 - 5;
     return shuffled(items.map((item, i) => {
-      const size = Math.min(145, height * .42, Math.max(44, step * .90));
-      return { x: margin + step * (i + .5 + (random() - .5) * .045), y: height * (.51 + .25 * random()), size };
+      const y = rows === 1 ? top + (bottom - top) * (.3 + .5 * random())
+        : top + (bottom - top) * (i % rows) / (rows - 1);
+      const x = margin + step * (i + .5 + (random() - .5) * .045);
+      return { x: Math.max(size / 2 + 1, Math.min(width - size / 2 - 1, x)), y, size };
     }), random);
   }
   let left = width * .045;

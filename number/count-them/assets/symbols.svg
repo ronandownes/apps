@@ -5,8 +5,8 @@
         <path d="M47 36C39 33 23 25 26 19C29 13 40 22 47 36ZM49 36C54 29 65 15 71 19C78 25 60 33 49 36Z" fill="#fff"/>
         <path d="M22 44H74V80H22Z" fill="#fff"/>
         <path d="M18 35H78V46H18Z" fill="#e3e3df"/>
-        <path d="M43 35H52V80H43Z" fill="#5b5e59"/>
-        <path d="M42 35Q47 27 53 35Z" fill="#a6a8a2"/>
+        <path d="M43 35H52V80H43Z" fill="#b96359"/>
+        <path d="M42 35Q47 27 53 35Z" fill="#b96359"/>
       </g>
     </g>
   </symbol>
@@ -43,8 +43,8 @@
     <g stroke="#292b29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
       <g transform="rotate(5 48 49)">
         <path d="M43 67H54V84H43Z" fill="#5b5e59"/>
-        <path d="M48 11L67 37L60 36L74 55L65 53L82 72H16L32 54L23 56L38 36L30 38Z" fill="#a6a8a2"/>
-        <path d="M48 11L30 38L47 33L55 36L67 37Z" fill="#5b5e59"/>
+        <path d="M48 11L67 37L60 36L74 55L65 53L82 72H16L32 54L23 56L38 36L30 38Z" fill="#87a28a"/>
+        <path d="M48 11L30 38L47 33L55 36L67 37Z" fill="#607c65"/>
         <path d="M23.5 55.8L44 49.8L57 53.5L65 52.9"/>
         <g fill="#fff" stroke="none">
           <circle cx="48" cy="26.2" r="2.7"/>
@@ -72,7 +72,7 @@
 
   <symbol id="shape-star" viewBox="0 0 96 96">
     <g stroke="#292b29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path transform="rotate(-9 48 48)" d="M48 11L58 35L84 37L63.6 54.2L69.5 80L48 66.5L25.5 80L32 54.2L11.8 37L38 35Z" fill="#e3e3df"/>
+      <path transform="rotate(-9 48 48)" d="M48 11L58 35L84 37L63.6 54.2L69.5 80L48 66.5L25.5 80L32 54.2L11.8 37L38 35Z" fill="#ebce79"/>
     </g>
   </symbol>
 
@@ -95,8 +95,8 @@
 
   <symbol id="shape-pumpkin" viewBox="0 0 96 96">
     <g stroke="#292b29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M43 32C46 25 46 20 44 14L51 12C55.6 19.7 53 26.8 51 32Z" fill="#5b5e59"/>
-      <path d="M46.8 31C39.2 25.5 33 27.8 30.3 31.2C18 27.6 10.4 42.2 12.7 56.9C14.3 71.5 24.9 80.4 36.3 77.6C41 82.9 52.5 83.3 58.9 77.6C71.8 81.1 83.2 70.1 83.8 56.4C85.8 42.3 78.9 29.2 67.4 30.3C60.8 25.7 54.4 26.9 46.8 31Z" fill="#a6a8a2"/>
+      <path d="M43 32C46 25 46 20 44 14L51 12C55.6 19.7 53 26.8 51 32Z" fill="#74744e"/>
+      <path d="M46.8 31C39.2 25.5 33 27.8 30.3 31.2C18 27.6 10.4 42.2 12.7 56.9C14.3 71.5 24.9 80.4 36.3 77.6C41 82.9 52.5 83.3 58.9 77.6C71.8 81.1 83.2 70.1 83.8 56.4C85.8 42.3 78.9 29.2 67.4 30.3C60.8 25.7 54.4 26.9 46.8 31Z" fill="#e99346"/>
       <path d="M31.7 31.6C26.6 36.2 24.9 42 25.3 47M66.7 30.8C72.2 35.1 73.8 41.6 73.5 48.6"/>
       <path d="M29 51L36.5 40.5L42.3 52ZM53.2 52L60 40.4L66.8 51ZM46.1 57.7L49.1 51L52.1 57.7ZM27.5 59.8L36.3 64L40.4 62.6L41.1 66.3L50.1 66.5L53.3 63L56.4 65L68.5 59.8C65 68.8 57.2 72.1 48 72.1C38.5 72.1 31.2 67.8 27.5 59.8Z" fill="#5b5e59" stroke-width="1.2"/>
     </g>
@@ -429,7 +429,7 @@
   <symbol id="shape-paintbrush" viewBox="0 0 96 96"><g transform="rotate(32 48 48)" stroke="#292b29" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M35 11q5 8 10 7l5-8q8 6 10 1v25H35z" fill="#a6a8a2"/><path d="M35 35h25l-3 15q-9 5-18 0z" fill="#e3e3df"/><path d="M40 50h16q-5 15-5 31 0 6-4 6t-4-6q1-18-3-31z" fill="#fff"/><path d="M37 40h21m-16-9V21m10 11v-9" fill="none"/></g></symbol>
   <symbol id="shape-dongle" viewBox="0 0 96 96"><g transform="rotate(27 48 48)" stroke="#292b29" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M35 9h26v27H35z" fill="#e3e3df"/><path d="M40 16h4v5h-4zm12 0h4v5h-4z" fill="#777974"/><rect x="28" y="34" width="40" height="51" rx="8" fill="#d5d6d1"/><path d="M35 46h26" fill="none"/><path d="M43 76h10"/></g></symbol>
   <symbol id="shape-pea" viewBox="0 0 96 96">
-    <path d="M77 46c1 18-11 34-30 34-17 0-30-13-30-30 0-18 12-32 29-33 10-1 13 5 18 7 8 4 12 12 13 22Z" fill="#d9dacf" stroke="#292b29" stroke-width="2.4"/>
+    <path d="M77 46c1 18-11 34-30 34-17 0-30-13-30-30 0-18 12-32 29-33 10-1 13 5 18 7 8 4 12 12 13 22Z" fill="#94b976" stroke="#292b29" stroke-width="2.4"/>
     <path d="M51 24q7 1 11 8" fill="none" stroke="#85877e" stroke-width="2.2" stroke-linecap="round"/>
   </symbol>
   <symbol id="shape-button" viewBox="0 0 96 96">
@@ -442,6 +442,6 @@
   </symbol>
   <symbol id="shape-flower" viewBox="0 0 96 96">
     <path d="M38 33C27 7 62 3 62 31C84 15 98 46 72 52C97 64 72 91 56 70C55 97 21 87 32 63C6 69 5 36 31 39Z" fill="#f3f3ef" stroke="#292b29" stroke-width="2.5" stroke-linejoin="round"/>
-    <circle cx="49" cy="50" r="9" fill="#989a92" stroke="#292b29" stroke-width="2.2"/>
+    <circle cx="49" cy="50" r="9" fill="#e5bd60" stroke="#292b29" stroke-width="2.2"/>
   </symbol>
 </svg>
