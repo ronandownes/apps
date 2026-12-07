@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18272a">
+  <meta name="description" content="A counting warm-up for the classroom. Say the number and the unit, or tap the objects yourself.">
+  <title>Count them · Well Connected Maths</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/mobile.webp">
+  <link rel="preload" as="image" href="assets/desk.webp">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="layout.js?v=2"></script>
+  <script defer src="game.js?v=2"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="rail">
+      <a class="brand" href="https://ronandownes.github.io/jcmaths/" aria-label="Well Connected Maths, open the book"><span class="brand-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Well Connected <b>Maths</b></span></a>
+      <span class="app-name">Count them</span>
+      <button id="fullscreen" type="button" class="screen-button" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Full screen</span></button>
+    </div>
+  </header>
+  <main>
+    <div class="activity-controls">
+      <div class="modes" role="group" aria-label="Activity mode">
+        <button type="button" id="warm-mode" aria-pressed="true">Warm-up</button>
+        <button type="button" id="tap-mode" aria-pressed="false">Tap to count</button>
+      </div>
+      <div class="scene-tools"><label class="pace set"><span>Scenes</span><select id="scene-set" aria-label="Scene collection"><option value="all">All scenes</option><option value="everyday">Everyday</option><option value="history">Stone Age</option></select></label>
+      <button id="new-scene" class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M5.2 8a7.6 7.6 0 0 1 12.3-2.2L20 9M4 15l2.5 3.2A7.6 7.6 0 0 0 18.8 16"/></svg>New scene</button></div>
+    </div>
+    <div class="round-heading">
+      <h1 id="question">How many mobiles?</h1>
+      <p id="instruction">Say the number and the unit.</p>
+    </div>
+    <section class="board" id="board" data-surface="desk" aria-label="Counting board">
+      <canvas id="setting" aria-hidden="true"></canvas>
+      <div id="play-area" class="play-area" role="group" aria-label="Mobiles to count"></div>
+      <div id="backwards" class="backwards" hidden><span>Count backwards</span><strong id="steps"></strong></div>
+      <span id="last-word" class="last-word" hidden>I’m staying.</span>
+      <div id="time-track" class="time-track" aria-hidden="true"><i id="time-fill"></i></div>
+    </section>
+    <div class="answer-box" id="answer-box" hidden>
+      <form id="answer-form" autocomplete="off" novalidate><label id="number-label" for="number-input">How many?</label><input id="number-input" aria-describedby="feedback" inputmode="numeric" maxlength="42" placeholder="Your answer" autocapitalize="off"><button class="primary" type="submit">Check</button></form>
+      <div id="unit-choices" role="group" aria-label="Choose what you counted" hidden></div>
+      <p id="feedback" role="status" hidden></p>
+    </div>
+    <div class="toolbar">
+      <div id="warm-controls" class="tool-group">
+        <button id="play" class="primary" type="button"><span class="play-symbol" aria-hidden="true"></span><span id="play-label">Pause</span></button>
+        <button id="show" class="line-button" type="button">Show answer</button>
+        <label class="pace"><span>Thinking time</span><select id="pace" aria-label="Thinking time"><option value="3">3 sec</option><option value="5" selected>5 sec</option><option value="8">8 sec</option><option value="12">12 sec</option></select></label>
+      </div>
+      <div id="tap-controls" class="tool-group" hidden>
+        <div class="tally" aria-live="polite" aria-atomic="true"><span id="tally-label">Your count</span><button id="tally" type="button" title="Your running count" disabled>—</button></div>
+        <button id="take-away" class="primary" type="button" hidden>Take one away</button>
+        <button id="rearrange" class="line-button" type="button">Rearrange</button>
+      </div>
+      <div class="unit-tool"><button id="dots" class="line-button" type="button" aria-pressed="false" hidden>Show as dots</button><button id="unit" class="quiet" type="button" aria-expanded="false" aria-controls="unit-answer">What is the unit?</button><strong id="unit-answer" hidden></strong></div>
+    </div>
+    <details class="maths-note" id="maths-note">
+      <summary>Learning intention</summary>
+      <div><p>I can count each object once and give my answer as a number and a unit.</p>
+      <p>Try <b>Rearrange</b> in <b>Tap to count</b>. The objects move. How many are there now?</p>
+      <p>We use the natural-number sequence <b>1, 2, 3, …</b>. These are the positive multiples of one. Each natural number has a unique next number, called its <b>successor</b>. This is one of Peano’s axioms. Adding one takes us to that successor.</p>
+      <p>The Stone Age scenes imagine collections people could see and count. Counting a herd starts with one mammoth. Written symbols for zero and calculations with negative numbers came later, at different times in different places.</p>
+      <p class="sources"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/">History of zero</a> · <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Nine_chapters/">Negative numbers in ancient China</a></p></div>
+    </details>
+    <p id="announce" class="visually-hidden" role="status" aria-atomic="true"></p>
+    <noscript>Turn on JavaScript to play Count them.</noscript>
+  </main>
+</body>
+</html>
