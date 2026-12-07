@@ -1,22 +1,5 @@
 'use strict';
 
-const scenes = [
-  { art: 'mobile', unit: 'mobile', plural: 'mobiles', surface: 'desk', question: 'How many mobiles?', first: 6 },
-  { art: 'sheep', unit: 'sheep', plural: 'sheep', surface: 'field', question: 'How many sheep are in the field?', first: 5 },
-  { art: 'apple', unit: 'apple', plural: 'apples', surface: 'desk', question: 'How many apples are in the bucket?', first: 3, max: 6 },
-  { art: 'mackerel', unit: 'mackerel', plural: 'mackerel', surface: 'water', question: 'How many mackerel are on the line?', first: 4, max: 5 },
-  { art: 'bird', unit: 'bird', plural: 'birds', surface: 'sky', question: 'How many birds are in the sky?' },
-  { art: 'potato', unit: 'potato', plural: 'potatoes', surface: 'desk', question: 'How many potatoes?', first: 5 },
-  { art: 'controller', unit: 'controller', plural: 'controllers', surface: 'desk', question: 'How many controllers?' },
-  { art: 'football', unit: 'football', plural: 'footballs', surface: 'pitch', question: 'How many footballs are on the pitch?' },
-  { art: 'shoe', unit: 'trainer', plural: 'trainers', surface: 'court', question: 'How many trainers?' },
-  { art: 'headphones', unit: 'headset', plural: 'headsets', surface: 'desk', question: 'How many headsets?' },
-  { art: 'keys', unit: 'key', plural: 'keys', surface: 'desk', question: 'How many keys?' },
-  { art: 'bottle', unit: 'bottle', plural: 'bottles', surface: 'court', question: 'How many water bottles?' },
-  { art: 'mammoth', unit: 'mammoth', plural: 'mammoths', surface: 'steppe', question: 'How many mammoths?', history: true, first: 3 },
-  { art: 'spear', unit: 'spear', plural: 'spears', surface: 'earth', question: 'How many spears?', history: true },
-  { art: 'bead', unit: 'shell bead', plural: 'shell beads', surface: 'earth', question: 'How many shell beads?', history: true }
-];
 const words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -24,10 +7,13 @@ const query = new URLSearchParams(location.search);
 for (const [name, value] of new URLSearchParams(location.hash.slice(1))) {
   if (!query.has(name)) query.set(name, value);
 }
-const setParam = query.get('set');
-let sceneSet = ['history', 'everyday'].includes(setParam) ? setParam : 'all';
-function selection() { return scenes.filter(s => sceneSet === 'all' || Boolean(s.history) === (sceneSet === 'history')); }
-const firstScene = selection().find(s => s.art === query.get('scene')) || selection()[0];
+const linkedScene = scenes.find(s => s.art === query.get('scene'));
+const themeAlias = { 'stone-age': 'history', mountain: 'mountains' };
+const requestedTheme = query.get('theme') || query.get('set');
+const chosenTheme = themeAlias[requestedTheme] || requestedTheme;
+let sceneSet = themes.some(t => t.id === chosenTheme) || chosenTheme === 'all' ? chosenTheme : linkedScene?.theme || 'christmas';
+function selection() { return sceneSet === 'all' ? scenes : scenes.filter(s => s.theme === sceneSet); }
+const firstScene = selection().includes(linkedScene) ? linkedScene : selection()[0];
 const visits = new Map();
 const embedded = query.get('embed') === '1';
 if (embedded) document.documentElement.classList.add('embedded');
@@ -36,14 +22,14 @@ let scene = firstScene;
 let queue = selection().filter(s => s !== firstScene);
 let mode = query.get('mode') === 'tap' ? 'tap' : 'warm';
 let phase;
-let items = [], places = [], trail = [];
+let items = [], extras = [], places = [], trail = [];
+let mixed = query.get('mix') === '1';
 let roundSeed, counted, dots, escaped, recount, unitOpen, paused = false;
-const clock = { timer: null, animation: null, end: 0, left: 0, length: 0 };
+const clock = { timer: null, end: 0, left: 0 };
 const alive = () => items.filter(item => !item.gone);
 const nameFor = (number, s = scene) => number === 1 ? s.unit : s.plural;
 const quantity = number => `${words[number]} ${nameFor(number)}`;
 const freshSeed = () => Math.floor(Math.random() * 4294967296);
-const asset = name => `assets/${name}.webp`;
 
 function stopClock() {
   if (clock.timer !== null) {
@@ -51,22 +37,14 @@ function stopClock() {
     clearTimeout(clock.timer);
     clock.timer = null;
   }
-  if (clock.animation) { clock.animation.cancel(); clock.animation = null; }
-  $('time-fill').style.transform = `scaleX(${clock.length ? clock.left / clock.length : 1})`;
 }
 function runClock() {
   if (mode !== 'warm' || paused || document.hidden || clock.timer !== null) return;
-  const fraction = clock.left / clock.length;
   clock.end = performance.now() + clock.left;
-  const fill = $('time-fill');
-  if (fill.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    clock.animation = fill.animate([{ transform: `scaleX(${fraction})` }, { transform: 'scaleX(0)' }], { duration: clock.left, fill: 'forwards' });
-  }
   clock.timer = setTimeout(advanceLoop, clock.left);
 }
 function resetClock(ms) {
-  stopClock(); clock.length = ms; clock.left = ms;
-  $('time-fill').style.transform = 'scaleX(1)';
+  stopClock(); clock.left = ms;
   runClock();
 }
 function thinkingTime() { return Number($('pace').value) * 1000; }
@@ -93,41 +71,56 @@ function togglePause() {
   $('play').dataset.paused = String(paused);
 }
 
-function makeItem() {
-  const angle = scene.art === 'mackerel' ? 71 + Math.random() * 11 : (Math.random() - .5) * (['sheep', 'mammoth'].includes(scene.art) ? 8 : 24);
-  return { scale: .88 + Math.random() * .23, angle, face: ['bird', 'sheep', 'mammoth'].includes(scene.art) && Math.random() < .5 ? -1 : 1, counted: false, gone: false };
+function makeItem(kind = scene) {
+  const angle = kind.art === 'screen' ? 0 : kind.art === 'mackerel' ? 71 + Math.random() * 11 : (Math.random() - .5) * (['sheep', 'mammoth', 'bench', 'volcano', 'island'].includes(kind.art) ? 8 : 24);
+  return { kind, scale: .96 + Math.random() * .08, angle, face: ['bird', 'sheep', 'mammoth'].includes(kind.art) && Math.random() < .5 ? -1 : 1, counted: false, gone: false };
+}
+function fixedSetting() { return ['screen', 'apple', 'mackerel'].includes(scene.art); }
+function makeExtras() {
+  if (!mixed || fixedSetting()) return [];
+  const others = scenes.filter(s => s.theme === scene.theme && s !== scene);
+  return shuffled(others).slice(0, 2).map(makeItem);
+}
+function makeFigure(item, target) {
+  const el = document.createElement(mode === 'tap' ? 'button' : 'span');
+  el.className = `object ${target ? 'target' : 'other'}`; el.hidden = item.gone;
+  if (mode === 'tap') {
+    el.type = 'button';
+    if (target) {
+      el.setAttribute('aria-label', `Count this ${item.kind.unit}`); el.setAttribute('aria-pressed', 'false');
+      el.addEventListener('click', event => tapObject(item, event.detail === 0));
+    } else {
+      el.setAttribute('aria-label', `One ${item.kind.unit}`);
+      el.addEventListener('click', () => {
+        if (phase === 'count') feedback(`Look for the ${scene.plural}.`);
+      });
+    }
+  } else { el.setAttribute('role', 'img'); el.setAttribute('aria-label', `One ${item.kind.unit}`); }
+  el.style.setProperty('--angle', `${item.angle}deg`); el.style.setProperty('--face', String(item.face));
+  const glyph = svgNode('svg', { viewBox:'0 0 96 96', class:'glyph', 'aria-hidden':'true', focusable:'false' });
+  glyph.append(symbolUse(item.kind.art)); el.append(glyph); item.element = el;
+  return el;
 }
 function buildFigures() {
-  for (const item of items) {
-    const el = document.createElement(mode === 'tap' ? 'button' : 'span');
-    el.className = 'object'; el.hidden = item.gone;
-    if (mode === 'tap') {
-      el.type = 'button'; el.setAttribute('aria-label', `Count this ${scene.unit}`); el.setAttribute('aria-pressed', 'false');
-      el.addEventListener('click', event => tapObject(item, event.detail === 0));
-    } else { el.setAttribute('role', 'img'); el.setAttribute('aria-label', `One ${scene.unit}`); }
-    el.style.setProperty('--angle', `${item.angle}deg`);
-    el.style.setProperty('--face', String(item.face));
-    const img = document.createElement('img'); img.src = asset(scene.art); img.alt = ''; img.draggable = false;
-    el.append(img); item.element = el;
-  }
-  $('play-area').replaceChildren(...items.map(item => item.element));
+  $('play-area').replaceChildren(...items.map(item => makeFigure(item, true)), ...extras.map(item => makeFigure(item, false)));
   placeObjects();
 }
 function placeObjects() {
   const area = $('play-area');
   const w = area.clientWidth, h = area.clientHeight;
   if (!w || !h || !items.length) return;
-  places = layoutCollection(items, w, h, scene, roundSeed);
-  items.forEach((item, i) => {
+  const all = items.concat(extras);
+  places = layoutCollection(all, w, h, scene, roundSeed);
+  all.forEach((item, i) => {
     const p = places[i];
     Object.assign(item.element.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${p.size}px`, height: `${p.size}px` });
   });
-  paintSetting($('setting'), scene, w, h, items, places);
+  paintSetting($('setting'), scene.art, w, h, items, places);
   if (phase === 'last') {
     const p = places[items.findIndex(i => !i.gone)];
     if (p) {
       const x = Math.max(76, Math.min(w - 76, p.x));
-      const y = Math.max(40, Math.min(h - 36, p.y - p.size * .49 - 37));
+      const y = Math.max(32, Math.min(h - 36, p.y - p.size * .49 - 37));
       Object.assign($('last-word').style, { left: `${x}px`, top: `${y}px` });
     }
   }
@@ -145,12 +138,12 @@ function newRound(next) {
   stopClock();
   const previous = alive().length;
   scene = next;
-  const n = !visits.has(scene.art) && scene.first ? scene.first :
-    shuffled([2, 3, 4, 5, 6, 7, 8].filter(n => n !== previous && n <= (scene.max || 8)))[0];
+  const candidates = [2, 3, 4, 5, 6, 7, 8].filter(n => n !== previous && n <= (scene.max || 8));
+  const n = scene.fixed || (!visits.has(scene.art) && scene.first) || shuffled(candidates)[0];
   visits.set(scene.art, (visits.get(scene.art) || 0) + 1);
-  $('board').dataset.surface = scene.surface; $('board').dataset.unit = scene.art;
+  $('board').dataset.unit = scene.art;
   $('play-area').setAttribute('aria-label', `${scene.plural} to count`);
-  roundSeed = freshSeed(); items = Array.from({ length: n }, makeItem);
+  roundSeed = freshSeed(); items = Array.from({ length: n }, () => makeItem()); extras = makeExtras();
   resetInteraction();
 }
 function nextScene() {
@@ -171,7 +164,7 @@ function tapObject(item, keyboard) {
   if (mode !== 'tap' || item.gone) return;
   if (phase === 'remove' || phase === 'last') { takeAway(item, keyboard); return; }
   if (phase !== 'count' || item.counted) return;
-  item.counted = true; counted++;
+  item.counted = true; counted++; $('feedback').hidden = true;
   item.element.dataset.counted = 'true'; item.element.setAttribute('aria-pressed', 'true');
   item.element.setAttribute('aria-disabled', 'true'); item.element.setAttribute('aria-label', `${scene.unit}, counted`);
   if (counted === alive().length) phase = 'number';
@@ -206,7 +199,7 @@ function rearrange() {
 function presentUnits() {
   phase = 'unit'; dots = true;
   const target = alive().length;
-  const candidates = shuffled(scenes.filter(s => s !== scene)).slice(0, 2);
+  const candidates = shuffled(scenes.filter(s => s.theme === scene.theme && s !== scene)).slice(0, 2);
   const buttons = shuffled([scene, ...candidates]).map((s) => {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'line-button';
     button.textContent = nameFor(target, s);
@@ -237,7 +230,7 @@ function submitNumber(event) {
     item.element.setAttribute('aria-pressed', 'true'); item.element.setAttribute('aria-disabled', 'true');
     item.element.setAttribute('aria-label', `${scene.unit}, counted`);
   }
-  if (rest.join(' ') === nameFor(n)) { completeAnswer(); $('dots').focus(); }
+  if (rest.join(' ') === nameFor(n).toLowerCase()) { completeAnswer(); $('dots').focus(); }
   else { presentUnits(); $('unit-choices').firstElementChild.focus(); }
 }
 function toggleDots() {
@@ -248,10 +241,10 @@ function toggleDots() {
 function render() {
   const warm = mode === 'warm';
   const n = alive().length;
-  let heading = scene.question, instruction = 'Say the number and the unit.';
+  let heading = scene.question, instruction = scene.context || (extras.length ? `Count only the ${scene.plural}.` : 'Say the number and the unit.');
   if (warm) {
     if (escaped) heading = 'One sheep got out. How many are left?';
-    if (phase === 'reveal') { instruction = heading; heading = `${quantity(n)}.`; }
+    if (phase === 'reveal') { instruction = scene.reveal && n === scene.fixed ? scene.reveal : `The unit is one ${scene.unit}.`; heading = `${quantity(n)}.`; }
   } else {
     instruction = `Tap each ${scene.unit} once, or enter your answer.`;
     if (recount) { heading = 'How many now?'; instruction = `Same ${scene.plural}. Tap each one again.`; }
@@ -269,7 +262,8 @@ function render() {
   $('question').className = phase === 'last' ? 'last' : ['reveal', 'complete', 'remove'].includes(phase) ? 'answer' : '';
   $('board').dataset.dots = String(dots);
   $('warm-mode').setAttribute('aria-pressed', String(warm)); $('tap-mode').setAttribute('aria-pressed', String(!warm));
-  $('warm-controls').hidden = !warm; $('tap-controls').hidden = warm; $('time-track').hidden = !warm;
+  $('warm-controls').hidden = !warm; $('tap-controls').hidden = warm; $('pace-label').hidden = !warm;
+  $('mix').disabled = fixedSetting(); $('mix-hint').hidden = !fixedSetting();
   $('play-label').textContent = paused ? 'Play' : 'Pause'; $('play').dataset.paused = String(paused);
   $('show').disabled = phase !== 'think';
   $('unit').setAttribute('aria-expanded', String(unitOpen)); $('unit-answer').hidden = !unitOpen;
@@ -292,16 +286,38 @@ function render() {
   $('announce').textContent = `${heading} ${instruction}`;
 }
 
-$('scene-set').value = sceneSet;
+for (const theme of themes.concat({ id:'all', name:'All themes' })) {
+  const option = document.createElement('option'); option.value = theme.id; option.textContent = theme.name;
+  $('scene-set').append(option);
+}
+function shareView(withScene = false) {
+  // Keep the address shareable without navigating or restarting the loop.
+  const url = new URL(location.href);
+  for (const name of ['set','theme','scene','mode','mix']) url.searchParams.delete(name);
+  const fragment = new URLSearchParams(url.hash.slice(1));
+  for (const name of ['set','theme','scene','mode','mix']) fragment.delete(name);
+  fragment.set('theme', sceneSet);
+  if (mode === 'tap') fragment.set('mode', 'tap');
+  if (withScene) fragment.set('scene', scene.art);
+  if (mixed) fragment.set('mix', '1');
+  url.hash = fragment.toString();
+  try { history.replaceState(null, '', url.href); } catch { /* The activity also runs in sandboxed book frames. */ }
+}
+$('scene-set').value = sceneSet; $('mix').checked = mixed;
 $('scene-set').addEventListener('change', () => {
   sceneSet = $('scene-set').value;
-  const pool = selection();
-  const first = sceneSet === 'history' ? pool[0] : pool.find(s => s !== scene) || pool[0];
-  queue = shuffled(pool.filter(s => s !== first)); newRound(first);
+  const pool = selection(); queue = pool.slice(1); newRound(pool[0]); shareView();
 });
-$('new-scene').addEventListener('click', nextScene);
-$('warm-mode').addEventListener('click', () => switchMode('warm'));
-$('tap-mode').addEventListener('click', () => switchMode('tap'));
+$('mix').addEventListener('change', () => {
+  mixed = $('mix').checked;
+  for (const item of extras) item.element.remove();
+  extras = makeExtras();
+  $('play-area').append(...extras.map(item => makeFigure(item, false)));
+  placeObjects(); render(); shareView(true);
+});
+$('new-scene').addEventListener('click', () => { nextScene(); shareView(true); });
+$('warm-mode').addEventListener('click', () => { switchMode('warm'); shareView(true); });
+$('tap-mode').addEventListener('click', () => { switchMode('tap'); shareView(true); });
 $('play').addEventListener('click', togglePause);
 $('show').addEventListener('click', reveal);
 $('pace').addEventListener('change', () => { if (mode === 'warm' && phase === 'think') resetClock(thinkingTime()); });
@@ -330,5 +346,5 @@ new ResizeObserver(placeObjects).observe($('play-area'));
 if (embedded && window.parent !== window) {
   new ResizeObserver(() => window.parent.postMessage({ type: 'wcm-count-height', height: Math.ceil(document.querySelector('main').getBoundingClientRect().height) }, '*')).observe(document.querySelector('main'));
 }
-// There is no transition to wait for. Keep the small local assets warm for the next scene.
-for (const name of new Set(scenes.flatMap(s => [s.art, s.surface]))) { const image = new Image(); image.src = asset(name); }
+// A pasted lesson link may navigate within the same document. Our own theme controls use replaceState.
+window.addEventListener('hashchange', () => location.reload());

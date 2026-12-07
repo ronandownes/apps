@@ -1,0 +1,85 @@
+'use strict';
+
+// Each entry names one physical unit and its plural. The first entry opens its theme.
+const themes = [
+  { id: 'christmas', name: 'Christmas', objects: [
+    { art: 'present', unit: 'present', plural: 'presents', first: 5 },
+    { art: 'bauble', unit: 'bauble', plural: 'baubles' },
+    { art: 'bell', unit: 'bell', plural: 'bells' },
+    { art: 'christmas-tree', unit: 'Christmas tree', plural: 'Christmas trees' },
+    { art: 'snowflake', unit: 'snowflake', plural: 'snowflakes' },
+    { art: 'star', unit: 'star', plural: 'stars' },
+    { art: 'candy-cane', unit: 'candy cane', plural: 'candy canes' }
+  ] },
+  { id: 'simple', name: 'Simple things', objects: [
+    { art: 'pea', unit: 'pea', plural: 'peas', first: 6 },
+    { art: 'button', unit: 'button', plural: 'buttons', first: 4 },
+    { art: 'flower', unit: 'flower', plural: 'flowers', first: 5 }
+  ] },
+  { id: 'halloween', name: 'Halloween', objects: [
+    { art: 'pumpkin', unit: 'pumpkin', plural: 'pumpkins' },
+    { art: 'bat', unit: 'bat', plural: 'bats' },
+    { art: 'witch-hat', unit: 'hat', plural: 'hats' },
+    { art: 'sweet', unit: 'sweet', plural: 'sweets' },
+    { art: 'ghost', unit: 'ghost', plural: 'ghosts' }
+  ] },
+  { id: 'beach', name: 'At the beach', objects: [
+    { art: 'shell', unit: 'shell', plural: 'shells' },
+    { art: 'parasol', unit: 'parasol', plural: 'parasols' },
+    { art: 'surfboard', unit: 'surfboard', plural: 'surfboards' },
+    { art: 'beach-ball', unit: 'beach ball', plural: 'beach balls' }
+  ] },
+  { id: 'mountains', name: 'Climbing a mountain', objects: [
+    { art: 'rucksack', unit: 'rucksack', plural: 'rucksacks' },
+    { art: 'boot', unit: 'boot', plural: 'boots' },
+    { art: 'trail-sign', unit: 'trail sign', plural: 'trail signs' },
+    { art: 'cairn', unit: 'cairn', plural: 'cairns', context: 'Each pile of stones is one cairn.' }
+  ] },
+  { id: 'park', name: 'In the park', objects: [
+    { art: 'bench', unit: 'bench', plural: 'benches' },
+    { art: 'kite', unit: 'kite', plural: 'kites' },
+    { art: 'bike', unit: 'bike', plural: 'bikes' },
+    { art: 'tree', unit: 'tree', plural: 'trees' }
+  ] },
+  { id: 'barbecue', name: 'At a barbecue', objects: [
+    { art: 'burger', unit: 'burger', plural: 'burgers', first: 4 },
+    { art: 'skewer', unit: 'skewer', plural: 'skewers' },
+    { art: 'corn', unit: 'corn cob', plural: 'corn cobs' },
+    { art: 'spatula', unit: 'spatula', plural: 'spatulas' }
+  ] },
+  { id: 'history', name: 'Stone Age', objects: [
+    { art: 'mammoth', unit: 'mammoth', plural: 'mammoths', first: 3 },
+    { art: 'spear', unit: 'spear', plural: 'spears' },
+    { art: 'bead', unit: 'shell bead', plural: 'shell beads' }
+  ] },
+  { id: 'geography', name: 'Geography', objects: [
+    { art: 'island', unit: 'island', plural: 'islands', question: 'How many islands are on the map?', context: 'Trace the coastline of each island.' },
+    { art: 'map-pin', unit: 'map pin', plural: 'map pins', context: 'Each pin marks a fieldwork site.' },
+    { art: 'volcano', unit: 'volcano', plural: 'volcanoes' },
+    { art: 'rain-gauge', unit: 'rain gauge', plural: 'rain gauges', context: 'A rain gauge collects rainfall at one location.' }
+  ] },
+  { id: 'cross-curricular', name: 'Cross-curricular', objects: [
+    { art: 'screen', unit: 'screen', plural: 'screens', fixed: 4, reveal: 'A bank analyst uses four screens connected to one computer to compare figures.' },
+    { art: 'test-tube', unit: 'test tube', plural: 'test tubes', context: 'Science. Each tube holds one sample.' },
+    { art: 'music-note', unit: 'note', plural: 'notes', context: 'Music. Count each note once.' },
+    { art: 'paintbrush', unit: 'paintbrush', plural: 'paintbrushes', context: 'Art. Count the brushes laid out for painting.' },
+    { art: 'dongle', unit: 'USB dongle', plural: 'USB dongles', context: 'Computing. Each dongle plugs into a USB port.' }
+  ] },
+  { id: 'everyday', name: 'Everyday', objects: [
+    { art: 'mobile', unit: 'mobile', plural: 'mobiles', first: 6 },
+    { art: 'sheep', unit: 'sheep', plural: 'sheep', question: 'How many sheep are in the field?', first: 5 },
+    { art: 'apple', unit: 'apple', plural: 'apples', question: 'How many apples are in the bucket?', first: 3, max: 6 },
+    { art: 'mackerel', unit: 'mackerel', plural: 'mackerel', question: 'How many mackerel are on the line?', first: 4, max: 5 },
+    { art: 'bird', unit: 'bird', plural: 'birds', question: 'How many birds are in the sky?' },
+    { art: 'potato', unit: 'potato', plural: 'potatoes', first: 5 },
+    { art: 'controller', unit: 'controller', plural: 'controllers' },
+    { art: 'football', unit: 'football', plural: 'footballs' },
+    { art: 'shoe', unit: 'trainer', plural: 'trainers' },
+    { art: 'headphones', unit: 'headset', plural: 'headsets' },
+    { art: 'keys', unit: 'key', plural: 'keys' },
+    { art: 'bottle', unit: 'bottle', plural: 'bottles', question: 'How many water bottles?' }
+  ] }
+];
+const scenes = themes.flatMap(theme => theme.objects.map(object => ({
+  question: `How many ${object.plural}?`, theme: theme.id, ...object
+})));
