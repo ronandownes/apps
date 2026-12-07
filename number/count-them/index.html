@@ -7,10 +7,10 @@
   <meta name="description" content="Count forwards and backwards from one to eleven, name the unit and match each object to a dot.">
   <title>Count them · Well Connected Maths</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=unit8">
-  <script defer src="themes.js?v=unit8"></script>
-  <script defer src="layout.js?v=unit8"></script>
-  <script defer src="game.js?v=unit8"></script>
+  <link rel="stylesheet" href="style.css?v=countwords9">
+  <script defer src="themes.js?v=countwords9"></script>
+  <script defer src="layout.js?v=countwords9"></script>
+  <script defer src="game.js?v=countwords9"></script>
 </head>
 <body>
   <header class="top">
@@ -24,13 +24,14 @@
     <div class="activity-controls">
       <label class="theme-select"><span>Theme</span><select id="scene-set" aria-label="Theme"></select></label>
       <div class="modes" role="group" aria-label="Activity mode">
-        <button type="button" id="look-mode" aria-pressed="true">Look and count</button>
+        <button type="button" id="tap-mode" aria-pressed="true">Tap to count</button>
         <button type="button" id="warm-mode" aria-pressed="false">Count along</button>
-        <button type="button" id="tap-mode" aria-pressed="false">Tap to count</button>
+        <button type="button" id="look-mode" aria-pressed="false">Look and count</button>
       </div>
+      <button id="count-step" class="line-button" type="button">Count</button>
       <button id="new-scene" class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M5 8a7.5 7.5 0 0 1 12.5-2.2L20 9M4 15l2.5 3.2A7.5 7.5 0 0 0 19 16"/></svg>New scene</button>
     </div>
-    <div class="round-heading">
+    <div class="round-heading" id="round-heading">
       <h1 id="question">How many?</h1>
       <dl id="answer-parts" class="answer-parts" hidden>
         <div><dt>Number</dt><dd id="answer-number"></dd></div>
@@ -55,7 +56,6 @@
         <button id="show" class="plain-button" type="button">Ask about the unit</button>
       </div>
       <div id="tap-controls" class="tool-group" hidden>
-        <button id="count-step" class="line-button" type="button" hidden>Count again</button>
         <button id="rearrange" class="plain-button" type="button">Rearrange</button>
       </div>
       <div class="unit-tool"><button id="dots" class="plain-button" type="button" aria-pressed="false" hidden>Show as dots</button><button id="tally" class="plain-button" type="button" aria-pressed="false">Show tally</button><button id="roman" class="plain-button" type="button" aria-pressed="false">Show Roman numerals</button><button id="unit" class="plain-button" type="button" aria-expanded="false" aria-controls="unit-answer">What is a unit?</button><span id="unit-answer" hidden></span></div>

@@ -24,10 +24,10 @@ const themes = [
     { art: 'ghost', unit: 'ghost', plural: 'ghosts' }
   ] },
   { id: 'beach', name: 'At the beach', objects: [
+    { art: 'beach-ball', unit: 'beach ball', plural: 'beach balls' },
     { art: 'shell', unit: 'shell', plural: 'shells' },
     { art: 'parasol', unit: 'parasol', plural: 'parasols' },
-    { art: 'surfboard', unit: 'surfboard', plural: 'surfboards' },
-    { art: 'beach-ball', unit: 'beach ball', plural: 'beach balls' }
+    { art: 'surfboard', unit: 'surfboard', plural: 'surfboards' }
   ] },
   { id: 'mountains', name: 'Out for a walk', objects: [
     { art: 'rucksack', unit: 'rucksack', plural: 'rucksacks' },
