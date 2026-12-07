@@ -36,10 +36,10 @@ if (embedded) document.documentElement.classList.add('embedded');
 let scene = firstScene;
 let queue = selection().filter(s => s !== firstScene);
 const requestedMode = query.get('mode');
-const defaultMode = embedded ? 'look' : 'tap';
+const defaultMode = 'tap';
 let mode = ['tap', 'look', 'warm'].includes(requestedMode) ? requestedMode : defaultMode;
-// A shared collection opens as a question. A demonstration can model the first unit straight away.
-const modelFirstUnit = query.has('start') ? query.get('start') === 'one' : !query.has('count');
+// Open on one unless a teacher link explicitly starts with a question.
+const modelFirstUnit = query.get('start') !== 'question';
 let phase, celebrationTimer, celebrationAudio;
 let items = [], extras = [], places = [], countOrder = [], removedOrder = [];
 let lastBoardTap = null;
@@ -112,7 +112,7 @@ function makeExtras() {
   return shuffled(others).slice(0, 2).map(makeItem);
 }
 function makeFigure(item, target) {
-  const el = document.createElement(mode === 'tap' ? 'button' : 'span');
+  const el = document.createElement(mode === 'tap' || mode === 'look' && target ? 'button' : 'span');
   el.className = `object ${target ? 'target' : 'other'}`; el.hidden = item.gone;
   if (mode === 'tap') {
     el.type = 'button';
@@ -128,6 +128,14 @@ function makeFigure(item, target) {
         if (phase === 'forward') $('announce').textContent = `Count only the ${scene.plural}.`;
       });
     }
+  } else if(mode==='look'&&target){
+    el.type='button';el.setAttribute('aria-label',`Start counting with this ${item.kind.unit}`);
+    el.addEventListener('click',event=>{
+      switchMode('tap',item);
+      shareView(true);
+      if(event.detail===0)item.element.focus();
+      speakCount();
+    });
   } else { el.setAttribute('role', 'img'); el.setAttribute('aria-label', `One ${item.kind.unit}`); }
   el.style.setProperty('--angle', `${item.angle}deg`); el.style.setProperty('--face', String(item.face));
   const glyph = svgNode('svg', { viewBox:'0 0 96 96', class:'glyph', 'aria-hidden':'true', focusable:'false' });
@@ -165,15 +173,15 @@ function placeObjects() {
   });
   paintSetting($('setting'), scene.art, w, h, items, places);
 }
-function resetInteraction() {
+function resetInteraction(firstItem=null) {
   if (canSpeak && $('speak').checked) speech.cancel();
   phase = mode === 'warm' ? 'auto' : mode === 'look' ? 'look' : 'forward'; autoCount = 1; notation='';
   dots = false; counted = 0; countOrder = []; removedOrder = []; escaped = false; grouped = false; unitOpen = false;
   lastBoardTap = null;
   $('answer-input').value = ''; clearAnswerFeedback();
   for (const item of items) { item.counted = false; item.gone = false; }
-  if (mode === 'tap' && modelFirstUnit) {
-    const first = items[Math.floor(seededRandom(roundSeed)() * items.length)];
+  if (mode === 'tap' && (modelFirstUnit || firstItem)) {
+    const first = firstItem || items[Math.floor(seededRandom(roundSeed)() * items.length)];
     first.counted = true;
     countOrder.push(first);
     counted = 1;
@@ -212,11 +220,11 @@ function nextScene() {
   }
   newRound(queue.shift());
 }
-function switchMode(next) {
+function switchMode(next,firstItem=null) {
   if (mode === next) return;
   stopClock(); mode = next;
-  // The objects the learner can already see are the starting collection in either mode.
-  resetInteraction();
+  // A click in Look mode counts that exact object first.
+  resetInteraction(firstItem);
 }
 
 function speakCount() {
@@ -315,7 +323,7 @@ function render() {
   const countingAlong = warm && phase === 'auto';
   const wordHeading = countingAlong || activeTap;
   let heading = scene.question;
-  let instruction = 'Count each unit once. Say the number.';
+  let instruction = 'Type the total, or tap any object to start counting.';
   if (warm) {
     if (escaped) heading = 'One sheep got out. How many are left?';
     if (countingAlong) {
