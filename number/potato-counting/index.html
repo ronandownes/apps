@@ -175,7 +175,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1768
 
 })();
 if(document.documentElement.classList.contains('embedded')&&window.parent!==window){
- const sendHeight=()=>parent.postMessage({type:'wcm-potato-height',height:Math.ceil(document.documentElement.scrollHeight)},location.origin);
+ const sendHeight=()=>parent.postMessage({type:'wcm-potato-height',height:Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+window.scrollY)},location.origin);
  if(typeof ResizeObserver==='function')new ResizeObserver(sendHeight).observe(document.querySelector('main'));
  window.addEventListener('load',sendHeight);sendHeight();
 }
