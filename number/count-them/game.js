@@ -4,7 +4,6 @@ const words = ['Nought', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 
 const languages={en:['en-IE',words],fr:['fr-FR',['Zéro','Un','Deux','Trois','Quatre','Cinq','Six','Sept','Huit','Neuf','Dix','Onze']],es:['es-ES',['Cero','Uno','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho','Nueve','Diez','Once']],pl:['pl-PL',['Zero','Jeden','Dwa','Trzy','Cztery','Pięć','Sześć','Siedem','Osiem','Dziewięć','Dziesięć','Jedenaście']]};
 languages.ga=['ga-IE',['Náid','A haon','A dó','A trí','A ceathair','A cúig','A sé','A seacht','A hocht','A naoi','A deich','A haon déag']];
 Object.assign(languages, {"de":["de-DE",["Null","Eins","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun","Zehn","Elf"]],"it":["it-IT",["Zero","Uno","Due","Tre","Quattro","Cinque","Sei","Sette","Otto","Nove","Dieci","Undici"]],"lt":["lt-LT",["Nulis","Vienas","Du","Trys","Keturi","Penki","Šeši","Septyni","Aštuoni","Devyni","Dešimt","Vienuolika"]],"pt":["pt-PT",["Zero","Um","Dois","Três","Quatro","Cinco","Seis","Sete","Oito","Nove","Dez","Onze"]],"ja":["ja-JP",["れい","いち","に","さん","よん","ご","ろく","なな","はち","きゅう","じゅう","じゅういち"]],"zh":["zh-CN",["líng","yī","èr","sān","sì","wǔ","liù","qī","bā","jiǔ","shí","shíyī"]],"ru":["ru-RU",["Ноль","Один","Два","Три","Четыре","Пять","Шесть","Семь","Восемь","Девять","Десять","Одиннадцать"]],"ar":["ar",["صفر","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة","أحد عشر"]],"nrf":["nrf",["Zéro","Ieune","Deux","Trais","Quat’","Chîn","Six","Sé","Hui","Neu","Dgix","Onze"]]});
-let notation='';
 let language='en', autoCount=1;
 try {
   const savedLanguage = localStorage.getItem('wc-count-number-words');
@@ -18,6 +17,7 @@ const query = new URLSearchParams(location.search);
 for (const [name, value] of new URLSearchParams(location.hash.slice(1))) {
   if (!query.has(name)) query.set(name, value);
 }
+let notation=['tally','roman'].includes(query.get('notation')) ? query.get('notation') : '';
 const themeAlias = { 'stone-age': 'history', mountain: 'mountains' };
 const requestedTheme = query.get('theme') || query.get('set');
 const chosenTheme = themeAlias[requestedTheme] || requestedTheme;
@@ -140,12 +140,6 @@ function makeFigure(item, target) {
   el.style.setProperty('--angle', `${item.angle}deg`); el.style.setProperty('--face', String(item.face));
   const glyph = svgNode('svg', { viewBox:'0 0 96 96', class:'glyph', 'aria-hidden':'true', focusable:'false' });
   glyph.append(symbolUse(item.kind.art)); el.append(glyph); item.element = el;
-  if (mode === 'tap' && target) {
-    item.wordLabel = document.createElement('span');
-    item.wordLabel.className = 'object-word';
-    item.wordLabel.setAttribute('aria-hidden', 'true');
-    el.append(item.wordLabel);
-  }
   return el;
 }
 function buildFigures() {
@@ -175,7 +169,7 @@ function placeObjects() {
 }
 function resetInteraction(firstItem=null) {
   if (canSpeak && $('speak').checked) speech.cancel();
-  phase = mode === 'warm' ? 'auto' : mode === 'look' ? 'look' : 'forward'; autoCount = 1; notation='';
+  phase = mode === 'warm' ? 'auto' : mode === 'look' ? 'look' : 'forward'; autoCount = 1;
   dots = false; counted = 0; countOrder = []; removedOrder = []; escaped = false; grouped = false; unitOpen = false;
   lastBoardTap = null;
   $('answer-input').value = ''; clearAnswerFeedback();
@@ -228,7 +222,7 @@ function switchMode(next,firstItem=null) {
 }
 
 function speakCount() {
-  if (!canSpeak || !$('speak').checked || language === 'nrf') return;
+  if (!canSpeak || !$('speak').checked || language === 'nrf' || notation) return;
   speech.cancel();
   const word = new window.SpeechSynthesisUtterance(countWord(counted));
   word.lang = languages[language][0];
@@ -310,7 +304,7 @@ function rearrange() {
 }
 
 function toggleDots() {
-  dots = !dots; notation=''; render();
+  dots = !dots; render();
 }
 
 function render() {
@@ -322,6 +316,8 @@ function render() {
   const direction = phase === 'backward' ? 'Counting backwards' : 'Counting forwards';
   const countingAlong = warm && phase === 'auto';
   const wordHeading = countingAlong || activeTap;
+  const notationVisible=Boolean(notation) && (wordHeading || revealed || mode==='look');
+  const showingCount=wordHeading || revealed || notationVisible;
   let heading = scene.question;
   let instruction = 'Type the total, or tap any object to start counting.';
   if (warm) {
@@ -338,25 +334,26 @@ function render() {
     }
   } else if (activeTap) {
     heading = countWord(counted);
-    instruction = lastUnit ? direction + ' · The last unit stays. We’re not ready for zero yet!' : direction;
-    if (phase === 'forward' && counted === items.length) instruction += ` · ${quantity(counted)} in total.`;
+    instruction = lastUnit ? direction + ' · The last unit stays.' : direction;
+    if (phase === 'forward' && counted === items.length) instruction += ' · Total. Tap any object to count back.';
     if (phase === 'forward' && scene.reveal && counted === scene.fixed) instruction += ` ${scene.reveal}`;
   } else {
     instruction = `Tap one ${scene.unit} or press Count.`;
   }
 
   const dotKey = `Each dot represents one ${scene.unit}. Same number, different representation.`;
-  if(dots) instruction=dotKey;
-  if(notation==='tally')instruction=`One tally mark for each ${scene.unit}. The fifth crosses the first four.`;
-  if(notation==='roman')instruction='Same number, written as a Roman numeral.';
-  if (activeTap && (dots || notation)) instruction = direction + ' · ' + instruction;
-  $('question').textContent = heading;
+  if(dots) instruction=activeTap ? instruction+' · '+dotKey : dotKey;
+  if(notationVisible) {
+    const format=notation==='tally' ? 'Tally marks' : 'Roman numerals';
+    instruction=activeTap ? instruction+' · '+format : format;
+  }
+  $('question').hidden=notationVisible;
+  $('question').textContent=notationVisible?'':heading;
   $('question').className = wordHeading ? 'answer count-word' : revealed ? 'answer' : '';
   $('question').lang = wordHeading || revealed && language !== 'en' ? languages[language][0] : 'en-IE';
   $('instruction').textContent = instruction; $('instruction').hidden = !instruction;
-  $('answer-parts').hidden = !(revealed || activeTap);
-  $('answer-number').textContent = revealed || activeTap ? countWord(warm ? n : counted) : '';
-  $('answer-unit').textContent = revealed || activeTap ? `one ${scene.unit}` : '';
+  $('answer-parts').hidden=!showingCount;
+  $('answer-unit').textContent=showingCount ? (notationVisible ? scene.unit : `one ${scene.unit}`) : '';
   $('round-heading').toggleAttribute('data-one', activeTap && counted===1);
 
   const example = !dots && (revealed || activeTap && counted === 1) ? (warm ? alive()[0] : countOrder[0]) : null;
@@ -364,12 +361,12 @@ function render() {
   $('board').toggleAttribute('data-tap', !warm);
   $('round-heading').toggleAttribute('data-tap', !warm);
   const output=$('notation-output');
-  output.hidden=!notation;output.replaceChildren();
-  for(const kind of ['tally','roman']) $(kind).setAttribute('aria-pressed',String(notation===kind));
+  output.hidden=!notationVisible;output.replaceChildren();
+  for(const [id,value] of [['words-format',''],['tally','tally'],['roman','roman']]) $(id).setAttribute('aria-pressed',String(notation===value));
   const shown=mode==='tap'&&counted ? counted : phase==='auto' ? autoCount : n;
   output.removeAttribute('aria-label');
-  if(notation==='roman')output.textContent=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][shown];
-  if(notation==='tally'){
+  if(notationVisible && notation==='roman')output.textContent=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][shown];
+  if(notationVisible && notation==='tally'){
     output.setAttribute('aria-label',`${words[shown]} tally marks`);
     for(let i=0;i<shown;i+=5){
       const g=svgNode('svg',{viewBox:'0 0 52 46','aria-hidden':'true'}), m=Math.min(5,shown-i);
@@ -385,13 +382,11 @@ function render() {
     if (item.gone) continue;
     item.element.dataset.counted = String(item.counted);
     const position = countOrder.indexOf(item) + 1;
-    item.wordLabel.textContent = phase === 'forward' && position ? countWord(position) : '';
-    item.wordLabel.lang = languages[language][0];
     item.element.setAttribute('aria-pressed', String(item.counted));
     const reversing = counted === items.length || (phase === 'backward' && counted > 1);
     const action = reversing ? 'Count back one unit' : 'Count the next unit';
     item.element.setAttribute('aria-label', position
-      ? `${countWord(position)}, ${scene.unit}. ${action}.` : `Count one ${scene.unit}`);
+      ? `Counted ${scene.unit}. ${action}.` : `Count one ${scene.unit}`);
   }
   $('look-mode').setAttribute('aria-pressed',String(mode==='look')); $('warm-mode').setAttribute('aria-pressed',String(mode==='warm')); $('tap-mode').setAttribute('aria-pressed',String(mode==='tap'));
   $('warm-controls').hidden = mode !== 'warm'; $('tap-controls').hidden = warm;
@@ -416,7 +411,7 @@ function render() {
   $('dots').hidden = false; $('dots').setAttribute('aria-pressed', String(dots));
   $('dots').textContent = dots ? 'Show objects' : 'Show as dots';
   $('rearrange').disabled = n + extras.length < 2;
-  $('announce').textContent = wordHeading ? `${heading}. ${instruction}`
+  $('announce').textContent = notationVisible ? `${instruction}. Unit: ${scene.unit}.` : wordHeading ? `${heading}. ${instruction}`
     : revealed ? `${heading} Number, ${words[n]}. Unit, one ${scene.unit}. ${instruction}` : `${heading} ${instruction}`;
 }
 
@@ -427,9 +422,9 @@ for (const theme of themes.concat({ id:'all', name:'All themes' })) {
 function shareView(withScene = false) {
   // Keep the address shareable without navigating or restarting the loop.
   const url = new URL(location.href);
-  for (const name of ['set','theme','scene','mode','mix','count']) url.searchParams.delete(name);
+  for (const name of ['set','theme','scene','mode','mix','count','notation']) url.searchParams.delete(name);
   const fragment = new URLSearchParams(url.hash.slice(1));
-  for (const name of ['set','theme','scene','mode','mix','count']) fragment.delete(name);
+  for (const name of ['set','theme','scene','mode','mix','count','notation']) fragment.delete(name);
   fragment.set('theme', sceneSet);
   fragment.set('mode', mode);
   url.searchParams.delete('start');
@@ -439,6 +434,7 @@ function shareView(withScene = false) {
     fragment.set('count', String(items.length));
   }
   if (mixed) fragment.set('mix', '1');
+  if (notation) fragment.set('notation',notation);
   url.hash = fragment.toString();
   try { history.replaceState(null, '', url.href); } catch { /* The activity also runs in sandboxed book frames. */ }
 }
@@ -552,7 +548,7 @@ $('answer-form').addEventListener('submit',event=>{
   }[result];
   if(result==='right')celebrateAnswer();
 });
-for(const kind of ['tally','roman']) $(kind).addEventListener('click',()=>{notation=notation===kind?'':kind;dots=false;render();});
+for(const [id,value] of [['words-format',''],['tally','tally'],['roman','roman']]) $(id).addEventListener('click',()=>{notation=value;render();shareView(true);});
 $('speak').addEventListener('change', () => { if (canSpeak && !$('speak').checked) speech.cancel(); });
 $('dots').addEventListener('click', toggleDots);
 $('rearrange').addEventListener('click', rearrange);

@@ -7,10 +7,10 @@
   <meta name="description" content="Count forwards and backwards from one to eleven, name the unit and match each object to a dot.">
   <title>Count them · Well Connected Maths</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=apps-count26">
+  <link rel="stylesheet" href="style.css?v=single-format27">
   <script defer src="themes.js?v=apps-count26"></script>
   <script defer src="layout.js?v=easter-count25"></script>
-  <script defer src="game.js?v=easter-direct26b"></script>
+  <script defer src="game.js?v=single-format27"></script>
 </head>
 <body>
   <header class="top">
@@ -47,7 +47,7 @@
         <button id="count-step" class="line-button" type="button">Count</button>
         <button id="rearrange" class="plain-button" type="button">Rearrange</button>
       </div>
-      <div class="unit-tool"><button id="dots" class="plain-button" type="button" aria-pressed="false" hidden>Show as dots</button><button id="tally" class="plain-button" type="button" aria-pressed="false">Show tally</button><button id="roman" class="plain-button" type="button" aria-pressed="false">Show Roman numerals</button><button id="unit" class="plain-button" type="button" aria-expanded="false" aria-controls="unit-answer">What is a unit?</button></div>
+      <div class="unit-tool"><button id="dots" class="plain-button" type="button" aria-pressed="false" hidden>Show as dots</button><button id="words-format" class="plain-button" type="button" aria-pressed="true">Words</button><button id="tally" class="plain-button" type="button" aria-pressed="false">Tally</button><button id="roman" class="plain-button" type="button" aria-pressed="false">Roman numerals</button><button id="unit" class="plain-button" type="button" aria-expanded="false" aria-controls="unit-answer">What is a unit?</button></div>
     </div>
     <aside id="unit-answer" class="unit-callout" hidden></aside>
     <div class="footnotes">
@@ -67,11 +67,10 @@
     </details>
     </div>
     <div class="round-heading" id="round-heading">
-      <h1 id="question">How many?</h1>
       <dl id="answer-parts" class="answer-parts" hidden>
-        <div><dt>Number</dt><dd id="answer-number"></dd></div>
-        <div><dt>Unit</dt><dd id="answer-unit"></dd></div>
+        <div><dt>Unit:</dt><dd id="answer-unit"></dd></div>
       </dl>
+      <h1 id="question">How many?</h1>
       <div id="notation-output" aria-live="polite" hidden></div>
       <p id="instruction">Count each unit once. Say the number.</p>
     </div>

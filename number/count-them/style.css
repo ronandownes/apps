@@ -162,3 +162,9 @@ summary { width: fit-content; min-height: 44px; padding: .62rem 0; cursor: point
 #count-celebration i{position:absolute;top:50%;left:50%;width:.58rem;height:.85rem;border-radius:.12rem;background:hsl(var(--h) 82% 55%);animation:count-celebrate .8s ease-out both}
 @keyframes count-celebrate{from{transform:translate(0,0) scale(.5);opacity:1}55%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(220deg) scale(1.2);opacity:0}}
 @media(prefers-reduced-motion:reduce){#count-celebration i{display:none}}
+
+/* Keep the unit separate and use one count representation at a time. */
+.round-heading:has(#notation-output:not([hidden])){display:block}
+.round-heading #question[hidden],.round-heading #notation-output[hidden]{display:none!important}
+.round-heading .answer-parts{margin:0 0 .15rem}
+.round-heading[data-tap] .answer-parts{min-height:0}
