@@ -7,10 +7,10 @@
   <meta name="description" content="Count forwards and backwards from one to eleven, name the unit and match each object to a dot.">
   <title>Count them · Well Connected Maths</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=single-format27">
+  <link rel="stylesheet" href="style.css?v=unit-stays28">
   <script defer src="themes.js?v=apps-count26"></script>
   <script defer src="layout.js?v=easter-count25"></script>
-  <script defer src="game.js?v=single-format27"></script>
+  <script defer src="game.js?v=unit-stays28"></script>
 </head>
 <body>
   <header class="top">
@@ -74,6 +74,11 @@
       <div id="notation-output" aria-live="polite" hidden></div>
       <p id="instruction">Count each unit once. Say the number.</p>
     </div>
+    <section id="last-unit-lesson" class="last-unit-lesson" hidden aria-labelledby="last-unit-title">
+      <h2 id="last-unit-title">Counting numbers start with one.</h2>
+      <p><strong id="last-unit-name"></strong> Two, three, four, … are non-unit counting numbers.</p>
+      <button id="restart-after-one" type="button" class="line-button">Count again</button>
+    </section>
     <section class="board" id="board" aria-label="Counting board">
       <svg id="setting" aria-hidden="true" focusable="false" hidden></svg>
       <div id="play-area" class="play-area" role="group" aria-label="Presents to count"></div>

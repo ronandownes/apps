@@ -42,7 +42,7 @@ let mode = ['tap', 'look', 'warm'].includes(requestedMode) ? requestedMode : def
 const modelFirstUnit = query.get('start') !== 'question';
 let phase, celebrationTimer, celebrationAudio;
 let items = [], extras = [], places = [], countOrder = [], removedOrder = [];
-let lastBoardTap = null;
+let lastBoardTap = null, unitLessonOpen = false;
 let mixed = query.get('mix') === '1';
 let roundSeed, counted, dots, escaped, unitOpen, grouped = false, paused = false;
 const clock = { timer: null, end: 0, left: 0 };
@@ -163,7 +163,8 @@ function placeObjects() {
   }
   all.forEach((item, i) => {
     const p = places[i];
-    Object.assign(item.element.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${p.size}px`, height: `${p.size}px` });
+    const x = unitLessonOpen && item===countOrder[0] && !fixedSetting() ? w*.3 : p.x;
+    Object.assign(item.element.style, { left: `${x}px`, top: `${p.y}px`, width: `${p.size}px`, height: `${p.size}px` });
   });
   paintSetting($('setting'), scene.art, w, h, items, places);
 }
@@ -171,7 +172,7 @@ function resetInteraction(firstItem=null) {
   if (canSpeak && $('speak').checked) speech.cancel();
   phase = mode === 'warm' ? 'auto' : mode === 'look' ? 'look' : 'forward'; autoCount = 1;
   dots = false; counted = 0; countOrder = []; removedOrder = []; escaped = false; grouped = false; unitOpen = false;
-  lastBoardTap = null;
+  lastBoardTap = null;unitLessonOpen=false;
   $('answer-input').value = ''; clearAnswerFeedback();
   for (const item of items) { item.counted = false; item.gone = false; }
   if (mode === 'tap' && (modelFirstUnit || firstItem)) {
@@ -249,22 +250,22 @@ function tapObject(item = null, keyboard = false, direction = null) {
   if (mode !== 'tap' || item?.gone) return;
   const full = counted === items.length;
   const lastUnit = counted === 1 && removedOrder.length > 0;
-  if (direction === 'backward' && !full && (!removedOrder.length || lastUnit)) {
-    if (lastUnit) {
-      const message = 'The last unit stays. One has no predecessor in this counting sequence.';
-      $('instruction').textContent = message;
-      $('announce').textContent = message;
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        countOrder[0].element.animate?.([{opacity:1}, {opacity:.55}, {opacity:1}], {duration:270});
-      }
-    } else {
-      $('announce').textContent = 'Count all the objects before taking one away.';
+  if (lastUnit) {
+    if(!unitLessonOpen){
+      unitLessonOpen=true;
+      render();placeObjects();
+      $('announce').textContent='Counting numbers start with one. One unit stays.';
     }
+    if(keyboard)$('restart-after-one').focus();
+    return;
+  }
+  if (direction === 'backward' && !full && !removedOrder.length) {
+    $('announce').textContent = 'Count all the objects before taking one away.';
     return;
   }
   if (direction === 'forward' && full) return;
   const previousSize = alive().length;
-  const backwards = direction ? direction === 'backward' : full || (phase === 'backward' && !lastUnit);
+  const backwards = direction ? direction === 'backward' : full || phase === 'backward';
   phase = backwards ? 'backward' : 'forward';
   if (backwards) {
     item ??= countOrder.at(-1);
@@ -272,10 +273,6 @@ function tapObject(item = null, keyboard = false, direction = null) {
     item.gone = true; item.element.hidden = true;
     countOrder = countOrder.filter(other => other !== item);
   } else {
-    if (lastUnit && !direction) {
-      startReturnPass();
-      item = null;
-    }
     if (removedOrder.length) {
       item = removedOrder.pop();
       item.gone = false;
@@ -290,7 +287,7 @@ function tapObject(item = null, keyboard = false, direction = null) {
   unitOpen = false;
   if (alive().length !== previousSize) placeObjects();
   render();
-  if (keyboard && (item.gone || lastUnit)) $('count-step').focus();
+  if (keyboard && item.gone) $('count-step').focus();
   speakCount();
 }
 
@@ -358,6 +355,9 @@ function render() {
 
   const example = !dots && (revealed || activeTap && counted === 1) ? (warm ? alive()[0] : countOrder[0]) : null;
   $('board').dataset.dots = String(dots);
+  $('board').toggleAttribute('data-unit-lesson',unitLessonOpen);
+  $('last-unit-lesson').hidden=!unitLessonOpen;
+  $('last-unit-name').textContent=unitLessonOpen ? `One ${scene.unit} is one unit.` : '';
   $('board').toggleAttribute('data-tap', !warm);
   $('round-heading').toggleAttribute('data-tap', !warm);
   const output=$('notation-output');
@@ -384,7 +384,7 @@ function render() {
     const position = countOrder.indexOf(item) + 1;
     item.element.setAttribute('aria-pressed', String(item.counted));
     const reversing = counted === items.length || (phase === 'backward' && counted > 1);
-    const action = reversing ? 'Count back one unit' : 'Count the next unit';
+    const action = lastUnit ? 'The last unit stays' : reversing ? 'Count back one unit' : 'Count the next unit';
     item.element.setAttribute('aria-label', position
       ? `Counted ${scene.unit}. ${action}.` : `Count one ${scene.unit}`);
   }
@@ -460,6 +460,13 @@ $('pace').addEventListener('change', () => {
   if (mode === 'warm' && ['think', 'ask-unit'].includes(phase)) resetClock(thinkingTime());
 });
 $('count-step').addEventListener('click', () => tapObject());
+$('restart-after-one').addEventListener('click',()=>{
+  if(phase!=='backward'||counted!==1||!unitLessonOpen)return;
+  unitLessonOpen=false;phase='forward';
+  startReturnPass();
+  render();
+  $('count-step').focus();
+});
 $('play-area').addEventListener('click', event => {
   if (mode !== 'tap' || event.target !== $('play-area')) return;
   // Tapping the spot where a unit disappeared continues the count.
