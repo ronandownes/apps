@@ -7,10 +7,10 @@
   <meta name="description" content="Count forwards and backwards from one to eleven, name the unit and match each object to a dot.">
   <title>Count them · Well Connected Maths</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=units5">
-  <script defer src="themes.js?v=units5"></script>
-  <script defer src="layout.js?v=units5"></script>
-  <script defer src="game.js?v=units5"></script>
+  <link rel="stylesheet" href="style.css?v=words6">
+  <script defer src="themes.js?v=words6"></script>
+  <script defer src="layout.js?v=words6"></script>
+  <script defer src="game.js?v=words6"></script>
 </head>
 <body>
   <header class="top">
@@ -40,15 +40,20 @@
     <section class="board" id="board" aria-label="Counting board">
       <svg id="setting" aria-hidden="true" focusable="false" hidden></svg>
       <div id="play-area" class="play-area" role="group" aria-label="Presents to count"></div>
-      <span id="last-word" class="last-word" hidden>I’m staying.</span>
     </section>
+    <form id="answer-form" class="tool-group" hidden>
+      <label for="answer-choice">How many did you count?</label>
+      <select id="answer-choice" required><option value="">Choose a number word</option></select>
+      <button type="submit" class="line-button">Check</button>
+      <span id="answer-feedback" role="status"></span>
+    </form>
     <div class="toolbar">
       <div id="warm-controls" class="tool-group">
         <button id="play" class="line-button" type="button"><span class="play-symbol" aria-hidden="true"></span><span id="play-label">Pause</span></button>
         <button id="show" class="plain-button" type="button">Ask about the unit</button>
       </div>
       <div id="tap-controls" class="tool-group" hidden>
-        <button id="count-step" class="line-button" type="button">Count</button>
+        <button id="count-step" class="line-button" type="button" hidden>Count again</button>
         <button id="rearrange" class="plain-button" type="button">Rearrange</button>
       </div>
       <div class="unit-tool"><button id="dots" class="plain-button" type="button" aria-pressed="false" hidden>Show as dots</button><button id="unit" class="plain-button" type="button" aria-expanded="false" aria-controls="unit-answer">What is a unit?</button><span id="unit-answer" hidden></span></div>
@@ -61,8 +66,8 @@
       <summary>Learning intention</summary>
       <div><p>I can count forwards and backwards, say how many units I counted and show what one unit is.</p>
       <p>A unit is what we count as one. If we count socks, one sock is a unit. If we count pairs of socks, one pair is a unit.</p>
-      <p>Try <b>Rearrange</b> in <b>Tap to count</b>. The objects move. How many are there now?</p>
-      <p>We use the natural-number sequence <b>1, 2, 3, …</b>. These are the positive multiples of one. Each natural number has a unique next number, called its <b>successor</b>. This is one of Peano’s axioms. Adding one takes us to that successor.</p>
+      <p>Try <b>Rearrange</b> in <b>Tap to count</b>. Tap empty space or choose <b>Rearrange</b>. The objects move, but the count stays the same.</p>
+      <p>We use the natural-number sequence <b>one, two, three, …</b>. These are the positive multiples of one. Each natural number has a unique next number, called its <b>successor</b>. This is one of Peano’s axioms. Adding one takes us to that successor.</p>
       <p>The Stone Age scenes imagine collections people could see and count. Counting a herd starts with one mammoth. Written symbols for zero and calculations with negative numbers came later, at different times in different places.</p>
       <p class="sources"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/">History of zero</a> · <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Nine_chapters/">Negative numbers in ancient China</a></p></div>
     </details>
