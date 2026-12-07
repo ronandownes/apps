@@ -54,7 +54,7 @@ const themes = [
   ] },
   { id: 'geography', name: 'Geography', objects: [
     { art: 'island', unit: 'island', plural: 'islands', question: 'How many islands are on the map?', context: 'Trace the coastline of each island.' },
-    { art: 'map-pin', unit: 'map pin', plural: 'map pins', context: 'Each pin marks a fieldwork site.' },
+    { art: 'map-pin', unit: 'map pin', plural: 'map pins', question: 'How many map pins?', context: 'Each pin marks a fieldwork site.' },
     { art: 'volcano', unit: 'volcano', plural: 'volcanoes' },
     { art: 'rain-gauge', unit: 'rain gauge', plural: 'rain gauges', context: 'A rain gauge collects rainfall at one location.' }
   ] },

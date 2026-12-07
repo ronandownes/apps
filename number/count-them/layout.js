@@ -53,7 +53,7 @@ function scatter(sizes, width, height, seed) {
 }
 
 const svgNS = 'http://www.w3.org/2000/svg';
-const symbolSheet = 'assets/symbols.svg?v=units5';
+const symbolSheet = 'assets/symbols.svg?v=unit7';
 function svgNode(tag, attributes = {}) {
   const node = document.createElementNS(svgNS, tag);
   for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
