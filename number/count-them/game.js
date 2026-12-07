@@ -20,6 +20,10 @@ const scenes = [
 const words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
+// Fragment links also select a lesson in offline files and on static hosts.
+for (const [name, value] of new URLSearchParams(location.hash.slice(1))) {
+  if (!query.has(name)) query.set(name, value);
+}
 const setParam = query.get('set');
 let sceneSet = ['history', 'everyday'].includes(setParam) ? setParam : 'all';
 function selection() { return scenes.filter(s => sceneSet === 'all' || Boolean(s.history) === (sceneSet === 'history')); }
@@ -39,7 +43,7 @@ const alive = () => items.filter(item => !item.gone);
 const nameFor = (number, s = scene) => number === 1 ? s.unit : s.plural;
 const quantity = number => `${words[number]} ${nameFor(number)}`;
 const freshSeed = () => Math.floor(Math.random() * 4294967296);
-const asset = name => `assets/${name}.webp${name === 'potato' ? '?v=2' : ''}`;
+const asset = name => `assets/${name}.webp`;
 
 function stopClock() {
   if (clock.timer !== null) {

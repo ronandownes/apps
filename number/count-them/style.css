@@ -52,8 +52,8 @@ h1.answer { color: var(--strong); }
 .board { position: relative; isolation: isolate; overflow: hidden; width: 100%; height: clamp(272px, 52svh, 580px); border: 1px solid #687c71; border-radius: 9px; background-size: cover; background-position: center; background-color: #b6beb2; user-select: none; -webkit-user-select: none; }
 .board[data-surface=desk] { background-color: #ba9b78; background-image: url('assets/desk.webp'); }
 .board[data-surface=pitch] { background-color: #639361; background-image: url('assets/pitch.webp'); }
-.board[data-surface=field] { background-color: #96b19a; background-image: url('assets/field.webp?v=2'); }
-.board[data-surface=sky] { background-color: #b2cadd; background-image: url('assets/sky.webp?v=2'); }
+.board[data-surface=field] { background-color: #96b19a; background-image: url('assets/field.webp'); }
+.board[data-surface=sky] { background-color: #b2cadd; background-image: url('assets/sky.webp'); }
 .board[data-surface=water] { background-color: #91b1bf; background-image: url('assets/water.webp'); }
 .board[data-surface=court] { background-color: #87a7a4; background-image: url('assets/court.webp'); }
 #setting, .play-area { position: absolute; inset: 0; width: 100%; height: 100%; }
