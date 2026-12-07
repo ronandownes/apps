@@ -7,10 +7,10 @@
   <meta name="description" content="Count forwards and backwards from one to eleven, name the unit and match each object to a dot.">
   <title>Count them · Well Connected Maths</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=countwords9">
-  <script defer src="themes.js?v=countwords9"></script>
-  <script defer src="layout.js?v=countwords9"></script>
-  <script defer src="game.js?v=countwords9"></script>
+  <link rel="stylesheet" href="style.css?v=unit9">
+  <script defer src="themes.js?v=unit9"></script>
+  <script defer src="layout.js?v=unit9"></script>
+  <script defer src="game.js?v=unit9"></script>
 </head>
 <body>
   <header class="top">
@@ -23,12 +23,12 @@
   <main>
     <div class="activity-controls">
       <label class="theme-select"><span>Theme</span><select id="scene-set" aria-label="Theme"></select></label>
+      <label class="theme-select"><span>Number words</span><select id="number-language" aria-label="Number-word language"><option value="en">English</option><option value="ga">Gaeilge</option><option value="fr">Français</option><option value="es">Español</option><option value="pl">Polski</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="lt">Lietuvių</option><option value="pt">Português</option><option value="ja">日本語</option><option value="zh">中文 (pinyin)</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="nrf">Jèrriais</option></select></label>
       <div class="modes" role="group" aria-label="Activity mode">
-        <button type="button" id="tap-mode" aria-pressed="true">Tap to count</button>
-        <button type="button" id="warm-mode" aria-pressed="false">Count along</button>
-        <button type="button" id="look-mode" aria-pressed="false">Look and count</button>
+        <button type="button" id="look-mode" aria-pressed="true">Look and count</button>
+        <button type="button" id="warm-mode" aria-pressed="false" hidden>Count along</button>
+        <button type="button" id="tap-mode" aria-pressed="false">Tap to count</button>
       </div>
-      <button id="count-step" class="line-button" type="button">Count</button>
       <button id="new-scene" class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M5 8a7.5 7.5 0 0 1 12.5-2.2L20 9M4 15l2.5 3.2A7.5 7.5 0 0 0 19 16"/></svg>New scene</button>
     </div>
     <div class="round-heading" id="round-heading">
@@ -51,17 +51,18 @@
       <span id="answer-feedback" role="status"></span>
     </form>
     <div class="toolbar">
-      <div id="warm-controls" class="tool-group">
+      <div id="warm-controls" class="tool-group" hidden>
         <button id="play" class="line-button" type="button"><span class="play-symbol" aria-hidden="true"></span><span id="play-label">Pause</span></button>
         <button id="show" class="plain-button" type="button">Ask about the unit</button>
       </div>
       <div id="tap-controls" class="tool-group" hidden>
+        <button id="count-step" class="line-button" type="button" hidden>Count again</button>
         <button id="rearrange" class="plain-button" type="button">Rearrange</button>
       </div>
       <div class="unit-tool"><button id="dots" class="plain-button" type="button" aria-pressed="false" hidden>Show as dots</button><button id="tally" class="plain-button" type="button" aria-pressed="false">Show tally</button><button id="roman" class="plain-button" type="button" aria-pressed="false">Show Roman numerals</button><button id="unit" class="plain-button" type="button" aria-expanded="false" aria-controls="unit-answer">What is a unit?</button><span id="unit-answer" hidden></span></div>
     </div>
     <div class="footnotes">
-      <details id="options"><summary>Options</summary><div class="preferences"><label class="theme-select"><span>Number words</span><select id="number-language" aria-label="Number-word language"><option value="en">English</option><option value="ga">Gaeilge</option><option value="fr">Français</option><option value="es">Español</option><option value="pl">Polski</option></select></label><label class="pace" id="pace-label">Thinking time <select id="pace" aria-label="Thinking time"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="8">8 seconds</option><option value="12">12 seconds</option></select></label>
+      <details id="options"><summary>Options</summary><div class="preferences"><label class="pace" id="pace-label">Thinking time <select id="pace" aria-label="Thinking time"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="8">8 seconds</option><option value="12">12 seconds</option></select></label>
         <label class="mix-option" id="speak-label" hidden><input type="checkbox" id="speak">Read the count aloud</label>
         <label class="mix-option"><input id="mix" type="checkbox">Mix in other objects</label><p id="mix-hint" hidden>This round counts one kind of object.</p></div></details>
     <details class="maths-note" id="maths-note">
@@ -71,7 +72,7 @@
       <p>Try <b>Rearrange</b> in <b>Tap to count</b>. Tap empty space to tidy counted units to the lower left. The count stays the same.</p>
       <p>We use the natural-number sequence <b>one, two, three, …</b>. These are the positive multiples of one. Adding one gives the <b>successor</b>. Going back one gives the <b>predecessor</b>. One is the first counting number and has no predecessor in this sequence. The successor idea is part of Peano’s axioms.</p>
       <p>The Stone Age scenes imagine collections people could see and count. Counting a herd starts with one mammoth. There is no single invention date for zero. In 628 CE, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/">Brahmagupta wrote rules for calculating with zero in India</a>. Our counting starts at one; we’ll come back to zero later.</p>
-      <p class="sources"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/">History of zero</a> · <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Nine_chapters/">Negative numbers in ancient China</a></p></div>
+      <p class="sources"><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/">History of zero</a> · <a href="https://www.jerriais.org.je/wp-content/uploads/2026/06/Reference-grammar-for-Jerriais.pdf#page=143">Jèrriais counting words</a> · <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Nine_chapters/">Negative numbers in ancient China</a></p></div>
     </details>
     </div>
     <p id="announce" class="visually-hidden" role="status" aria-atomic="true"></p>

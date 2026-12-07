@@ -24,9 +24,9 @@ const themes = [
     { art: 'ghost', unit: 'ghost', plural: 'ghosts' }
   ] },
   { id: 'beach', name: 'At the beach', objects: [
-    { art: 'beach-ball', unit: 'beach ball', plural: 'beach balls' },
     { art: 'shell', unit: 'shell', plural: 'shells' },
     { art: 'parasol', unit: 'parasol', plural: 'parasols' },
+    { art: 'beach-ball', unit: 'beach ball', plural: 'beach balls' },
     { art: 'surfboard', unit: 'surfboard', plural: 'surfboards' }
   ] },
   { id: 'mountains', name: 'Out for a walk', objects: [
@@ -83,6 +83,11 @@ const themes = [
   { id: 'australia', name: 'Australia', objects: [
     { art: 'kangaroo', unit: 'kangaroo', plural: 'kangaroos', first: 5 }
   ] },
+  { id:'pets', name:'Pets', objects:[{art:'dog',unit:'dog',plural:'dogs'},{art:'cat',unit:'cat',plural:'cats'},{art:'pet-fish',unit:'fish',plural:'fish'},{art:'tortoise',unit:'tortoise',plural:'tortoises'}] },
+  { id:'farm', name:'On the farm', objects:[{art:'sheep',unit:'sheep',plural:'sheep'},{art:'cow',unit:'cow',plural:'cows'},{art:'hay-bale',unit:'hay bale',plural:'hay bales'}] },
+  { id:'farm-machinery', name:'Farm machinery', objects:[{art:'tractor',unit:'tractor',plural:'tractors'},{art:'farm-trailer',unit:'trailer',plural:'trailers'}] },
+  { id:'building', name:'Building site', objects:[{art:'digger',unit:'digger',plural:'diggers',question:'How many diggers?'},{art:'traffic-cone',unit:'traffic cone',plural:'traffic cones'}] },
+  { id:'allotment', name:'Growing vegetables', objects:[{art:'carrot',unit:'carrot',plural:'carrots'},{art:'spade',unit:'spade',plural:'spades'},{art:'shovel',unit:'shovel',plural:'shovels'},{art:'potato',unit:'potato',plural:'potatoes'},{art:'pea',unit:'pea',plural:'peas'}] },
   { id: 'everyday', name: 'Everyday', objects: [
     { art: 'mobile', unit: 'mobile', plural: 'mobiles', first: 6 },
     { art: 'sheep', unit: 'sheep', plural: 'sheep', question: 'How many sheep are in the field?', first: 5 },
