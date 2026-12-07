@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Year Maths Homework | Well Connected Maths</title>
+<meta name="description" content="A step-by-step companion to the V17 quadratic graphs worksheet.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#212c31;background:#fff;font:1rem/1.53 system-ui,sans-serif}main,header>div{max-width:980px;margin:auto;padding:0 clamp(16px,4vw,36px)}header{border-bottom:1px solid #d5dadb}header>div{display:flex;align-items:center;gap:12px;min-height:59px;font-weight:650}a{color:#145382}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #286bb0;outline-offset:3px}h1{font:700 clamp(1.95rem,5vw,3rem)/1.08 Georgia,serif;margin:1.55rem 0 .45rem}h2{font-size:clamp(1.2rem,4vw,1.6rem);margin:.15rem 0 .35rem}h3{margin:1rem 0 .35rem;font-size:1.05rem}p{margin:.5rem 0}.muted{color:#4b6068}.mark{letter-spacing:.12em;color:#1967a0}.bands,.examples,.controls{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.75rem 0}button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #8da1aa;border-radius:6px;min-height:43px;padding:.43rem .62rem}button,select{cursor:pointer}button:disabled{opacity:.5;cursor:default}button.active,button[aria-current=true],.primary{background:#154f73;color:#fff;border-color:#154f73}.select-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.select-row label{font-weight:650}.select-row select{max-width:100%}.workspace{border:1px solid #d3dddd;border-radius:9px;padding:clamp(12px,3vw,22px);margin:1rem 0}.split{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:start}.steps{padding-left:1.6rem}.steps li{padding:.32rem .15rem}.steps li::marker{font-weight:700;color:#154f73}.problem{font:700 clamp(1.34rem,4.7vw,2.1rem)/1.22 Georgia,serif;margin:1rem 0;overflow-wrap:anywhere}.sheet-tag{font-size:.92rem;color:#425960}.graph{width:100%;height:auto;display:block;background:#fcfdfc;border:1px solid #e1e6e3;border-radius:8px}.graph text{font:600 14px system-ui,sans-serif;fill:#223743;paint-order:stroke;stroke:#fcfdfc;stroke-width:3px;stroke-linejoin:round}.graph .curve{stroke:#1d73a9;stroke-width:3;fill:none}.graph .horizontal,.graph .yaxis line{stroke:#596e72;stroke-width:1.4}.graph .centre{stroke:#526b83;stroke-width:2;stroke-dasharray:6 6}.graph .root,.graph .intercept{fill:#217b52;stroke:white;stroke-width:1.3}.graph .vertex{fill:#c3603d;stroke:white;stroke-width:1.2}.graph .yaxis{transform:translateX(var(--x));transition:transform .65s ease}.graph .yaxis.origin{transform:translateX(var(--target))}.graph [hidden],[hidden]{display:none!important}.graph-caption{margin-top:.45rem;color:#48616b;font-size:.92rem}.answer{border-top:1px solid #dbe3e4;margin-top:1rem;padding-top:.55rem}.answer-fields{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}.answer-fields label{display:grid;gap:.18rem;font-weight:650;max-width:100%}.answer-fields input{width:7.8rem;max-width:100%}#feedback:not(:empty){border-left:3px solid #4e829d;padding:.32rem .63rem;background:#edf5f8}.notes{margin:1.25rem 0 2.5rem}.notes summary{font-weight:650;cursor:pointer}.small{font-size:.92rem}@media(max-width:670px){.split{grid-template-columns:1fr}.steps{margin-top:.5rem}}@media(prefers-reduced-motion:reduce){.graph .yaxis{transition:none}}
+.product{margin:1rem 0 2rem;border:1px solid #d5dadb;border-radius:8px;padding:12px 16px}.product summary{cursor:pointer;font-weight:650}.product input{width:min(100%,350px);padding:0;vertical-align:middle;accent-color:#1d73a9}.product-bars{width:min(440px,100%);height:auto;display:block}.product-bars text{font:650 13px system-ui}.product-bars line{stroke:#829092}.product-bars rect{transition:y .12s,height .12s}.forms{margin:.5rem 0}.forms p{margin:.2rem 0}.graph .halfturn{fill:none;stroke:#9b6391;stroke-width:1.6;stroke-dasharray:3 4}.graph .pair{fill:#9b6391}
+</style>
+</head>
+<body>
+<header><div><span class="mark" aria-hidden="true">●●●</span><span>Well Connected Maths</span><a href="../../">Apps</a></div></header>
+<main>
+<h1>Second Year Maths Homework</h1>
+<p class="muted">Questions 1–6: homework revision. Start at Question 7 for the next lesson.</p>
+<div class="bands" aria-label="Choose a section"><button id="review">Revise Q1–6</button><button id="continue">Start at Q7</button><button id="reverse">From roots to equation · Q10</button><button id="extension">One repeated root</button></div>
+<div class="select-row"><label for="questions">Worksheet question</label><select id="questions"></select></div>
+<nav id="examples" class="examples" aria-label="Examples in this question"></nav>
+<section id="workspace" class="workspace" aria-labelledby="heading">
+<p class="sheet-tag" id="tag"></p><h2 id="heading"></h2>
+<p id="source" class="problem"></p><div id="forms" class="forms" hidden></div>
+<div class="split">
+<div>
+<svg id="graph" class="graph" role="img" aria-labelledby="graph-title" viewBox="0 0 560 310">
+<title id="graph-title">Graph scaffold</title>
+<defs><clipPath id="window"><rect x="22" y="12" width="516" height="276"/></clipPath></defs>
+<g id="plot" clip-path="url(#window)">
+<path id="curve" class="curve" hidden></path>
+<line id="centre" class="centre" y1="13" y2="285" hidden></line>
+<line id="horizontal" class="horizontal" x1="25" x2="535" hidden></line>
+<text id="xlabel" x="525" hidden>x</text>
+<g id="yaxis" class="yaxis" hidden><line x1="0" x2="0" y1="12" y2="289"/><text x="8" y="27">y</text></g>
+<g id="roots" hidden></g><g id="points" hidden></g>
+</g></svg>
+<p id="caption" class="graph-caption">The y-axis comes last.</p>
+</div>
+<div>
+<p><strong id="stage-title"></strong></p><ol id="steps" class="steps" aria-live="polite"></ol>
+<div class="controls"><button id="reveal" class="primary">Reveal first step</button><button id="reset">Reset</button></div>
+</div></div>
+<form id="answer" class="answer" hidden><h3>Your answer</h3><p class="muted small" id="answer-help">Fractions are welcome: enter −3/4 or -3/4.</p><div class="answer-fields" id="fields"></div><button type="submit">Check</button><p id="feedback" aria-live="polite" role="status"></p></form>
+<div class="controls"><button id="prev">Previous example</button><button id="next">Next example</button></div>
+</section>
+<details class="product"><summary>Try it: multiply the heights at the same x</summary>
+<p>Let f(x) = x + 2 and g(x) = 2x + 2. Drag x; each product uses the two heights at that same x.</p>
+<p><label for="sample-x">Move x:</label> <input type="range" min="-5" max="5" step=".5" value="2" id="sample-x"></p>
+<svg id="product-bars" class="product-bars" viewBox="0 0 395 177" aria-hidden="true"></svg>
+<p id="product-line" aria-live="polite"></p>
+</details><details class="notes"><summary>Why does the y-axis move?</summary>
+<p>For a quadratic with two distinct, non-zero real roots, the constant divided by the leading coefficient is the product of the roots. A positive product means the y-axis goes outside the roots; a negative product means it stays between them.</p>
+<p>The axis of symmetry is halfway between the roots, at x = −b/(2a). When the sketch starts centred there, the signed move from that line to the y-axis is b/(2a). In an upright parabola a positive middle coefficient puts the y-axis to the right of the symmetry line; in an inverted parabola it reverses. Substitute x = 0 to get the y-intercept.</p>
+<p>A parabola mirrors across its vertical symmetry line, which is not generally the y-axis. A cubic has half-turn symmetry about its inflection point: rotate 180° around that point to match the graph.</p>
+</details>
+<p class="small muted">Companion to <cite>Worksheet Quadratic Graphs</cite>, V17. The repeated-root examples are extra practice, not a renumbering of the worksheet.</p>
+<noscript><p>Turn on JavaScript to step through the graphs and check answers.</p></noscript>
+</main>
+<script src="homework.js"></script>
+</body></html>
