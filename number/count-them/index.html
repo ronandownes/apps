@@ -7,15 +7,16 @@
   <meta name="description" content="Count forwards and backwards from one to eleven, name the unit and match each object to a dot.">
   <title>Count them · Well Connected Maths</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=easter-count25">
-  <script defer src="themes.js?v=easter-count25"></script>
+  <link rel="stylesheet" href="style.css?v=apps-count26">
+  <script defer src="themes.js?v=apps-count26"></script>
   <script defer src="layout.js?v=easter-count25"></script>
-  <script defer src="game.js?v=easter-count25"></script>
+  <script defer src="game.js?v=apps-count26"></script>
 </head>
 <body>
   <header class="top">
     <div class="rail">
       <a class="brand" href="https://ronandownes.github.io/jcmaths/" aria-label="Well Connected Maths, open the book"><span class="brand-dots" aria-hidden="true"><i></i><i></i><i></i></span>Well Connected Maths</a>
+      <a class="apps-link" href="https://ronandownes.github.io/apps/?topic=Number">Apps</a>
       <span class="app-name">Count them</span>
       <button id="fullscreen" type="button" class="screen-button" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Full screen</span></button>
     </div>
@@ -25,9 +26,9 @@
       <label class="theme-select"><span>Theme</span><select id="scene-set" aria-label="Theme"></select></label>
       <label class="theme-select"><span>Number words</span><select id="number-language" aria-label="Number-word language"><option value="en">English</option><option value="ga">Gaeilge</option><option value="fr">Français</option><option value="es">Español</option><option value="pl">Polski</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="lt">Lietuvių</option><option value="pt">Português</option><option value="ja">日本語</option><option value="zh">中文 (pinyin)</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="nrf">Jèrriais</option></select></label>
       <div class="modes" role="group" aria-label="Activity mode">
-        <button type="button" id="look-mode" aria-pressed="true">Look and count</button>
-        <button type="button" id="warm-mode" aria-pressed="false" hidden>Count along</button>
-        <button type="button" id="tap-mode" aria-pressed="false">Tap to count</button>
+        <button type="button" id="tap-mode" aria-pressed="true">Tap to count</button>
+        <button type="button" id="look-mode" aria-pressed="false">Look and count</button>
+        <button type="button" id="warm-mode" aria-pressed="false">Count along</button>
       </div>
       <button id="new-scene" class="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v5h-5M4 19v-5h5M5 8a7.5 7.5 0 0 1 12.5-2.2L20 9M4 15l2.5 3.2A7.5 7.5 0 0 0 19 16"/></svg>New scene</button>
     </div>
@@ -43,7 +44,7 @@
         <button id="show" class="plain-button" type="button">Ask about the unit</button>
       </div>
       <div id="tap-controls" class="tool-group" hidden>
-        <button id="count-step" class="line-button" type="button" hidden>Count again</button>
+        <button id="count-step" class="line-button" type="button">Count</button>
         <button id="rearrange" class="plain-button" type="button">Rearrange</button>
       </div>
       <div class="unit-tool"><button id="dots" class="plain-button" type="button" aria-pressed="false" hidden>Show as dots</button><button id="tally" class="plain-button" type="button" aria-pressed="false">Show tally</button><button id="roman" class="plain-button" type="button" aria-pressed="false">Show Roman numerals</button><button id="unit" class="plain-button" type="button" aria-expanded="false" aria-controls="unit-answer">What is a unit?</button></div>
@@ -58,7 +59,7 @@
       <summary>Learning intention</summary>
       <div><p>I can count forwards and backwards, say how many units I counted and show what one unit is.</p>
       <p>A unit is what we count as one. If we count socks, one sock is a unit. If we count pairs of socks, one pair is a unit.</p>
-      <p>In Tap to count, use the right arrow to count forward. Once all objects are counted, the left arrow takes an object away. One unit stays, whichever object is last.</p>
+      <p>Tap the objects or press <b>Count</b>. When every object has a word, the next tap counts back. At one, the last unit stays and the next tap counts forwards. You can also use the arrow keys to choose a direction.</p>
       <p>Try <b>Rearrange</b> in <b>Tap to count</b>. Tap empty space to tidy counted units to the lower left. The count stays the same.</p>
       <p>We use the natural-number sequence <b>one, two, three, …</b>. These are the positive multiples of one. Adding one gives the <b>successor</b>. Going back one gives the <b>predecessor</b>. One is the first counting number and has no predecessor in this sequence. The successor idea is part of Peano’s axioms.</p>
       <p>The Stone Age scenes imagine collections people could see and count. Counting a herd starts with one mammoth. There is no single invention date for zero. In 628 CE, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/">Brahmagupta wrote rules for calculating with zero in India</a>. Our counting starts at one; we’ll come back to zero later.</p>
