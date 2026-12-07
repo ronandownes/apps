@@ -11,6 +11,11 @@ const themes = [
     { art: 'star', unit: 'star', plural: 'stars' },
     { art: 'candy-cane', unit: 'candy cane', plural: 'candy canes' }
   ] },
+  { id: 'easter', name: 'Easter', objects: [
+    { art: 'easter-egg', unit: 'Easter egg', plural: 'Easter eggs', first: 5 },
+    { art: 'easter-bunny', unit: 'bunny', plural: 'bunnies' },
+    { art: 'easter-basket', unit: 'basket', plural: 'baskets' }
+  ] },
   { id: 'simple', name: 'Simple things', objects: [
     { art: 'pea', unit: 'pea', plural: 'peas', first: 6 },
     { art: 'button', unit: 'button', plural: 'buttons', first: 4 },

@@ -35,8 +35,8 @@ if (embedded) document.documentElement.classList.add('embedded');
 
 let scene = firstScene;
 let queue = selection().filter(s => s !== firstScene);
-let mode = query.get('mode')==='tap' ? 'tap' : 'look';
-let phase;
+let mode = query.get('mode')==='look' || (embedded && !query.has('mode')) ? 'look' : 'tap';
+let phase, celebrationTimer, celebrationAudio;
 let items = [], extras = [], places = [], countOrder = [], removedOrder = [];
 let mixed = query.get('mix') === '1';
 let roundSeed, counted, dots, escaped, unitOpen, grouped = false, paused = false;
@@ -155,8 +155,12 @@ function resetInteraction() {
   if (canSpeak && $('speak').checked) speech.cancel();
   phase = mode === 'warm' ? 'auto' : mode === 'look' ? 'look' : 'forward'; autoCount = 1; notation='';
   dots = false; counted = 0; countOrder = []; removedOrder = []; escaped = false; grouped = false; unitOpen = false;
-  $('answer-input').value = ''; $('answer-feedback').textContent = '';
+  $('answer-input').value = ''; clearAnswerFeedback();
   for (const item of items) { item.counted = false; item.gone = false; item.countLabel=0; }
+  if(mode==='tap' && items.length){
+    const first=items[Math.floor(seededRandom(roundSeed)()*items.length)];
+    first.counted=true;first.countLabel=1;countOrder=[first];counted=1;
+  }
   buildFigures(); render();
   if (mode === 'warm') resetClock(1300);
 }
@@ -208,8 +212,19 @@ function speakCount() {
 
 // Only a tap on a visible target changes the count.
 function tapObject(item, keyboard = false) {
-  if (mode !== 'tap' || !item || item.gone || phase === 'floor') return;
-  if (phase === 'forward' && counted === items.length) phase = 'backward';
+  if (mode !== 'tap' || !item || item.gone) return;
+  if (phase === 'floor') {
+    const message='Keep one unit. One has no predecessor in this counting sequence.';
+    $('instruction').textContent=message;
+    $('announce').textContent=message;
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      item.element.animate?.([{opacity:1},{opacity:.55},{opacity:1}],{duration:270});
+    return;
+  }
+  if (phase === 'forward' && counted === items.length) {
+    phase = 'backward';
+    $('answer-input').value='';clearAnswerFeedback();
+  }
   if (phase === 'backward') {
     if (countOrder.length <= 1) return;
     removedOrder.push(item);
@@ -223,7 +238,6 @@ function tapObject(item, keyboard = false) {
     item.countLabel=countOrder.length;
   }
   counted = countOrder.length;
-  if(phase==='backward'||phase==='floor') countOrder.forEach((unit,i)=>unit.countLabel=i+1);
   unitOpen = false;
   render();
   if (phase === 'floor' || phase === 'backward') placeObjects();
@@ -243,7 +257,7 @@ function arrowCount(direction) {
   if(removedOrder.length && (phase==='backward'||phase==='floor')){
     const next=removedOrder.pop();next.gone=false;next.element.hidden=false;next.counted=true;
     countOrder.push(next);counted=countOrder.length;next.countLabel=counted;
-    phase=removedOrder.length?'backward':'forward';placeObjects();render();speakCount();return;
+    phase=removedOrder.length?'backward':'forward';if(phase==='forward')countOrder.forEach((unit,i)=>unit.countLabel=i+1);placeObjects();render();speakCount();return;
   }
   if(phase==='forward'&&counted<items.length)tapObject(items.find(item=>!item.gone&&!item.counted),false);
 }
@@ -282,8 +296,10 @@ function render() {
     }
   } else if (activeTap) {
     heading = countWord(counted);
-    instruction = phase === 'floor' ? 'One is our unit. It has no predecessor in the counting numbers.' : phase === 'backward' ? 'Counting backwards' : 'Counting forwards';
-    if (phase === 'forward' && scene.reveal && counted === scene.fixed) instruction += ` · ${scene.reveal}`;
+    instruction = phase === 'floor' ? 'One unit stays. One has no predecessor in this counting sequence.' :
+      phase === 'backward' ? 'Counting backwards. Tap any object to take it away.' :
+      counted === items.length ? `${quantity(counted)} in total. Tap any one to count back.` :
+      counted === 1 ? `Start with one ${scene.unit}. Tap any uncounted ${scene.unit}.` : 'Counting forwards.';
   } else {
     instruction = `Tap one ${scene.unit} to begin.`;
   }
@@ -299,6 +315,7 @@ function render() {
   $('answer-parts').hidden = !(revealed || activeTap);
   $('answer-number').textContent = revealed || activeTap ? countWord(warm ? n : counted) : '';
   $('answer-unit').textContent = revealed || activeTap ? `one ${scene.unit}` : '';
+  $('round-heading').toggleAttribute('data-one', activeTap && counted===1);
 
   const example = !dots && (revealed || activeTap && counted === 1) ? (warm ? alive()[0] : countOrder[0]) : null;
   $('board').dataset.dots = String(dots);
@@ -322,10 +339,11 @@ function render() {
   for (const item of items) {
     item.element.toggleAttribute('data-example', item === example);
     item.element.toggleAttribute('data-dot', dots);
+    if(!warm && phase!=='forward')delete item.element.dataset.word;
     if (warm) { item.element.dataset.counted = String(countingAlong && items.indexOf(item) < autoCount); continue; }
     if (item.gone) continue;
     item.element.dataset.counted = String(item.counted);
-    if(item.counted && item.countLabel) item.element.dataset.word=countWord(item.countLabel); else delete item.element.dataset.word;
+    if(phase==='forward' && item.counted && item.countLabel) item.element.dataset.word=countWord(item.countLabel); else delete item.element.dataset.word;
     item.element.setAttribute('aria-pressed', String(item.counted));
     const reversing = (phase === 'forward' && counted === items.length) || (phase === 'backward' && counted > 0);
     const alreadyCounted = phase === 'floor' || phase === 'forward' && item.counted && !reversing;
@@ -371,7 +389,7 @@ function shareView(withScene = false) {
   const fragment = new URLSearchParams(url.hash.slice(1));
   for (const name of ['set','theme','scene','mode','mix','count']) fragment.delete(name);
   fragment.set('theme', sceneSet);
-  if (mode !== 'look') fragment.set('mode', mode);
+  fragment.set('mode', mode);
   if (withScene) {
     fragment.set('scene', scene.art);
     fragment.set('count', String(items.length));
@@ -412,7 +430,7 @@ $('play-area').addEventListener('click', event => {
   if (event.target === $('play-area')) rearrange();
 });
 const normal = value => value.normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,' ').trim();
-const aliases = {mobile:['mobile phone','mobile phones','phone','phones','cell phone','cell phones','smartphone','smartphones'], 'map-pin':['pin','pins','map marker','map markers'], 'candy-cane':['candy stick','candy sticks'], 'eiffel-tower':['tower','towers','Eiffel Tower'], 'poetry-book':['poem book','poem books','book of poems','books of poems']};
+const aliases = {'easter-egg':['egg','eggs','chocolate egg','chocolate eggs'],'easter-bunny':['rabbit','rabbits'],mobile:['mobile phone','mobile phones','phone','phones','cell phone','cell phones','smartphone','smartphones'], 'map-pin':['pin','pins','map marker','map markers'], 'candy-cane':['candy stick','candy sticks'], 'eiffel-tower':['tower','towers','Eiffel Tower'], 'poetry-book':['poem book','poem books','book of poems','books of poems']};
 function closeUnit(a,b) {
  if (a===b) return true;
  if (Math.min(a.length,b.length)<4 || Math.abs(a.length-b.length)>1 || a.split(' ').length!==b.split(' ').length) return false;
@@ -440,14 +458,54 @@ $('number-language').addEventListener('change',()=>{
   render();
 });
 $('number-language').value=language;
-$('answer-input').addEventListener('input',()=>{$('answer-feedback').textContent='';});
+function clearAnswerFeedback(){
+  clearTimeout(celebrationTimer);
+  $('answer-feedback').textContent='';
+  delete $('answer-feedback').dataset.result;
+  $('board').removeAttribute('data-success');
+  $('count-celebration').replaceChildren();
+}
+function celebrateAnswer(){
+  const board=$('board'), burst=$('count-celebration');
+  board.setAttribute('data-success','');
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(let i=0;i<16;i++){
+      const piece=document.createElement('i'), angle=i*Math.PI/8;
+      piece.style.setProperty('--x', Math.round(Math.cos(angle)*(70+i%3*32))+'px');
+      piece.style.setProperty('--y', Math.round(Math.sin(angle)*(55+i%3*22))+'px');
+      piece.style.setProperty('--h', String(i*53%360));
+      burst.append(piece);
+    }
+    celebrationTimer=setTimeout(()=>burst.replaceChildren(),880);
+  }
+  if(!$('celebration-sound').checked)return;
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+    const c=celebrationAudio??=new Ctx();
+    if(c.state==='suspended')c.resume().catch(()=>{});
+    const now=c.currentTime;
+    [523.25,659.25,783.99].forEach((frequency,i)=>{
+      const tone=c.createOscillator(),gain=c.createGain(),t=now+i*.09;
+      tone.type='sine';tone.frequency.value=frequency;
+      gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.08,t+.016);
+      gain.gain.exponentialRampToValueAtTime(.001,t+.22);
+      tone.connect(gain);gain.connect(c.destination);tone.start(t);tone.stop(t+.23);
+    });
+  }catch{ /* The visible celebration works without audio. */ }
+}
+try{$('celebration-sound').checked=localStorage.getItem('wc-count-celebration-sound')!=='off';}catch{}
+$('celebration-sound').addEventListener('change',()=>{try{localStorage.setItem('wc-count-celebration-sound',$('celebration-sound').checked?'on':'off');}catch{}});
+$('answer-input').addEventListener('input',clearAnswerFeedback);
 $('answer-form').addEventListener('submit',event=>{
   event.preventDefault();
   const result=checkPhrase($('answer-input').value,alive().length,scene);
+  clearAnswerFeedback();
+  $('answer-feedback').dataset.result=result;
   $('answer-feedback').textContent={
-    right:'Yes. '+quantity(alive().length)+'.', count:'Check how many '+scene.plural+' are on the board.',
+    right:'Correct! '+quantity(alive().length)+'.', count:'Check how many '+scene.plural+' are on the board.',
     missing:'You have the number. Now say what you counted.', unit:'Check the unit. What kind of object were you asked to count?'
   }[result];
+  if(result==='right')celebrateAnswer();
 });
 for(const kind of ['tally','roman']) $(kind).addEventListener('click',()=>{notation=notation===kind?'':kind;dots=false;render();});
 $('speak').addEventListener('change', () => { if (canSpeak && !$('speak').checked) speech.cancel(); });
