@@ -196,6 +196,9 @@ new ResizeObserver(() => {
 }).observe(plot);
 document.documentElement.classList.toggle("embedded", window.parent !== window);
 if (window.frameElement) {
+  const frame = window.frameElement;
+  frame.style.maxWidth = "100%";
+  if (!frame.title) frame.title = "Local rainfall by weather station";
   document.documentElement.classList.toggle("dark-mode", parent.document.documentElement.classList.contains("dark-mode"));
   const resizeFrame = () => {window.frameElement.style.height = document.querySelector("main").offsetHeight + 4 + "px";};
   new ResizeObserver(resizeFrame).observe(document.querySelector("main"));
