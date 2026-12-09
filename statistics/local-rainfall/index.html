@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rainfall at my local weather station · Well Connected Maths</title>
+  <link rel="stylesheet" href="rainfall.css">
+</head>
+<body>
+<main>
+  <nav class="standalone" aria-label="Maths Apps"><a href="../../?topic=Statistics">Maths Apps · Statistics</a></nav>
+  <h1>Rainfall at my local weather station</h1>
+  <p class="question">Which month was wettest near you? Use the bars to compare two months and give the difference in millimetres.</p>
+  <fieldset id="controls" disabled>
+    <legend>Choose a place and period</legend>
+    <div class="fields">
+      <label>County<select id="county"></select></label>
+      <label>Weather station<select id="station"></select></label>
+      <label>From<input type="month" id="from" required></label>
+      <label>To<input type="month" id="to" required></label>
+    </div>
+    <p id="coverage"></p>
+    <div class="presets"><button type="button" data-months="6" aria-pressed="true">Latest 6 months</button><button type="button" data-months="12" aria-pressed="false">Latest 12 months</button></div>
+  </fieldset>
+  <p id="status" role="status">Loading station records…</p>
+  <section id="result" hidden aria-labelledby="place">
+    <h2 id="place"></h2>
+    <p id="period"></p>
+    <div id="plot"></div>
+    <p id="summary"></p>
+    <details><summary>Read the monthly figures</summary>
+      <table><thead><tr><th scope="col">Month</th><th scope="col">Rainfall (mm)</th></tr></thead><tbody id="rows"></tbody></table>
+    </details>
+  </section>
+  <footer>Data © <a href="https://www.met.ie/climate/available-data/historical-data" target="_blank" rel="noopener">Met Éireann</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><span id="source"></span></footer>
+  <noscript>Enable JavaScript to choose a station and draw its chart.</noscript>
+</main>
+<script src="rainfall.js" defer></script>
+</body>
+</html>
