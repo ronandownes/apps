@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en-IE"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sieve Out the Primes V22 · Well Connected</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242b33;background:#fff;font:16px/1.45 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:20px clamp(10px,4vw,36px)}header{display:flex;align-items:center;gap:8px;font-size:.81rem;color:#515960;font-weight:650}h1{font-size:clamp(2rem,7vw,3rem);margin:.35em 0 .1em;letter-spacing:-.05em}.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}.bar span{margin-right:5px;font-size:.87rem;font-weight:650}.bar button{font:inherit;font-weight:700;min-height:44px;min-width:43px;border-radius:8px;border:1px solid #dfe4ea;background:#f6f7f8;color:#35414f;cursor:pointer}.bar button:disabled{opacity:1;color:#747982;cursor:default}.bar button.next{background:#eaf1ff;border-color:#afc5ea;color:#174e94}.bar button.kept{background:#eaf6ed;border-color:#a2ccb2;color:#17633b}.bar #reset{margin-left:auto;background:white;font-weight:550;padding:0 10px}.board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;max-width:630px}.cell{display:grid;place-items:center;min-height:33px;border:1px solid #e6e9ec;border-radius:6px;background:#fff;font-weight:620;font-variant-numeric:tabular-nums;font-size:clamp(.75rem,2.7vw,1.05rem)}.digit{font-size:.77rem;min-height:25px;border:0;border-bottom:1px solid #d8e0e6;border-radius:0;color:#505a67;background:#f5f7f9;font-weight:750}.gap{border-color:transparent;background:#f8f9fa}.gone{border-color:#e6adba;background:#fff0f3;color:#9e2941}.kept-tile{background:#edf8ef;color:#17633b;border-color:#c3dfcd}button:focus-visible{outline:2px solid #1c599b;outline-offset:3px}#status{min-height:2.9em;margin:8px 0 10px;color:#374554;max-width:640px}
+
+#steps{display:flex;flex-wrap:wrap;gap:6px}.board[hidden],#lens[hidden],#dots[hidden]{display:none}#board{--cols:10}#columns{min-width:auto;padding:0 10px;font-size:.86rem}.cell.crossed{color:#8e4756;background:#fdf0f2;border-color:#f0d7dc;text-decoration:line-through;text-decoration-thickness:1.55px}.cell.kept-tile{background:#edf8ef}.cell:last-child{min-width:0}.foot{margin-top:12px;align-items:flex-start}.foot details{font-size:.87rem;color:#495767;padding:10px}.foot details select,.lens-head input{font:inherit;margin-left:4px;padding:4px;max-width:5.5em}.lens-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.lens-head button{font:inherit;border:1px solid #dfe4ea;border-radius:6px;background:#fff;padding:6px 10px;cursor:pointer}#picture{max-width:570px;padding:12px;border:1px solid #e6e9ec;border-radius:9px;margin-top:10px}#picture svg{display:block;width:100%;max-height:285px;color:#242b33;fill:currentColor}#dot-note{font-size:.9rem}
+.views{margin:0 0 4px}.views button{padding:0 10px;font-size:.86rem}.views button[aria-pressed=true]{background:#eaf1ff;border-color:#acc6ed;color:#174e94}#view-note{min-height:1.55em;margin:4px 0 8px;font-size:.81rem;color:#526174}.cell.factor{position:relative;min-width:0;min-height:48px;display:grid;align-content:center;gap:0;line-height:1.12;padding:2px 0;text-decoration:none;background:#f2f6fc;color:#234f82;border-color:#d3dfee;cursor:pointer}.cell.factor small{display:block;color:#546176;font-weight:550;font-size:.65rem}.cell.factor .pair{display:block;white-space:nowrap;font-size:clamp(.47rem,1.67vw,.92rem);font-weight:750}.cell.factor .more{font-size:.65rem;color:#234f82;font-weight:750}.cell.factor.semi{color:#145636;border-color:#acd1b8;background:#edf8ef}.cell.muted{background:#f7f8fa;color:#707782;text-decoration:none}.cell.muted.crossed{text-decoration:line-through}dialog{border:1px solid #d5dfe8;border-radius:12px;padding:18px 22px;max-width:min(420px,90vw);color:#242b33}dialog::backdrop{background:#23324355}dialog h2{margin:0 0 8px}dialog .bar button{padding:0 10px}.cell.factor.multi{color:#613984;background:#f6effc;border-color:#cfb7e5}.cell.factor.multi .more{color:#613984}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.credit{font-size:.77rem;color:#596574;margin:0 0 8px}
+#hide[hidden]{display:none}.cell.crossed.pass-2,.bar button.pass-2{color:#17643e;background:#eaf7ed;border-color:#afd6ba}.cell.crossed.pass-5,.bar button.pass-5{color:#a1273d;background:#fff0f2;border-color:#efb5c1}.cell.crossed.pass-3,.bar button.pass-3{color:#214f94;background:#edf4ff;border-color:#b9cbea}.cell.crossed.pass-7,.bar button.pass-7{color:#783b16;background:#ffe0bd;border-color:#db9854}.cell.value{font-size:clamp(.65rem,1.9vw,1rem);background:#eef6ff;color:#254d79}.cell.value small{display:block;color:#546176;font-size:.65rem}.extras button{padding:0 10px}.extras button[aria-pressed=true]{background:#eaf1ff;border-color:#acc6ed;color:#174e94}#pass-note{font-weight:680;white-space:nowrap}
+.cell.crossed.pass-5,.digit.five,.cell.five-prime,.bar button.pass-5{color:#872648;background:#fde4ee;border-color:#dfa2be}.cell.crossed.overlap,.digit.overlap{color:#2c3640;background:linear-gradient(90deg,#d9f0df 0 50%,#fde4ee 50%);border-color:#b6cabc}.digit.evens{background:#d9f0df;color:#17643e}.cell.explain{font-family:inherit;cursor:pointer}.cell.explain:focus-visible{outline-offset:0}.cell.five-prime{text-decoration:none;font-weight:780}.digit.five,.digit.overlap{border-bottom:1px solid #b6c4ce}
+.cell.inspect-number{font-family:inherit;cursor:pointer;padding:0}.cell.inspect-number:hover{outline:2px solid #aebed0;outline-offset:-2px}.cell.factor.prime-factor .pair{white-space:normal;overflow-wrap:anywhere;line-height:1.2}.cell.factor.prime-factor{min-height:44px}#factor-dialog{width:min(475px,92vw)}#dot-picture{overflow:auto;max-height:270px;min-height:80px;padding:8px;background:#f7f9fa;border:1px solid #e2e8ee;border-radius:8px}#dot-picture svg{display:block;height:auto;fill:#253044;margin:auto}#dot-picture svg.line{margin-left:0;max-width:none}#dot-caption{font-size:.86rem;color:#47576a}.bar button[aria-pressed=true]{background:#eaf1ff;border-color:#acc6ed;color:#174e94}.cell.unit-out,.bar button.unit-pass.done{background:#edf0f2;color:#56626d;border-color:#ccd3d9;text-decoration:line-through}.cell.unit-tile{background:#f6f7f8;color:#35414f}.cell.unit-tile,.cell.unit-out{cursor:pointer;font-family:inherit}
+/* V21: compact teaching controls and a visual dot-array view. */
+main{max-width:820px;padding:8px clamp(8px,2.4vw,24px) 10px}
+header{font-size:.76rem}
+.titleline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:2px 0 4px}
+.titleline h1{font-size:clamp(1.55rem,4.6vw,2.25rem);margin:0;line-height:1.15}
+.titleline .credit{margin:0}
+.sieve-controls{margin:5px 0 4px;padding-bottom:5px;border-bottom:1px solid #e6e9ec}
+.sieve-controls #steps{gap:5px}
+.sieve-controls .bar-label{margin-right:1px;white-space:nowrap}
+#status,#view-note{min-height:0;margin:0}
+.views{margin:4px 0 6px}
+.views button,#why{min-height:40px}
+#why{padding:0 10px;font-size:.86rem}
+#sums-view[hidden],#grid-summary[hidden]{display:none}
+#grid-summary{font-size:.76rem;color:#17633b;font-weight:700}
+.board{gap:3px;max-width:100%}
+.cell.with-sum{display:grid;align-content:center;gap:1px;line-height:1.05;text-decoration:none}
+.cell.with-sum .crossed-number{text-decoration:line-through;text-decoration-thickness:1.55px}
+.cell.with-sum .sum{font-size:clamp(.48rem,1.3vw,.72rem);font-weight:680;line-height:1.1;overflow-wrap:anywhere;max-width:100%}
+#step-dialog{width:min(440px,92vw)}
+#step-dialog p{margin:8px 0}
+#step-view-note{font-size:.85rem;color:#526174}
+.foot{margin-top:5px}.foot details{padding:4px 0}
+/* The number is a label; the dots are the main visual. */
+.cell.dot-tile{min-width:0;height:65px;min-height:65px;display:grid;grid-template-rows:14px minmax(0,1fr);align-items:center;justify-items:center;gap:2px;padding:3px 2px 4px;font-family:inherit;cursor:pointer;text-decoration:none;overflow:hidden}
+.cell.dot-tile .dot-number{font-size:.69rem;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.cell.dot-tile.crossed .dot-number,.cell.dot-tile.unit-out .dot-number{text-decoration:line-through;text-decoration-thickness:1.2px}
+.cell.dot-tile svg{width:100%;height:100%;max-height:43px;min-width:0;fill:currentColor;display:block}
+.cell.dot-tile:hover{outline:2px solid #607c9d;outline-offset:-2px}
+#factor-dialog{max-height:calc(100dvh - 24px);overflow:auto;width:min(520px,94vw)}
+#dot-picture{max-height:min(56dvh,420px);overflow:auto;min-height:84px}
+#dot-picture svg{display:block;max-width:100%;height:auto;fill:#253044}
+#dot-picture svg.line{max-width:none}
+@media(max-width:520px){.cell.dot-tile{height:55px;min-height:55px;padding:2px 1px 3px}.cell.dot-tile svg{max-height:35px}.cell.dot-tile .dot-number{font-size:.63rem}.views button{padding:0 7px}.bar{gap:4px}.board{gap:2px}dialog{padding:13px 15px}}
+
+/* V22: focused sieve and separate Number Studies. */
+[hidden]{display:none!important}
+.app-links{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;margin:4px 0;color:#516174}
+.app-links a{color:#315d88;text-underline-offset:2px}
+#exception-row{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;margin:3px 0 5px;padding:4px 0 6px;border-bottom:2px solid #aac8af}
+#exception-label{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;color:#356644;font-size:.75rem;margin:2px 0}
+#exception-label button{font:inherit;border:0;background:transparent;color:#315d88;text-decoration:underline;cursor:pointer;padding:3px}
+#exception-row .exception-wrap{min-width:0;display:grid;gap:2px}
+#exception-row .exception-wrap small{text-align:center;color:#556370;font-size:.65rem}
+#exception-row .cell{width:100%;border:1px solid #93bc9e;background:#edf8ef;color:#17633b;cursor:pointer}
+#grid-summary{margin-left:auto}
+#study-range{font-size:.85rem;color:#35414f;white-space:nowrap}
+#study-range select{font:inherit;border:1px solid #dfe4ea;border-radius:6px;background:#fff;padding:6px;margin-left:4px}
+#step-dialog{max-height:calc(100dvh - 24px);overflow:auto}
+</style>
+<main><header><svg width="20" height="20" viewBox="0 0 42 42" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#c73a4f"/><circle cx="33" cy="9" r="7" fill="#308650"/><circle cx="21" cy="21" r="7" fill="#a2a7ad"/><circle cx="9" cy="33" r="7" fill="#376fb4"/><circle cx="33" cy="33" r="7" fill="#242a31"/></svg>Well Connected Maths</header><div class="titleline"><h1>Sieve out the primes</h1><p class="credit">Sieve of Eratosthenes · V22</p></div>
+<div class="app-links"><a href="https://ronandownes.github.io/apps/number/sieve-out-the-primes/versions/">Version history</a><a href="https://ronandownes.github.io/apps/number/number-studies/">Number Studies</a><a href="https://ronandownes.github.io/apps/">All apps</a></div><div class="bar sieve-controls" id="sieve-controls"><span class="bar-label">Sieve passes</span><div id="steps" aria-label="Sieve pass controls"></div><button id="columns" type="button" disabled>Hide crossed columns</button><button id="why" type="button" aria-label="Open explanation without changing the sieve">Why?</button><button id="reset" type="button">Reset</button></div>
+<p role="status" id="status" class="sr-only"></p>
+<div class="bar views" aria-label="Show numbers as"><button type="button" id="cross-view">Cross-outs</button><button type="button" id="prod-view" hidden>Products</button><button type="button" id="prime-view" hidden>Prime factors</button><button type="button" id="dots-view">Dots</button><button type="button" id="sums-view" hidden aria-pressed="false">Digit sums</button><button type="button" id="hide" hidden>Hide all crossed numbers</button><span id="grid-summary" aria-live="polite" hidden></span></div><p id="view-note" class="sr-only"></p><span id="pair-status" class="sr-only" role="status"></span><div id="exception-label" hidden><strong>Exceptional primes · display row only</strong><button id="creativity" type="button">Principle of creativity</button></div><div id="exception-row" hidden></div><div class="board" id="board" aria-label="Numbers grouped by their last digit"></div>
+
+<div class="bar foot" id="study-options" hidden><label id="study-range">Up to <select id="range"><option>100</option><option>200</option><option>300</option></select></label><div class="bar extras"><button type="button" id="semi-view">Semiprimes</button><button type="button" id="square-view">Squares</button><button type="button" id="power-view">Powers</button></div></div>
+<dialog id="step-dialog" aria-labelledby="step-title"><h2 id="step-title"></h2><p id="step-explanation"></p><p id="step-view-note"></p><div class="bar"><button id="step-close" type="button" autofocus>Continue</button></div></dialog>
+<dialog id="factor-dialog" aria-labelledby="factor-title"><h2 id="factor-title"></h2><p id="factor-detail"></p><div class="bar" aria-label="Dot arrangement"><button id="dot-shape" type="button">Shape</button><button id="dot-line" type="button">Line</button></div><div id="dot-picture"></div><p id="dot-caption"></p><div class="bar"><button id="factor-close" type="button">Close</button></div></dialog></main><script>
+'use strict';
+const STUDY=false;
+const $=s=>document.querySelector(s),board=$('#board'),status=$('#status'),steps=$('#steps'),digits=[1,2,3,4,5,6,7,8,9,0],gone=new Map(),seqAll=[2,5,3,7,11,13,17],svgNS='http://www.w3.org/2000/svg';
+let max=100,stage=0,view='cross',detailN=0,compact=false,hideAll=false,unitOut=false,digitSums=false,stepHeading='Getting started',stepExplanation='',nextFocus=null;
+const pairChoice=new Map();
+const digitValues=n=>String(n).split('').map(Number);
+const digitSum=n=>digitValues(n).reduce((a,b)=>a+b,0);
+const digitEquation=n=>digitValues(n).join(' + ')+' = '+digitSum(n);
+function digitSumInfo(n){
+ const total=digitSum(n),difference=n-total;
+ return digitEquation(n)+'. '+(difference===0?'':n+' − '+total+' = '+difference+', a multiple of 9 and therefore of 3. ')+'Since '+total+' is a multiple of 3, '+n+' is a multiple of 3. This works because 10, 100 and all higher powers of ten leave a remainder of 1 when divided by 3.';
+}
+function openStep(focusIndex=null){
+ nextFocus=focusIndex;
+ $('#step-title').textContent=stepHeading;
+ $('#step-explanation').textContent=stepExplanation;
+ $('#step-view-note').textContent=$('#view-note').textContent;
+ if(!$('#step-dialog').open)$('#step-dialog').showModal();
+}
+function explainStep(title,message,auto=false,focusIndex=null){
+ stepHeading=title;stepExplanation=message;status.textContent=message;
+ $('#why').textContent=title==='Getting started'?'Why?':'Why '+title.split(' ')[0]+'?';
+ // The explanation is always opt-in; crossing out never opens a dialog.
+}
+function prime(n){if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;}
+function pairs(n){const a=[];for(let d=2;d*d<=n;d++)if(n%d===0)a.push([d,n/d]);return a.reverse();}
+const pairText=([a,b])=>a+' × '+b;
+function primeFactors(n){const factors=[];for(let p=2;p*p<=n;p++){while(n%p===0){factors.push(p);n/=p;}}if(n>1)factors.push(n);return factors;}
+const faces={1:[[0,0]],2:[[-1,0],[1,0]],3:[[0,-1],[-1,1],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]],7:[[-1,-1],[1,-1],[-1,0],[0,0],[1,0],[-1,1],[1,1]]};
+// The largest divisor at most sqrt(n) gives the closest factor pair.
+// Orient it as the larger number of rows: 30 is six rows of five.
+function mostSquarePair(n){const p=pairs(n)[0];return p?[p[1],p[0]]:null;}
+function dotPattern(n,line=false){
+ const pair=mostSquarePair(n);let cols,rows,points,caption;
+ if(line){cols=n;rows=1;caption=n+' dots in a straight line.';}
+ else if(pair){[rows,cols]=pair;caption=n+' = '+rows+' × '+cols+'; '+rows+' rows of '+cols+'.'+(rows===cols?' A perfect square.':' The closest factor pair.');}
+ else if(faces[n]){
+  const face=faces[n],xs=face.map(p=>p[0]),ys=face.map(p=>p[1]);
+  const x0=Math.min(...xs),y0=Math.min(...ys);
+  cols=Math.max(...xs)-x0+1;rows=Math.max(...ys)-y0+1;
+  points=face.map(([x,y])=>[x-x0,y-y0]);
+  caption=n===1?'One dot: the unit.':n+' is prime. It cannot form a filled rectangle with at least two rows and two columns.';
+ }else{
+  cols=Math.ceil(Math.sqrt(n));rows=Math.ceil(n/cols);
+  caption=n+' is prime. The last row is incomplete; no filled rectangle with at least two rows and two columns is possible.';
+ }
+ if(!points)points=Array.from({length:n},(_,i)=>[i%cols,Math.floor(i/cols)]);
+ return {cols,rows,points,caption,pair};
+}
+function patternSVG(pattern){
+ const svg=document.createElementNS(svgNS,'svg'),pitch=12;
+ svg.setAttribute('viewBox','0 0 '+(pattern.cols*pitch)+' '+(pattern.rows*pitch));
+ svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+ svg.setAttribute('role','img');svg.setAttribute('aria-label',pattern.caption);
+ for(const [x,y] of pattern.points){const c=document.createElementNS(svgNS,'circle');c.setAttribute('cx',6+x*pitch);c.setAttribute('cy',6+y*pitch);c.setAttribute('r','3.7');svg.append(c);}
+ return svg;
+}
+function dotDraw(line){
+ const n=detailN, picture=$('#dot-picture'),p=dotPattern(n,line),svg=patternSVG(p);
+ $('#dot-shape').textContent=mostSquarePair(n)?'Rectangle':'Shape';
+ $('#dot-shape').setAttribute('aria-pressed',String(!line));$('#dot-line').setAttribute('aria-pressed',String(line));
+ // Maintain a useful dot size for long, thin arrays; the modal can scroll.
+ const width=line?Math.max(28,p.cols*19):Math.min(420,Math.max(30,p.cols*26));
+ if(line)svg.classList.add('line');
+ svg.setAttribute('width',String(width));
+ picture.textContent='';picture.append(svg);picture.scrollTop=0;picture.scrollLeft=0;
+ $('#dot-caption').textContent=p.caption;
+}
+function inspect(n,message){
+ detailN=n;$('#factor-title').textContent=String(n);
+ const p=mostSquarePair(n);
+ $('#factor-detail').textContent=message??(p?n+' = '+p[0]+' × '+p[1]:n===1?'One is the unit. It is neither prime nor composite.':n+' is prime.');
+ dotDraw(false);$('#factor-dialog').showModal();
+}
+function dotTile(n,eliminated){
+ const b=document.createElement('button');b.type='button';
+ const tone=n===1?(unitOut?'unit-out':'unit-tile'):eliminated?(stage>=2&&n%10===0?'crossed overlap':'crossed pass-'+gone.get(n)):seq().slice(0,stage).includes(n)?'kept-tile':'';
+ b.className='cell dot-tile '+tone;
+ const label=document.createElement('span');label.className='dot-number';label.textContent=n;
+ const pattern=dotPattern(n);const svg=patternSVG(pattern);svg.setAttribute('aria-hidden','true');
+ b.append(label,svg);b.setAttribute('aria-label',pattern.caption+' Tap to enlarge.');
+ b.addEventListener('click',()=>inspect(n));return b;
+}
+function primeTile(n){
+ const fs=primeFactors(n),b=document.createElement('button');b.type='button';b.className='cell factor prime-factor';
+ const title=document.createElement('small');title.textContent=n;const pair=document.createElement('span');pair.className='pair';pair.textContent=fs.join(' × ');b.append(title);b.append(pair);
+ b.setAttribute('aria-label',n+' equals '+fs.join(' times '));b.addEventListener('click',()=>inspect(n,n+' = '+fs.join(' × ')));return b;
+}
+function factorTile(n,ps,semi){
+ const e=document.createElement('button'),multi=ps.length>1;e.type='button';e.className='cell factor'+(multi?' multi':semi?' semi':'');
+ const add=(tag,css,t)=>{const a=document.createElement(tag);a.className=css;a.textContent=t;e.append(a);};
+ function refresh(){
+  const i=pairChoice.get(n)??0;e.textContent='';
+  add('small','number',n);add('span','pair',pairText(ps[i]));if(multi)add('span','more','↻');
+  e.setAttribute('aria-label',n+' equals '+pairText(ps[i])+(multi?'; pair '+(i+1)+' of '+ps.length+'. Tap for next pair.':'. Tap to inspect.'));
+ }
+ refresh();
+ e.addEventListener('click',()=>{
+  if(multi){const i=((pairChoice.get(n)??0)+1)%ps.length;pairChoice.set(n,i);refresh();$('#pair-status').textContent=n+' equals '+pairText(ps[i])+', pair '+(i+1)+' of '+ps.length+'.';return;}
+  inspect(n,n+' = '+pairText(ps[0])+(semi?'. A product of two primes.':'.'));
+ });return e;
+}
+function choose(v){
+ view=v;hideAll=false;
+ for(const id of ['cross','prod','prime','dots','semi','square','power'])$('#'+id+'-view').setAttribute('aria-pressed',String(id===v));
+ $('#view-note').textContent=v==='prod'?'Purple ↻ means there’s another factor pair. Tap to see the next one.':v==='prime'?'Each crossed composite is written as a product of primes. Tap one to see its dots.':v==='dots'?'Every number is represented by dots. Composites form the most square rectangle possible. Tap any number to enlarge its pattern. Prime numbers cannot form a filled rectangle with at least two rows and two columns.':v==='semi'?'Green products have exactly two prime factors. A repeated prime counts, too.':v==='square'?'A square is a number multiplied by itself.':v==='power'?'Powers here are repeated multiplication by a whole number greater than one.':'Green: twos · pink: fives · blue: threes · orange: sevens. Uncrossed 2, 5, 3 and 7 are prime.';
+ render();
+}
+const seq=()=>seqAll.filter(p=>p<=Math.sqrt(max));
+function cell(label,css,tag='span'){const e=document.createElement(tag);e.className='cell '+css;e.textContent=label;return e;}
+function power(n){for(let b=2;b*b<=n;b++)for(let v=b*b,e=2;v<=n;v*=b,e++)if(v===n)return [b,e];return null;}
+function render(){
+ board.textContent='';
+ const ds=compact&&stage>=2?[1,3,7,9]:compact&&stage===1?[1,3,5,7,9]:digits;
+ board.style.setProperty('--cols',String(ds.length));
+ const ex=$('#exception-row'),exceptional=!STUDY&&compact&&stage>=2;
+ ex.hidden=!exceptional;$('#exception-label').hidden=!exceptional;ex.textContent='';
+ if(exceptional){
+  ex.style.setProperty('--cols','4');
+  [2,3,5,7].forEach((n,i)=>{
+   const wrap=document.createElement('div');wrap.className='exception-wrap';
+   const label=document.createElement('small');label.textContent='Above ending '+ds[i];
+   const tile=view==='dots'?dotTile(n,false):cell(n,'kept-tile','button');
+   if(view!=='dots'){tile.type='button';tile.addEventListener('click',()=>inspect(n,n+' is an exceptional small prime. Its position in this separate display row is not its units digit.'));}
+   tile.className+=' kept-tile';wrap.append(label,tile);ex.append(wrap);
+  });
+ }
+ const hide=$('#hide');hide.hidden=STUDY||stage!==seq().length||!['cross','dots'].includes(view);hide.textContent=hideAll?'Show crossed numbers':'Hide all crossed numbers';
+ const cols=$('#columns');cols.disabled=stage===0;cols.textContent=compact?'Show all columns':'Hide crossed columns';
+ const sums=$('#sums-view');sums.hidden=stage<3||view!=='cross';sums.setAttribute('aria-pressed',String(digitSums));
+ const summary=$('#grid-summary'),parts=[];
+ if(compact&&stage===1)parts.push('Also kept: 2');
+ if(stage===seq().length)parts.push((max-1-gone.size)+' primes');
+ summary.textContent=parts.join(' · ');summary.hidden=parts.length===0;
+ // No repeated column headings; the first row is 1–10.
+
+ for(let row=0;row<max/10;row++)for(const d of ds){const n=row*10+(d||10);
+  if(exceptional&&(n===3||n===7)){board.append(cell('','gap'));continue;}
+  if(hideAll&&(gone.has(n)||(n===1&&unitOut))){board.append(cell('','gap'));continue;}
+  if(view==='dots'){board.append(dotTile(n,!STUDY&&gone.has(n)));continue;}
+  if(n===1){
+   if(unitOut&&hideAll){board.append(cell('','gap'));continue;}
+   const b=cell(1,unitOut?'unit-out':'unit-tile','button');b.type='button';
+   b.setAttribute('aria-label',unitOut?'1, the crossed-out unit. Tap to see one dot.':'1, the unit. Tap to inspect.');
+   b.addEventListener('click',()=>inspect(1,'One is the unit. It is neither prime nor composite. Use the sieve-pass button to set it aside.'));
+   board.append(b);continue;
+  }
+  const eliminated=gone.has(n), composite=STUDY?!prime(n):eliminated, ps=(view==='prod'||view==='semi')&&composite?pairs(n):[], semi=ps.length===1&&ps[0].every(prime);
+  if(hideAll&&eliminated){board.append(cell('','gap'));continue;}
+  if(view==='prime'&&(STUDY||eliminated)){board.append(primeTile(n));continue;}
+  if(n>1&&(view==='square'||view==='power')){
+   const root=Math.sqrt(n),pow=view==='square'?(Number.isInteger(root)?[root,2]:null):power(n);
+   if(pow){const e=cell('', 'value'),small=document.createElement('small'),form=document.createElement('span'),expo=document.createElement('sup');small.textContent=n;form.textContent=pow[0];expo.textContent=pow[1];form.append(expo);e.append(small);e.append(form);board.append(e);continue;}
+  }
+  if(ps.length&&(view==='prod'||semi)){board.append(factorTile(n,ps,view==='semi'&&semi));continue;}
+  if(view==='cross'&&stage>=2&&n%10===0){
+   const b=document.createElement('button');b.type='button';b.className='cell crossed overlap explain';b.textContent=n;
+   b.setAttribute('aria-label',n+', divisible by two and five. Tap for why.');
+   b.addEventListener('click',()=>{inspect(n,(n===10?'2 × 5 = 10. ':n+' = '+(n/10)+' × 10, and 10 = 2 × 5. ')+'Both 2 and 5 divide 10. In base ten, moving down a column adds 10, so each number keeps the same remainder when divided by 2 or by 5.');});board.append(b);continue;
+  }
+  const c=cell(n===1?'':n,n===1?'gap':eliminated?('crossed pass-'+gone.get(n)+(view==='semi'?' muted':'')):view==='semi'?'muted':view==='cross'&&n===5&&stage>=2?'five-prime':seq().slice(0,stage).includes(n)?'kept-tile':'',view==='cross'&&n>1?'button':'span');
+  if(view==='cross'&&n>1){
+   c.type='button';c.className+=' inspect-number';
+   if(gone.get(n)===3){
+    c.addEventListener('click',()=>inspect(n,digitSumInfo(n)));
+    if(digitSums){
+     c.className+=' with-sum';c.textContent='';
+     const value=document.createElement('span'),sum=document.createElement('span');
+     value.className='crossed-number';value.textContent=n;
+     sum.className='sum';sum.textContent=digitValues(n).join('+')+'='+digitSum(n);c.append(value,sum);
+    }
+   }else c.addEventListener('click',()=>inspect(n));
+  }
+  if(gone.has(n))c.setAttribute('aria-label',n+', crossed out by '+gone.get(n)+(view==='cross'&&gone.get(n)===3?'. '+digitEquation(n)+'. Tap to see why.':''));
+  board.append(c);
+ }
+ steps.textContent='';
+ const first=document.createElement('button');first.type='button';first.textContent='1';first.disabled=unitOut;first.className='unit-pass '+(unitOut?'done':'next');first.setAttribute('aria-label',unitOut?'1 has been put aside':'Cross out the unit, 1');first.addEventListener('click',setAsideUnit);steps.append(first);
+ seq().forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p;b.disabled=!unitOut||i!==stage;b.className=(i<stage?'kept ':i===stage&&unitOut?'next ':'')+'pass-'+p;b.setAttribute('aria-label',i<stage?p+' stays prime':'Cross out later multiples of '+p);b.addEventListener('click',()=>pass(p));steps.append(b);});
+}
+function setAsideUnit(){
+ if(unitOut)return;
+ unitOut=true;render();
+ explainStep('1 — The unit','1 is the unit: neither prime nor composite. Every positive whole number is a multiple of 1, so we set aside only 1. Next: 2.');
+ steps.children[1].focus({preventScroll:true});
+}
+function pass(k){
+ if(!unitOut||seq()[stage]!==k)return;
+ const fresh=[];
+ for(let n=2*k;n<=max;n+=k)if(!gone.has(n)){gone.set(n,k);fresh.push(n);}
+ stage++;render();
+ const hint=k===2?'Numbers ending in 0, 2, 4, 6 or 8 are divisible by 2. Moving down any column adds 10, and 10 = 2 × 5. Keep 2 itself: it is prime. Try hiding the crossed columns.':k===5?'Numbers ending in 0 or 5 are divisible by 5 because 10 = 2 × 5. The 0 column is both green and pink. Keep 5 itself: it is prime. Hide crossed columns to see the four candidate columns: 1, 3, 7 and 9.':k===3?'A number is divisible by 3 exactly when its digit sum is divisible by 3. For example, 2 + 1 = 3; 2 + 7 = 9; 5 + 7 = 12; 6 + 9 = 15. In Cross-outs, turn on Digit sums, or tap a blue crossed-out number for the reason. Keep 3 itself.':k===7&&max===100?'Only three new numbers are crossed out: 49 = 7 × 7, 77 = 7 × 11, and 91 = 7 × 13. Keep 7 itself. Every composite up to 100 has a prime factor at most 10, so the sieve is complete.':fresh.length?'New crossings: '+fresh.join(', ')+'.':'No new crossings.';
+ const next=stage<seq().length?stage+1:null;
+ explainStep(k+' — Multiples of '+k,hint+(next===null?' '+(max-1-gone.size)+' primes remain up to '+max+'.':' Next: '+seq()[stage]+'.'));
+ if(next!==null)steps.children[next].focus({preventScroll:true});
+}
+function reset(){stage=0;compact=false;hideAll=false;unitOut=false;digitSums=false;gone.clear();pairChoice.clear();choose(STUDY?'prime':'cross');explainStep('Getting started','Start with ten columns. Tap 1 to set aside the unit, then sieve the multiples of 2, 5, 3 and the remaining primes.');}
+$('#range').addEventListener('change',()=>{max=Number($('#range').value);reset();});
+$('#reset').addEventListener('click',reset);
+$('#hide').addEventListener('click',()=>{if(stage===seq().length&&['cross','dots'].includes(view)){hideAll=!hideAll;render();}});
+$('#columns').addEventListener('click',()=>{if(stage){compact=!compact;render();}});
+for(const id of ['cross','prod','prime','dots','semi','square','power'])$('#'+id+'-view').addEventListener('click',()=>choose(id));
+$('#why').addEventListener('click',()=>openStep());
+$('#creativity').addEventListener('click',()=>{
+ $('#step-title').textContent='Principle of creativity';
+ $('#step-explanation').textContent='We deliberately place the exceptional primes 2, 3, 5 and 7 in a separate row above the four surviving ending columns 1, 3, 7 and 9. This is a visual rearrangement only: 2 still ends in 2 and 5 still ends in 5. The ordinary grid retains its units-digit structure and no prime is counted twice.';
+ $('#step-view-note').textContent='Every prime greater than 5 ends in 1, 3, 7 or 9. These endings are necessary, not sufficient, for primality.';
+ $('#step-dialog').showModal();
+});
+$('#step-close').addEventListener('click',()=>$('#step-dialog').close());
+$('#step-dialog').addEventListener('close',()=>{if(nextFocus!==null){steps.children[nextFocus]?.focus({preventScroll:true});nextFocus=null;}});
+$('#sums-view').addEventListener('click',()=>{if(stage>=3&&view==='cross'){digitSums=!digitSums;render();}});
+$('#factor-close').addEventListener('click',()=>$('#factor-dialog').close());
+$('#dot-shape').addEventListener('click',()=>dotDraw(false));
+$('#dot-line').addEventListener('click',()=>dotDraw(true));
+if(STUDY){
+ $('#sieve-controls').hidden=true;$('#study-options').hidden=false;$('#prod-view').hidden=false;$('#prime-view').hidden=false;$('#cross-view').textContent='Numbers';
+ $('#range').value='100';
+}
+reset();
+</script></html>
