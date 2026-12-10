@@ -1,1 +1,41 @@
-<!doctype html><html lang="en-IE"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sieve Out the Primes · Version history</title><style>*{box-sizing:border-box}body{max-width:740px;margin:0 auto;padding:24px;color:#242b33;font:16px/1.5 system-ui,sans-serif}a{color:#245d93}h1{line-height:1.15}article{padding:15px 0;border-bottom:1px solid #dfe4e9}article h2{font-size:1.2rem;margin:0}article p{margin:5px 0}small{color:#536171}</style><main><small>Well Connected Maths · App evolution</small><h1>Sieve Out the Primes</h1><p><a href="https://ronandownes.github.io/apps/number/sieve-out-the-primes/">Open current version</a> · <a href="https://ronandownes.github.io/apps/number/number-studies/">Number Studies</a> · <a href="https://ronandownes.github.io/apps/">All apps</a></p><article><h2><a href="v22/">V22 · Focused sieve</a></h2><p>Separate the sieve from Number Studies. On-demand explanations for every completed pass; retain dots, digit sums and the exceptional-prime display row.</p></article><article><h2><a href="v21/">V21 · Dot arrays</a></h2><p>All numbers as dots, closest factor-pair rectangles and enlarged modal inspection.</p></article><article><h2><a href="v20/">V20 · Compact controls</a></h2><p>Remove duplicated column headings, introduce optional digit sums and move explanations out of the permanent layout.</p></article><article><h2><a href="v19/">V19 · Products and prime factors</a></h2><p>Earlier sieve with colour-coded passes, factor pairs, prime factorisations and dot inspection.</p></article></main></html>
+<!doctype html>
+<html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sieve Out the Primes · All versions</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:0 auto;padding:clamp(16px,4vw,36px);color:#242b33;background:#fff;font:16px/1.5 system-ui,sans-serif}
+a{color:#245d93;text-underline-offset:3px}a:focus-visible{outline:2px solid #245d93;outline-offset:4px}h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.13;margin:6px 0}h2{font-size:1.1rem;margin:0}.subtitle{color:#566575;margin:6px 0 18px}.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;margin-bottom:20px}article{padding:16px 0;border-bottom:1px solid #dfe4e9}article p{margin:5px 0;color:#455260}article:first-child{padding:20px 16px;border:1px solid #d1dce5;border-radius:10px;margin-bottom:6px}small{color:#536171}.latest{display:block;color:#35495c;font-size:.78rem;font-weight:700;letter-spacing:.035em;text-transform:uppercase;margin-bottom:7px}.note{font-size:.82rem;color:#596574}
+</style></head>
+<body><main><small>Well Connected Maths · App evolution</small><h1>Sieve Out the Primes</h1><p class="subtitle">Explore the development of an interactive mathematics teaching app. Newest version first.</p>
+<nav class="links" aria-label="Related apps"><a href="https://ronandownes.github.io/apps/number/sieve-out-the-primes/">Open current classroom app</a><a href="https://ronandownes.github.io/apps/number/number-studies/">Number Studies</a><a href="https://ronandownes.github.io/apps/">All apps</a></nav>
+<section id="versions" aria-label="All archived versions"><article data-version="22"><span class="latest">Latest version</span><h2><a href="v22/">V22 · Focused sieve</a></h2><p>Separate the sieve from Number Studies. On-demand explanations for every completed pass; retain dots, digit sums and the exceptional-prime display row.</p></article>
+<article data-version="21"><h2><a href="v21/">V21 · Dot arrays</a></h2><p>All numbers as dots, closest factor-pair rectangles and enlarged modal inspection.</p></article>
+<article data-version="20"><h2><a href="v20/">V20 · Compact controls</a></h2><p>Remove duplicated column headings, introduce optional digit sums and move explanations out of the permanent layout.</p></article>
+<article data-version="19"><h2><a href="v19/">V19 · Products and prime factors</a></h2><p>Earlier sieve with colour-coded passes, factor pairs, prime factorisations and dot inspection.</p></article></section>
+<p class="note">Each numbered link is a snapshot of that iteration. The current classroom app always has its own permanent link.</p>
+</main><script>
+'use strict';
+const container=document.getElementById('versions');
+// Discover new version directories from the public source repository.
+// Keep the bundled archive available when offline or rate-limited.
+async function discoverVersions(){
+ try{
+  const response=await fetch('https://api.github.com/repos/ronandownes/apps/contents/number/sieve-out-the-primes/versions?ref=main',{headers:{Accept:'application/vnd.github+json'},cache:'no-cache'});
+  if(!response.ok)return;
+  const items=await response.json();
+  if(!Array.isArray(items))return;
+  const existing=new Map(Array.from(container.querySelectorAll('article[data-version]'),el=>[Number(el.dataset.version),el]));
+  for(const item of items){
+   if(item.type!=='dir'||!/^v[1-9]\d*$/.test(item.name))continue;
+   const version=Number(item.name.slice(1));
+   if(!Number.isSafeInteger(version)||existing.has(version))continue;
+   const article=document.createElement('article');article.dataset.version=String(version);
+   const h=document.createElement('h2'),a=document.createElement('a'),p=document.createElement('p');
+   a.href='v'+version+'/';a.textContent='V'+version;h.append(a);p.textContent='Open this archived iteration of Sieve Out the Primes.';article.append(h,p);existing.set(version,article);
+  }
+  const sorted=[...existing.entries()].sort((a,b)=>b[0]-a[0]);
+  for(const [,article] of sorted)article.querySelector('.latest')?.remove();
+  if(sorted.length){const latest=document.createElement('span');latest.className='latest';latest.textContent='Latest version';sorted[0][1].prepend(latest);}
+  for(const [,article] of sorted)container.append(article);
+ }catch(_){/* The embedded version list remains usable. */}
+}
+discoverVersions();
+</script></body></html>
