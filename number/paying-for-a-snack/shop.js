@@ -208,18 +208,53 @@
   $('reveal').onclick=()=>{showTotal=!showTotal;render()};
   $('check').onclick=check;
   $('hint').onclick=hint;
+  // The book embeds this same shop. Keep one live round across screen changes.
   const full=$('full');
-  full.hidden=!document.fullscreenEnabled;
-  full.onclick=async()=>{
-    try{if(document.fullscreenElement) await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
-    catch{message('Full screen is unavailable in this window.')}
-  };
-  document.addEventListener('fullscreenchange',()=>{
-    const state=!!document.fullscreenElement;
-    full.innerHTML=icon(state?'shrink':'expand');
-    full.title=state?'Exit full screen':'Full screen';
+  const root=document.documentElement;
+  const embedded=window.self!==window.top && new URLSearchParams(location.search).get('embed')==='1';
+  const bookOrigin='https://ronandownes.github.io';
+  let expanded=false;
+  const isFull=()=>expanded || !!document.fullscreenElement;
+  const tellBook=data=>window.parent.postMessage(data,bookOrigin);
+  function measure(){
+    if(!embedded || isFull())return;
+    tellBook({type:'wcm-snack-height',height:Math.ceil(document.body.getBoundingClientRect().height)});
+  }
+  function showScreenState(){
+    const active=isFull();
+    root.classList.toggle('wide-screen',active);
+    full.title=active?'Exit full screen':'Full screen';
     full.setAttribute('aria-label',full.title);
-  });
+    full.innerHTML=icon(active?'shrink':'expand')+'<span>'+full.title+'</span>';
+    requestAnimationFrame(measure);
+  }
+  function fitWindow(value){
+    expanded=value;
+    if(embedded)tellBook({type:'wcm-snack-expand',expand:value});
+    showScreenState();
+  }
+  if(embedded){
+    root.classList.add('in-book');
+    document.querySelector('nav').prepend(document.querySelector('.score'));
+    if('ResizeObserver' in window)new ResizeObserver(measure).observe(document.body);
+    window.addEventListener('resize',measure);
+    window.addEventListener('load',measure);
+    window.addEventListener('message',e=>{
+      if(e.origin===bookOrigin && e.source===window.parent && e.data?.type==='wcm-snack-measure')measure();
+    });
+    requestAnimationFrame(measure);
+  }
+  full.onclick=async()=>{
+    if(expanded){fitWindow(false);return}
+    if(document.fullscreenElement){await document.exitFullscreen();return}
+    if(document.fullscreenEnabled){
+      try{await root.requestFullscreen();return}
+      catch{/* Some mobile browsers allow only a window-sized view. */}
+    }
+    fitWindow(true);
+  };
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && expanded)fitWindow(false)});
+  document.addEventListener('fullscreenchange',showScreenState);
   const listen=$('listen');
   listen.hidden= !('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window);
   listen.onclick=()=>{

@@ -23,7 +23,7 @@ nav a,nav button{min-height:42px}
 .brand{font-size:20px;gap:12px;letter-spacing:-.7px;margin-right:auto;-webkit-text-stroke:.35px}
 .book{padding:0 12px;color:#425657}
 #listen,#full{background:#fff;border:1px solid #d2ded9;padding:0 15px}
-#full{width:44px;padding:0}
+#full{white-space:nowrap}
 main{padding:clamp(20px,3.8vh,42px) 0}
 .top,.row{justify-content:space-between}
 h1{font-size:clamp(32px,3.1vw,41px);letter-spacing:-1.55px;line-height:1.15;-webkit-text-stroke:.65px}
@@ -136,6 +136,7 @@ h2{font-size:23px;letter-spacing:-.65px;font-weight:700;line-height:1.24;-webkit
 @media(max-width:555px){
   nav{gap:2px}.brand{font-size:16px;line-height:1.1}#listen span,.modes svg{display:none}
   #listen,#full,.book{padding:0 6px}
+  .brand span{max-width:122px}#full{font-size:14px;gap:4px}
   .modes button{font-size:clamp(13px,3.64vw,16px);padding:4px 1px;letter-spacing:-.3px}
   .stall{grid-template-columns:27% 1fr 21%;gap:7px;padding:24px 10px 8px 5px}
   #newSnack{flex-direction:column;font-size:13px;gap:2px;line-height:1.05;padding:6px 3px;letter-spacing:-.3px}
@@ -147,9 +148,41 @@ h2{font-size:23px;letter-spacing:-.65px;font-weight:700;line-height:1.24;-webkit
 }
 @media(max-width:385px){
   nav,main{width:calc(100% - 20px)}.brand{font-size:15px;gap:6px}.brand img{width:24px;height:24px}
-  #listen,#full,.book{min-width:34px}.score{padding:4px 7px;font-size:13px}.score svg{width:16px!important;height:16px!important}
+  #listen,#full,.book{min-width:34px}#full{font-size:13px;padding:0 3px}#full svg:not(.money){display:none}.score{padding:4px 7px;font-size:13px}.score svg{width:16px!important;height:16px!important}
   h1{font-size:22px}#source small{font-size:12px}#source svg,.row button svg:not(.money){display:none}
   .actions button{padding:8px 10px;font-size:15px}#price{font-size:27px}.desk{padding-left:11px;padding-right:11px}
   .row button{font-size:13px}#newSnack{font-size:12px}.row{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+
+/* The chapter already supplies its own title, navigation and margins. */
+.in-book .brand,.in-book .book,.in-book .top{display:none}
+.in-book nav .score{margin-right:auto}
+.in-book nav{min-height:54px}
+.in-book:not(.wide-screen),.in-book:not(.wide-screen) body{min-width:0;background:#fff}
+.in-book:not(.wide-screen) nav,.in-book:not(.wide-screen) main{width:100%}
+.in-book:not(.wide-screen) main{padding:0 0 14px}
+.in-book:not(.wide-screen) header{border:0}
+.in-book:not(.wide-screen) .modes{margin:8px 0 14px}
+.in-book #full{background:var(--green);color:white;border-color:var(--green);padding-inline:13px}
+.in-book #full:hover{background:var(--deep)}
+.wide-screen:not(.in-book) .brand,.wide-screen:not(.in-book) .book{display:none}
+.wide-screen:not(.in-book) nav{justify-content:flex-end}
+:root:fullscreen{overflow:auto;background:var(--paper)}
+:root:fullscreen body{min-height:100%}
+@media(min-width:761px){
+  .in-book:not(.wide-screen) .desk{--unit:clamp(64px,7.5vw,79px);padding-block:12px 18px}
+  .in-book:not(.wide-screen) .modes button{min-height:44px}
+  .in-book:not(.wide-screen) #supply{margin-block:8px 15px;row-gap:10px}
+  .in-book:not(.wide-screen) #food svg{max-height:190px}
+  .in-book:not(.wide-screen) .payment{padding-top:7px}
+  .in-book:not(.wide-screen) #tray{min-height:78px;margin-top:5px}
+  .in-book:not(.wide-screen) .actions{margin-top:13px}
+  .in-book:not(.wide-screen) #newSnack{margin-top:15px}
+  .in-book:not(.wide-screen) .stall{padding-bottom:20px}
+}
+@media(max-width:385px){
+  .in-book #full{padding-inline:8px}
+  .in-book nav{gap:2px}
+  .in-book .score{padding-inline:5px}
+}
