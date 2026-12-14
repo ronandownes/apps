@@ -34,34 +34,45 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;pa
 footer{padding:0 0 10px;font-weight:600;font-size:15px}dialog{border:none;border-radius:24px;width:min(94vw,540px);color:inherit;padding:22px}dialog::backdrop{background:#11223f80}form{align-items:stretch;flex-direction:column}label{display:flex;align-items:center;justify-content:space-between;gap:8px}input{width:24px;height:24px}p{margin:0;font-size:15px;line-height:1.45}#go{background:#18283e;color:white}#cue{font-weight:bold;font-size:22px;min-height:25px;line-height:1}small{font-size:14px}
 @media(max-height:500px){header{padding:2px 3%}footer{display:none}main{padding:6px}.badge{font-size:17px}#goal{flex-direction:row}#wall{height:95%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#bridge[hidden],#bridge button[hidden],#waitRow[hidden]{display:none}
+#bridge{gap:5px;padding:4px}#bridge button{font-size:clamp(14px,2.4vw,20px)}
+#invite{background:#176658;color:white}#hint{text-align:center;padding:4px;font-size:clamp(13px,2vh,18px)}
+body.shared #cue{font:600 clamp(16px,3.8vh,30px) system-ui;text-align:center}
+body.shared #goal{height:18%}body.shared #wall{height:48%}
+body.shared .pad button:disabled{opacity:.83}
+@media(max-height:480px){body.shared #wall{display:none}body.shared #goal{height:auto;min-height:28px}body.shared header{padding:1px}body.shared #hint{display:none}body.shared .badge{font-size:15px}}
 </style>
 <header><b>Together</b><nav><button id="restart" aria-label="Restart activity">↻</button><button id="pause" aria-label="Pause">Ⅱ</button><button id="settings" aria-label="Teacher settings">⚙</button></nav></header>
 <div id="goal"><div id="wall"></div><div id="cue" aria-live="polite"></div></div>
 <div id="speaker" role="status" aria-atomic="true"></div>
 <main><section class="side" aria-label="Red player"><div class="badge"></div><div class="pad"></div></section><section class="side" aria-label="Blue player"><div class="badge"></div><div class="pad"></div></section></main>
+<nav id="bridge" hidden><button id="again">Show again</button><button id="whose">Whose turn?</button><button id="invite">Your turn</button></nav>
 <footer id="hint"></footer>
 <dialog id="breaktime"><form method="dialog"><b>Pause</b><button>▶ Resume</button><a href="../../">Finish · Apps</a></form></dialog>
 <dialog id="panel"><form id="options">
 <b>Teacher settings</b>
 <select id="level" aria-label="Activity">
-<option>1 · Tap once each</option><option>2 · Hold together</option><option>3 · Take turns</option><option>4 · Match two shapes</option><option>5 · Match four shapes</option><option>6 · Copy a sequence</option></select>
+<option>1 · Tap once each</option><option>2 · Hold together</option><option>3 · Take turns</option><option>4 · Match two shapes</option><option>5 · Match four shapes</option><option>6 · Copy a sequence</option><option>7 · Share a choice</option></select>
 <p id="guide"></p>
 <div id="choices"><label>● Red choices <select id="red"></select></label><label>■ Blue choices <select id="blue"></select></label><small>Players take turns leading. The leader chooses from shared shapes. The responder can have extra choices.</small></div>
 <label id="lengthRow">Sequence length <select id="size"><option>2</option><option>3</option><option>4</option></select></label>
+<label id="waitRow">Pause before matching <select id="delay"><option value="0">None</option><option value="2">2 seconds</option><option value="5">5 seconds</option><option value="8">8 seconds</option></select></label>
 <label>Shared goal <select id="reward"><option>Break the wall</option><option>Pop bubbles</option></select></label>
 <label>Show turn cues and sequence <input type="checkbox" id="prompts" checked></label>
 <label>Gentle sound <input type="checkbox" id="sound"></label>
 <button id="go">Start activity</button>
 <p id="stats"></p>
 <p>Observe whether each player notices and responds to their partner. Try a pause before prompting. A tap count alone cannot show joint attention. Respect a request to stop.</p>
-<small>PLU 1 · <a href="/learning-outcomes/?subject=jc-l1lp">L1LP 1.3, 1.4, 1.7</a> · <a href="/learning-outcomes/?subject=jc-l2lp">L2LP 1.8, 1.9</a> · V2</small>
+<small>PLU 1 · <a href="/learning-outcomes/?subject=jc-l1lp">L1LP 1.3, 1.4, 1.7</a> · <a href="/learning-outcomes/?subject=jc-l2lp">L2LP 1.8, 1.9</a> · V3</small>
 <button type="button" id="cancel">Return to game</button>
 </form></dialog>
 <script>
 const $=id=>document.getElementById(id), sides=[...document.querySelectorAll('.side')],pads=sides.map(s=>s.lastElementChild)
 const marks=['●','■'],names=['Red','Blue'],shapes=['★','▲','◆','✚','☾','♥'],colours=['#ae5800','#087965','#7044b6','#32577b','#804132','#aa2767']
 const tips=['Tap once each in either order.','Hold both buttons at the same time. Use two fingers on a touchscreen.','Red starts. Take turns tapping the bright button. Each pair breaks a brick or pops a bubble.','Choose a shape. Your partner matches it. Swap roles.','Choose a shape. Your partner matches it. Swap roles.','Choose a sequence. Your partner repeats it in order. Swap roles.']
-let cfg={mode:2,n:[2,2],len:1,help:true,audio:false,bubbles:false},count,lead,seq,pos,done,locked,timer,ctx
+tips.push('Choose a shape. Show or tell your partner, then pass the turn. Use a gesture, a symbol or words.')
+let waiting=false,delayTimer,handed=false,seconds=0
+let cfg={delay:0,mode:location.hash==='#share'?6:2,n:[2,2],len:1,help:true,audio:false,bubbles:false},count,lead,seq,pos,done,locked,timer,ctx
 const held=new Map()
 const players=['Red circle','Blue square']
 function paint(){
@@ -69,7 +80,7 @@ function paint(){
  const tap=m===0||m===2,either=m===0&&!done.some(Boolean)
  let announcement=''
  sides.forEach((s,p)=>{
- const active=m<2?!done[p]:turn===p
+ const active=m===6?(copy?handed&&p!==lead:p===lead):m<2?!done[p]:turn===p
  s.classList.toggle('tap',tap)
  s.classList.toggle('active',cfg.help&&active)
  s.firstElementChild.textContent=marks[p]+(done[p]?' ✓':cfg.help&&active?' ↓':'')
@@ -95,15 +106,15 @@ function paint(){
  }
  b.onkeydown=e=>{
    if(![' ','Enter'].includes(e.key))return
-   if(tap&&e.repeat)e.preventDefault()
+   if((tap||cfg.mode===6)&&e.repeat)e.preventDefault()
    if(cfg.mode===1){e.preventDefault();if(!e.repeat)press(p,j,'key'+p)}
  }
  b.onkeyup=b.onblur=()=>release('key'+p)
  pad.append(b)
  }}
  Array.from(pad.children).forEach((b,j)=>{
- b.disabled=m!==1&&!active
- b.classList.toggle('picked',match?(p===lead&&seq.at(-1)===j&&(!copy||cfg.help)):m===1&&done[p])
+ b.disabled=m!==1&&(!active||m===6&&locked)
+ b.classList.toggle('picked',match?(p===lead&&seq.at(-1)===j&&(!copy||cfg.help&&m!==6)):m===1&&done[p])
  if(tap){
    const turnText=cfg.help&&active&&!either?'Your turn':''
    const action=cfg.help?(active?'Tap me':'Wait'):''
@@ -120,6 +131,25 @@ function paint(){
  $('cue').textContent=cfg.help&&match&&seq.length?seq.map((v,k)=>k<pos?'✓':shapes[v]).join(' '):' '
  $('hint').hidden=m===2
  $('hint').textContent=tips[m]
+ document.body.classList.toggle('shared',m===6)
+ $('bridge').hidden=m!==6||locked
+ if(m===6){
+  $('invite').hidden=!copy||handed
+  $('invite').disabled=waiting
+  $('again').hidden=!copy
+  $('whose').disabled=waiting
+  $('cue').textContent=waiting?'Pause · '+seconds:!copy?(cfg.help?players[lead]+' · Choose a shape':'Choose a shape'):!handed?'Share your choice':cfg.help?players[turn]+' · Match':'Match your partner’s choice'
+  $('hint').textContent=copy?(handed?'Need a reminder? Ask your partner or use Show again.':'Point, sign or tell your partner. Then tap Your turn.'):tips[m]
+ }
+
+}
+$('again').onclick=()=>{$('cue').textContent='Our shape · '+shapes[seq[0]]}
+$('whose').onclick=()=>{$('cue').textContent=players[handed?1-lead:lead]+(handed?' · Match':seq.length?' · Pass the turn':' · Choose')}
+$('invite').onclick=()=>{if(waiting||locked||handed||!seq.length)return;handed=true;paint();pads[1-lead].firstElementChild.focus({preventScroll:true})}
+function tick(){
+ if(document.querySelector('dialog[open]'))return
+ if(--seconds<=0){clearInterval(delayTimer);waiting=false}
+ paint()
 }
 function release(id){
  if(!held.has(id))return
@@ -130,6 +160,7 @@ function press(p,j,id){
  if(locked||document.querySelector('dialog[open]'))return
  if(cfg.audio&&!ctx&&window.AudioContext)ctx=new AudioContext()
  const m=cfg.mode
+ if(m===6&&seq.length&&!handed)return
  if(m===1)held.set(id,p)
  if(m<3){
  if(m===0&&done[p]||m===2&&p!==Number(done[0]))return
@@ -138,9 +169,10 @@ function press(p,j,id){
  }else if(seq.length<cfg.len){
  if(p!==lead)return
  seq.push(j)
+ if(m===6&&cfg.delay){seconds=cfg.delay;waiting=true;delayTimer=setInterval(tick,1000)}
  if(seq.length===cfg.len)done[p]=true
  }else{
- if(p===lead||seq[pos]!==j)return
+ if(p===lead||seq[pos]!==j){if(m===6)$('cue').textContent='Check with your partner';return}
  if(++pos===cfg.len)done[p]=true
  }
  if(!done.every(Boolean)){paint();return}
@@ -164,15 +196,17 @@ function finishReward(){
  else{lead=1-lead;round()}
 }
 function wall(){$('wall').className=cfg.bubbles?'bubbles':'';$('wall').innerHTML='<i></i>'.repeat(12)}
-function round(){seq=[];pos=0;done=[false,false];held.clear();locked=false;paint()}
+function round(){clearInterval(delayTimer);waiting=handed=false;seq=[];pos=0;done=[false,false];held.clear();locked=false;paint()}
 function reset(){clearTimeout(timer);timer=null;count=lead=0;wall();round()}
 function fields(){
  let m=$('level').selectedIndex
+ $('waitRow').hidden=m!==6
  $('guide').textContent=tips[m];$('choices').hidden=m<3;$('lengthRow').style.display=m===5?'flex':'none'
 }
 for(let id of ['red','blue'])for(let n of [2,3,4,6])$(id).add(new Option(n,n))
-$('level').onchange=()=>{fields();$('red').value=$('blue').value=$('level').selectedIndex>=4?4:2}
+$('level').onchange=()=>{fields();$('red').value=$('blue').value=$('level').selectedIndex===4?4:2}
 $('settings').onclick=()=>{
+ $('delay').value=cfg.delay
  $('level').selectedIndex=cfg.mode;$('red').value=cfg.n[0];$('blue').value=cfg.n[1];$('size').value=cfg.mode===5?cfg.len:2
  $('prompts').checked=cfg.help;$('sound').checked=cfg.audio;$('reward').selectedIndex=+cfg.bubbles
  $('stats').textContent='Completed pairs this activity · '+count+' · Resets on restart or a new activity.'
@@ -181,7 +215,7 @@ $('settings').onclick=()=>{
 $('cancel').onclick=()=>$('panel').close()
 $('options').onsubmit=e=>{
  e.preventDefault();let mode=$('level').selectedIndex
- cfg={mode,n:[+$('red').value,+$('blue').value],len:mode===5?+$('size').value:1,help:$('prompts').checked,audio:$('sound').checked,bubbles:!!$('reward').selectedIndex}
+ cfg={delay:+$('delay').value,mode,n:[+$('red').value,+$('blue').value],len:mode===5?+$('size').value:1,help:$('prompts').checked,audio:$('sound').checked,bubbles:!!$('reward').selectedIndex}
  $('panel').close();reset()
 }
 $('restart').onclick=reset
