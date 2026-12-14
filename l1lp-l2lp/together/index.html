@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Together · Well Connected</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19283b;font:17px system-ui;background:#fff;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header,nav,footer,#goal,.side,form{display:flex;align-items:center;justify-content:center;gap:12px}
+header{padding:9px 3%;justify-content:space-between}b{font-size:clamp(18px,3vw,26px);letter-spacing:-.04em}button,select,a{color:inherit;font:inherit;font-weight:600}button,select{background:#edf1f6;border:0;border-radius:14px;min-height:44px;min-width:44px;padding:8px;cursor:pointer}select{max-width:100%}button:focus-visible{outline:4px solid #18253b}nav button{font-size:23px}
+#goal{height:21%;min-height:62px;flex-direction:column;gap:4px}#wall{width:min(66vw,48vh);height:68%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+i{border-radius:8px;background:#eca146;box-shadow:inset 0 -4px #0001}i:nth-child(3n){background:#58b7a5}i:nth-child(3n+1){background:#9587d8}
+.gone{opacity:0;transform:scale(.3);transition:.28s}#wall.bubbles i{aspect-ratio:1;height:100%;justify-self:center;border-radius:100%;background:radial-gradient(circle at 30% 25%,white 8%,#b1e6f4 12%,#50b8dc 85%)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;padding:1.5vw;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.side{--ink:#c52e43;--wash:#fff2f2;flex-direction:column;background:var(--wash);border-radius:28px;border:5px solid transparent;padding:2%;gap:1vh;min-width:0;min-height:0}
+.side+section{--ink:#195dbd;--wash:#eef6ff}.active{border-color:var(--ink)}.badge{color:var(--ink);font-weight:bold;font-size:clamp(20px,4vh,36px);line-height:1}
+.pad{display:grid;flex:1;width:100%;min-height:0;gap:1.6vmin;grid-auto-rows:minmax(0,1fr)}
+.pad button{display:grid;place-items:center;min-height:0;min-width:0;padding:0;background:var(--ink);color:white;box-shadow:inset 0 -6px #0002;border-radius:clamp(14px,4vmin,32px);font-size:min(10vw,11vh);line-height:1;touch-action:none}
+.pad button:only-child{font-size:min(20vw,23vh)}.pad button:active,.pad .picked{box-shadow:inset 0 0 0 7px #19283b,inset 0 0 0 11px white}
+.pad button:disabled{opacity:.42;cursor:default}.pad .picked:disabled{opacity:1}
+footer{padding:0 0 10px;font-weight:600;font-size:15px}dialog{border:none;border-radius:24px;width:min(94vw,540px);color:inherit;padding:22px}dialog::backdrop{background:#11223f80}form{align-items:stretch;flex-direction:column}label{display:flex;align-items:center;justify-content:space-between;gap:8px}input{width:24px;height:24px}p{margin:0;font-size:15px;line-height:1.45}#go{background:#18283e;color:white}#cue{font-weight:bold;font-size:22px;min-height:25px;line-height:1}small{font-size:14px}
+@media(max-height:500px){header{padding:2px 3%}footer{display:none}main{padding:6px}.badge{font-size:17px}#goal{flex-direction:row}#wall{height:95%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><b>Together</b><nav><button id="restart" aria-label="Restart activity">↻</button><button id="pause" aria-label="Pause">Ⅱ</button><button id="settings" aria-label="Teacher settings">⚙</button></nav></header>
+<div id="goal"><div id="wall"></div><div id="cue" aria-live="polite"></div></div>
+<main><section class="side" aria-label="Red player"><div class="badge"></div><div class="pad"></div></section><section class="side" aria-label="Blue player"><div class="badge"></div><div class="pad"></div></section></main>
+<footer id="hint"></footer>
+<dialog id="breaktime"><form method="dialog"><b>Pause</b><button>▶ Resume</button><a href="../../">Finish · Apps</a></form></dialog>
+<dialog id="panel"><form id="options">
+<b>Teacher settings</b>
+<select id="level" aria-label="Activity">
+<option>1 · Tap once each</option><option>2 · Hold together</option><option>3 · Take turns</option><option>4 · Match two shapes</option><option>5 · Match four shapes</option><option>6 · Copy a sequence</option></select>
+<p id="guide"></p>
+<div id="choices"><label>● Red choices <select id="red"></select></label><label>■ Blue choices <select id="blue"></select></label><small>Players take turns leading. The leader chooses from shared shapes. The responder can have extra choices.</small></div>
+<label id="lengthRow">Sequence length <select id="size"><option>2</option><option>3</option><option>4</option></select></label>
+<label>Shared goal <select id="reward"><option>Break the wall</option><option>Pop bubbles</option></select></label>
+<label>Show turn cues and sequence <input type="checkbox" id="prompts" checked></label>
+<label>Gentle sound <input type="checkbox" id="sound"></label>
+<button id="go">Start activity</button>
+<p id="stats"></p>
+<p>Observe whether each player notices and responds to their partner. Try a pause before prompting. A tap count alone cannot show joint attention. Respect a request to stop.</p>
+<small>PLU 1 · <a href="/learning-outcomes/?subject=jc-l1lp">L1LP 1.3, 1.4, 1.7</a> · <a href="/learning-outcomes/?subject=jc-l2lp">L2LP 1.8, 1.9</a> · V1</small>
+<button type="button" id="cancel">Return to game</button>
+</form></dialog>
+<script>
+const $=id=>document.getElementById(id), sides=[...document.querySelectorAll('.side')],pads=sides.map(s=>s.lastElementChild)
+const marks=['●','■'],names=['Red','Blue'],shapes=['★','▲','◆','✚','☾','♥'],colours=['#ae5800','#087965','#7044b6','#32577b','#804132','#aa2767']
+const tips=['Tap once each in either order.','Hold both buttons at the same time. Use two fingers on a touchscreen.','Follow the turn cue. Each pair of turns breaks one brick.','Choose a shape. Your partner matches it. Swap roles.','Choose a shape. Your partner matches it. Swap roles.','Choose a sequence. Your partner repeats it in order. Swap roles.']
+let cfg={mode:0,n:[2,2],len:2,help:true,audio:false,bubbles:false},count,lead,seq,pos,done,locked,timer,ctx
+const held=new Map()
+function paint(){
+ const m=cfg.mode,match=m>=3,copy=seq.length===cfg.len,turn=match?(copy?1-lead:lead):done[0]?1:0
+ sides.forEach((s,p)=>{
+ const active=m<2?!done[p]:turn===p
+ s.classList.toggle('active',cfg.help&&active)
+ s.firstElementChild.textContent=marks[p]+(done[p]?' ✓':cfg.help&&active?' ↓':'')
+ const n=match?(p===lead?Math.min(...cfg.n):cfg.n[p]):1
+ const pad=pads[p]
+ if(pad.children.length!==n){
+ pad.replaceChildren()
+ pad.style.gridTemplateColumns='repeat('+(n>4?3:n>1?2:1)+',1fr)'
+ for(let j=0;j<n;j++){
+ let b=document.createElement('button')
+ b.textContent=match?shapes[j]:marks[p]
+ b.setAttribute('aria-label',names[p]+' '+(match?['star','triangle','diamond','plus','moon','heart'][j]:'button'))
+ if(match)b.style.backgroundColor=colours[j]
+ b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);press(p,j,e.pointerId)}
+ b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>release(e.pointerId)
+ b.onclick=e=>{if(e.detail===0&&cfg.mode!==1)press(p,j)}
+ b.onkeydown=e=>{if(cfg.mode===1&&[' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)press(p,j,'key'+p)}}
+ b.onkeyup=b.onblur=()=>release('key'+p)
+ pad.append(b)
+ }}
+ Array.from(pad.children).forEach((b,j)=>{
+ b.disabled=m>=2&&!active
+ b.classList.toggle('picked',match?(p===lead&&seq.at(-1)===j&&(!copy||cfg.help)):done[p])
+ })
+ })
+ $('cue').textContent=cfg.help&&match&&seq.length?seq.map((v,k)=>k<pos?'✓':shapes[v]).join(' '):' '
+ $('hint').textContent=tips[m]
+}
+function release(id){
+ if(!held.has(id))return
+ held.delete(id)
+ if(!locked){done=[0,1].map(p=>[...held.values()].includes(p));paint()}
+}
+function press(p,j,id){
+ if(locked||document.querySelector('dialog[open]'))return
+ if(cfg.audio&&!ctx&&window.AudioContext)ctx=new AudioContext()
+ const m=cfg.mode
+ if(m===1)held.set(id,p)
+ if(m<3){
+ if(m===2&&p!==Number(done[0]))return
+ done[p]=true
+ }else if(seq.length<cfg.len){
+ if(p!==lead)return
+ seq.push(j)
+ if(seq.length===cfg.len)done[p]=true
+ }else{
+ if(p===lead||seq[pos]!==j)return
+ if(++pos===cfg.len)done[p]=true
+ }
+ paint()
+ if(!done.every(Boolean))return
+ locked=true
+ $('wall').children[11-count%12].classList.add('gone')
+ count++
+ $('cue').textContent=count%12?'✓':'★ ★ ★'
+ if(ctx&&cfg.audio){
+ let o=ctx.createOscillator(),g=ctx.createGain()
+ o.frequency.value=count%12?440:660;g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.35)
+ o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.36)
+ }
+ timer=setTimeout(()=>{if(count%12===0)wall();lead=1-lead;round()},count%12?650:1500)
+}
+function wall(){$('wall').className=cfg.bubbles?'bubbles':'';$('wall').innerHTML='<i></i>'.repeat(12)}
+function round(){seq=[];pos=0;done=[false,false];held.clear();locked=false;paint()}
+function reset(){clearTimeout(timer);count=lead=0;wall();round()}
+function fields(){
+ let m=$('level').selectedIndex
+ $('guide').textContent=tips[m];$('choices').hidden=m<3;$('lengthRow').style.display=m===5?'flex':'none'
+}
+for(let id of ['red','blue'])for(let n of [2,3,4,6])$(id).add(new Option(n,n))
+$('level').onchange=()=>{fields();$('red').value=$('blue').value=$('level').selectedIndex>=4?4:2}
+$('settings').onclick=()=>{
+ $('level').selectedIndex=cfg.mode;$('red').value=cfg.n[0];$('blue').value=cfg.n[1];$('size').value=cfg.mode===5?cfg.len:2
+ $('prompts').checked=cfg.help;$('sound').checked=cfg.audio;$('reward').selectedIndex=+cfg.bubbles
+ $('stats').textContent='Completed pairs this activity · '+count+' · Resets on restart or a new activity.'
+ fields();$('panel').showModal()
+}
+$('cancel').onclick=()=>$('panel').close()
+$('options').onsubmit=e=>{
+ e.preventDefault();let mode=$('level').selectedIndex
+ cfg={mode,n:[+$('red').value,+$('blue').value],len:mode===5?+$('size').value:1,help:$('prompts').checked,audio:$('sound').checked,bubbles:!!$('reward').selectedIndex}
+ $('panel').close();reset()
+}
+$('restart').onclick=reset
+$('pause').onclick=()=>$('breaktime').showModal()
+window.onblur=()=>{if(cfg.mode===1&&!locked)round()}
+reset()
+</script></html>
