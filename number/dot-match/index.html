@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dot match</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:2vw 4vw;background:#f6f7fc;color:#202942;font:17px/1.45 system-ui,sans-serif}
+nav,header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#454797;font-weight:650;text-decoration:none}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;margin:18px 0 0}
+p{margin:8px 0 20px}button,select,input{font:inherit;font-weight:650;color:inherit;background:white;border:1px solid #ccd1e4;border-radius:12px;padding:10px 15px;cursor:pointer;min-height:46px;touch-action:manipulation}
+button:enabled:hover{border-color:#5155cb}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #cb640e;outline-offset:3px}
+.primary{color:white;background:#494aac;border-color:transparent}footer{margin-top:20px}svg{display:block;width:100%}button:disabled{cursor:default}
+@media(max-width:600px){body{padding:14px;font-size:15px}button,select,input{padding:8px 12px}h1{margin-top:12px}p{margin-bottom:12px}}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:20px 0}
+.card{position:relative;display:grid;place-items:center;min-width:0;height:clamp(115px,21vh,190px);border:2px solid #dee1ef;border-radius:20px;box-shadow:0 4px #e6e8f3;padding:6px;color:#303558;font-size:clamp(42px,6vw,78px)}
+.card svg{height:100%;position:absolute;padding:8px;fill:#155e72}
+.card[aria-pressed=true]{border-color:#5050c5;background:#ebeaff;box-shadow:0 0 0 3px #cacafe}
+.card:disabled{background:#e2f6ec;border-color:#76b59e;box-shadow:none;color:#236650}
+.card:disabled:after{content:'✓';position:absolute;top:3px;right:7px;font-size:17px;color:#116548}
+#track{height:8px;border-radius:6px;background:#dfe3ef;overflow:hidden;margin-top:16px}#fill{height:100%;background:#168260}
+#msg{font-weight:650}#next[hidden]{display:none}
+@media(max-width:700px) and (orientation:portrait){#board{grid-template-columns:1fr 1.65fr;grid-template-rows:repeat(5,clamp(72px,calc((100svh - 275px)/5),135px));grid-auto-flow:column;gap:9px;margin:12px 0}.card{height:100%;border-radius:14px}.card svg{padding:3px}footer{margin-top:10px}}
+</style>
+<nav><a href="../../">‹ Maths apps</a><a href="../place-value/">Place value →</a></nav>
+<header><h1>Dot match</h1><div class="controls"><select id="range" aria-label="Number range"><option value="30">1–30</option><option value="5">1–5</option><option value="10">1–10</option><option value="20">1–20</option><option value="11">11–20</option><option value="21">21–30</option></select><button id="restart">↻ New game</button></div></header>
+<p>Choose a number and its matching dots.</p>
+<div class="controls"><b id="round"></b><span id="score"></span></div><div id="track"><div id="fill"></div></div>
+<main id="board"></main><footer><span id="msg" role="status"></span><button class="primary" id="next" hidden></button></footer>
+<script>
+const $=id=>document.getElementById(id);
+function dots(n){
+ const rows=['','1','11','111','22','212','222','313','323','333','55','434','444','535','545','555','4444','34343','666','35353','5555','777','5665','45554','6666','55555','55655','56565','7777','66566','66666'];
+ const r=rows[n];
+ let s='<svg viewBox="-80 -60 160 120" aria-hidden="true">';
+ const step=Math.min(32,144/Math.max(...r),110/r.length);
+ [...r].forEach((m,i)=>{
+ for(let j=0;j<+m;j++){
+ let x=j-(m-1)/2;
+ if(n===2||n===3)x=i-(r.length-1)/2;
+ if(n===8&&i===1)x*=2;
+ s+='<circle cx="'+x*step+'" cy="'+(i-(r.length-1)/2)*step+'" r="'+step*.335+'"/>';
+ }});
+ return s+'</svg>';
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let deck,pos,selected,count;
+function start(){
+ let v=+$('range').value,lo=v===11||v===21?v:1;
+ deck=shuffle(Array.from({length:lo===1?v:10},(_,i)=>lo+i));pos=count=0;deal()
+}
+function progress(){$('score').textContent=count+' of '+deck.length+' matched';$('fill').style.width=100*count/deck.length+'%'}
+function deal(){
+ selected=null;$('board').replaceChildren();$('next').hidden=true;$('msg').textContent='';
+ $('round').textContent='Round '+(1+pos/5)+' of '+deck.length/5;progress();
+ let nums=deck.slice(pos,pos+5),patterns;
+ do{patterns=shuffle(nums.slice())}while(patterns.some((v,i)=>v===nums[i]));
+ [nums,patterns].forEach((list,k)=>list.forEach(n=>{
+ const b=document.createElement('button');b.className='card';b.dataset.kind=k;b.value=n;b.innerHTML=k?dots(n):n;
+ if(k)b.setAttribute('aria-label',n+' dots');
+ b.setAttribute('aria-pressed','false');b.onclick=()=>pick(b);$('board').append(b)
+ }))
+}
+function pick(b){
+ const a=selected;
+ if(a)a.setAttribute('aria-pressed','false');
+ selected=null;$('msg').textContent='';
+ if(a===b)return;
+ if(!a||a.dataset.kind===b.dataset.kind){selected=b;b.setAttribute('aria-pressed','true');return}
+ if(b.value!==a.value){$('msg').textContent='Try again. Look at each row.';return}
+ a.disabled=b.disabled=true;count++;progress();$('msg').textContent='✓ '+b.value+(b.value==='1'?' dot':' dots');
+ if(count===pos+5){
+ const done=count===deck.length;$('msg').textContent=done?'All '+count+' matched!':'Five pairs matched!';
+ $('next').hidden=false;$('next').textContent=done?'Play again':'Next round →';$('next').focus()
+ }
+}
+$('range').onchange=$('restart').onclick=start;
+$('next').onclick=()=>{pos+=5;pos===deck.length?start():deal();$('board').firstChild.focus()};start();
+</script></html>
