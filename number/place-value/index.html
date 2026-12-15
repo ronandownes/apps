@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Place value</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:2vw 4vw;background:#f6f7fc;color:#202942;font:17px/1.45 system-ui,sans-serif}
+nav,header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#454797;font-weight:650;text-decoration:none}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;margin:18px 0 0}
+p{margin:8px 0 20px}button,select,input{font:inherit;font-weight:650;color:inherit;background:white;border:1px solid #ccd1e4;border-radius:12px;padding:10px 15px;cursor:pointer;min-height:46px;touch-action:manipulation}
+button:enabled:hover{border-color:#5155cb}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #cb640e;outline-offset:3px}
+.primary{color:white;background:#494aac;border-color:transparent}footer{margin-top:20px}svg{display:block;width:100%}button:disabled{cursor:default}
+@media(max-width:600px){body{padding:14px;font-size:15px}button,select,input{padding:8px 12px}h1{margin-top:12px}p{margin-bottom:12px}}
+#mat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+section{text-align:center;background:white;border-radius:16px;border-top:6px solid currentColor;padding:12px 4px;min-width:0}
+strong{font-size:clamp(36px,5vw,56px);display:block}section svg{height:clamp(160px,30vh,295px)}
+section button{padding:0;width:44px;font-size:23px;color:inherit}button:disabled{opacity:.35}
+#sum{font-size:clamp(21px,3vw,34px);font-weight:700;text-align:center;padding:8px}
+#examples{display:flex;gap:6px;flex-wrap:wrap}
+input{width:7em}#zoom{background:white;border-radius:18px;margin-top:16px;text-align:center;padding:14px}
+#zoom svg{height:clamp(195px,38vh,360px)}#zoom b{font-size:1.4em}
+[aria-pressed=true]{background:#494aac;color:white}
+@media(max-width:600px){#mat{gap:4px}section{font-size:clamp(11px,3.3vw,15px);padding:8px 0}section button{width:46%;font-size:20px}section svg{height:175px}section b{letter-spacing:-.04em}#examples button{padding:7px}footer{gap:6px}}
+</style>
+<nav><a href="../../">‹ Maths apps</a><a href="../dot-match/">Dot match →</a></nav>
+<header><h1>Place value</h1><div id="examples"><button data-mode="0">Build</button><button data-mode="1">10</button><button data-mode="2">100</button><button data-mode="3">1,000</button></div></header>
+<main id="build">
+<p>Use + and − to change one place at a time.</p>
+<form class="controls"><div><input id="entry" aria-label="Whole number from zero to 9999" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" required> <button class="primary">Show</button></div><div><button type="button" id="flip">14 ⇄ 41</button> <button type="button" id="clear">Clear</button></div></form>
+<div id="mat"></div><div id="sum" role="status"></div>
+</main>
+<main hidden id="exchange">
+<p id="prompt"></p><div id="zoom"><b id="label" role="status"></b><div id="picture"></div><button class="primary" id="swap"></button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),names=['Units','Tens','Hundreds','Thousands'],inks=['#915216','#087466','#235db0','#7043aa'],fills=['#ffc15e','#58d6b7','#80b8ff','#b598ed'];
+const fmt=x=>x.toLocaleString('en-IE');
+function block(k){
+ let w=k?10:1,h=k>=2?10:1,z=k===3?10:1;
+ function face(a,b,t,shade){
+ let d='';
+ for(let i=1;i<a;i++)d+='M'+i+' 0v'+b;
+ for(let j=1;j<b;j++)d+='M0 '+j+'h'+a;
+ return '<g transform="'+t+'"><rect width="'+a+'" height="'+b+'" fill="'+fills[k]+'"/><rect width="'+a+'" height="'+b+'" fill="#182044" fill-opacity="'+shade+'"/><path d="'+d+'" fill="none"/></g>'
+ }
+ return '<g stroke="'+inks[k]+'" stroke-width=".054" stroke-linejoin="round">'+face(w,z,'matrix(1 0 .45 -.32 0 0)',0)+face(z,h,'matrix(.45 -.32 0 1 '+w+' 0)',.22)+face(w,h,'translate(0 0)',.07)+'</g>'
+}
+function draw(k,n,large=false){
+ if(!n)return '<svg aria-hidden="true"></svg>';
+ let w=[1.45,10.45,10.45,14.5][k],h=[1.32,1.32,10.32,13.2][k];
+ let cols=k===1?1:k===0?Math.min(n,large?10:3):n<=2?(large?n:1):large?5:n<=6?2:3;
+ let rows=Math.ceil(n/cols),gap=k<2?.55:1.5,dx=w+gap,dy=h+gap;
+ let width=cols*dx-gap,height=rows*dy-gap;
+ let vw=Math.max(width+.5,large?0:k<2?12:16),vh=Math.max(height+.5,large?0:15);
+ let s='<svg aria-hidden="true" viewBox="'+[-vw/2,-vh/2,vw,vh].join(' ')+'">';
+ for(let i=0;i<n;i++){
+ let row=Math.floor(i/cols),len=Math.min(cols,n-row*cols);
+ let x=(i%cols-(len-1)/2)*dx-w/2,y=(row-(rows-1)/2)*dy-h/2+h-(k>=2?10:1);
+ s+='<g transform="translate('+x+' '+y+')">'+block(k)+'</g>'
+ }
+ return s+'</svg>'
+}
+let value=1234,mode=0,split=false;
+for(let k=3;k>=0;k--){
+ let el=document.createElement('section');el.style.color=inks[k];
+ el.innerHTML='<b>'+names[k]+'</b><strong></strong><div></div>';
+ for(let delta of [-1,1]){
+ let b=document.createElement('button');b.textContent=delta<0?'−':'+';
+ b.setAttribute('aria-label',(delta<0?'Subtract ':'Add ')+10**k);
+ b.onclick=()=>show(value+delta*10**k);el.append(b)
+ }
+ $('mat').append(el)
+}
+function show(v){
+ if(v<0||v>9999||!Number.isInteger(v))return;
+ value=v;$('entry').value=v;let terms=[];
+ [...$('mat').children].forEach((el,i)=>{
+ const k=3-i,n=Math.floor(v/10**k)%10;
+ el.querySelector('strong').textContent=n;el.querySelector('div').innerHTML=draw(k,n);
+ const bs=el.querySelectorAll('button');bs[0].disabled=!n;bs[1].disabled=n===9;
+ if(n)terms.push('<span style="color:'+inks[k]+'">'+fmt(n*10**k)+'</span>')
+ });
+ $('sum').innerHTML=fmt(v)+(terms.length>1?' = '+terms.join(' + '):'')
+}
+function exchange(){
+ const names=['','ten','hundred','thousand'],parts=['','units','tens','hundreds'];
+ $('prompt').textContent=['','A row of ten units makes one ten.','Ten rows of ten make a square of one hundred.','Ten layers of one hundred make a cube of one thousand.'][mode];
+ $('picture').innerHTML=draw(split?mode-1:mode,split?10:1,true);
+ $('label').textContent=(split?'10 '+parts[mode]:'1 '+names[mode])+' = '+fmt(10**mode);
+ $('swap').textContent=split?'Make 1 '+names[mode]:'Split into 10 '+parts[mode]
+}
+const tabs=document.querySelectorAll('[data-mode]');
+function select(k){
+ mode=k;split=false;tabs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===k));
+ $('build').hidden=!!k;$('exchange').hidden=!k;if(k)exchange()
+}
+tabs.forEach(b=>b.onclick=()=>select(+b.dataset.mode));
+$('swap').onclick=()=>{split=!split;exchange()};
+$('clear').onclick=()=>show(0);$('flip').onclick=()=>show(value===14?41:14);
+document.querySelector('form').onsubmit=e=>{e.preventDefault();show(+$('entry').value)};
+show(value);select(0)
+</script></html>
