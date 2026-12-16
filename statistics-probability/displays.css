@@ -1,0 +1,64 @@
+.sp-displays{container-type:inline-size}
+.sp-displays [hidden]{display:none!important}
+.sp-displays .sp-switch{display:flex;flex-wrap:wrap}
+.sp-displays .sp-switch button{font-size:.94rem;padding-inline:.63rem}
+.sp-displays .sp-pencil{margin:1rem 0;line-height:1.55}
+.sp-main,.sp-check{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:clamp(16px,3vw,34px);align-items:start}
+.sp-main figure,.sp-main .sp-build{margin:0;min-width:0}
+.sp-main .sp-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+.sp-main .sp-title h2,.sp-main .sp-build h3{margin:0;font-family:inherit;font-size:1.05rem;font-weight:600;line-height:1.35}
+.sp-main .sp-title button{font-size:.92rem;padding:.4rem .65rem}
+.sp-main .sp-hl{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:.88rem;margin-bottom:.6rem}
+.sp-main .sp-hl:after{content:"";flex:1;height:1px;background:var(--line)}
+.sp-drawing{margin:.65rem 0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;min-height:clamp(170px,30cqw,297px)}
+.sp-drawing .sp-chart{display:block;width:100%;max-width:570px;height:auto;color:var(--ink);font:inherit}
+.sp-chart text{fill:currentColor;font:500 18px system-ui,sans-serif}
+.sp-chart .sp-on-pie{fill:white;font-size:17px}
+.sp-main figcaption,.sp-main .sp-group-b{line-height:1.5;font-size:.95rem;margin:0}
+.sp-drawing .sp-stems{display:table;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;margin:0 0 .75rem;white-space:nowrap;overflow:visible}
+.sp-drawing .sp-stems th,.sp-drawing .sp-stems td{padding:.68rem .55rem;border:none;border-bottom:1px solid var(--line);text-align:left;background:white;color:var(--ink)}
+.sp-drawing .sp-stems tbody :is(th,td){font:500 clamp(1.05rem,2vw,1.32rem)/1.4 ui-monospace,monospace}
+.sp-drawing .sp-stems tr th:nth-last-child(2){width:4.1rem;background:#edf5f2;color:#035a51;text-align:center;border-left:1px solid #acccc6;border-right:1px solid #acccc6}
+.sp-drawing .sp-both tr :first-child{text-align:right}
+.sp-drawing .sp-stems td{word-spacing:.08em}
+.sp-drawing .sp-both tbody :is(th,td){font-size:clamp(1rem,2.25cqw,1.3rem)}
+.sp-main .sp-build{padding:1.05rem}
+.sp-main .sp-sample{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:1rem 0}
+.sp-sample span{font-size:.96rem;text-align:center;line-height:2.2;background:white;border:1px solid var(--line);border-radius:5px;font-variant-numeric:tabular-nums}
+.sp-sample .is-counted{color:#054a43;border-color:#cfe4df;background:#e0f0eb}
+.sp-sample .is-next{outline:2px solid var(--teal);outline-offset:-1px}
+.sp-build label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px;font-size:.98rem}
+.sp-build output{font-variant-numeric:tabular-nums}
+.sp-build input[type=range]{appearance:auto;width:100%;min-height:34px;padding:0;cursor:pointer;margin:0 0 .6rem;accent-color:var(--teal)}
+.sp-build .actions{gap:.4rem}
+.sp-build .actions button{flex:1 0 auto;padding:.58rem .42rem}
+.sp-check{grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:1.4rem;padding:1.2rem 0 .5rem}
+.sp-check form,.sp-check>div{margin:0;min-width:0}
+.sp-check p,.sp-check label{display:block;margin:0 0 .65rem;font-size:1rem;line-height:1.5;font-weight:500;color:var(--ink)}
+.sp-check input[type=number]{width:7rem;max-width:100%}
+.sp-check [role=status]:not(:empty){margin-top:.65rem;line-height:1.5;color:var(--ink)}
+@container(max-width:778px){
+  .sp-main{grid-template-columns:minmax(0,1fr)}
+  .sp-drawing{min-height:0}
+  .sp-main .sp-sample{grid-template-columns:repeat(6,1fr)}
+  .sp-main .sp-build{padding:.85rem}
+}
+@container(max-width:710px){
+  .sp-displays .sp-switch{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+}
+@container(max-width:590px){
+  .sp-check{grid-template-columns:minmax(0,1fr)}
+  .sp-displays .sp-switch{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px}
+  .sp-displays .sp-switch button{font-size:.9rem;white-space:normal;padding:.5rem .3rem}
+  .sp-sample span{font-size:.875rem}
+  .sp-drawing .sp-both tbody :is(th,td){font-size:clamp(.8rem,4cqw,1.05rem);word-spacing:-.16em}
+  .sp-drawing .sp-stems th,.sp-drawing .sp-stems td{padding:.5rem .2rem}
+  .sp-drawing .sp-stems tr th:nth-last-child(2){width:3.3rem}
+}
+@container(max-width:365px){
+  .sp-main .sp-sample{grid-template-columns:repeat(4,1fr)}
+}
+@media print{
+  .sp-displays .sp-build .actions,.sp-displays .sp-build label{display:none}
+  .sp-displays .sp-chart,.sp-displays .sp-stems{break-inside:avoid}
+}

@@ -1,0 +1,61 @@
+.sv {color:var(--ink);font-variant-numeric:tabular-nums}
+.sv button {touch-action:manipulation}
+.sv .sv-nav {display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.35rem;scroll-margin-top:5rem}
+.sv-nav [aria-current=step] {background:var(--ink);color:#fff;border-color:var(--ink)}
+.sv-nav button:disabled {opacity:.55}
+.sv-work {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2rem);align-items:start}
+.sv-work>* {min-width:0}
+.sv .sv-work h3 {margin:0 0 .85rem;font-size:1.15rem;line-height:1.3}
+.sv .sv-work p {margin:.8rem 0;line-height:1.45}
+.sv .sv-work .actions {margin-top:1rem}
+.sv-work .sv-question {font:bold 1.3rem/1.26 Georgia,serif;color:var(--teal)}
+.sv-work .sv-feedback,.sv-work .sv-result:not(:empty) {padding:.6rem .8rem;border-left:3px solid var(--teal);background:#eff8f5;margin-top:.7rem}
+.sv-work .sv-population {margin:0;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:1rem;background:#f8fafb}
+.sv-population figcaption,.sv-caption {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.sv-population figcaption {font-weight:700;font-size:1.1rem}
+.sv-population figcaption span,.sv-caption {color:var(--muted);font-size:.875rem;font-weight:500}
+.sv-people {display:grid;grid-template-columns:repeat(10,1fr);margin:1rem 0;padding:1rem 0;gap:.5rem .2rem;border-block:1px solid var(--line)}
+.sv-people span {display:flex;gap:.1rem;flex-direction:column;align-items:center;border-radius:.35rem;color:#526373;font-size:.8rem;line-height:1.25;padding:.22rem 0}
+.sv-people svg {width:clamp(1.05rem,2.1vw,1.55rem);fill:#acbfc8;max-width:85%}
+.sv-people .sv-picked {color:white;background:var(--teal);font-weight:bold}
+.sv-people .sv-picked svg {fill:currentColor}
+.sv-pair {display:grid;gap:.6rem;grid-template-columns:2fr 3fr}
+.sv-pair label {display:grid;gap:.3rem;min-width:0;font-size:.9rem;font-weight:600}
+.sv-pair select {min-width:0;width:100%;font-size:1rem}
+.sv-count {font-weight:650;color:var(--teal)}
+.sv-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:.75rem}
+.sv-cards button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05rem;line-height:1.3;background:#f8fafb;border:1px solid var(--line);padding:.5rem .15rem;font-size:.85rem;font-weight:500;position:relative;color:var(--muted)}
+.sv-cards button strong {color:var(--ink);font-size:1.08rem}
+.sv-cards button[aria-pressed=true] {border-color:var(--teal);background:#e2f5ee;color:var(--ink)}
+.sv-cards button[aria-pressed=true]::before {content:'✓';position:absolute;right:4%;top:2%;color:var(--teal);font-weight:800}
+.sv .sv-work table {width:100%;margin:.65rem 0}
+.sv .sv-work th,.sv .sv-work td {text-align:left;padding:.45rem .7rem}
+.sv-work td input {width:5rem;text-align:center;padding:.3rem}
+.sv-work input[aria-invalid=true] {border-color:#a3392c;box-shadow:0 0 0 1px #a3392c}
+.sv-work input[aria-invalid=false] {border-color:var(--teal)}
+.sv-live {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:780px) {
+  .sv-work {grid-template-columns:1fr}
+  .sv-work .sv-population {padding:.75rem}
+  .sv-people {grid-template-columns:repeat(12,1fr);margin:.5rem 0;padding:.5rem 0;gap:.1rem}
+  .sv-people span {font-size:.72rem}
+  .sv-work .sv-population:has(+.sv-task [data-ask]) {order:1}
+  .sv-nav button {font-size:.85rem;padding:.45rem .5rem}
+  .sv .sv-nav {gap:.25rem;margin-bottom:.9rem}
+  .sv-cards {gap:.3rem}
+}
+@media (max-width:420px) {
+  .sv-pair {grid-template-columns:1fr}
+  .sv-cards button[aria-pressed=true]::before {top:26%;right:3%}
+  .sv-cards button strong {font-size:.95rem}
+  .sv-people svg {width:.85rem}
+}
+@media print {
+  .sv .sv-nav,.sv .actions,.sv .sv-caption button {display:none}
+  .sv-people .sv-picked {outline:1.5px solid currentColor;color:#000}
+}
+.sv .sv-cards button[aria-pressed=true]:hover {background:#d0f1e7;color:var(--ink)}
+.sv .sv-pair select {padding-inline:.5em}
+@media (max-width:360px) {
+  .sv-nav button {padding-inline:.35rem}
+}
