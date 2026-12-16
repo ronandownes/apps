@@ -9,8 +9,14 @@
 body{margin:auto;max-width:1120px;padding:2vw 4vw;background:#f6f7fc;color:#202942;font:17px/1.45 system-ui,sans-serif}
 nav,header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 a{color:#454797;font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline}
+#try3d:not([hidden]),.turns{display:inline-flex;align-items:center;gap:7px;min-height:44px;cursor:pointer}
+#try3d svg{width:24px;height:24px}
+.turns{white-space:nowrap;font-size:.94em}
+.turns input{width:19px;height:19px;margin:0;accent-color:#494aac}
+.guide{margin:8px 0 12px;gap:0 12px}
+.guide p{margin:0}
 h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;margin:18px 0 0}
-p{margin:8px 0 20px}
 button,select{font:inherit;font-weight:650;color:inherit;background:white;border:1px solid #ccd1e4;border-radius:12px;padding:10px 15px;cursor:pointer;min-height:46px;touch-action:manipulation}
 button:enabled:hover{border-color:#5155cb}
 button:disabled{cursor:default}
@@ -38,12 +44,14 @@ footer{margin-top:20px}
 #next{white-space:nowrap}
 @media(max-width:700px){
  body{padding:12px;font-size:15px}
+ nav{gap:4px}
+ #try3d:not([hidden]){gap:4px}
  button,select{padding:8px 10px}
  h1{margin-top:0;font-size:25px}
  header{margin-top:8px;gap:6px}
  select{field-sizing:content;min-width:80px}
  .controls{gap:7px}
- p{margin:8px 0}
+ .guide{margin:6px 0;row-gap:0}
  #track{margin-top:8px}
  #board{gap:9px;margin:12px 0}
  .card{border-radius:14px}
@@ -51,6 +59,13 @@ footer{margin-top:20px}
  footer{margin:0;flex-wrap:nowrap;font-size:14px;min-height:48px}
  .card[data-kind="0"].matched::after{width:16px;height:16px;font-size:12px}
  .match{font-size:14px}
+}
+@media(max-width:350px){
+ nav{font-size:14px}
+ #try3d svg{width:18px}
+ header .controls{width:100%}
+ select{min-width:0;flex:1}
+ #restart{white-space:nowrap}
 }
 @media(max-width:700px) and (orientation:portrait){
  body{display:flex;flex-direction:column;height:100svh}
@@ -65,7 +80,7 @@ footer{margin-top:20px}
  body{padding:8px 12px}
  header{margin-top:4px}
  h1{font-size:22px}
- p{margin:4px 0}
+ .guide{margin:3px 0}
  #track{margin-top:4px}
  #board{margin:9px 0}
 }
@@ -73,7 +88,8 @@ footer{margin-top:20px}
  body{padding:8px 14px;font-size:14px}
  h1{margin:0;font-size:26px}
  header{margin:4px 0}
- p,#track{margin:4px 0}
+ .guide,#track{margin:4px 0}
+ #try3d:not([hidden]),.turns{min-height:30px}
  button,select{padding:4px 10px;min-height:36px}
  #board{margin:8px 0;gap:8px}
  .slot{height:clamp(58px,16svh,80px)}
@@ -85,7 +101,11 @@ footer{margin-top:20px}
 </style>
 </head>
 <body>
-<nav><a href="../../">‹ Maths apps</a><a href="../place-value/">Place value →</a></nav>
+<nav>
+  <a href="../../?topic=Maths#junior-cycle-number">‹ Maths apps</a>
+  <a id="try3d" href="?set=3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path fill="#d6edf0" d="M2 7 11 2 22 6 13 11Z"/><path fill="#b7dce3" d="M13 11 22 6V17L13 22Z"/><path d="M2 7V18L13 22"/></svg>Try 3D</a>
+  <a href="../place-value/">Place value →</a>
+</nav>
 <header>
   <h1>Dot match</h1>
   <div class="controls">
@@ -101,11 +121,15 @@ footer{margin-top:20px}
       <option value="50">1–50</option>
       <option value="explore">Explore</option>
       <option value="powers">Squares &amp; cubes</option>
+      <option value="3d">3D shapes</option>
     </select>
     <button id="restart">↻ New game</button>
   </div>
 </header>
-<p>Choose a number. Tap the dots to rearrange them. Press <strong>Match</strong>.</p>
+<div class="controls guide">
+  <p>Choose a number. Press <strong>Match</strong> for the right picture. Tap the dots to rearrange them.</p>
+  <label class="turns" title="Include turns such as 3 × 9 and 9 × 3"><input type="checkbox" id="orders">Show all orders</label>
+</div>
 <div class="controls"><b id="round"></b><span id="score"></span></div>
 <div id="track"><div id="fill"></div></div>
 <main id="board" aria-label="Match the numbers and dots"></main>
@@ -113,7 +137,7 @@ footer{margin-top:20px}
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const sets = {explore: [5,14,27,36,49], powers: [8,27,36,49,64]};
+const sets = {explore: [5,14,27,36,49], powers: [8,27,36,49,64], '3d': [8,27,30,36,64]};
 
 function rows(lengths, spacing = 1) {
   return lengths.flatMap((length, y) =>
@@ -121,30 +145,35 @@ function rows(lengths, spacing = 1) {
 }
 
 function arrayPattern(height, width, spaced = false) {
-  const points = rows(Array(height).fill(width), spaced && height === width ? 1.65 : 1);
-  // Keep long prime factors horizontal. Gaps after each five help pupils count a row.
-  if (spaced && width > 10) points.forEach((point,i) => {
-    point[0] += .65 * Math.floor((i % width) / 5);
-    point[1] *= 2;
+  const points = rows(Array(height).fill(width));
+  // Change the spacing without changing the order of the dimensions.
+  if (spaced) points.forEach((point,i) => {
+    if (height === width) {
+      point[0] *= 1.65;
+      point[1] *= 1.65;
+    } else {
+      if (width > 10) point[0] += .65 * Math.floor((i % width) / 5);
+      point[1] *= 2;
+    }
   });
-  const label = height === width ? 'Square number' : 'Rectangular array';
+  const label = height === width ? 'Square' : 'Rectangle';
   return {points, factors: [height, width], label};
 }
 
-// The 45° projection leaves a larger gap between successive groups
-// than between the dots receding from each point on the front face.
-function cube(side) {
-  const step = .86 / side;
-  const project = (x, y, z) => [x + z*step, y - z*step, z];
+// Read the product as layers × rows × dots in a row. A short stack
+// recedes at 45°. For long stacks, stagger layers over three columns.
+function cuboid(depth, height, width) {
+  const dx = depth <= 4 ? .88 / depth : 1 / 3;
+  const dy = depth <= 4 ? dx : 1 / (3 * Math.ceil(depth / 3));
+  const project = (x, y, z) => [x + z*dx, y - z*dy, z];
   const points = [], edges = [];
-  const last = side - 1;
+  const last = depth - 1, right = width - 1, bottom = height - 1;
   for (let z = last; z >= 0; z--) {
-    for (let y = 0; y < side; y++) {
-      for (let x = 0; x < side; x++) points.push(project(x, y, z));
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) points.push(project(x, y, z));
     }
   }
-  // Corners run clockwise from the top left of each square.
-  const face = z => [[0,0],[last,0],[last,last],[0,last]].map(([x,y]) => project(x,y,z));
+  const face = z => [[0,0],[right,0],[right,bottom],[0,bottom]].map(([x,y]) => project(x,y,z));
   const front = face(0), back = face(last);
   for (let i=0; i<4; i++) {
     const next = (i+1) % 4;
@@ -157,8 +186,9 @@ function cube(side) {
     {vertices: [front[0],back[0],back[1],front[1]], fill:'#d6edf0'},
     {vertices: [front[1],back[1],back[2],front[2]], fill:'#b7dce3'}
   ];
-  return {points, edges, faces, radius: .42*Math.SQRT2*step,
-          factors: [side, side, side], label: 'Cube number'};
+  const gap = depth <= 4 ? Math.SQRT2*dx : Math.min(dx, 3*dy);
+  return {points, edges, faces, radius: .42*gap, factors: [depth, height, width],
+          label: depth === height && height === width ? 'Cube' : 'Cuboid'};
 }
 
 function primePatterns(n) {
@@ -182,25 +212,38 @@ function primePatterns(n) {
   ];
 }
 
-function patterns(n) {
-  if (n === 1) return [{points:[[0,0]], label:'One dot'}];
-  const arrays = [];
-  for (let a = 2; a*a <= n; a++) {
-    if (n % a === 0) arrays.unshift(arrayPattern(a, n/a));
-  }
-  if (!arrays.length) return primePatterns(n);
-  const side = Math.round(Math.cbrt(n));
-  if (side ** 3 === n) return [cube(side), ...arrays];
+function orders(factors) {
+  if (factors.length === 1) return [factors];
+  return factors.flatMap((first, i) => {
+    if (factors.indexOf(first) !== i) return [];
+    const rest = factors.filter((_, j) => i !== j);
+    return orders(rest).map(tail => [first, ...tail]);
+  });
+}
 
-  // A composite with just one non-trivial pair is a semiprime or a prime cube.
-  // Cubes were handled above. Keep the two prime factors in every view.
-  if (arrays.length === 1) {
-    const [a, b] = arrays[0].factors;
-    arrays.push(a === b || b > 10 ? arrayPattern(a,b,true) : arrayPattern(b,a));
-    for (const view of arrays) view.label = a === b ? 'Square number and semiprime' : 'Semiprime';
+function patterns(n, allOrders = false, start3D = false) {
+  if (n === 1) return [{points:[[0,0]], label:'One dot'}];
+  const pairs = [], triples = [];
+  for (let a = 2; a*a <= n; a++) {
+    if (n % a !== 0) continue;
+    pairs.unshift([a,n/a]);
+    for (let b = a; a*b*b <= n; b++) {
+      if (n % (a*b) === 0) triples.unshift([a,b,n/(a*b)]);
+    }
   }
-  if (n === 36) [arrays[0],arrays[1]] = [arrays[1],arrays[0]];
-  return arrays;
+  if (!pairs.length) return primePatterns(n);
+  if (n === 36 && !start3D) [pairs[0],pairs[1]] = [pairs[1],pairs[0]];
+  // Show the most compact solid first, then its flat counterpart.
+  const dimensions = [...pairs];
+  if (triples.length && (start3D || triples[0][0] ** 3 === n)) dimensions.unshift(triples.shift());
+  dimensions.push(...triples);
+  const views = (allOrders ? dimensions.flatMap(orders) : dimensions)
+    .map(f => f.length === 3 ? cuboid(...f) : arrayPattern(...f));
+  if (views.length === 1) {
+    const [a,b] = pairs[0];
+    views.push(arrayPattern(a,b,true));
+  }
+  return views;
 }
 
 function drawing({points, edges = [], faces = [], radius = .335}) {
@@ -219,9 +262,9 @@ function drawing({points, edges = [], faces = [], radius = .335}) {
     const style = hidden ? 'stroke="#9abac4" stroke-dasharray=".07 .07"' : 'stroke="#468393"';
     return `<path d="M${x} ${y}L${u} ${v}" ${style} stroke-width=".038"/>`;
   }).join('');
-  const layers = ['#0b526a','#227f91','#4b9eaa','#77b6bf'];
+  const layers = ['#0b526a','#237e90','#4b9eaa','#77b6bf'];
   const circles = points.map(([x,y,z=0]) =>
-    `<circle cx="${x}" cy="${y}" r="${radius}" fill="${edges.length ? layers[z] : '#155e72'}"/>`).join('');
+    `<circle cx="${x}" cy="${y}" r="${radius}" fill="${edges.length ? layers[z % layers.length] : '#155e72'}"/>`).join('');
   return `<svg viewBox="${box}" aria-hidden="true">${polygons}${lines}${circles}</svg>`;
 }
 
@@ -234,8 +277,10 @@ function shuffle(a) {
 }
 
 let deck, pos, selected, count;
+const refreshViews = [];
 function start() {
   const key = $('range').value;
+  $('try3d').hidden = key === '3d';
   if (sets[key]) deck = shuffle(sets[key].slice());
   else {
     const v = Number(key);
@@ -253,6 +298,7 @@ function progress() {
 
 function deal() {
   selected = null;
+  refreshViews.length = 0;
   $('board').replaceChildren();
   $('next').hidden = true;
   $('msg').textContent = '';
@@ -295,7 +341,8 @@ function addCard(n, isDots) {
   match.onclick = () => pick(match);
   slot.append(match);
 
-  const views = patterns(n);
+  const getViews = () => patterns(n, $('orders').checked, $('range').value === '3d');
+  let views = getViews();
   let index = 0;
   function show() {
     const view = views[index];
@@ -309,10 +356,19 @@ function addCard(n, isDots) {
     card.disabled = true;
     return;
   }
+  refreshViews.push(() => {
+    const previous = views[index];
+    views = getViews();
+    const same = views.findIndex(view => view.label === previous.label &&
+      String(view.factors) === String(previous.factors));
+    index = same < 0 ? 0 : same;
+    show();
+  });
   function rearrange() {
     index = (index + 1) % views.length;
     show();
     if (match.disabled) feedback(match);
+    else if (selected?.dataset.kind === '0') $('msg').textContent = 'Same dots, new shape. Press Match to check ' + selected.value + '.';
   }
   card.onclick = rearrange;
   card.title = 'Rearrange dots (R)';
@@ -339,6 +395,9 @@ function pick(card) {
   if (!other || other.dataset.kind === card.dataset.kind) {
     selected = card;
     card.setAttribute('aria-pressed', 'true');
+    $('msg').textContent = card.dataset.kind === '0'
+      ? 'Press Match for the picture with ' + card.value + (card.value === '1' ? ' dot.' : ' dots.')
+      : 'Choose the number that matches this picture.';
     return;
   }
   if (other.value !== card.value) {
@@ -366,8 +425,18 @@ function pick(card) {
 }
 
 const requested = new URLSearchParams(location.search).get('set');
-if (Object.hasOwn(sets, requested)) $('range').value = requested;
-$('range').onchange = $('restart').onclick = start;
+if ([...$('range').options].some(option => option.value === requested)) $('range').value = requested;
+$('range').onchange = () => {
+  const url = new URL(location.href);
+  url.searchParams.set('set', $('range').value);
+  history.replaceState(null, '', url);
+  start();
+};
+$('restart').onclick = start;
+$('orders').onchange = () => {
+  for (const refresh of refreshViews) refresh();
+  $('msg').textContent = $('orders').checked ? 'Tap the dots to try different orders.' : 'Extra turns off.';
+};
 $('next').onclick = () => {
   pos += 5;
   if (pos === deck.length) start();
