@@ -23,7 +23,8 @@ button:disabled{opacity:.3;cursor:default}
 .mathrow{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:86px;padding:12px 0;touch-action:none}
 .mathrow.arc-row{padding-top:76px}
 math{font-size:clamp(33px,7vw,50px);font-family:"Latin Modern Math","STIX Two Math","Cambria Math",math;touch-action:none}
-.gesture{cursor:grab;touch-action:none;user-select:none;transition:opacity .12s}
+.brand{text-decoration:none;color:inherit;font-size:15px}
+.gesture{background:#e8f1fb;color:#113f71;border-radius:4px;cursor:pointer;touch-action:none;user-select:none;transition:opacity .12s}
 .gesture:active{cursor:grabbing}
 .lifted{opacity:.18}
 .ghost{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%);background:#fff;border-radius:6px;padding:7px 12px;box-shadow:0 6px 16px #0002;display:grid;place-items:center}
@@ -138,16 +139,37 @@ header{align-items:center}
 .cancel-ink{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}
 .mathrow.cancel-row{padding-top:16px;padding-bottom:16px}
 #method-note{font-size:16px;color:#444;margin:8px 0 0;text-align:center}
+.move-controls{text-align:center;margin-top:12px}
+#step-action{background:#1b3d5d;color:white;border:1px solid #1b3d5d;font-weight:600;min-height:48px;padding-inline:20px;touch-action:manipulation}
+#step-action:hover{background:#102e48}
+#step-action:focus-visible,.gesture:focus-visible{outline:3px solid #2362af;outline-offset:4px}
+#hint{font-size:15px;line-height:1.5;margin:6px auto 0}
+#hint:empty{display:none}
+#step-action,#check-answer{scroll-margin-block:85px}
+.cue{padding-block:1px;font-size:14px}
+@media(max-width:600px){
+ .step-line{grid-template-columns:100%;gap:0}
+ .mathrow math{font-size:clamp(23px,6.6vw,35px)}
+ .step-line .annotation,.step-line:has(.completed) .annotation{text-align:center;margin:3px 0 10px;font-size:14px}
+ .annotation:empty{display:none}
+ .mathrow{min-height:68px;padding-block:12px 30px}
+ .mathrow.completed{min-height:54px}
+ .mathrow.arc-row{padding-top:70px}
+ #hint{font-size:14px}
+}
 </style>
 </head>
 <body><main>
-<header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 5V25M25 5V25M5 5L25 25M25 5L5 25" stroke="#999" fill="none"/><circle cx="5" cy="5" r="4" fill="#d93f38"/><circle cx="25" cy="5" r="4" fill="#3ba34c"/><circle cx="15" cy="15" r="4" fill="#999"/><circle cx="5" cy="25" r="4" fill="#2589cb"/><circle cx="25" cy="25" r="4" fill="#222"/></svg>Well Connected Maths</div><button id="fullscreen" type="button" aria-label="Full screen">⛶ Full screen</button></header>
+<header><a class="brand" href="../../?topic=Algebra#junior-cycle" aria-label="Maths App Store, Algebra"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 5V25M25 5V25M5 5L25 25M25 5L5 25" stroke="#999" fill="none"/><circle cx="5" cy="5" r="4" fill="#d93f38"/><circle cx="25" cy="5" r="4" fill="#3ba34c"/><circle cx="15" cy="15" r="4" fill="#999"/><circle cx="5" cy="25" r="4" fill="#2589cb"/><circle cx="25" cy="25" r="4" fill="#222"/></svg>Maths App Store</a><button id="fullscreen" type="button" aria-label="Full screen">⛶ Full screen</button></header>
 <nav class="tabs" aria-label="Activity"><button id="why" aria-selected="false">First principles</button><button id="solve" aria-selected="true">Refined</button><button id="concept-tab" aria-selected="false">Concept builder</button><button id="literacy-tab" aria-selected="false">Literacy</button></nav>
 <div class="toolbar" id="shared-toolbar"><select id="type" aria-label="Equation type"><option value="add">x + a = b</option><option value="sub">x − a = b</option><option value="mul">ax = b</option><option value="div">x/a = b</option><option value="mix">ax + b = c</option></select><span style="font-size:18px;font-weight:600">Isolate <i>x</i></span><span class="small" id="progress"></span></div>
 <section id="practice">
 <p id="method-note" hidden>Show the operation on both sides.</p>
 <div class="board" id="board" aria-label="Equation working"></div><section id="answer-check" class="check-result" hidden aria-live="polite"></section>
+<div class="move-controls">
+<button id="step-action" type="button" aria-controls="board" hidden></button>
 <div class="hint" id="hint" aria-live="polite"></div>
+</div>
 <div class="controls"><div><button id="undo" aria-label="Undo step" title="Undo">↶</button><button id="reset" aria-label="Restart equation" title="Restart">↻</button></div><button id="check-answer" hidden>Check</button><button id="generalise-button" aria-expanded="false" aria-controls="literal">Generalise</button><button id="next">Next question ›</button></div><section id="literal" hidden></section>
 </section>
 <section id="explanation" class="concept" hidden></section><section id="literacy" class="concept" hidden></section>
@@ -192,6 +214,7 @@ function refinedData(){let [a,b,c]=sets[type][q];
  {plain:mn(a)+x+eq+num(r),active:touch(mn(a),'down','Divide by '+a)+x+eq+num(r),note:'Divide both sides by '+a,explain:'Divide both sides by '+a+'.',hint:'Swipe the coefficient downwards.'},
  {plain:x+eq+frac(num(r),mn(a)),active:x+eq+touch(frac(num(r),mn(a)),'across','Simplify the fraction'),note:'Simplify',explain:'Express the fraction in simplest form.',hint:'Swipe across to simplify.'}];
  if(gcd(r,a)>1)s.push({plain:x+eq+ans});
+ else s[s.length-1]={plain:x+eq+ans};
  return s;
 }
 const crossed=s=>'<mrow class="cancel-target">'+s+'</mrow>';
@@ -243,28 +266,84 @@ function render(){
  $('board').innerHTML=steps.slice(0,stage+1).map((v,i)=>{
  const last=i===stage,done=last&&i===steps.length-1,showArc=!last&&v.arc,showCancel=!last&&v.cancel;
  const annotation=i>0?steps[i-1].note||'':'';
- const cue=last&&!done?'<span class="cue" aria-hidden="true">'+(v.active?.includes('data-dir="up"')?'Swipe up ↑':v.active?.includes('data-dir="down"')?'Swipe down ↓':v.active?.includes('data-dir="right"')?'Drag me →':'Swipe across ↔')+'</span>':'';
+ const cue=last&&!done?'<span class="cue" aria-hidden="true">'+(v.active?.includes('data-dir="up"')?'Tap or swipe ↑':v.active?.includes('data-dir="down"')?'Tap or swipe ↓':v.active?.includes('data-dir="right"')?'Tap or drag →':'Tap or swipe ↔')+'</span>':'';
  return '<div class="step-line"><div class="mathrow'+(showArc?' arc-row':'')+(showCancel?' cancel-row':'')+(!last?' completed':'')+'" data-i="'+i+'"'+(showArc?' data-sign="'+v.sign+'"':'')+(!last?' role="button" tabindex="0" aria-label="Return to this step"':'')+'>'+(done?'<span class="answer" aria-label="Final answer">'+math(v.plain)+'</span>':math(last?v.active||v.plain:showArc?v.active:v.plain))+(showArc?'<svg class="arc" aria-hidden="true"></svg>':'')+(showCancel?'<svg class="cancel-ink" aria-hidden="true"></svg>':'')+cue+'</div><div class="annotation"'+(annotation?' title="'+steps[i-1].explain+'"':'')+'>'+annotation+'</div></div>';
  }).join('');
- $('progress').textContent=(q+1)+' / 9';$('undo').disabled=stage===0;$('hint').textContent=stage===steps.length-1?'':steps[stage].hint;
+ $('progress').textContent=(q+1)+' / 9';$('undo').disabled=stage===0;const done=stage===steps.length-1;
+ const move=$('step-action');
+ move.hidden=done;
+ move.textContent='';
+ $('hint').textContent=done?'':'Tap or click the highlighted part, or use the button above.';
  document.querySelectorAll('.mathrow').forEach(el=>{
  const index=Number(el.dataset.i),term=el.querySelector('.gesture');
  if(index<stage){el.addEventListener('click',()=>{stage=index;render()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stage=index;render()}});}
  if(el.classList.contains('arc-row')&&term){term.removeAttribute('tabindex');term.removeAttribute('role');term.removeAttribute('aria-label');term.classList.replace('gesture','arc-term');}
- else if(term&&index===stage)wire(term);
+ else if(term&&index===stage){
+   let name=term.getAttribute('aria-label');
+   if(/^Subtract \d+$/.test(name))name+=' from both sides';
+   if(/^Add \d+$/.test(name))name+=' to both sides';
+   name=name.replace(/^(Multiply|Divide) by /,'$1 both sides by ');
+   term.setAttribute('aria-label',name);
+   move.textContent=name;
+   move.title=steps[stage].hint;
+   wire(term);
+  }
  });
  if(!$('literal').hidden)drawLiteral();
   requestAnimationFrame(drawArcs);
 }
-function advance(){if(stage<data().length-1){stage++;render();}}
-function wire(el){let ghost=null,px=0,py=0;
- el.addEventListener('pointerdown',e=>{if(e.button!==0||ghost)return;e.preventDefault();px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId);el.classList.add('lifted');ghost=document.createElement('span');ghost.className='ghost';ghost.setAttribute('aria-hidden','true');ghost.innerHTML=math(el.innerHTML);$('board').append(ghost);move(e);});
- function move(e){if(!ghost)return;let b=$('board').getBoundingClientRect();ghost.style.left=e.clientX-b.left+'px';ghost.style.top=e.clientY-b.top-18+'px';}
- function clear(){if(ghost){ghost.remove();ghost=null}el.classList.remove('lifted');}
+function advance(keyboard=false){
+ if(stage>=data().length-1)return;
+ stage++;render();
+ const next=$('step-action').hidden?$('check-answer'):$('step-action');
+ if(keyboard)next.focus({preventScroll:true});
+ if(next.getBoundingClientRect().bottom>window.innerHeight-16)next.scrollIntoView({block:'center'});
+}
+$('step-action').onclick=e=>advance(e.detail===0);
+function wire(el){
+ let ghost=null,px=0,py=0,pointer=null;
+ const tapRadius=10;
+ el.addEventListener('pointerdown',e=>{
+  if(e.button!==0||pointer!==null||e.isPrimary===false)return;
+  e.preventDefault();px=e.clientX;py=e.clientY;pointer=e.pointerId;
+  el.setPointerCapture?.(pointer);
+ });
+ function move(e){
+  if(e.pointerId!==pointer)return;
+  if(!ghost){
+   if(Math.hypot(e.clientX-px,e.clientY-py)<=tapRadius)return;
+   el.classList.add('lifted');
+   ghost=document.createElement('span');ghost.className='ghost';ghost.setAttribute('aria-hidden','true');
+   ghost.innerHTML=math(el.innerHTML);$('board').append(ghost);
+  }
+  const b=$('board').getBoundingClientRect();
+  ghost.style.left=e.clientX-b.left+'px';ghost.style.top=e.clientY-b.top-18+'px';
+ }
+ function clear(){
+  pointer=null;
+  if(ghost){ghost.remove();ghost=null}
+  el.classList.remove('lifted');
+ }
  el.addEventListener('pointermove',move);
- el.addEventListener('pointerup',e=>{if(!ghost)return;let dx=e.clientX-px,dy=e.clientY-py,dir=el.dataset.dir,equals=el.closest('math').querySelector('.equals').getBoundingClientRect(),valid=dir==='right'?dx>25&&e.clientX>equals.right:dir==='up'?dy<-20:dir==='down'?dy>20:Math.abs(dx)>20;clear();if(valid)advance();});
- el.addEventListener('pointercancel',clear);
- el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advance();}});
+ el.addEventListener('pointerup',e=>{
+  if(e.pointerId!==pointer)return;
+  const dx=e.clientX-px,dy=e.clientY-py,dir=el.dataset.dir;
+  const tap=!ghost&&Math.hypot(dx,dy)<=tapRadius;
+  const swipe=dir==='right'?dx>25&&e.clientX>el.closest('math').querySelector('.equals').getBoundingClientRect().right:
+   dir==='up'?dy<-20:dir==='down'?dy>20:Math.abs(dx)>20;
+  clear();
+  if(tap||swipe)advance();
+ });
+ for(const event of ['pointercancel','lostpointercapture']){
+  el.addEventListener(event,e=>{if(e.pointerId===pointer)clear()});
+ }
+ // A pointer release has already been handled. Also support assistive clicks and older browsers.
+ el.addEventListener('click',e=>{
+  if(el.isConnected&&(e.detail===0||!window.PointerEvent))advance(e.detail===0);
+ });
+ el.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)advance(true);}
+ });
 }
 $('type').onchange=e=>{type=e.target.value;q=0;stage=0;resetForSelection()};
 $('undo').onclick=()=>{stage=Math.max(0,stage-1);render()};
