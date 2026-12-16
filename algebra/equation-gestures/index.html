@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Equations · Well Connected Maths</title>
+<style>
+:root{color-scheme:light;--ink:#191919;--line:#dedede;--muted:#666}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(780px,100%);margin:auto;padding:clamp(12px,3vw,26px)}
+header,.toolbar,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15px}
+header a{color:inherit;font-size:13px}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #d5d5d5;border-radius:7px;min-height:44px;padding:8px 13px;cursor:pointer}
+button:hover{background:#f5f5f5}
+button:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:2px solid #555;outline-offset:3px}
+button:disabled{opacity:.3;cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.tabs button[aria-selected=true]{font-weight:650;background:#eee}
+.small{color:var(--muted);font-size:13px}
+.board{position:relative;min-height:290px;border:1px solid var(--line);border-radius:8px;margin-top:12px;padding:22px 10px 24px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.mathrow{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:86px;padding:12px 0;touch-action:none}
+.mathrow.arc-row{padding-top:76px}
+math{font-size:clamp(33px,7vw,50px);font-family:"Latin Modern Math","STIX Two Math","Cambria Math",math;touch-action:none}
+.gesture{cursor:grab;touch-action:none;user-select:none;transition:opacity .12s}
+.gesture:active{cursor:grabbing}
+.lifted{opacity:.18}
+.ghost{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%);background:#fff;border-radius:6px;padding:7px 12px;box-shadow:0 6px 16px #0002;display:grid;place-items:center}
+.arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.explanation{max-width:95%;text-align:center;color:#444;font-size:14px;line-height:1.55;margin:5px 0 7px;animation:appear .24s ease}
+.answer{display:grid;place-items:center;border:1.8px solid #222;padding:9px 20px;animation:appear .24s ease}
+.answer math{display:block;margin:0;padding:0;line-height:1}
+.controls{margin-top:12px}
+.controls>div{display:flex;gap:6px}
+.hint{min-height:24px;color:var(--muted);text-align:center;font-size:13px;margin:12px 0 0}
+.concept{border:1px solid var(--line);padding:24px 12px;margin-top:16px;border-radius:8px;text-align:center;line-height:1.65}
+.concept math{font-size:clamp(24px,6vw,34px)}
+.seesaw{display:flex;gap:20px;align-items:end;justify-content:space-between;width:92%;max-width:540px;transition:transform .28s;transform-origin:50% 100%;margin-top:26px}
+.pan{flex:1}
+.blocks{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;align-items:end;min-height:78px}
+.blocks button{padding:0;width:32px;height:32px;min-height:32px;background:#eee;border:1px solid #333;border-radius:3px;font-family:Georgia,serif}
+.blocks .unknown{height:48px;background:white;opacity:1}
+.bar{height:5px;background:#222;border-radius:2px}
+.pivot{border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:43px solid #aaa;width:0;height:0;margin:0 auto 10px}
+[hidden]{display:none!important}
+@keyframes appear{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){main{padding:12px}.board{padding-inline:6px}.tabs{gap:4px}.tabs button{padding:8px 9px;font-size:14px}.mathrow.arc-row{padding-top:72px}.explanation{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 5V25M25 5V25M5 5L25 25M25 5L5 25" stroke="#999" fill="none"/><circle cx="5" cy="5" r="4" fill="#d93f38"/><circle cx="25" cy="5" r="4" fill="#3ba34c"/><circle cx="15" cy="15" r="4" fill="#999"/><circle cx="5" cy="25" r="4" fill="#2589cb"/><circle cx="25" cy="25" r="4" fill="#222"/></svg>Well Connected Maths</div><a href="https://ronandownes.github.io/maths-book-pretext/algebra-linear-one-step-unit.html" target="_blank" rel="noopener">Read the book</a></header>
+<nav class="tabs" aria-label="Activity"><button id="solve" aria-selected="true">Solve equations</button><button id="why" aria-selected="false">Explain the maths</button><button id="concept-tab" aria-selected="false">Concept builder</button></nav>
+<section id="practice">
+<div class="toolbar"><select id="type" aria-label="Equation type"><option value="add">x + a = b</option><option value="sub">x − a = b</option><option value="mul">ax = b</option><option value="div">x/a = b</option><option value="mix">ax + b = c</option></select><span class="small" id="progress"></span></div>
+<div class="board" id="board" aria-label="Equation working"></div>
+<div class="hint" id="hint" aria-live="polite"></div>
+<div class="controls"><div><button id="undo" aria-label="Undo step" title="Undo">↶</button><button id="reset" aria-label="Restart equation" title="Restart">↻</button></div><button id="next">Next question ›</button></div>
+</section>
+<section id="explanation" class="concept" hidden></section>
+<section id="concept" hidden>
+<div class="board"><div id="balance-equation"></div><div class="seesaw" id="beam"><div class="pan"><div id="left" class="blocks"></div><div class="bar"></div></div><div class="pan"><div id="right" class="blocks"></div><div class="bar"></div></div></div><div class="pivot"></div><div class="hint" id="balance-hint"></div></div>
+<div class="controls"><button id="balance-undo" aria-label="Undo block removal">↶</button><button id="balance-reset">Reset</button></div>
+</section>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sets={
+ add:[[4,12],[4,8],[4,3],[4,1],[4,-3],[4,-6],[5,11],[7,2],[9,-4]],
+ sub:[[4,12],[4,8],[4,3],[4,-1],[4,-3],[4,-6],[5,11],[7,2],[9,-4]],
+ mul:[[7,2],[11,3],[5,2],[3,7],[8,3],[9,4],[5,7],[13,2],[7,11]],
+ div:[[3,5],[4,2],[7,3],[5,-2],[6,3],[8,-1],[9,2],[11,3],[7,-4]],
+ mix:[[3,7,13],[4,3,11],[5,2,17],[2,5,12],[7,4,6],[11,2,5],[3,-5,2],[5,-3,9],[7,6,9]]
+};
+const mi=s=>'<mi>'+s+'</mi>',mo=s=>'<mo>'+s+'</mo>',mn=n=>'<mn>'+n+'</mn>',num=n=>n<0?mo('−')+mn(-n):mn(n),row=s=>'<mrow>'+s+'</mrow>',op=n=>mo(n<0?'−':'+')+mn(Math.abs(n)),math=s=>'<math display="block"><mrow>'+s+'</mrow></math>',x=mi('x'),eq='<mo class="equals">=</mo>',frac=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>',touch=(s,dir,label)=>'<mrow class="gesture" role="button" tabindex="0" data-dir="'+dir+'" aria-label="'+label+'">'+s+'</mrow>';
+const label=n=>(n<0?'−':'+')+Math.abs(n),gcd=(a,b)=>b?gcd(b,Math.abs(a)%b):Math.abs(a);
+const exact=(n,d)=>{let g=gcd(n,d)||1;return d/g===1?num(n/g):frac(num(n/g),mn(d/g))};
+let type='add',q=0,stage=0;
+const query=new URLSearchParams(location.search);
+if(Object.hasOwn(sets,query.get('set'))){type=query.get('set');$('type').value=type;}
+function data(){let [a,b,c]=sets[type][q];
+ if(type==='add'||type==='sub'){let k=type==='add'?a:-a;return [
+ {plain:x+op(k)+eq+num(b),active:x+touch(op(k),'right','Transpose '+label(k))+eq+num(b),arc:true,sign:label(-k),explain:'Transpose '+label(k)+' from the left-hand side to the right-hand side as '+label(-k)+'.',hint:'Drag the constant across the equals sign.'},
+ {plain:x+eq+num(b)+op(-k),active:x+eq+touch(num(b)+op(-k),'across','Evaluate the right-hand side'),explain:'Evaluate the right-hand side.',hint:'Swipe across the calculation.'},
+ {plain:x+eq+num(b-k)}];}
+ if(type==='div'){return [
+ {plain:frac(x,mn(a))+eq+num(b),active:frac(x,touch(mn(a),'up','Multiply by '+a))+eq+num(b),explain:'Multiply the right-hand side by '+a+'.',hint:'Swipe the denominator upwards.'},
+ {plain:x+eq+num(b)+mo('×')+mn(a),active:x+eq+touch(num(b)+mo('×')+mn(a),'across','Evaluate multiplication'),explain:'Evaluate the right-hand side.',hint:'Swipe across the multiplication.'},
+ {plain:x+eq+num(a*b)}];}
+ if(type==='mul'){return [
+ {plain:mn(a)+x+eq+num(b),active:touch(mn(a),'down','Divide by '+a)+x+eq+num(b),explain:'Divide the right-hand side by '+a+'.',hint:'Swipe the coefficient downwards.'},
+ {plain:x+eq+exact(b,a)}];}
+ const r=c-b,ans=exact(r,a);
+ const s=[
+ {plain:mn(a)+x+op(b)+eq+num(c),active:mn(a)+x+touch(op(b),'right','Transpose '+label(b))+eq+num(c),arc:true,sign:label(-b),explain:'Transpose '+label(b)+' from the left-hand side to the right-hand side as '+label(-b)+'.',hint:'Drag the constant across the equals sign.'},
+ {plain:mn(a)+x+eq+num(c)+op(-b),active:mn(a)+x+eq+touch(num(c)+op(-b),'across','Evaluate the right-hand side'),explain:'Evaluate the right-hand side.',hint:'Swipe across the calculation.'},
+ {plain:mn(a)+x+eq+num(r),active:touch(mn(a),'down','Divide by '+a)+x+eq+num(r),explain:'Divide the right-hand side by '+a+'.',hint:'Swipe the coefficient downwards.'},
+ {plain:x+eq+frac(num(r),mn(a)),active:x+eq+touch(frac(num(r),mn(a)),'across','Simplify the fraction'),explain:'Simplify the fraction.',hint:'Swipe across to simplify.'}];
+ if(gcd(r,a)>1)s.push({plain:x+eq+ans});
+ return s;
+}
+function drawArcs(){document.querySelectorAll('.arc-row').forEach(el=>{
+ const svg=el.querySelector('.arc'),term=el.querySelector('.arc-term'),rect=el.getBoundingClientRect(),tr=term.getBoundingClientRect(),mr=el.querySelector('math').getBoundingClientRect();
+ const sx=tr.left-rect.left+tr.width/2,sy=tr.top-rect.top-4,ex=Math.min(rect.width-25,mr.right-rect.left+20),ey=sy,mid=(sx+ex)/2,tag='arrow-'+el.dataset.i;
+ svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
+ svg.innerHTML='<defs><marker id="'+tag+'" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#222" stroke-width="1"/></marker></defs><path d="M '+sx+' '+sy+' Q '+mid+' '+(sy-86)+' '+ex+' '+ey+'" stroke="#222" stroke-width="1.5" fill="none" marker-end="url(#'+tag+')"/><text x="'+ex+'" y="'+(ey-13)+'" text-anchor="middle" fill="#222" font-family="Cambria Math, Georgia, serif" font-size="21">'+el.dataset.sign+'</text>';
+ });}
+function render(){
+ const steps=data();stage=Math.min(stage,steps.length-1);
+ $('board').innerHTML=steps.slice(0,stage+1).map((v,i)=>{
+ const last=i===stage,done=last&&i===steps.length-1,showArc=!last&&v.arc;
+ return '<div class="mathrow'+(showArc?' arc-row':'')+'" data-i="'+i+'"'+(showArc?' data-sign="'+v.sign+'"':'')+'>'+(done?'<span class="answer" aria-label="Final answer">'+math(v.plain)+'</span>':math(last?v.active||v.plain:showArc?v.active:v.plain))+(showArc?'<svg class="arc" aria-hidden="true"></svg>':'')+'</div>'+(!last&&v.explain?'<p class="explanation">'+v.explain+'</p>':'');
+ }).join('');
+ $('progress').textContent=(q+1)+' / 9';$('undo').disabled=stage===0;$('hint').textContent=stage===steps.length-1?'':steps[stage].hint;
+ document.querySelectorAll('.mathrow').forEach(el=>{
+ const index=Number(el.dataset.i),term=el.querySelector('.gesture');
+ if(el.classList.contains('arc-row')&&term){term.removeAttribute('tabindex');term.removeAttribute('role');term.removeAttribute('aria-label');term.classList.replace('gesture','arc-term');}
+ else if(term&&index===stage)wire(term);
+ });
+ requestAnimationFrame(drawArcs);
+}
+function advance(){if(stage<data().length-1){stage++;render();}}
+function wire(el){let ghost=null,px=0,py=0;
+ el.addEventListener('pointerdown',e=>{if(e.button!==0||ghost)return;e.preventDefault();px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId);el.classList.add('lifted');ghost=document.createElement('span');ghost.className='ghost';ghost.setAttribute('aria-hidden','true');ghost.innerHTML=math(el.innerHTML);$('board').append(ghost);move(e);});
+ function move(e){if(!ghost)return;let b=$('board').getBoundingClientRect();ghost.style.left=e.clientX-b.left+'px';ghost.style.top=e.clientY-b.top-18+'px';}
+ function clear(){if(ghost){ghost.remove();ghost=null}el.classList.remove('lifted');}
+ el.addEventListener('pointermove',move);
+ el.addEventListener('pointerup',e=>{if(!ghost)return;let dx=e.clientX-px,dy=e.clientY-py,dir=el.dataset.dir,equals=el.closest('math').querySelector('.equals').getBoundingClientRect(),valid=dir==='right'?dx>25&&e.clientX>equals.right:dir==='up'?dy<-20:dir==='down'?dy>20:Math.abs(dx)>20;clear();if(valid)advance();});
+ el.addEventListener('pointercancel',clear);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advance();}});
+}
+$('type').onchange=e=>{type=e.target.value;q=0;stage=0;render()};
+$('undo').onclick=()=>{stage=Math.max(0,stage-1);render()};
+$('reset').onclick=()=>{stage=0;render()};
+$('next').onclick=()=>{q=(q+1)%sets[type].length;stage=0;render()};
+window.addEventListener('resize',drawArcs);
+function explanation(){let [a,b,c]=sets[type][q],k=type==='sub'?-a:a,html='<strong>Preserving equality</strong>';
+ if(type==='add'||type==='sub')html+=math(x+op(k)+eq+num(b))+math(x+op(k)+op(-k)+eq+num(b)+op(-k))+math(x+eq+num(b)+op(-k))+'<p>Transposition is a shorthand for applying the same inverse operation to both sides.</p>';
+ else if(type==='div')html+=math(frac(x,mn(a))+eq+num(b))+math(mn(a)+mo('×')+frac(x,mn(a))+eq+num(b)+mo('×')+mn(a))+math(x+eq+num(a*b))+'<p>Multiplication undoes division.</p>';
+ else if(type==='mul')html+=math(mn(a)+x+eq+num(b))+math(frac(mn(a)+x,mn(a))+eq+frac(num(b),mn(a)))+math(x+eq+exact(b,a))+'<p>Divide both sides by the same non-zero coefficient.</p>';
+ else html+=math(mn(a)+x+op(b)+eq+num(c))+math(mn(a)+x+eq+num(c)+op(-b))+math(x+eq+exact(c-b,a))+'<p>Remove the constant first, then divide by the coefficient.</p>';
+ $('explanation').innerHTML=html;
+}
+let left=4,right=7,history=[];
+function balance(){const d=right-left-3;$('beam').style.transform='rotate('+Math.max(-15,Math.min(15,3*d))+'deg)';$('balance-equation').innerHTML=math(x+(left?op(left):'')+mo(d>0?'&lt;':d<0?'&gt;':'=')+num(right));$('left').innerHTML='<button class="unknown" disabled>x</button>'+Array.from({length:left},()=>'<button data-side="l" aria-label="Remove one from left">1</button>').join('');$('right').innerHTML=Array.from({length:right},()=>'<button data-side="r" aria-label="Remove one from right">1</button>').join('');$('balance-hint').textContent=left===0&&right===3?'Balanced. x = 3.':d?'Restore balance.':'Remove a unit block.';$('balance-undo').disabled=!history.length;document.querySelectorAll('[data-side]').forEach(el=>el.onclick=()=>{history.push([left,right]);el.dataset.side==='l'?left--:right--;balance();});}
+$('balance-reset').onclick=()=>{left=4;right=7;history=[];balance()};
+$('balance-undo').onclick=()=>{if(history.length)[left,right]=history.pop();balance()};
+function tab(t){['practice','explanation','concept'].forEach(id=>$(id).hidden=id!==t);[['solve','practice'],['why','explanation'],['concept-tab','concept']].forEach(([id,v])=>$(id).setAttribute('aria-selected',String(v===t)));if(t==='explanation')explanation();if(t==='practice')requestAnimationFrame(drawArcs);}
+$('solve').onclick=()=>tab('practice');$('why').onclick=()=>tab('explanation');$('concept-tab').onclick=()=>tab('concept');render();balance();
+</script></body></html>
