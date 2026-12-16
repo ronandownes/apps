@@ -134,6 +134,10 @@ header{align-items:center}
 :fullscreen .seesaw{max-width:800px}
 :fullscreen .blocks button{min-width:40px;height:40px;font-size:20px}
 @media(max-width:480px){#shared-toolbar #type{font-size:23px;min-width:165px}.tabs button{font-size:14px}.explain-math mtd{padding:.28em .1em}#literacy{padding:16px}#literacy dl{display:block}#literacy dt{margin-top:12px}#model-form input{width:80px}.blocks{gap:3px}.blocks button{min-width:26px;height:30px;font-size:13px;padding:1px 3px}.seesaw{width:96%;gap:12px}#model-action{font-size:15px}}
+
+.cancel-ink{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}
+.mathrow.cancel-row{padding-top:16px;padding-bottom:16px}
+#method-note{font-size:16px;color:#444;margin:8px 0 0;text-align:center}
 </style>
 </head>
 <body><main>
@@ -141,6 +145,7 @@ header{align-items:center}
 <nav class="tabs" aria-label="Activity"><button id="why" aria-selected="false">First principles</button><button id="solve" aria-selected="true">Refined</button><button id="concept-tab" aria-selected="false">Concept builder</button><button id="literacy-tab" aria-selected="false">Literacy</button></nav>
 <div class="toolbar" id="shared-toolbar"><select id="type" aria-label="Equation type"><option value="add">x + a = b</option><option value="sub">x − a = b</option><option value="mul">ax = b</option><option value="div">x/a = b</option><option value="mix">ax + b = c</option></select><span style="font-size:18px;font-weight:600">Isolate <i>x</i></span><span class="small" id="progress"></span></div>
 <section id="practice">
+<p id="method-note" hidden>Show the operation on both sides.</p>
 <div class="board" id="board" aria-label="Equation working"></div><section id="answer-check" class="check-result" hidden aria-live="polite"></section>
 <div class="hint" id="hint" aria-live="polite"></div>
 <div class="controls"><div><button id="undo" aria-label="Undo step" title="Undo">↶</button><button id="reset" aria-label="Restart equation" title="Restart">↻</button></div><button id="check-answer" hidden>Check</button><button id="generalise-button" aria-expanded="false" aria-controls="literal">Generalise</button><button id="next">Next question ›</button></div><section id="literal" hidden></section>
@@ -165,10 +170,10 @@ const sets={
 const mi=s=>'<mi>'+s+'</mi>',mo=s=>'<mo>'+s+'</mo>',mn=n=>'<mn>'+n+'</mn>',num=n=>n<0?mo('−')+mn(-n):mn(n),row=s=>'<mrow>'+s+'</mrow>',op=n=>'<mo form="infix" lspace="0.18em" rspace="0.18em">'+(n<0?'−':'+')+'</mo>'+mn(Math.abs(n)),math=s=>'<math display="block"><mrow>'+s+'</mrow></math>',x=mi('x'),eq='<mo class="equals">=</mo>',frac=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>',touch=(s,dir,label)=>'<mrow class="gesture" role="button" tabindex="0" data-dir="'+dir+'" aria-label="'+label+'">'+s+'</mrow>';
 const label=n=>(n<0?'−':'+')+Math.abs(n),gcd=(a,b)=>b?gcd(b,Math.abs(a)%b):Math.abs(a);
 const exact=(n,d)=>{let g=gcd(n,d)||1;return d/g===1?num(n/g):frac(num(n/g),mn(d/g))};
-let type='add',q=0,stage=0;
+let type='add',q=0,stage=0,method='refined';
 const query=new URLSearchParams(location.search);
 if(Object.hasOwn(sets,query.get('set'))){type=query.get('set');$('type').value=type;}
-function data(){let [a,b,c]=sets[type][q];
+function refinedData(){let [a,b,c]=sets[type][q];
  if(type==='add'||type==='sub'){let k=type==='add'?a:-a;return [
  {plain:x+op(k)+eq+num(b),active:x+touch(op(k),'right',(k>0?'Subtract ':'Add ')+Math.abs(k))+eq+num(b),arc:true,sign:label(-k),note:(k>0?'Subtract ':'Add ')+Math.abs(k),explain:(k>0?'Subtract ':'Add ')+Math.abs(k)+' '+(k>0?'from':'to')+' both sides.',hint:'Drag the constant across the equals sign.'},
  {plain:x+eq+num(b)+op(-k),active:x+eq+touch(num(b)+op(-k),'across','Evaluate the right-hand side'),note:'Simplify',explain:'Simplify the right-hand side.',hint:'Swipe across the calculation.'},
@@ -189,20 +194,57 @@ function data(){let [a,b,c]=sets[type][q];
  if(gcd(r,a)>1)s.push({plain:x+eq+ans});
  return s;
 }
+const crossed=s=>'<mrow class="cancel-target">'+s+'</mrow>';
+const action=(plain,active,note,explain,hint,extra={})=>({plain,active,note,explain,hint,...extra});
+function firstMulSteps(a,r){
+ const lhs=mn(a)+x,rhs=num(r),reduced=exact(r,a);
+ const leftFraction=frac(crossed(mn(a))+x,crossed(mn(a))),rightFraction=frac(rhs,mn(a));
+ const answer=[action(lhs+eq+rhs,touch(mn(a),'down','Divide by '+a)+x+eq+rhs,'Divide both sides by '+a,'Divide both sides by the non-zero coefficient.','Swipe the coefficient downwards.'),
+ action(leftFraction+eq+rightFraction,touch(leftFraction,'across','Cancel the common factor')+eq+rightFraction,'Cancel','The coefficient divided by itself equals 1.','Swipe across the common factor on the left.',{cancel:true})];
+ if(gcd(r,a)>1)answer.push(action(x+eq+rightFraction,x+eq+touch(rightFraction,'across','Simplify the fraction'),'Simplify','Write the fraction in simplest form.','Swipe across to simplify.'));
+ answer.push({plain:x+eq+reduced});return answer;
+}
+function firstPrinciplesData(){
+ const [a,b,c]=sets[type][q];
+ if(type==='mul')return firstMulSteps(a,b);
+ if(type==='div'){
+ const lhs=frac(x,mn(a)),rhs=num(b),product=rhs+mo('×')+mn(a);
+ const explicit=crossed(mn(a))+mo('×')+frac(x,crossed(mn(a)));
+ return [action(lhs+eq+rhs,frac(x,touch(mn(a),'up','Multiply by '+a))+eq+rhs,'Multiply both sides by '+a,'Apply the inverse operation to both sides.','Swipe the denominator upwards.'),
+ action(explicit+eq+product,touch(explicit,'across','Cancel the common factor')+eq+product,'Cancel','The common non-zero factor cancels on the left.','Swipe across the common factor on the left.',{cancel:true}),
+ action(x+eq+product,x+eq+touch(product,'across','Simplify'),'Simplify','Evaluate the right-hand side.','Swipe across the multiplication.'),
+ {plain:x+eq+num(a*b)}];
+ }
+ const mix=type==='mix',k=mix?b:type==='add'?a:-a,rhs=mix?c:b,v=mix?mn(a)+x:x;
+ const operand=op(k),inverse=op(-k),opName=(k>0?'Subtract ':'Add ')+Math.abs(k)+' '+(k>0?'from':'to')+' both sides';
+ const leftTerms=crossed(operand)+crossed(inverse),calculation=num(rhs)+inverse;
+ const out=[
+ action(v+operand+eq+num(rhs),v+touch(operand,'right',opName)+eq+num(rhs),opName,'The same operation must be applied to both sides.','Drag the constant across the equals sign.',{arc:true,sign:label(-k)}),
+ action(v+leftTerms+eq+calculation,v+touch(leftTerms,'across','Cancel opposite terms')+eq+calculation,'Cancel','Opposite terms add to zero.','Swipe across the opposite terms on the left.',{cancel:true}),
+ action(v+eq+calculation,v+eq+touch(calculation,'across','Simplify'),'Simplify','Evaluate the right-hand side.','Swipe across the calculation.')];
+ if(mix)out.push(...firstMulSteps(a,rhs-k));else out.push({plain:x+eq+num(rhs-k)});
+ return out;
+}
+function data(){return method==='first'?firstPrinciplesData():refinedData();}
+function drawCancellation(){document.querySelectorAll('.cancel-row').forEach(el=>{
+ const svg=el.querySelector('.cancel-ink'),rect=el.getBoundingClientRect();if(!svg||!rect.width)return;
+ svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
+ svg.innerHTML=[...el.querySelectorAll('.cancel-target')].map(term=>{const b=term.getBoundingClientRect();return '<line x1="'+(b.left-rect.left-1)+'" y1="'+(b.top-rect.top+2)+'" x2="'+(b.right-rect.left+1)+'" y2="'+(b.bottom-rect.top-2)+'" stroke="#181818" stroke-width="1.8" stroke-linecap="round"/>';}).join('');
+ });}
 function positionCues(){document.querySelectorAll('.mathrow .cue').forEach(cue=>{const el=cue.closest('.mathrow'),term=el.querySelector('.gesture');if(!term)return;const er=el.getBoundingClientRect(),tr=term.getBoundingClientRect();cue.style.left=(tr.left-er.left+tr.width/2)+'px';cue.style.top=(tr.bottom-er.top+5)+'px';});}
 function drawArcs(){document.querySelectorAll('.arc-row').forEach(el=>{
  const svg=el.querySelector('.arc'),term=el.querySelector('.arc-term'),rect=el.getBoundingClientRect(),tr=term.getBoundingClientRect(),mr=el.querySelector('math').getBoundingClientRect();
  const sx=tr.left-rect.left+tr.width/2,sy=tr.top-rect.top-4,ex=Math.min(rect.width-25,mr.right-rect.left+20),ey=sy,mid=(sx+ex)/2,tag='arrow-'+el.dataset.i;
  svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
  svg.innerHTML='<defs><marker id="'+tag+'" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#222" stroke-width="1"/></marker></defs><path d="M '+sx+' '+sy+' Q '+mid+' '+(sy-86)+' '+ex+' '+ey+'" stroke="#222" stroke-width="1.5" fill="none" marker-end="url(#'+tag+')"/><text x="'+ex+'" y="'+(ey-13)+'" text-anchor="middle" fill="#222" font-family="Cambria Math, Georgia, serif" font-size="21">'+el.dataset.sign+'</text>';
- });positionCues();}
+ });drawCancellation();positionCues();}
 function render(){
- const steps=data();stage=Math.min(stage,steps.length-1);$('answer-check').hidden=true;$('check-answer').hidden=stage!==steps.length-1;
+ const steps=data();stage=Math.min(stage,steps.length-1);$('method-note').hidden=method!=='first';$('answer-check').hidden=true;$('check-answer').hidden=stage!==steps.length-1;
  $('board').innerHTML=steps.slice(0,stage+1).map((v,i)=>{
- const last=i===stage,done=last&&i===steps.length-1,showArc=!last&&v.arc;
+ const last=i===stage,done=last&&i===steps.length-1,showArc=!last&&v.arc,showCancel=!last&&v.cancel;
  const annotation=i>0?steps[i-1].note||'':'';
  const cue=last&&!done?'<span class="cue" aria-hidden="true">'+(v.active?.includes('data-dir="up"')?'Swipe up ↑':v.active?.includes('data-dir="down"')?'Swipe down ↓':v.active?.includes('data-dir="right"')?'Drag me →':'Swipe across ↔')+'</span>':'';
- return '<div class="step-line"><div class="mathrow'+(showArc?' arc-row':'')+(!last?' completed':'')+'" data-i="'+i+'"'+(showArc?' data-sign="'+v.sign+'"':'')+(!last?' role="button" tabindex="0" aria-label="Return to this step"':'')+'>'+(done?'<span class="answer" aria-label="Final answer">'+math(v.plain)+'</span>':math(last?v.active||v.plain:showArc?v.active:v.plain))+(showArc?'<svg class="arc" aria-hidden="true"></svg>':'')+cue+'</div><div class="annotation"'+(annotation?' title="'+steps[i-1].explain+'"':'')+'>'+annotation+'</div></div>';
+ return '<div class="step-line"><div class="mathrow'+(showArc?' arc-row':'')+(showCancel?' cancel-row':'')+(!last?' completed':'')+'" data-i="'+i+'"'+(showArc?' data-sign="'+v.sign+'"':'')+(!last?' role="button" tabindex="0" aria-label="Return to this step"':'')+'>'+(done?'<span class="answer" aria-label="Final answer">'+math(v.plain)+'</span>':math(last?v.active||v.plain:showArc?v.active:v.plain))+(showArc?'<svg class="arc" aria-hidden="true"></svg>':'')+(showCancel?'<svg class="cancel-ink" aria-hidden="true"></svg>':'')+cue+'</div><div class="annotation"'+(annotation?' title="'+steps[i-1].explain+'"':'')+'>'+annotation+'</div></div>';
  }).join('');
  $('progress').textContent=(q+1)+' / 9';$('undo').disabled=stage===0;$('hint').textContent=stage===steps.length-1?'':steps[stage].hint;
  document.querySelectorAll('.mathrow').forEach(el=>{
@@ -230,14 +272,6 @@ $('reset').onclick=()=>{stage=0;render()};
 $('next').onclick=()=>nextQuestion();
 window.addEventListener('resize',drawArcs);
 function aligned(lines){return '<div class="explain-math"><math display="block"><mtable columnalign="right center left" rowspacing="0.8em">'+lines.map(([lhs,rhs])=>'<mtr><mtd>'+row(lhs)+'</mtd><mtd>'+mo('=')+'</mtd><mtd>'+row(rhs)+'</mtd></mtr>').join('')+'</mtable></math></div>'}
-function explanation(){let [a,b,c]=sets[type][q],k=type==='sub'?-a:a,lines=[],reason='';
- if(type==='add'||type==='sub'){lines=[[x+op(k),num(b)],[x+op(k)+op(-k),num(b)+op(-k)],[x,num(b)+op(-k)],[x,num(b-k)]];reason=(k>0?'Subtract ':'Add ')+Math.abs(k)+' '+(k>0?'from':'to')+' both sides to isolate x. The opposite terms on the left sum to zero.';}
- else if(type==='div'){lines=[[frac(x,mn(a)),num(b)],[mn(a)+mo('×')+frac(x,mn(a)),num(b)+mo('×')+mn(a)],[x,num(b)+mo('×')+mn(a)],[x,num(a*b)]];reason='Multiply both sides by the denominator to isolate x.';}
- else if(type==='mul'){lines=[[mn(a)+x,num(b)],[frac(mn(a)+x,mn(a)),frac(num(b),mn(a))],[x,exact(b,a)]];reason='Divide both sides by the non-zero coefficient to isolate x.';}
- else {lines=[[mn(a)+x+op(b),num(c)],[mn(a)+x+op(b)+op(-b),num(c)+op(-b)],[mn(a)+x,num(c-b)],[frac(mn(a)+x,mn(a)),frac(num(c-b),mn(a))],[x,exact(c-b,a)]];reason='Remove the constant first, then divide both sides by the non-zero coefficient to isolate x.';}
- $('explanation').innerHTML='<h2>First principles</h2>'+aligned(lines)+'<p id="principle-reason">'+reason+'</p><p class="support-note">Once you understand the method, move on to the refined working.</p><button id="principle-check">Check</button> <button id="to-refined">Refined working ›</button><div id="principle-check-result" class="check-result" hidden></div>';
- $('principle-check').onclick=()=>{const el=$('principle-check-result');el.innerHTML=checkHtml(modelFromSelection());el.hidden=false};
-}
 function drawLiteral(){
  const a=mi('a'),b=mi('b'),c=mi('c');
  const lines={add:[[x+mo('+')+a,b],[x,b+mo('−')+a]],sub:[[x+mo('−')+a,b],[x,b+mo('+')+a]],mul:[[a+x,b],[x,frac(b,a)]],div:[[frac(x,a),b],[x,a+b]],mix:[[a+x+mo('+')+b,c],[a+x,c+mo('−')+b],[x,frac(c+mo('−')+b,a)]]};
@@ -301,9 +335,17 @@ $('balance-check').onclick=()=>{if(state.phase==='solved'&&state.check<2){saveMo
 $('balance-reset').onclick=()=>resetModel(true);
 $('balance-undo').onclick=()=>{if(modelHistory.length){state=modelHistory.pop();balance()}};
 $('model-next').onclick=()=>nextQuestion();
-function resetForSelection(){model=modelFromSelection();resetModel();makeModelForm();render();if(activeTab==='explanation'){explanation();$('to-refined').onclick=()=>tab('practice');}if(activeTab==='literacy')literacy();}
+function resetForSelection(){model=modelFromSelection();resetModel();makeModelForm();render();if(activeTab==='literacy')literacy();}
 function nextQuestion(){q=(q+1)%sets[type].length;stage=0;resetForSelection();}
-function tab(t){activeTab=t;['practice','explanation','concept','literacy'].forEach(id=>$(id).hidden=id!==t);[['solve','practice'],['why','explanation'],['concept-tab','concept'],['literacy-tab','literacy']].forEach(([id,v])=>$(id).setAttribute('aria-selected',String(v===t)));if(t==='explanation'){explanation();$('to-refined').onclick=()=>tab('practice')}if(t==='literacy')literacy();if(t==='practice')requestAnimationFrame(drawArcs);if(t==='concept')balance();}
+function tab(t){
+ activeTab=t;const working=t==='practice'||t==='explanation';
+ const nextMethod=t==='explanation'?'first':'refined';
+ if(working&&method!==nextMethod){method=nextMethod;stage=0}
+ const panel=working?'practice':t;
+ ['practice','explanation','concept','literacy'].forEach(id=>$(id).hidden=id!==panel);
+ [['solve','practice'],['why','explanation'],['concept-tab','concept'],['literacy-tab','literacy']].forEach(([id,v])=>$(id).setAttribute('aria-selected',String(v===t)));
+ if(t==='literacy')literacy();if(working)render();if(t==='concept')balance();
+}
 $('solve').onclick=()=>tab('practice');$('why').onclick=()=>tab('explanation');$('concept-tab').onclick=()=>tab('concept');$('literacy-tab').onclick=()=>tab('literacy');
 function syncFullscreen(){const on=!!document.fullscreenElement;$('fullscreen').innerHTML=on?'⛶ Exit full screen':'⛶ Full screen';$('fullscreen').setAttribute('aria-label',on?'Exit full screen':'Full screen');requestAnimationFrame(drawArcs);}
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{alert('Use your browser’s full-screen command (F11 on Windows).')}}catch{alert('Use your browser’s full-screen command (F11 on Windows).')}};
