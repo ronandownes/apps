@@ -5,11 +5,17 @@
 <title>Solving equations · Well Connected Maths</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#18242b;background:#f4f7f8;font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}header a{color:#18536e;text-decoration:none;font-weight:650;font-size:14px}h1{font-size:clamp(24px,5vw,36px);line-height:1.15;margin:0}h2{font-size:20px;margin:0 0 8px}p{margin:8px 0}.card{background:white;border:1px solid #d5e0e5;border-radius:16px;padding:clamp(16px,4vw,28px);margin-bottom:14px}.equation{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:15px 0 8px;font-size:clamp(30px,8vw,48px);font-weight:650;font-variant-numeric:tabular-nums}.side{background:#edf5fa;border-radius:10px;padding:12px 4px;white-space:nowrap}.side:last-child{background:#edf7ef}.labels{display:grid;grid-template-columns:1fr 30px 1fr;text-align:center;color:#506572;font-size:13px;font-weight:650}.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}button,input,textarea{font:inherit}button{background:white;color:#174e68;border:1px solid #91adbc;border-radius:8px;min-height:48px;padding:10px 12px;font-weight:650;cursor:pointer}button:hover{background:#e8f4fa}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #258cc8;outline-offset:3px}button.primary{background:#18536e;color:white;border-color:#18536e}button:disabled{opacity:.55;cursor:default}#feedback{min-height:3em;border-left:3px solid #6b8798;padding:8px 10px;background:#f4f7f8}#feedback.good{color:#18582b;border-color:#348744;background:#eff9f1}#feedback.bad{color:#7b421f;border-color:#c57c37;background:#fff7ec}#working{font-size:21px;white-space:pre-line;font-variant-numeric:tabular-nums;line-height:1.7}label{display:block;font-weight:650}input{width:7em;padding:8px;border:1px solid #91adbc;border-radius:7px}textarea{width:100%;margin-top:8px;padding:8px;border:1px solid #91adbc;border-radius:7px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:#526773;font-size:14px}.hidden,[hidden]{display:none!important}.vocab{display:flex;flex-wrap:wrap;gap:7px}details{background:#f6fafb;border:1px solid #d5e0e5;border-radius:8px;padding:10px;flex:1 1 200px}summary{cursor:pointer;font-weight:650}progress{width:100%;height:8px;accent-color:#18536e}footer{color:#526773;font-size:13px}@media(max-width:480px){main{padding:10px}.controls{grid-template-columns:1fr}.side{padding:10px 2px}header{align-items:flex-start;flex-direction:column}}
+
+select{font:inherit;padding:9px 10px;border:1px solid #91adbc;border-radius:8px;color:#18242b;background:white;max-width:100%}.setbar{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}.setbar label{display:grid;gap:5px}.setbar select{width:100%}.worksheet{display:none}.worksheet-header{display:flex;justify-content:space-between;align-items:end;gap:20px}.worksheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm 10mm}.worksheet-q{break-inside:avoid;min-height:59mm;border-top:1px solid #aaa;padding:4mm 0}.worksheet-q p{font-size:15pt;margin:0 0 7mm;font-weight:600}.work-line{border-bottom:1px solid #bbb;height:10mm}.worksheet h1{font-size:19pt}.worksheet p{color:#000}.worksheet-subtitle{font-size:12pt}.print-actions{margin-top:12px}
+@media(max-width:480px){.setbar{grid-template-columns:1fr}.setbar button{width:100%}}
+@page{size:A4 portrait;margin:13mm}
+@media print{body{background:white;color:black;font:12pt system-ui,sans-serif}main{max-width:none;margin:0;padding:0}main>*:not(.worksheet){display:none!important}.worksheet{display:block!important}.worksheet-grid{grid-template-columns:1fr 1fr}.worksheet-header h1{font-size:19pt}.work-line{height:10mm}button{display:none!important}}
 </style></head>
 <body><main>
 <header><h1>Solving equations</h1><a href="https://ronandownes.github.io/maths-book-pretext/chapter-algebra-equations-inequalities.html">Read the chapter</a></header>
+<section class="card setbar" aria-label="Choose a practice set"><label for="set">Practice set<select id="set"></select></label><button id="print" type="button">Print worksheet</button></section>
 <section class="card" aria-label="Equation to solve">
-<div class="row"><strong id="stage">Step 1 of 3</strong><span class="muted" id="completed">0 completed</span></div><progress id="progress" max="3" value="0" aria-label="Progress"></progress>
+<div class="row"><strong id="stage">Step 1 of 3</strong><span class="muted" id="completed">Question 1 of 6</span></div><progress id="progress" max="3" value="0" aria-label="Progress"></progress>
 <div class="equation" aria-live="polite"><div class="side" id="lhs">3x + 4</div><div>=</div><div class="side" id="rhs">34</div></div>
 <div class="labels"><span>Left-hand side (LHS)</span><span></span><span>Right-hand side (RHS)</span></div>
 </section>
@@ -17,7 +23,7 @@
 <h2 id="prompt">Which inverse operation removes the constant term?</h2>
 <p id="hint" class="muted">Choose an operation to apply to both sides.</p>
 <div id="choices" class="controls"></div>
-<form id="check-form" hidden><label for="answer">Substitute your value of x. What is the value of the original left-hand side?</label><div class="row"><input id="answer" type="number" step="1" required autocomplete="off"><button type="submit" class="primary">Check</button></div></form>
+<form id="check-form" hidden><label for="answer">Substitute your value of x. What is the value of the original expression containing x?</label><div class="row"><input id="answer" type="number" step="1" required autocomplete="off"><button type="submit" class="primary">Check</button></div></form>
 <div id="feedback" aria-live="polite" role="status">Both sides must remain equal.</div>
 <div id="explain" hidden><label for="reason">Explain why the operations preserve equality.</label><textarea id="reason" rows="2" placeholder="I applied… to both sides…"></textarea><details><summary>Compare with a model explanation</summary><p id="model"></p></details><p class="muted">Self-assess your explanation; the app does not automatically grade your writing.</p></div>
 <div class="row" style="margin-top:12px"><button id="next" class="primary" hidden>Next equation</button><button id="reset">Start again</button></div>
@@ -33,43 +39,59 @@
 <details><summary>Preserving equality</summary><p>Applying the same addition, subtraction, or non-zero multiplication or division to both sides maintains equality.</p></details>
 <details><summary>Solution and substitution</summary><p>A solution makes the original equation true. Substitution replaces the unknown with its proposed value so that we can check.</p></details>
 </div></section><footer>Well Connected Maths · Ronan Downes</footer>
+<section class="worksheet" aria-label="Printable worksheet">
+<div class="worksheet-header"><h1>Well Connected Maths</h1><p>Junior Cycle · Algebra · V2</p></div>
+<h2 id="worksheet-title"></h2><p>Name: ________________________ Date: ______________</p>
+<p class="worksheet-subtitle">Solve each equation. Show the inverse operation applied to both sides, then check your answer.</p>
+<div id="worksheet-grid" class="worksheet-grid"></div>
+<p class="worksheet-subtitle">Explain why applying the same inverse operation to both sides preserves equality.</p><div class="work-line"></div>
+</section>
 </main><script>
 "use strict";
-const examples=[[3,4,10],[2,5,7],[4,3,6],[5,7,4],[6,2,8],[7,9,3],[8,5,6],[9,4,5]];
+const sets=[
+ {title:"1 · Add a number",description:"The constant stays at 4. Only the number on the right changes.",questions:[7,8,9,10,11,12].map(c=>({a:1,b:4,c}))},
+ {title:"2 · Subtract a number",description:"The same constant is subtracted. The right-hand side gradually becomes negative.",questions:[12,8,3,-1,-3,-6].map(c=>({a:1,b:-4,c}))},
+ {title:"3 · Reverse the equation",description:"The unknown is on the right. Equality still works in both directions.",questions:[11,12,13,14,15,16].map(c=>({a:1,b:3,c,reverse:true,constantFirst:true}))},
+ {title:"4 · Multiply by a number",description:"Only the number on the right changes. Undo multiplication by dividing.",questions:[9,12,15,18,21,24].map(c=>({a:3,b:0,c}))},
+ {title:"5 · Multiply, then add",description:"Keep both the coefficient and constant fixed; undo the addition first, then the multiplication.",questions:[34,37,40,43,46,49].map(c=>({a:3,b:4,c}))}
+];
+const minus="−", fmt=n=>n<0?minus+Math.abs(n):String(n), xTerm=a=>a===1?"x":a+"x";
+function variableExpression(q){return q.b===0?xTerm(q.a):q.constantFirst&&q.b>0?q.b+" + "+xTerm(q.a):xTerm(q.a)+(q.b>0?" + ":" "+minus+" ")+Math.abs(q.b);}
+function originalSides(q){return q.reverse?[fmt(q.c),variableExpression(q)]:[variableExpression(q),fmt(q.c)];}
+function operations(q){return [...(q.b!==0?[{kind:q.b>0?"subtract":"add",n:Math.abs(q.b)}]:[]),...(q.a!==1?[{kind:"divide",n:q.a}]:[])];}
+function solution(q){return (q.c-q.b)/q.a;}
+function opLabel(op){return op.kind[0].toUpperCase()+op.kind.slice(1)+(op.kind==="divide"||op.kind==="multiply"?" by ":" ")+op.n;}
+function opSymbol(op){return {subtract:minus,add:"+",divide:"÷",multiply:"×"}[op.kind];}
+function correctReason(q,op){return op.kind==="subtract"?"Subtraction undoes addition. Subtract "+op.n+" from both sides to remove the constant term.":op.kind==="add"?"Addition undoes subtraction. Add "+op.n+" to both sides to remove the subtracted constant.":"Division by "+op.n+" undoes multiplication by "+op.n+". Divide both sides by the non-zero coefficient.";}
+function choicesFor(q,step){let correct=operations(q)[step];if(!correct)return[];let n=correct.n, wrong=correct.kind==="subtract"?"add":correct.kind==="add"?"subtract":"multiply";let all=[correct,{kind:wrong,n},{kind:correct.kind==="divide"?"add":"divide",n},{kind:correct.kind==="divide"?"subtract":"multiply",n}];return all.map((op,i)=>({label:opLabel(op),correct:i===0,why:i===0?correctReason(q,op):"Applying the same operation can preserve equality, but this operation does not undo "+(correct.kind==="subtract"?"addition":correct.kind==="add"?"subtraction":"multiplication")+" by "+n+"."}));}
+function stateSides(q,step){let sides=originalSides(q);if(step===0)return sides;let reduced=q.b!==0?{left:xTerm(q.a),right:fmt(q.c-q.b)}:{left:"x",right:fmt(solution(q))};if(step>=operations(q).length)reduced={left:"x",right:fmt(solution(q))};return q.reverse?[reduced.right,reduced.left]:[reduced.left,reduced.right];}
+function originalEquation(q){return originalSides(q).join(" = ");}
 const $=id=>document.getElementById(id);
-let index=0, step=0, completed=0, a,b,x,c, work=[];
-function equationData(a,b,x){return {a,b,x,c:a*x+b,afterSubtract:a*x,check:a*x+b};}
-function choicesFor(step,a,b){
- if(step===0)return [
- {label:"Subtract "+b,correct:true,why:"Subtraction is the inverse of addition. Subtract "+b+" from both sides to remove the constant term."},
- {label:"Add "+b,correct:false,why:"Adding to both sides preserves equality, but it does not undo addition of "+b+"."},
- {label:"Divide by "+a,correct:false,why:"Dividing both sides preserves equality, but our goal here is to remove the added constant first."},
- {label:"Subtract "+a,correct:false,why:"The constant term is "+b+". Subtract that from both sides."}].filter((v,i,arr)=>arr.findIndex(t=>t.label===v.label)===i);
- if(step===1)return [
- {label:"Divide by "+a,correct:true,why:"Division by "+a+" undoes multiplication by "+a+". Divide both sides by the non-zero coefficient."},
- {label:"Multiply by "+a,correct:false,why:"Multiplying preserves equality, but it does not undo multiplication by "+a+"."},
- {label:"Subtract "+a,correct:false,why:"The coefficient multiplies x. Which operation undoes multiplication?"},
- {label:"Add "+a,correct:false,why:"Adding does not remove a multiplying coefficient."}];
- return [];
-}
+let setIndex=0, questionIndex=0, step=0, q, work=[];const done=new Set();
 function setFeedback(msg,kind=""){$("feedback").textContent=msg;$("feedback").className=kind;}
 function display(){
- $("stage").textContent=step===3?"Complete":"Step "+(step+1)+" of 3"; $("progress").value=step; $("completed").textContent=completed+" completed";
- $("lhs").textContent=step===0?a+"x + "+b:step===1?a+"x":"x";$("rhs").textContent=step===0?c:step===1?a*x:x;
- $("working").textContent=work.join("\n"); $("choices").replaceChildren();
- $("check-form").hidden=step!==2;$("explain").hidden=step!==3;$("next").hidden=step!==3;
- $("prompt").textContent=["Which inverse operation removes the constant term?","Which inverse operation removes the coefficient?","Does the solution satisfy the original equation?","Explain your reasoning"][step];
- $("hint").textContent=step<2?"Choose an operation to apply to both sides.":step===2?"Original equation: "+a+"x + "+b+" = "+c:"Use the words inverse operation and preserves equality.";
- for(const option of choicesFor(step,a,b).reverse()){
- const btn=document.createElement("button");btn.type="button";btn.textContent=option.label;btn.addEventListener("click",()=>choose(option));$("choices").append(btn);}
+ const set=sets[setIndex], ops=operations(q), check=ops.length, finished=step>check, sides=stateSides(q,step);
+ $("stage").textContent=finished?"Complete":"Step "+(step+1)+" of "+(check+1);
+ $("progress").max=check+1;$("progress").value=step;
+ $("completed").textContent="Question "+(questionIndex+1)+" of "+set.questions.length;
+ $("lhs").textContent=sides[0];$("rhs").textContent=sides[1];
+ $("working").textContent=work.join("\n");$("choices").replaceChildren();
+ $("check-form").hidden=step!==check;$("explain").hidden=!finished;$("next").hidden=!finished;
+ $("next").textContent=questionIndex===set.questions.length-1?(setIndex<sets.length-1?"Next practice set":"Review this set"):"Next equation";
+ $("prompt").textContent=finished?"Explain your reasoning":step===check?"Does the solution satisfy the original equation?":ops[step].kind==="divide"?"Which inverse operation removes the coefficient?":"Which inverse operation removes the constant term?";
+ $("hint").textContent=finished?"Use the words inverse operation and preserves equality.":step===check?"Original equation: "+originalEquation(q):set.description+" Apply the operation to both sides.";
+ const opts=choicesFor(q,step);if(opts.length){let shift=(questionIndex+step+1)%opts.length;for(const option of opts.slice(shift).concat(opts.slice(0,shift))){const btn=document.createElement("button");btn.type="button";btn.textContent=option.label;btn.addEventListener("click",()=>choose(option));$("choices").append(btn);}}
 }
 function choose(option){
  if(!option.correct){setFeedback(option.why,"bad");return;}
- if(step===0){work.push(a+"x + "+b+" − "+b+" = "+c+" − "+b,a+"x = "+a*x);}
- else if(step===1){work.push(a+"x ÷ "+a+" = "+a*x+" ÷ "+a,"x = "+x);}
- step++;display();setFeedback(option.why,"good");if(step===2)$("answer").focus();
+ const op=operations(q)[step], sides=stateSides(q,step), suffix=" "+opSymbol(op)+" "+op.n;work.push(sides.map(s=>op.kind==="divide"&&s.includes(" ")? "("+s+")"+suffix:s+suffix).join(" = "));step++;work.push(stateSides(q,step).join(" = "));display();setFeedback(option.why,"good");if(step===operations(q).length)$("answer").focus();
 }
-function start(){[a,b,x]=examples[index%examples.length];c=equationData(a,b,x).c;step=0;work=[a+"x + "+b+" = "+c];$("answer").value="";$("reason").value="";display();setFeedback("The equals sign tells us that the two expressions have equal value.");}
-$("check-form").addEventListener("submit",event=>{event.preventDefault();if(step!==2)return;const value=$("answer").valueAsNumber;if(value!==c){setFeedback("Substitute x = "+x+": multiply "+a+" by "+x+", then add "+b+". Try again.","bad");return;}work.push(a+" × "+x+" + "+b+" = "+c,"LHS = RHS ✓");step=3;completed++;display();setFeedback("Correct. Both sides equal "+c+", so x = "+x+" satisfies the original equation.","good");$("model").textContent="I subtracted "+b+" from both sides because subtraction is the inverse of addition. Then I divided both sides by "+a+" because division undoes multiplication. Applying the same reversible operation to both sides preserves equality. Substitution confirms the solution.";});
-$("next").addEventListener("click",()=>{index++;start();});$("reset").addEventListener("click",start);start();
+function start(){q=sets[setIndex].questions[questionIndex];step=0;work=[originalEquation(q)];$("answer").value="";$("reason").value="";$("set").value=String(setIndex);display();setFeedback("The equals sign tells us that the two expressions have equal value.");}
+function printWorksheet(){
+ const set=sets[setIndex];$("worksheet-title").textContent=set.title.replace(/^\d+\s*·\s*/,"");
+ $("worksheet-grid").replaceChildren();set.questions.forEach((question,i)=>{const box=document.createElement("div");box.className="worksheet-q";const expr=document.createElement("p");expr.textContent=(i+1)+".  "+originalEquation(question);box.append(expr);for(let n=0;n<3;n++){const line=document.createElement("div");line.className="work-line";box.append(line);}$("worksheet-grid").append(box);});window.print();
+}
+sets.forEach((s,i)=>{let o=document.createElement("option");o.value=i;o.textContent=s.title;$("set").append(o);});$("set").addEventListener("change",()=>{setIndex=Number($("set").value);questionIndex=0;start();});$("print").addEventListener("click",printWorksheet);
+$("check-form").addEventListener("submit",event=>{event.preventDefault();if(step!==operations(q).length)return;const value=$("answer").valueAsNumber, sol=solution(q);if(value!==q.c){setFeedback("Substitute x = "+fmt(sol)+" in "+variableExpression(q)+". Try again.","bad");return;}const substituted=xTerm(q.a).replace("x",q.a===1?"("+fmt(sol)+")":" × ("+fmt(sol)+")")+(q.b===0?"":(q.b>0?" + ":" "+minus+" ")+Math.abs(q.b));work.push(substituted+" = "+fmt(q.c),"LHS = RHS ✓");step++;done.add(setIndex+":"+questionIndex);display();setFeedback("Correct. Both sides equal "+fmt(q.c)+", so x = "+fmt(sol)+" satisfies the original equation.","good");$("model").textContent=operations(q).map(op=>correctReason(q,op)).join(" ")+" Applying the same reversible operation to both sides preserves equality. Substitution confirms the solution.";});
+$("next").addEventListener("click",()=>{if(questionIndex<sets[setIndex].questions.length-1)questionIndex++;else{setIndex=Math.min(setIndex+1,sets.length-1);questionIndex=0;}start();});$("reset").addEventListener("click",start);start();
 </script></body></html>
