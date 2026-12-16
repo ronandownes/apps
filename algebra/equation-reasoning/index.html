@@ -12,6 +12,7 @@ select{font:inherit;padding:9px 10px;border:1px solid #91adbc;border-radius:8px;
 @media print{body{background:white;color:black;font:12pt system-ui,sans-serif}main{max-width:none;margin:0;padding:0}main>*:not(.worksheet){display:none!important}.worksheet{display:block!important}.worksheet-grid{grid-template-columns:1fr 1fr}.worksheet-header h1{font-size:19pt}.work-line{height:10mm}button{display:none!important}}
 .worksheet-row{break-inside:avoid;margin:0 0 7mm}.worksheet-row h3{font-size:10pt;font-weight:650;margin:0 0 4mm}.worksheet-grid{display:block}.worksheet-equations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8mm}.worksheet-q{border:0;min-height:40mm;padding:0;break-inside:avoid}.worksheet-q p{font-size:16pt;font-weight:500;white-space:nowrap;margin:0}.worksheet-row.explicit .worksheet-q{min-height:50mm}.worksheet-row.shortcut .worksheet-q{min-height:36mm}.worksheet-row.mental .worksheet-q{min-height:30mm}.worksheet-header{align-items:baseline}.worksheet-header h1{font-size:13pt}.worksheet-header p{font-size:9pt}.worksheet h2{font-size:16pt;margin:5mm 0 2mm}.worksheet-subtitle{font-size:10pt;margin:2mm 0 7mm}.worksheet-name{font-size:10pt;margin:2mm 0 5mm}
 @media print{.worksheet-grid{display:block}.worksheet-header h1{font-size:13pt}.worksheet-equations{grid-template-columns:repeat(3,minmax(0,1fr))}.worksheet-q{border:0}.worksheet-row h3{font-size:10pt}.worksheet-q p{font-size:16pt}.worksheet-header p{font-size:9pt}}
+.math-frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.04;min-width:1em;font-size:.95em;margin:0 .12em}.frac-top{border-bottom:1px solid currentColor;padding:.08em .12em}.frac-bottom{padding:.10em .12em}.math-frac s{text-decoration-thickness:2px}.worksheet-q .worksheet-model{font-size:12pt;font-weight:400;margin:5mm 0 0;white-space:normal}.worksheet-model .math-frac{font-size:13pt}.worksheet-row.explicit .worksheet-q{min-height:44mm}.worksheet-row.shortcut .worksheet-q{min-height:31mm}.worksheet-row.mental .worksheet-q{min-height:23mm}.worksheet-row{margin-bottom:5mm}#worksheet-extension{break-inside:avoid}
 </style></head>
 <body><main>
 <header><h1>Solving equations</h1><a href="https://ronandownes.github.io/maths-book-pretext/chapter-algebra-equations-inequalities.html">Read the chapter</a></header>
@@ -24,7 +25,7 @@ select{font:inherit;padding:9px 10px;border:1px solid #91adbc;border-radius:8px;
 <section class="card" aria-label="Practice">
 <h2 id="prompt">Which inverse operation removes the constant term?</h2>
 <p id="hint" class="muted">Choose an operation to apply to both sides.</p>
-<div id="choices" class="controls"></div>
+<div id="choices" class="controls"></div><button id="reveal-cancellation" type="button" class="primary" hidden>Reveal cancellation and simplify</button>
 <form id="mental-form" hidden><label for="mental-answer">Solve mentally. Enter the value of x.</label><div class="row"><input id="mental-answer" type="text" inputmode="text" required autocomplete="off"><button type="submit" class="primary">Check solution</button></div></form>
 <form id="check-form" hidden><label for="answer">Substitute your value of x. What is the value of the original expression containing x?</label><div class="row"><input id="answer" type="number" step="1" required autocomplete="off"><button type="submit" class="primary">Check</button></div></form>
 <div id="feedback" aria-live="polite" role="status">Both sides must remain equal.</div>
@@ -34,7 +35,7 @@ select{font:inherit;padding:9px 10px;border:1px solid #91adbc;border-radius:8px;
 <section class="card">
 <h2>My working</h2><div id="working" aria-live="polite"></div>
 </section>
-<section class="card"><h2>Mathematical vocabulary</h2><div class="vocab">
+<section class="card" id="literal-card"><h2>Generalise — use letters</h2><p id="literal-question" style="font-size:24px;font-weight:650"></p><details id="literal-details"><summary>Reveal the literal solution</summary><p id="literal-answer" style="font-size:22px;font-weight:650"></p><p id="literal-reason"></p></details></section><section class="card"><h2>Mathematical vocabulary</h2><div class="vocab">
 <details><summary>Equation</summary><p>A statement that two expressions have equal value.</p></details>
 <details><summary>Inverse operation</summary><p>An operation that undoes another: subtraction undoes addition; division by a non-zero number undoes multiplication by that number.</p></details>
 <details><summary>Coefficient</summary><p>The numerical factor multiplying a variable. In 3x, it is 3.</p></details>
@@ -43,10 +44,10 @@ select{font:inherit;padding:9px 10px;border:1px solid #91adbc;border-radius:8px;
 <details><summary>Solution and substitution</summary><p>A solution makes the original equation true. Substitution replaces the unknown with its proposed value so that we can check.</p></details>
 </div></section><footer>Well Connected Maths · Ronan Downes</footer>
 <section class="worksheet" aria-label="Printable worksheet">
-<div class="worksheet-header"><h1>Well Connected Maths</h1><p>Junior Cycle · Algebra · V4</p></div>
+<div class="worksheet-header"><h1>Well Connected Maths</h1><p>Junior Cycle · Algebra · V5</p></div>
 <h2 id="worksheet-title"></h2><p class="worksheet-name">Name: ________________________ Date: ______________</p>
 <p class="worksheet-subtitle" id="worksheet-instructions">Solve each equation. Check your answers.</p>
-<div id="worksheet-grid" class="worksheet-grid"></div>
+<div id="worksheet-grid" class="worksheet-grid"></div><section id="worksheet-extension"><p class="worksheet-subtitle"><strong>Generalise</strong> — solve for x.</p><p id="worksheet-literal" style="font-size:15pt"></p></section>
 
 </section>
 </main><script>
@@ -55,36 +56,47 @@ const sets=[
  {title:"1 · Subtract from both sides",description:"The constant stays at 4. Only the number on the right changes.",questions:[7,8,9,10,11,12,13,14,15].map(c=>({a:1,b:4,c}))},
  {title:"2 · Add to both sides",description:"The same constant is subtracted. The right-hand side gradually becomes negative.",questions:[12,8,3,-1,-3,-6,-7,-8,-9].map(c=>({a:1,b:-4,c}))},
  {title:"3 · Divide to get x — exact fractions",description:"The coefficient and right-hand constant are relatively prime. Divide to give an exact fraction.",questions:[[7,2],[7,3],[7,4],[9,4],[11,4],[11,3],[11,5],[11,6],[13,6]].map(([a,c])=>({a,b:0,c}))},
- {title:"4 · Reverse the equation",description:"The unknown is on the right. Equality still works in both directions.",questions:[11,12,13,14,15,16].map(c=>({a:1,b:3,c,reverse:true,constantFirst:true}))},
- {title:"5 · Whole-number solutions (revision)",description:"Only the number on the right changes. Undo multiplication by dividing.",questions:[9,12,15,18,21,24].map(c=>({a:3,b:0,c}))},
- {title:"6 · Multiply, then add",description:"Keep both the coefficient and constant fixed; undo the addition first, then the multiplication.",questions:[34,37,40,43,46,49].map(c=>({a:3,b:4,c}))}
+ {title:"4 · Multiply both sides — x divided by a number",description:"Undo division by multiplying both sides by the denominator.",questions:[[4,2],[4,3],[4,4],[5,4],[6,4],[6,3],[6,2],[7,2],[7,3]].map(([divisor,c])=>({a:1,b:0,c,divisor}))},
+ {title:"5 · Two-step equations — mixed constants",description:"Remove the constant first, then divide by the coefficient.",questions:[[3,7,13],[3,7,16],[3,7,19],[3,4,19],[3,1,19],[3,-2,19],[3,-2,16],[3,-2,13],[3,-2,10]].map(([a,b,c])=>({a,b,c}))},
+ {title:"6 · Reverse the equation",description:"The unknown is on the right. Equality still works in both directions.",questions:[11,12,13,14,15,16].map(c=>({a:1,b:3,c,reverse:true,constantFirst:true}))},
+ {title:"7 · Whole-number solutions (revision)",description:"Only the number on the right changes. Undo multiplication by dividing.",questions:[9,12,15,18,21,24].map(c=>({a:3,b:0,c}))},
+ {title:"8 · Two-step equations (revision)",description:"Keep both the coefficient and constant fixed; undo the addition first, then the multiplication.",questions:[34,37,40,43,46,49].map(c=>({a:3,b:4,c}))}
 ];
 const minus="−", fmt=n=>n<0?minus+Math.abs(n):String(n), xTerm=a=>a===1?"x":a+"x";
-function variableExpression(q){return q.b===0?xTerm(q.a):q.constantFirst&&q.b>0?q.b+" + "+xTerm(q.a):xTerm(q.a)+(q.b>0?" + ":" "+minus+" ")+Math.abs(q.b);}
+function variableExpression(q){if(q.divisor)return "x/"+q.divisor;return q.b===0?xTerm(q.a):q.constantFirst&&q.b>0?q.b+" + "+xTerm(q.a):xTerm(q.a)+(q.b>0?" + ":" "+minus+" ")+Math.abs(q.b);}
 function originalSides(q){return q.reverse?[fmt(q.c),variableExpression(q)]:[variableExpression(q),fmt(q.c)];}
-function operations(q){return [...(q.b!==0?[{kind:q.b>0?"subtract":"add",n:Math.abs(q.b)}]:[]),...(q.a!==1?[{kind:"divide",n:q.a}]:[])];}
+function operations(q){if(q.divisor)return [{kind:"multiply",n:q.divisor}];return [...(q.b!==0?[{kind:q.b>0?"subtract":"add",n:Math.abs(q.b)}]:[]),...(q.a!==1?[{kind:"divide",n:q.a}]:[])];}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1;}
-function solution(q){return (q.c-q.b)/q.a;}
-function solutionText(q){const n=q.c-q.b,g=gcd(n,q.a),d=q.a/g;return d===1?fmt(n/g):fmt(n/g)+"/"+d;}
+function solution(q){return q.divisor?q.c*q.divisor:(q.c-q.b)/q.a;}
+function solutionText(q){if(q.divisor)return fmt(q.c*q.divisor);const n=q.c-q.b,g=gcd(n,q.a),d=q.a/g;return d===1?fmt(n/g):fmt(n/g)+"/"+d;}
 function parseExact(text){const match=String(text).trim().replaceAll("−","-").match(/^([+-]?\d{1,9})(?:\s*\/\s*([+-]?\d{1,9}))?$/);if(!match)return null;let n=Number(match[1]),d=match[2]?Number(match[2]):1;if(!d)return null;if(d<0){n=-n;d=-d;}return {n,d};}
-function exactMatches(q,parsed){return parsed&&parsed.n*q.a===(q.c-q.b)*parsed.d;}
+function exactMatches(q,parsed){return parsed&&(q.divisor?parsed.n===q.c*q.divisor*parsed.d:parsed.n*q.a===(q.c-q.b)*parsed.d);}
 function opLabel(op){return op.kind[0].toUpperCase()+op.kind.slice(1)+(op.kind==="divide"||op.kind==="multiply"?" by ":" ")+op.n;}
 function opSymbol(op){return {subtract:minus,add:"+",divide:"÷",multiply:"×"}[op.kind];}
-function correctReason(q,op){return op.kind==="subtract"?"Subtraction undoes addition. Subtract "+op.n+" from both sides to remove the constant term.":op.kind==="add"?"Addition undoes subtraction. Add "+op.n+" to both sides to remove the subtracted constant.":"Division by "+op.n+" undoes multiplication by "+op.n+". Divide both sides by the non-zero coefficient.";}
-function choicesFor(q,step){let correct=operations(q)[step];if(!correct)return[];let n=correct.n, wrong=correct.kind==="subtract"?"add":correct.kind==="add"?"subtract":"multiply";let all=[correct,{kind:wrong,n},{kind:correct.kind==="divide"?"add":"divide",n},{kind:correct.kind==="divide"?"subtract":"multiply",n}];return all.map((op,i)=>({label:opLabel(op),correct:i===0,why:i===0?correctReason(q,op):"Applying the same operation can preserve equality, but this operation does not undo "+(correct.kind==="subtract"?"addition":correct.kind==="add"?"subtraction":"multiplication")+" by "+n+"."}));}
+function correctReason(q,op){if(op.kind==="multiply")return "Multiplication undoes division. Multiply both sides by "+op.n+" to leave x on its own.";return op.kind==="subtract"?"Subtraction undoes addition. Subtract "+op.n+" from both sides to remove the constant term.":op.kind==="add"?"Addition undoes subtraction. Add "+op.n+" to both sides to remove the subtracted constant.":"Division by "+op.n+" undoes multiplication by "+op.n+". Divide both sides by the non-zero coefficient.";}
+function choicesFor(q,step){const correct=operations(q)[step];if(!correct)return[];const n=correct.n, all=[correct,...["subtract","add","divide","multiply"].filter(kind=>kind!==correct.kind).map(kind=>({kind,n}))];return all.map((op,i)=>({label:opLabel(op),correct:i===0,why:i===0?correctReason(q,op):"Applying the same operation can preserve equality, but this operation does not undo "+({subtract:"addition",add:"subtraction",divide:"multiplication",multiply:"division"}[correct.kind])+" by "+n+"."}));}
 function stateSides(q,step){let sides=originalSides(q);if(step===0)return sides;let reduced=q.b!==0?{left:xTerm(q.a),right:fmt(q.c-q.b)}:{left:"x",right:solutionText(q)};if(step>=operations(q).length)reduced={left:"x",right:solutionText(q)};return q.reverse?[reduced.right,reduced.left]:[reduced.left,reduced.right];}
 function originalEquation(q){return originalSides(q).join(" = ");}
 const $=id=>document.getElementById(id);
-let setIndex=0, questionIndex=0, step=0, q, work=[];const done=new Set();
-function method(){return setIndex<3?(questionIndex<3?"explicit":questionIndex<6?"shortcut":"mental"):"explicit";}
-function shortEquation(q){return q.b===0?"x = "+solutionText(q):"x = "+fmt(q.c)+(q.b>0?" "+minus+" ":" + ")+Math.abs(q.b); }
+let setIndex=0, questionIndex=0, step=0, q, work=[], pendingCancellation=false;const done=new Set();
+function method(){return setIndex<5?(questionIndex<3?"explicit":questionIndex<6?"shortcut":"mental"):"explicit";}
+function shortEquation(q){if(q.divisor)return "x = "+fmt(q.c)+" × "+q.divisor;return q.b===0?"x = "+solutionText(q):"x = "+fmt(q.c)+(q.b>0?" "+minus+" ":" + ")+Math.abs(q.b); }
 function cancellationReason(q){return q.b>0?"The +"+q.b+" and "+minus+q.b+" on the left add to zero.": "The "+minus+Math.abs(q.b)+" and +"+Math.abs(q.b)+" on the left add to zero.";}
 function setFeedback(msg,kind=""){$("feedback").textContent=msg;$("feedback").className=kind;}
+function makeFraction(n,d,cancel=false){
+ const wrap=document.createElement("span");wrap.className="math-frac";
+ const top=document.createElement("span"), bottom=document.createElement("span");top.className="frac-top";bottom.className="frac-bottom";
+ if(cancel){const crossed=document.createElement("s");crossed.textContent=String(d);top.append(crossed,document.createTextNode("x"));const crossBottom=document.createElement("s");crossBottom.textContent=String(d);bottom.append(crossBottom);}
+ else{top.textContent=String(n);bottom.textContent=String(d);}
+ wrap.append(top,bottom);return wrap;
+}
+function renderSide(el,value){const match=String(value).match(/^([−\-]?\d+|x)\/(\d+)$/);el.replaceChildren();if(match)el.append(makeFraction(match[1],match[2]));else el.textContent=value;}
 function renderWorking(){
  const target=$("working");target.replaceChildren();
- work.forEach((value,i)=>{
+ work.forEach((value,i)=>{if(pendingCancellation&&i>1)return;
   const line=document.createElement("div");
-  if(setIndex<2&&method()==="explicit"&&i===1){
+  if(setIndex===2&&method()==="explicit"&&i===1){line.append(makeFraction(String(q.a)+"x",q.a,!pendingCancellation),document.createTextNode(" = "),makeFraction(fmt(q.c),q.a));}
+  else if(setIndex<2&&method()==="explicit"&&i===1){
    const constant=Math.abs(q.b), sign=q.b>0?"+":minus, inverse=q.b>0?minus:"+";
    line.append(document.createTextNode("x "));
    for(const token of [sign+" "+constant,inverse+" "+constant]){const crossed=document.createElement("s");crossed.textContent=token;crossed.style.textDecorationThickness="2px";line.append(crossed,document.createTextNode(" "));}
@@ -95,43 +107,66 @@ function renderWorking(){
  });
 }
 function display(){
- const set=sets[setIndex], ops=operations(q), check=ops.length, finished=step>check, sides=stateSides(q,step), mental=method()==="mental"&&step===0;
+ const set=sets[setIndex], ops=operations(q), check=ops.length, finished=step>check, sides=stateSides(q,pendingCancellation?0:step), mental=method()==="mental"&&step===0;
  $("stage").textContent=finished?"Complete":"Step "+(step+1)+" of "+(check+1);
  $("progress").max=check+1;$("progress").value=step;
  $("completed").textContent="Question "+(questionIndex+1)+" of "+set.questions.length;
- $("lhs").textContent=sides[0];$("rhs").textContent=sides[1];
+ $("lhs").textContent="";$("rhs").textContent="";renderSide($("lhs"),sides[0]);renderSide($("rhs"),sides[1]);
  renderWorking();$("choices").replaceChildren();
- $("mental-form").hidden=!mental;$("check-form").hidden=step!==check;$("explain").hidden=!finished;$("next").hidden=!finished;
+ $("mental-form").hidden=!mental;$("check-form").hidden=step!==check||pendingCancellation;$("reveal-cancellation").hidden=!pendingCancellation;$("explain").hidden=!finished;$("next").hidden=!finished;
  $("next").textContent=questionIndex===set.questions.length-1?(setIndex<sets.length-1?"Next practice set":"Review this set"):"Next equation";
- $("prompt").textContent=finished?"Explain your reasoning":step===check?"Does the solution satisfy the original equation?":ops[step].kind==="divide"?"Which inverse operation removes the coefficient?":"Which inverse operation removes the constant term?";
+ $("prompt").textContent=finished?"Explain your reasoning":step===check?"Does the solution satisfy the original equation?":ops[step].kind==="divide"?"Which inverse operation removes the coefficient?":ops[step].kind==="multiply"?"Which inverse operation removes the denominator?":"Which inverse operation removes the constant term?";
  $("hint").textContent=finished?"Use the words inverse operation and preserves equality.":step===check?"Original equation: "+originalEquation(q):set.description+" Apply the operation to both sides.";
- if(!finished&&step===0&&setIndex<3){
+ if(!finished&&step===0&&setIndex<5){
   if(mental){$("prompt").textContent="Solve mentally";$("hint").textContent=setIndex===2?"Write the exact fraction, numerator over denominator (for example 2/7).":"Write only the value of x. You can still check by substitution.";}
-  else if(method()==="shortcut"){$("prompt").textContent="Use the shortened equation";$("hint").textContent=setIndex===2?"The division is understood: place the right-hand constant over the coefficient.":"Transpose the constant by applying the inverse operation; the cancellation on the left is now understood.";}
-  else {$("prompt").textContent="Show the operation on both sides";$("hint").textContent=setIndex===2?"Divide both sides by the coefficient. The coefficient divided by itself is 1.":"Write the same operation on each side. Then cross out the opposite terms on the left, which add to zero.";}
+  else if(method()==="shortcut"){$("prompt").textContent="Use the shortened equation";$("hint").textContent=setIndex===2?"The division is understood: place the right-hand constant over the coefficient.":setIndex===3?"The multiplication is understood: multiply the right-hand constant by the denominator.":setIndex===4?"Undo the constant term first; then divide by the coefficient.":"Transpose the constant by applying the inverse operation; the cancellation on the left is understood.";}
+  else {$("prompt").textContent="Show the operation on both sides";$("hint").textContent=setIndex===2?"Divide both sides by the coefficient. The coefficient divided by itself is 1.":setIndex===3?"Multiply both sides by the denominator.":setIndex===4?"Remove the constant term, then divide. Show the operation on both sides.":"Write the same operation on each side. Then cross out the opposite terms on the left, which add to zero.";}
  }
- const opts=mental?[]:choicesFor(q,step);if(opts.length){let shift=(questionIndex+step+1)%opts.length;for(const option of opts.slice(shift).concat(opts.slice(0,shift))){const btn=document.createElement("button");btn.type="button";btn.textContent=option.label;btn.addEventListener("click",()=>choose(option));$("choices").append(btn);}}
+ if(pendingCancellation){$("prompt").textContent="What cancels on the left?";$("hint").textContent="The same non-zero factor is in the numerator and denominator. Reveal the cancellation when you are ready.";}
+ const opts=mental||pendingCancellation?[]:choicesFor(q,step);if(opts.length){let shift=(questionIndex+step+1)%opts.length;for(const option of opts.slice(shift).concat(opts.slice(0,shift))){const btn=document.createElement("button");btn.type="button";btn.textContent=option.label;btn.addEventListener("click",()=>choose(option));$("choices").append(btn);}}
 }
 function choose(option){
  if(!option.correct){setFeedback(option.why,"bad");return;}
- const op=operations(q)[step], sides=stateSides(q,step), suffix=" "+opSymbol(op)+" "+op.n;if(setIndex<3&&method()==="shortcut")work.push(shortEquation(q));else if(setIndex===2&&method()==="explicit")work.push(xTerm(q.a)+"/"+q.a+" = "+fmt(q.c)+"/"+q.a);else work.push(sides.map(s=>op.kind==="divide"&&s.includes(" ")? "("+s+")"+suffix:s+suffix).join(" = "));step++;const result=stateSides(q,step).join(" = ");if(work[work.length-1]!==result)work.push(result);display();setFeedback(option.why+(setIndex<2&&method()==="explicit"?" "+cancellationReason(q):""),"good");if(step===operations(q).length)$("answer").focus();
+ const op=operations(q)[step], sides=stateSides(q,step), suffix=" "+opSymbol(op)+" "+op.n;if(setIndex<4&&method()==="shortcut")work.push(shortEquation(q));else if(setIndex===4&&method()==="shortcut"&&step===0)work.push(xTerm(q.a)+" = "+fmt(q.c)+(q.b>0?" "+minus+" ":" + ")+Math.abs(q.b));else if(setIndex===4&&method()==="shortcut"&&step===1)work.push("x = "+solutionText(q));else if(setIndex===2&&method()==="explicit"){work.push(xTerm(q.a)+"/"+q.a+" = "+fmt(q.c)+"/"+q.a);pendingCancellation=true;}else work.push(sides.map(s=>op.kind==="divide"&&s.includes(" ")? "("+s+")"+suffix:s+suffix).join(" = "));step++;const result=stateSides(q,step).join(" = ");if(work[work.length-1]!==result)work.push(result);display();setFeedback(option.why+(setIndex<2&&method()==="explicit"?" "+cancellationReason(q):""),"good");if(step===operations(q).length&&!pendingCancellation)$("answer").focus();
 }
-function start(){q=sets[setIndex].questions[questionIndex];step=0;work=[originalEquation(q)];$("answer").value="";$("mental-answer").value="";$("reason").value="";$("set").value=String(setIndex);display();setFeedback("The equals sign tells us that the two expressions have equal value.");}
+const literals=[
+ {question:"x + a = b",answer:"x = b − a",reason:"Subtract a from each side."},
+ {question:"x − a = b",answer:"x = b + a",reason:"Add a to each side."},
+ {question:"ax = b (a ≠ 0)",answer:"x = b/a",reason:"Divide both sides by the non-zero coefficient a."},
+ {question:"x/a = b (a ≠ 0)",answer:"x = ab",reason:"Multiply both sides by a."},
+ {question:"ax + b = c (a ≠ 0)",answer:"x = (c − b)/a",reason:"Subtract b, then divide by a."}
+];
+function updateLiteral(){const l=literals[setIndex];$("literal-card").hidden=!l;if(l){$("literal-question").textContent=l.question;$("literal-answer").textContent=l.answer;$("literal-reason").textContent=l.reason;$("literal-details").open=false;}}
+function start(){q=sets[setIndex].questions[questionIndex];step=0;pendingCancellation=false;work=[originalEquation(q)];$("answer").value="";$("mental-answer").value="";$("reason").value="";$("set").value=String(setIndex);updateLiteral();display();setFeedback("The equals sign tells us that the two expressions have equal value.");}
 function printWorksheet(){
- const set=sets[setIndex], grid=$("worksheet-grid"), progressive=setIndex<3;
- $("worksheet-title").textContent=progressive?(setIndex===0?"Solving equations: x + 4":setIndex===1?"Solving equations: x "+minus+" 4":"Solving equations: exact fractions"):set.title.replace(/^\d+\s*·\s*/,"");
+ const set=sets[setIndex], grid=$("worksheet-grid"), progressive=setIndex<5;
+ $("worksheet-title").textContent=progressive?(setIndex===0?"Solving equations: x + 4":setIndex===1?"Solving equations: x "+minus+" 4":setIndex===2?"Solving equations: exact fractions":setIndex===3?"Solving equations: undo division":"Solving equations: two steps"):set.title.replace(/^\d+\s*·\s*/,"");
  $("worksheet-instructions").textContent=progressive?"Solve each equation. When ready, shorten your working. Check your answers.":"Solve each equation. Check your answers.";
  grid.replaceChildren();
- const rows=setIndex===2?[["explicit","Divide both sides by the coefficient."],["shortcut","Write the equivalent equation with x on its own."],["mental","Solve mentally. Write the exact fraction."]]:[["explicit","Show the same operation on both sides. Cancel opposite terms."],["shortcut","Transpose the constant: write the shortened equivalent equation."],["mental","Solve mentally. Write the value of x."]];
+ const rows=setIndex===3?[["explicit","Multiply both sides by the denominator."],["shortcut","Shorten your working when ready."],["mental","Solve mentally. Write the value of x."]]:setIndex===4?[["explicit","Show each operation on both sides."],["shortcut","Write the shortened equivalent equations."],["mental","Solve mentally. Write the value of x."]]:setIndex===2?[["explicit","Divide both sides by the coefficient."],["shortcut","Write the equivalent equation with x on its own."],["mental","Solve mentally. Write the exact fraction."]]:[["explicit","Show the same operation on both sides. Cancel opposite terms."],["shortcut","Transpose the constant: write the shortened equivalent equation."],["mental","Solve mentally. Write the value of x."]];
  for(let i=0;i<set.questions.length;i+=3){
   const row=document.createElement("section");row.className="worksheet-row"+(progressive?" "+rows[i/3][0]:"");
   if(progressive){const label=document.createElement("h3");label.textContent=rows[i/3][1];row.append(label);}
   const equations=document.createElement("div");equations.className="worksheet-equations";
-  set.questions.slice(i,i+3).forEach(question=>{const box=document.createElement("div");box.className="worksheet-q";const expr=document.createElement("p");expr.textContent=originalEquation(question);box.append(expr);equations.append(box);});
+  set.questions.slice(i,i+3).forEach((question,j)=>{
+   const box=document.createElement("div");box.className="worksheet-q";const expr=document.createElement("p");
+   if(question.divisor)expr.append(makeFraction("x",question.divisor),document.createTextNode(" = "+fmt(question.c)));else expr.textContent=originalEquation(question);
+   box.append(expr);
+   if(progressive&&i===0&&j===0){const model=document.createElement("p");model.className="worksheet-model";
+    if(setIndex===2){model.append(makeFraction(xTerm(question.a),question.a),document.createTextNode(" = "),makeFraction(fmt(question.c),question.a));}
+    else if(setIndex===3){model.append(document.createTextNode(question.divisor+" × "),makeFraction("x",question.divisor),document.createTextNode(" = "+question.divisor+" × "+fmt(question.c)));}
+    else {const op=question.b>0?" "+minus+" ":" + ";model.textContent=originalSides(question).map(t=>t+op+Math.abs(question.b)).join(" = ");}
+    box.append(model);
+   }
+   equations.append(box);
+  });
   row.append(equations);grid.append(row);
  }
+ $("worksheet-extension").hidden=!progressive;
+ if(progressive)$("worksheet-literal").textContent=literals[setIndex].question;
  window.print();
 }
+$("reveal-cancellation").addEventListener("click",()=>{pendingCancellation=false;display();setFeedback("The equal non-zero factors cancel, leaving x on its own.","good");$("answer").focus();});
 $("mental-form").addEventListener("submit",event=>{
  event.preventDefault();if(method()!=="mental"||step!==0)return;
  const guess=parseExact($("mental-answer").value);
@@ -140,6 +175,6 @@ $("mental-form").addEventListener("submit",event=>{
  work.push("x = "+solutionText(q));step=operations(q).length;display();setFeedback("Correct. Now check your solution by substitution.","good");$("answer").focus();
 });
 sets.forEach((s,i)=>{let o=document.createElement("option");o.value=i;o.textContent=s.title;$("set").append(o);});$("set").addEventListener("change",()=>{setIndex=Number($("set").value);questionIndex=0;start();});$("print").addEventListener("click",printWorksheet);
-$("check-form").addEventListener("submit",event=>{event.preventDefault();if(step!==operations(q).length)return;const value=$("answer").valueAsNumber, sol=solutionText(q);if(value!==q.c){setFeedback("Substitute x = "+sol+" in "+variableExpression(q)+". Try again.","bad");return;}const substituted=xTerm(q.a).replace("x",q.a===1?"("+sol+")":" × ("+sol+")")+(q.b===0?"":(q.b>0?" + ":" "+minus+" ")+Math.abs(q.b));work.push(substituted+" = "+fmt(q.c),"LHS = RHS ✓");step++;done.add(setIndex+":"+questionIndex);display();setFeedback("Correct. Both sides equal "+fmt(q.c)+", so x = "+sol+" satisfies the original equation.","good");$("model").textContent=operations(q).map(op=>correctReason(q,op)).join(" ")+" Applying the same reversible operation to both sides preserves equality. Substitution confirms the solution.";});
+$("check-form").addEventListener("submit",event=>{event.preventDefault();if(pendingCancellation||step!==operations(q).length)return;const value=$("answer").valueAsNumber, sol=solutionText(q);if(value!==q.c){setFeedback("Substitute x = "+sol+" in "+variableExpression(q)+". Try again.","bad");return;}const substituted=q.divisor?"("+sol+")/"+q.divisor:xTerm(q.a).replace("x",q.a===1?"("+sol+")":" × ("+sol+")")+(q.b===0?"":(q.b>0?" + ":" "+minus+" ")+Math.abs(q.b));work.push(substituted+" = "+fmt(q.c),"LHS = RHS ✓");step++;done.add(setIndex+":"+questionIndex);display();setFeedback("Correct. Both sides equal "+fmt(q.c)+", so x = "+sol+" satisfies the original equation.","good");$("model").textContent=operations(q).map(op=>correctReason(q,op)).join(" ")+" Applying the same reversible operation to both sides preserves equality. Substitution confirms the solution.";});
 $("next").addEventListener("click",()=>{if(questionIndex<sets[setIndex].questions.length-1)questionIndex++;else{setIndex=Math.min(setIndex+1,sets.length-1);questionIndex=0;}start();});$("reset").addEventListener("click",start);start();
 </script></body></html>
