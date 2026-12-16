@@ -68,10 +68,6 @@ math{font-size:clamp(33px,7vw,50px);font-family:"Latin Modern Math","STIX Two Ma
 .cue{position:absolute;pointer-events:none;white-space:nowrap;transform:translateX(-50%);font-size:15px;font-weight:600;color:#444;padding:3px 6px;border-bottom:1px dotted #999}
 .hint{font-size:17px;color:#444;min-height:28px}
 .controls{margin-top:16px}
-#generalise-button{font-size:16px}
-#literal{border:1px solid var(--line);border-radius:8px;margin-top:16px;text-align:center;padding:20px 10px 24px}
-#literal h2{font-size:19px;font-weight:600;margin:0 0 12px}
-#literal math{margin:12px auto;font-size:clamp(28px,6vw,42px)}
 .concept{padding:26px 8px}
 .concept h2{font-size:20px;font-weight:650;margin:0 0 8px}
 .concept p{font-size:17px;line-height:1.65;max-width:620px;margin:18px auto 0}
@@ -103,11 +99,6 @@ header{align-items:center}
 #literacy dd{margin:0}
 #literacy .example{margin:22px 0 0;text-align:center}
 #steps{display:contents}
-#verification{width:100%;text-align:center;margin-top:8px}
-#check-answer{background:#1b3d5d;color:white;border:1px solid #1b3d5d;min-height:48px;font-size:17px;font-weight:650;max-width:100%}
-#check-answer:hover{background:#102e48}
-#check-answer[aria-expanded=true]{background:transparent;color:#253f57;border-color:transparent;min-height:36px;padding:4px 7px}
-#check-answer[aria-expanded=true]:hover{text-decoration:underline}
 #answer-check{scroll-margin-block:14px}
 .check-line{display:flex;align-items:center;justify-content:center;position:relative;margin:12px auto;width:fit-content}
 .tick{color:#20823a;font-size:33px;font-weight:750}
@@ -153,7 +144,7 @@ header{align-items:center}
 #step-action:focus-visible,.gesture:focus-visible{outline:3px solid #2362af;outline-offset:4px}
 #hint{font-size:15px;line-height:1.5;margin:6px auto 0}
 #hint:empty{display:none}
-#step-action,#check-answer{scroll-margin-block:85px}
+#step-action{scroll-margin-block:85px}
 .cue{padding-block:1px;font-size:14px}
 @media(max-width:600px){
 
@@ -171,7 +162,7 @@ header{align-items:center}
 }
 @media(max-width:600px){
  :fullscreen .mathrow math,:fullscreen .check-line math{font-size:clamp(22px,6.6vw,36px)}
- #check-answer{font-size:15px}
+
 }
 #assessment{margin:18px auto 0;padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-radius:8px;scroll-margin:12px}
 .assess-head,.assess-actions,.skill-list li,.answer-field,.choice,.fault-line{display:flex;align-items:center;gap:12px}
@@ -180,7 +171,7 @@ header{align-items:center}
 .assess-head h2{margin:0;font-size:clamp(20px,3vw,25px);line-height:1.25;outline:none}
 .assess-head span{font-size:15px;color:#535d68}
 #assessment .prompt{font-size:clamp(17px,2.1vw,20px);line-height:1.45;margin:10px 0}
-.assess-maths{text-align:center;margin:14px 0;overflow-x:auto;padding:3px 0}
+.assess-maths{text-align:center;margin:14px 0;padding:3px 0}
 .assess-maths math{font-size:clamp(25px,5.6vw,42px);margin:7px auto;touch-action:auto}
 .fault-line{justify-content:center;position:relative;padding-left:28px}
 .fault-line strong{position:absolute;left:8px}
@@ -212,6 +203,103 @@ header{align-items:center}
  .choice{padding:10px}
  #task-feedback:not(:empty),#task-hint{padding:9px}
 }
+#number-line{width:100%;max-width:760px;margin:6px auto 10px;--nl-blue:#174b78;--nl-pale:#eaf3fb;--nl-ink:#344458;font-size:16px}
+.nl-caption{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;min-height:44px;text-align:center;color:var(--nl-ink);font-weight:550}
+.nl-replay{font-size:.92em;min-height:44px;border:0;padding:5px 9px;color:var(--nl-blue);text-decoration:underline;text-underline-offset:3px}
+.nl-scale{position:relative;margin:3px 0 0;padding:43px 40px 58px;line-height:1.15}
+.nl-axis{position:relative;height:2px;background:var(--nl-ink)}
+.nl-axis:after,.nl-axis:before{content:"";position:absolute;top:50%;width:7px;height:7px;border-top:2px solid var(--nl-ink);border-right:2px solid var(--nl-ink)}
+.nl-axis:before{left:0;transform:translateY(-50%) rotate(-135deg)}
+.nl-axis:after{right:0;transform:translateY(-50%) rotate(45deg)}
+.nl-tick,.nl-pair,.nl-path,.nl-original{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.nl-tick{height:11px;width:1.5px;background:var(--nl-ink)}
+.nl-tick:first-child,.nl-tick:has(+.nl-path){height:0}
+.nl-tick>span{position:absolute;left:50%;top:calc(50% + 37px);transform:translateX(-50%);white-space:nowrap;font-size:.92em;font-variant-numeric:tabular-nums;color:#4e5e70}
+.nl-key>span{font-weight:700;color:var(--nl-blue)}
+.nl-path{height:4px;transform:translateY(-50%);background:var(--nl-blue)}
+.nl-path:after{content:"";position:absolute;top:50%;width:8px;height:8px;border-top:3px solid var(--nl-blue);border-right:3px solid var(--nl-blue)}
+.nl-left:after{left:8px;transform:translateY(-50%) rotate(-135deg)}
+.nl-right:after{right:8px;transform:translateY(-50%) rotate(45deg)}
+.nl-pair{width:0;height:0}
+.nl-point{position:absolute;width:14px;height:14px;left:-7px;top:-7px;border-radius:50%;border:2px solid white;background:var(--nl-blue)}
+.nl-symbol,.nl-value,.nl-original{white-space:nowrap;position:absolute;padding:2px 6px;border-radius:5px;font:600 1.24em/1.1 "Cambria Math",Georgia,serif}
+.nl-symbol,.nl-value{left:0;transform:translateX(-50%);background:var(--nl-pale);color:var(--nl-blue)}
+.nl-symbol{bottom:10px}
+.nl-value{top:9px;padding-block:0}
+.nl-original{top:auto;bottom:11px;transform:translateX(-50%);color:#586575;font-weight:400}
+:fullscreen #number-line{max-width:900px;font-size:18px}
+@media(max-width:550px){
+ #number-line,:fullscreen #number-line{font-size:14px}
+ .nl-scale{padding:38px 23px 53px}
+ .nl-caption{gap:0 6px}
+ .nl-replay{padding-inline:4px}
+ .nl-tick:not(.nl-key):nth-child(even)>span{display:none}
+}
+
+/* A negative quantity lifts its pan. The tether points up to the balloon. */
+#beam .pan{container-type:inline-size}
+#beam .blocks{min-height:84px;gap:4px}
+#beam .blocks button{font-variant-numeric:tabular-nums}
+#beam .lift-set{display:inline-flex;align-items:flex-end;justify-content:center;gap:3px;--size:41px;--cord:26px;--ink:#15567b}
+#beam .lift-set.fractional{--size:48px}
+#beam .lift{display:inline-flex;align-items:center;gap:4px;position:relative;background:transparent;border:0;padding:0 0 var(--cord);margin:0;height:auto;min-width:0;width:auto;color:var(--ink);font:600 17px/1 system-ui,sans-serif;touch-action:manipulation}
+#beam .lift-unit{position:relative;display:grid;place-items:center;box-sizing:border-box;width:var(--size);height:var(--size);background:#e5f4ff;border:2px solid currentColor;border-radius:50%}
+#beam .lift-unit math{font-size:19px;color:inherit}
+#beam .lift-unit i{font:italic 24px/1 Georgia,serif}
+#beam .lift-unit::after{content:"";position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);width:10px;height:calc(var(--cord) + 2px);background:currentColor;clip-path:polygon(50% 0,100% 30%,60% 30%,60% 100%,40% 100%,40% 30%,0 30%)}
+#beam .lift:enabled:is(:hover,:focus-visible) .lift-unit{background:#c9e8ff;box-shadow:0 0 0 2px #78afce}
+#beam .lift-count{display:none;white-space:nowrap;font-size:15px}
+#beam .bundled .lift-count{display:inline}
+#beam .lift-set:has(:enabled) .lift-unit{border-width:2.5px}
+:fullscreen #beam .lift-set{--size:49px;--cord:30px}
+:fullscreen #beam .lift-set.fractional{--size:54px}
+:fullscreen #beam .lift,:fullscreen #beam .lift-unit math{font-size:21px}
+@container(max-width:290px){
+ #beam .lift-set{--size:38px;--cord:23px}
+ #beam .lift-set.fractional{--size:44px}
+ #beam .lift-set:is([data-count="4"],[data-count="5"]) .lift-count{display:inline}
+ #beam .lift-set:is([data-count="4"],[data-count="5"]) .lift~.lift{display:none}
+}
+@container(max-width:185px){
+ #beam .lift-set .lift-count{display:inline}
+ #beam .lift-set .lift~.lift{display:none}
+ #beam .lift-set .lift{font-size:15px}
+ #beam .lift-count{font-size:13px}
+}
+
+#verification,#literal{width:100%;margin:16px 0 0;text-align:center}
+#verification h2,#literal h2{color:#253f57;font-size:clamp(16px,2vw,19px);font-weight:650;margin:0 0 12px}
+#literal{border-top:1px solid var(--line);padding-top:18px}
+#literal .given{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:9px}
+.given math{font-size:clamp(20px,3vw,26px)}
+.restriction{font-size:15px;margin:6px 0 12px;color:#444}
+#board .flow-target{cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px;background:#edf4fc;outline-offset:3px}
+#board .flow-target:not(.answer){padding:8px 14px;min-height:48px}
+#board .flow-target:focus-visible{outline:3px solid #2362af}
+#board .flow-target:active{background:#dcebf9}
+#board .replacement{color:#124f88;background:#dcebf9}
+#board .final-rule{padding:10px 18px;border:2px solid #222}
+#board .check-line{margin:16px auto}
+#board .check-line math{margin:0}
+#board .check-line svg{pointer-events:none}
+#board .flow-target.moving{background:#d9eafb;transform:translateX(var(--shift,0))}
+#board .flow-target,.check-line{animation:appear .18s ease}
+#board .flow-target.moving{animation:none}
+#step-action{max-width:100%}
+#assessment .assess-maths{overflow:visible}
+#assessment .assess-maths math{max-width:100%}
+@media(max-width:550px){
+ #assessment .assess-maths math{font-size:clamp(19px,5.8vw,30px)}
+ #board .flow-target:not(.answer){padding-inline:7px}
+}
+#beam .lift-set{order:1}
+#beam .blocks:has(.lift-set~.lift-set) .lift-count{display:inline}
+#beam .blocks:has(.lift-set~.lift-set) .lift~.lift{display:none}
+#balance-equation .flow-target{cursor:pointer;touch-action:none;user-select:none;background:#edf4fc;border-radius:6px;padding:8px 12px}
+#balance-equation .flow-target.moving{transform:translateX(var(--shift,0))}
+#balance-equation math{font-size:clamp(23px,6.6vw,50px)}
+:fullscreen #balance-equation math{font-size:clamp(24px,6.6vw,72px)}
+#verification .tick{padding:0}
 </style>
 </head>
 <body><main>
@@ -221,17 +309,19 @@ header{align-items:center}
 <section id="practice">
 <p id="method-note" hidden>Show the operation on both sides.</p>
 <div class="board" id="board" role="group" aria-label="Equation working">
+  <div id="number-line" hidden></div>
   <div id="steps"></div>
   <div id="verification" hidden>
-    <button id="check-answer" type="button" aria-controls="answer-check" aria-expanded="false" hidden>Verify in the original equation</button>
+    <h2>Always verify in the original equation</h2>
     <div id="answer-check" hidden aria-live="polite"></div>
   </div>
+  <section id="literal" aria-live="polite" hidden></section>
 </div>
 <div class="move-controls">
 <button id="step-action" type="button" aria-controls="board" hidden></button>
 <div class="hint" id="hint" aria-live="polite"></div>
 </div>
-<div class="controls"><div><button id="undo" aria-label="Undo step" title="Undo">↶</button><button id="reset" aria-label="Restart equation" title="Restart">↻</button></div><button id="generalise-button" aria-expanded="false" aria-controls="literal">Generalise</button><button id="next">Next question ›</button></div><section id="literal" hidden></section>
+<div class="controls"><div><button id="undo" aria-label="Undo step" title="Undo">↶</button><button id="reset" aria-label="Restart equation" title="Restart">↻</button></div><button id="next">Next question ›</button></div>
 </section>
 <section id="explanation" class="concept" hidden></section><section id="literacy" class="concept" hidden></section>
 <section id="assessment" aria-labelledby="assess-heading" hidden></section>
@@ -254,9 +344,11 @@ const sets={
 const mi=s=>'<mi>'+s+'</mi>',mo=s=>'<mo>'+s+'</mo>',mn=n=>'<mn>'+n+'</mn>',num=n=>n<0?mo('−')+mn(-n):mn(n),row=s=>'<mrow>'+s+'</mrow>',op=n=>'<mo form="infix" lspace="0.18em" rspace="0.18em">'+(n<0?'−':'+')+'</mo>'+mn(Math.abs(n)),math=s=>'<math display="block"><mrow>'+s+'</mrow></math>',x=mi('x'),eq='<mo class="equals">=</mo>',frac=(a,b)=>'<mfrac>'+row(a)+row(b)+'</mfrac>',touch=(s,dir,label)=>'<mrow class="gesture" role="button" tabindex="0" data-dir="'+dir+'" aria-label="'+label+'">'+s+'</mrow>';
 const label=n=>(n<0?'−':'+')+Math.abs(n),gcd=(a,b)=>b?gcd(b,Math.abs(a)%b):Math.abs(a);
 const exact=(n,d)=>{let g=gcd(n,d)||1;return d/g===1?num(n/g):frac(num(n/g),mn(d/g))};
-let type='add',q=0,stage=0,method='refined';
+let type='add',q=0,stage=0,follow=0,method='refined';
 const query=new URLSearchParams(location.search);
 if(Object.hasOwn(sets,query.get('set'))){type=query.get('set');$('type').value=type;}
+const requestedQuestion=Number(query.get('question'));
+if(Number.isInteger(requestedQuestion)&&requestedQuestion>=1&&requestedQuestion<=sets[type].length)q=requestedQuestion-1;
 function refinedData(){let [a,b,c]=sets[type][q];
  if(type==='add'||type==='sub'){let k=type==='add'?a:-a;return [
  {plain:x+op(k)+eq+num(b),active:x+touch(op(k),'right',(k>0?'Subtract ':'Add ')+Math.abs(k))+eq+num(b),arc:true,sign:label(-k),note:(k>0?'Subtract ':'Add ')+Math.abs(k),explain:(k>0?'Subtract ':'Add ')+Math.abs(k)+' '+(k>0?'from':'to')+' both sides.',hint:'Drag the constant across the equals sign.'},
@@ -323,21 +415,82 @@ function drawArcs(){document.querySelectorAll('.arc-row').forEach(el=>{
  svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
  svg.innerHTML='<defs><marker id="'+tag+'" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#222" stroke-width="1"/></marker></defs><path d="M '+sx+' '+sy+' Q '+mid+' '+(sy-86)+' '+ex+' '+ey+'" stroke="#222" stroke-width="1.5" fill="none" marker-end="url(#'+tag+')"/><text x="'+ex+'" y="'+(ey-13)+'" text-anchor="middle" fill="#222" font-family="Cambria Math, Georgia, serif" font-size="21">'+el.dataset.sign+'</text>';
  });drawCancellation();positionCues();}
-function render(){
+// One coordinate for both sides. A step changes the expression and the number together.
+function drawNumberLine(m,moved=false,animate=false){
+ const host=$('number-line');
+ if(!m.k || m.div!==1){host.hidden=true;return}
+ host.hidden=false;
+ const units=Math.abs(m.k), step=-Math.sign(m.k), start=m.c, end=start-m.k;
+ const low=Math.min(start,end)-1, high=Math.max(start,end)+1;
+ const at=value=>100*(value-low)/(high-low)+'%';
+ const format=value=>String(value).replace('-','−');
+ const expression=k=>(m.a===1?'':m.a)+'<i>x</i>'+(k?' '+(k>0?'+':'−')+' '+Math.abs(k):'');
+ const direction=step<0?'left':'right';
+ const explanation='Both sides move '+units+' '+(units===1?'unit':'units')+' '+direction+'.';
+ const describe=k=>expression(k).replace(/<\/?i>/g,'');
+ const alt=describe(m.k)+' and '+format(start)+' start at the same point.'+
+   (moved?' '+explanation+' '+describe(0)+' and '+format(end)+' meet at '+format(end)+'.':'');
+ let ticks='';
+ for(let i=low;i<=high;i++){
+  const important=i===start||i===end||i===0;
+  ticks+='<span class="nl-tick'+(important?' nl-key':'')+'" style="left:'+at(i)+'"><span>'+format(i)+'</span></span>';
+ }
+ host.innerHTML='<div class="nl-caption"><span>'+(moved?explanation:'Both sides are at '+format(start)+'.')+'</span>'+
+   (moved?'<button type="button" class="nl-replay" aria-label="Replay the movement on the number line">↻ Replay</button>':'')+'</div>'+
+   '<div class="nl-scale" role="img" aria-label="'+alt+'"><div class="nl-axis" aria-hidden="true">'+ticks+
+   '<span class="nl-path '+(step<0?'nl-left':'nl-right')+'"></span>'+
+   '<span class="nl-original" style="left:'+at(start)+'">'+expression(m.k)+'</span>'+
+   '<span class="nl-pair"><span class="nl-symbol"></span><span class="nl-point"></span><span class="nl-value"></span></span>'+
+   '</div></div>';
+ const pair=host.querySelector('.nl-pair'),symbol=host.querySelector('.nl-symbol'),value=host.querySelector('.nl-value');
+ const path=host.querySelector('.nl-path'),original=host.querySelector('.nl-original');
+ let run=0;
+ function plot(progress){
+  const coordinate=start+step*progress, completed=Math.round(progress);
+  pair.style.left=at(coordinate);
+  symbol.innerHTML=expression(m.k+step*completed);
+  value.textContent=format(start+step*completed);
+  path.style.left=at(Math.min(coordinate,start));
+  path.style.width=(100*progress/(high-low))+'%';
+  path.hidden=progress===0;
+  original.hidden=progress!==units;
+ }
+ function play(){
+  const token=++run;
+  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+   plot(units);return;
+  }
+  plot(0);
+  let began;
+  const duration=Math.min(510,2900/units);
+  function frame(now){
+   if(run!==token||!pair.isConnected||host.hidden)return;
+   if(!Number.isFinite(now)){plot(units);return}
+   if(began===undefined)began=now;
+   const elapsed=Math.max(0,now-began-300)/duration;
+   if(elapsed>=units){plot(units);return}
+   const whole=Math.floor(elapsed),fraction=Math.min(1,(elapsed-whole)/.68);
+   plot(whole+fraction*fraction*(3-2*fraction));
+   requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+ }
+ if(moved)host.querySelector('.nl-replay').onclick=play;
+ if(moved&&animate)play();else plot(moved?units:0);
+}
+
+function render(animateMove=false){
  const steps=data();stage=Math.min(stage,steps.length-1);$('method-note').hidden=method!=='first';
  const done=stage===steps.length-1;
  $('board').classList.toggle('solved',done);
- $('verification').hidden=!done;
- $('check-answer').hidden=!done;
- $('check-answer').setAttribute('aria-expanded','false');
- $('check-answer').textContent='Verify in the original equation';
- $('answer-check').hidden=true;
- $('answer-check').innerHTML='';
+ const m=modelFromSelection();
+ if(method==='first'&&m.k)drawNumberLine(m,stage>0,animateMove&&stage===1);
+ else $('number-line').hidden=true;
  $('steps').innerHTML=steps.slice(0,stage+1).map((v,i)=>{
- const last=i===stage,done=last&&i===steps.length-1,showArc=!last&&v.arc,showCancel=!last&&v.cancel;
+ const last=i===stage,done=last&&i===steps.length-1,showArc=method==='refined'&&!last&&v.arc,showCancel=!last&&v.cancel;
  const annotation=i>0?steps[i-1].note||'':'';
  const cue=last&&!done?'<span class="cue" aria-hidden="true">'+(v.active?.includes('data-dir="up"')?'Tap or swipe ↑':v.active?.includes('data-dir="down"')?'Tap or swipe ↓':v.active?.includes('data-dir="right"')?'Tap or drag →':'Tap or swipe ↔')+'</span>':'';
- return '<div class="step-line"><div class="mathrow'+(showArc?' arc-row':'')+(showCancel?' cancel-row':'')+(!last?' completed':'')+'" data-i="'+i+'"'+(showArc?' data-sign="'+v.sign+'"':'')+(!last?' role="button" tabindex="0" aria-label="Return to this step"':'')+'>'+(done?'<span class="answer" aria-label="Final answer">'+math(v.plain)+'</span>':math(last?v.active||v.plain:showArc?v.active:v.plain))+(showArc?'<svg class="arc" aria-hidden="true"></svg>':'')+(showCancel?'<svg class="cancel-ink" aria-hidden="true"></svg>':'')+cue+'</div><div class="annotation"'+(annotation?' title="'+steps[i-1].explain+'"':'')+'>'+annotation+'</div></div>';
+ return '<div class="step-line"><div class="mathrow'+(showArc?' arc-row':'')+(showCancel?' cancel-row':'')+(!last?' completed':'')+'" data-i="'+i+'"'+(showArc?' data-sign="'+v.sign+'"':'')+(!last?' role="button" tabindex="0" aria-label="Return to this step"':'')+'>'+(done?'<span '+(follow?'class="answer" aria-label="Final answer"':'class="answer flow-target" role="button" aria-label="Verify in the original equation" data-dir="across" tabindex="0"')+'>'+math(v.plain)+'</span>':math(last?v.active||v.plain:showArc?v.active:v.plain))+(showArc?'<svg class="arc" aria-hidden="true"></svg>':'')+(showCancel?'<svg class="cancel-ink" aria-hidden="true"></svg>':'')+cue+'</div><div class="annotation"'+(annotation?' title="'+steps[i-1].explain+'"':'')+'>'+annotation+'</div></div>';
  }).join('');
  $('progress').textContent=(q+1)+' / 9';$('undo').disabled=stage===0;
  const move=$('step-action');
@@ -346,7 +499,7 @@ function render(){
  $('hint').textContent=done?'':'Tap or click the highlighted part, or use the button above.';
  document.querySelectorAll('.mathrow').forEach(el=>{
  const index=Number(el.dataset.i),term=el.querySelector('.gesture');
- if(index<stage){el.addEventListener('click',()=>{stage=index;render()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stage=index;render()}});}
+ if(index<stage){el.addEventListener('click',()=>{stage=index;follow=0;render()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stage=index;follow=0;render()}});}
  if(el.classList.contains('arc-row')&&term){term.removeAttribute('tabindex');term.removeAttribute('role');term.removeAttribute('aria-label');term.classList.replace('gesture','arc-term');}
  else if(term&&index===stage){
    let name=term.getAttribute('aria-label');
@@ -359,18 +512,22 @@ function render(){
    wire(term);
   }
  });
- if(!$('literal').hidden)drawLiteral();
+ drawFollow(done);
   requestAnimationFrame(drawArcs);
 }
 function advance(keyboard=false){
- if(stage>=data().length-1)return;
- stage++;render();
- const next=$('step-action').hidden?$('check-answer'):$('step-action');
+ if(stage<data().length-1){stage++;render(true)}
+ else{
+  if(follow>=3+literalSteps().length)return;
+  follow++;render();
+ }
+ const next=$('step-action').hidden?$('next'):$('step-action');
  if(keyboard)next.focus({preventScroll:true});
- if(next.getBoundingClientRect().bottom>window.innerHeight-16)next.scrollIntoView({block:'center'});
+ if(next.getBoundingClientRect().bottom>window.innerHeight-30)next.scrollIntoView({block:'nearest'});
 }
 $('step-action').onclick=e=>advance(e.detail===0);
-function wire(el){
+function wire(el,proceed=advance){
+ const flow=el.classList.contains('flow-target');
  let ghost=null,px=0,py=0,pointer=null;
  const tapRadius=10;
  el.addEventListener('pointerdown',e=>{
@@ -380,6 +537,14 @@ function wire(el){
  });
  function move(e){
   if(e.pointerId!==pointer)return;
+  if(flow){
+   const dx=e.clientX-px;
+   if(Math.hypot(dx,e.clientY-py)>tapRadius){
+    el.classList.add('moving');
+    el.style.setProperty('--shift',Math.max(-10,Math.min(10,dx/3))+'px');
+   }
+   return;
+  }
   if(!ghost){
    if(Math.hypot(e.clientX-px,e.clientY-py)<=tapRadius)return;
    el.classList.add('lifted');
@@ -391,6 +556,7 @@ function wire(el){
  }
  function clear(){
   pointer=null;
+  if(flow)el.classList.remove('moving');
   if(ghost){ghost.remove();ghost=null}
   el.classList.remove('lifted');
  }
@@ -398,49 +564,112 @@ function wire(el){
  el.addEventListener('pointerup',e=>{
   if(e.pointerId!==pointer)return;
   const dx=e.clientX-px,dy=e.clientY-py,dir=el.dataset.dir;
-  const tap=!ghost&&Math.hypot(dx,dy)<=tapRadius;
+  const tap=!ghost&&!el.classList.contains('moving')&&Math.hypot(dx,dy)<=tapRadius;
   const swipe=dir==='right'?dx>25&&e.clientX>el.closest('math').querySelector('.equals').getBoundingClientRect().right:
    dir==='up'?dy<-20:dir==='down'?dy>20:Math.abs(dx)>20;
   clear();
-  if(tap||swipe)advance();
+  if(tap||swipe)proceed();
  });
  for(const event of ['pointercancel','lostpointercapture']){
   el.addEventListener(event,e=>{if(e.pointerId===pointer)clear()});
  }
  // A pointer release has already been handled. Also support assistive clicks and older browsers.
  el.addEventListener('click',e=>{
-  if(el.isConnected&&(e.detail===0||!window.PointerEvent))advance(e.detail===0);
+  if(el.isConnected&&(e.detail===0||!window.PointerEvent))proceed(e.detail===0);
  });
  el.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)advance(true);}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)proceed(true);}
  });
 }
 $('type').onchange=e=>{type=e.target.value;q=0;stage=0;resetForSelection()};
-$('undo').onclick=()=>{stage=Math.max(0,stage-1);render()};
-$('reset').onclick=()=>{stage=0;render()};
+$('undo').onclick=()=>{if(follow>0)follow--;else stage=Math.max(0,stage-1);render()};
+$('reset').onclick=()=>{stage=0;follow=0;render()};
 $('next').onclick=()=>nextQuestion();
 window.addEventListener('resize',drawArcs);
 function aligned(lines){return '<div class="explain-math"><math display="block"><mtable columnalign="right center left" rowspacing="0.8em">'+lines.map(([lhs,rhs])=>'<mtr><mtd>'+row(lhs)+'</mtd><mtd>'+mo('=')+'</mtd><mtd>'+row(rhs)+'</mtd></mtr>').join('')+'</mtable></math></div>'}
-function drawLiteral(){
- const a=mi('a'),b=mi('b'),c=mi('c');
- const lines={add:[[x+mo('+')+a,b],[x,b+mo('−')+a]],sub:[[x+mo('−')+a,b],[x,b+mo('+')+a]],mul:[[a+x,b],[x,frac(b,a)]],div:[[frac(x,a),b],[x,a+b]],mix:[[a+x+mo('+')+b,c],[a+x,c+mo('−')+b],[x,frac(c+mo('−')+b,a)]]};
- $('literal').innerHTML='<h2>Generalise — solve for x</h2>'+aligned(lines[type])+(['mul','div','mix'].includes(type)?'<p>where <math display="inline" style="font-size:1.15em;display:inline;margin:0">'+row(a+mo('≠')+mn(0))+'</math></p>':'');
+// The same sequence drives touch, mouse and keyboard interaction.
+function literalSteps(){
+ const a=mi('a'),b=mi('b'),c=mi('c'),plus=mo('+'),minus=mo('−'),times=mo('×');
+ const first=method==='first';
+ const steps=[];
+ const add=(line,next='',marked='')=>steps.push({line,next,marked});
+ if(type==='add'||type==='sub'||type==='mix'){
+  const mix=type==='mix',positive=type!=='sub',variableTerm=mix?a+x:x,constant=mix?b:a,rhs=mix?c:b;
+  const term=(positive?plus:minus)+constant,inverse=(positive?minus:plus)+constant;
+  const undo=positive?'Subtract '+(mix?'b':'a')+' from both sides':'Add a to both sides';
+  add(variableTerm+term+eq+rhs,undo);
+  if(first)add(variableTerm+term+inverse+eq+rhs+inverse,'Cancel opposite terms',
+    variableTerm+crossed(term)+crossed(inverse)+eq+rhs+inverse);
+  if(!mix){add(x+eq+rhs+inverse);return steps}
+  add(a+x+eq+c+minus+b,'Divide both sides by a');
+ }else if(type==='mul'){
+  add(a+x+eq+b,'Divide both sides by a');
+ }else{
+  add(frac(x,a)+eq+b,'Multiply both sides by a');
+  if(first)add(a+times+frac(x,a)+eq+a+times+b,'Cancel the common factor',
+   crossed(a)+times+frac(x,crossed(a))+eq+a+times+b);
+  add(x+eq+a+b);return steps;
+ }
+ const divided=frac(type==='mix'?c+minus+b:b,a);
+ if(first)add(frac(a+x,a)+eq+divided,'Cancel the common factor',frac(crossed(a)+x,crossed(a))+eq+divided);
+ add(x+eq+divided);
+ return steps;
 }
-$('generalise-button').onclick=()=>{let show=$('literal').hidden;$('literal').hidden=!show;$('generalise-button').setAttribute('aria-expanded',String(show));if(show)drawLiteral()};
+function verifySteps(m){
+ const [n,d]=solution(m),value=String(n).replace('-','−')+(d===1?'':'/'+d);
+ const coloured=expr=>'<mrow class="replacement">'+expr+'</mrow>';
+ const original=equation(m);
+ // Keep the original in view. Highlight the precise place where the solution goes.
+ const originalFocus=original.replace(x,coloured(x));
+ const replacement=substituted(m,coloured(termValue(m)))+eq+num(m.c);
+ return [
+   {line:originalFocus,next:'Substitute '+value+' for x'},
+   {line:replacement,next:'Simplify both sides'},
+   {line:num(m.c)+eq+num(m.c),next:'Generalise',tick:true}
+ ];
+}
+function sequenceRow(step,active,final=false){
+ const cancel=step.marked&&!active;
+ const attributes=active?' role="button" tabindex="0" data-dir="across" aria-label="'+step.next+'"':'';
+ return '<div class="check-line'+(active?' flow-target':'')+(cancel?' cancel-row':'')+(final?' final-rule':'')+'"'+attributes+'>'+
+  math(cancel?step.marked:step.line)+(cancel?'<svg class="cancel-ink" aria-hidden="true"></svg>':'')+
+  (step.tick?'<span class="tick" aria-label="Correct">✓</span>':'')+'</div>';
+}
+function drawFollow(done){
+ const button=$('step-action'),hint=$('hint'),verification=$('verification'),check=$('answer-check'),literal=$('literal');
+ verification.hidden=check.hidden=!done||follow<1;
+ literal.hidden=!done||follow<4;
+ check.innerHTML='';literal.innerHTML='';
+ if(!done)return;
+ const m=modelFromSelection(),verificationSteps=verifySteps(m),rules=literalSteps();
+ let instruction='Verify in the original equation';
+ if(follow>0){
+  check.innerHTML=verificationSteps.slice(0,follow).map((s,i)=>sequenceRow(s,i+1===follow)).join('');
+  if(follow<=3)instruction=verificationSteps[follow-1].next;
+ }
+ if(follow>=4){
+  const count=follow-3,letters=['a','b','c'];
+  const given=sets[type][q].map((v,i)=>mi(letters[i])+eq+num(v)).join(mo(',')+'<mspace width="0.35em"/>');
+  const restriction=['mul','div','mix'].includes(type)?'<p class="restriction"><i>a</i> ≠ 0</p>':'';
+  literal.innerHTML='<h2>Generalise · '+(method==='first'?'First principles':'Refined')+'</h2>'+
+    '<div class="given">In this example <math display="inline">'+given+'</math></div>'+restriction+
+    rules.slice(0,count).map((s,i)=>sequenceRow(s,i+1===count&&count<rules.length,i===rules.length-1)).join('');
+  instruction=rules[count-1].next;
+ }
+ button.textContent=instruction;
+ button.hidden=!instruction;
+ button.title=instruction;
+ hint.textContent=!instruction?'':!follow?'Swipe across the boxed answer, tap it or use the button above.':
+  'Swipe across the highlighted line, tap it or use the button above.';
+ document.querySelectorAll('#board .flow-target').forEach(el=>wire(el));
+}
+
 const modelFromSelection=()=>{const [a,b,c]=sets[type][q];return type==='add'?{a:1,k:a,c:b,div:1}:type==='sub'?{a:1,k:-a,c:b,div:1}:type==='mul'?{a,k:0,c:b,div:1}:type==='div'?{a:1,k:0,c:b,div:a}:{a,k:b,c,div:1};};
 function solution(m){let n=(m.c-m.k)*m.div,d=m.a,g=gcd(n,d)||1;return [n/g,d/g];}
 function variable(m){return m.div!==1?frac(x,mn(m.div)):(m.a===1?x:mn(m.a)+x);}
 function termValue(m){const [n,d]=solution(m);return exact(n,d);}
 function substituted(m,v=termValue(m)){if(m.a!==1&&v.startsWith(mo('−')))v=row(mo('(')+v+mo(')'));return (m.div!==1?frac(v,mn(m.div)):m.a===1?v:mn(m.a)+mo('×')+v)+(m.k?op(m.k):'');}
 function checkHtml(m){return '<div class="check-line">'+math(substituted(m)+eq+num(m.c))+'</div><div class="check-line">'+math(num(m.c)+eq+num(m.c))+'<span class="tick" aria-label="Correct">✓</span></div>';}
-$('check-answer').onclick=()=>{
- const result=$('answer-check'),show=result.hidden;
- if(show)result.innerHTML=checkHtml(modelFromSelection());
- result.hidden=!show;
- $('check-answer').setAttribute('aria-expanded',String(show));
- $('check-answer').textContent=show?'Always verify in the original equation':'Verify in the original equation';
- if(show&&result.getBoundingClientRect().bottom>window.innerHeight)result.scrollIntoView({block:'nearest'});
-};
 function literacy(){const m=modelFromSelection();let detail='';
  if(m.k)detail='<p>Subtract or add the same number on both sides. <strong>Change side, change sign.</strong> For an added or subtracted term, this is shorthand for applying the same inverse operation to both sides.</p><div class="example">'+aligned([[variable(m)+op(m.k),num(m.c)],[variable(m),num(m.c)+op(-m.k)]])+'</div>';
  else if(m.div!==1)detail='<p>To undo division, multiply both sides by the denominator. The denominator becomes a factor in the expression on the other side.</p><div class="example">'+aligned([[frac(x,mn(m.div)),num(m.c)],[x,num(m.c)+mo('×')+mn(m.div)]])+'</div>';
@@ -469,36 +698,115 @@ function transition(){if(state.l===Math.abs(model.k)&&state.r===Math.abs(model.k
 function changeSide(side){if(state.phase!=='constant'||state[side]>=Math.abs(model.k))return;saveModel();state[side]++;transition();balance();}
 function completeConstant(){saveModel();state.l=state.r=Math.abs(model.k);transition();balance();}
 function scaleBoth(){saveModel();state.phase='solved';balance();}
-function unitBlocks(n,d=1,side=null){const count=Math.abs(n),negative=n<0,kind=(negative?' negative':'')+(d!==1?' fraction-tile':''),value=d===1?(negative?'−1':'1'):math((negative?mo('−'):'')+frac(mn(1),mn(d))),attrs=side?' data-side="'+side+'" aria-label="'+actionName(1)+' on this side"':' disabled';if(count>25)return '<button class="'+kind+'"'+attrs+'>'+count+' × '+value+'</button>';return Array.from({length:count},()=>'<button class="'+kind+'"'+attrs+'>'+value+'</button>').join('');}
-function variableTiles(){return model.div!==1?'<button class="unknown fraction-tile" disabled>'+math(frac(x,mn(model.div)))+'</button>':Array.from({length:model.a},()=>'<button class="unknown" disabled>x</button>').join('');}
-function substitutionTiles(){const [n,d]=solution(model);if(model.div!==1)return unitBlocks(model.c);const group=unitBlocks(n,d),groups=Array.from({length:model.a},()=>'<span class="group">'+(group||'<span>0</span>')+'</span>').join('');return groups+unitBlocks(model.k);}
+function liftTiles(count,value,side=null,fractional=false){
+ // Each string ends on the pan. A multiplier keeps large bundles readable.
+ const grouped=count>5;
+ const flags=side?' data-side="'+side+'" aria-label="Add 1 to this side by removing one negative unit"':' disabled';
+ const names='lift-set'+(grouped?' bundled':'')+(fractional?' fractional':'');
+ return '<span class="'+names+'" data-count="'+count+'">'+Array.from({length:grouped?1:count},(_,i)=>
+  '<button type="button" class="negative lift"'+flags+'>'+
+  (i===0&&count>1?'<span class="lift-count">'+count+' ×</span>':'')+
+  '<span class="lift-unit">'+value+'</span></button>').join('')+'</span>';
+}
+function unitBlocks(n,d=1,side=null){
+ const count=Math.abs(n);
+ if(n<0)return liftTiles(count,d===1?'−1':math(mo('−')+frac(mn(1),mn(d))),side,d!==1);
+ const value=d===1?'+1':math(frac(mn(1),mn(d)));
+ const attrs=side?' data-side="'+side+'" aria-label="'+actionName(1)+' on this side"':' disabled';
+ const block='<button type="button" class="'+(d!==1?'fraction-tile':'')+'"'+attrs+'>';
+ if(count>25)return block+count+' × '+value+'</button>';
+ return (block+value+'</button>').repeat(count);
+}
+function variableTiles(){
+ if(model.div!==1)return '<button class="unknown fraction-tile" disabled>'+math(frac(x,mn(model.div)))+'</button>';
+ if(model.a>6)return '<button class="unknown" disabled>'+model.a+'x</button>';
+ return '<button class="unknown" disabled>x</button>'.repeat(model.a);
+}
+function substitutionTiles(){
+ const [n,d]=solution(model);
+ if(model.div!==1)return unitBlocks(model.c);
+ if(model.a===1)return unitBlocks(n,d)+unitBlocks(model.k);
+ // Show each copy of a negative x as an upward force, including fractional values.
+ if(n<0)return liftTiles(model.a,d===1?'−'+Math.abs(n):math(exact(n,d)),null,d!==1)+unitBlocks(model.k);
+ const compact=model.a*Math.abs(n)>20||model.a>6;
+ const group=compact?math(exact(n,d)):unitBlocks(n,d);
+ const grouped='<span class="group">'+(group||'<span>0</span>')+'</span>';
+ return (compact?'<span>'+model.a+' ×</span>'+grouped:grouped.repeat(model.a))+unitBlocks(model.k);
+}
 function showEquation(l,r,relation='='){const symbol=swapped&&relation!=='='?(relation==='&lt;'?'&gt;':'&lt;'):relation;return math((swapped?r:l)+mo(symbol)+(swapped?l:r));}
-function balance(){const [n,den]=solution(model),lValue=model.k+sideDelta()*state.l,rValue=model.c+sideDelta()*state.r,finished=state.phase==='solved',checking=state.check>0,remainL=Math.abs(model.k)-state.l,remainR=Math.abs(model.k)-state.r;
- let lhs,rhs,ltiles,rtiles,relation='=',difference=0,hint='',bothLabel='',checkable=finished;
- if(state.check===2){lhs=num(model.c);rhs=num(model.c);ltiles=unitBlocks(model.c);rtiles=unitBlocks(model.c);hint='Both sides are equal.';}
- else if(state.check===1){lhs=substituted(model);rhs=num(model.c);ltiles=substitutionTiles();rtiles=unitBlocks(model.c);hint='Substitute the solution into the original equation.';}
- else if(finished){lhs=x;rhs=exact(n,den);ltiles='<button class="unknown" disabled>x</button>';rtiles=unitBlocks(n,den);hint='The unknown is isolated. Substitute its value into the original equation.';}
- else if(state.phase==='scale'){lhs=variable(model);rhs=num(rValue);ltiles=variableTiles();rtiles=unitBlocks(rValue);bothLabel=model.div!==1?'Multiply both sides by '+model.div:'Divide both sides by '+model.a;hint=bothLabel+' to isolate x.';}
- else {lhs=variable(model)+(lValue?op(lValue):'');rhs=num(rValue);difference=sideDelta()*(state.r-state.l);relation=difference>0?'&lt;':difference<0?'&gt;':'=';ltiles=variableTiles()+unitBlocks(lValue,1,remainL&&((model.k>0&&lValue>0)||(model.k<0&&lValue<0))?'l':null);rtiles=unitBlocks(rValue,1,remainR&&((model.k>0&&rValue>0)||(model.k<0&&rValue<0))?'r':null);hint=difference?'Restore equality by doing the same thing on the other side.':actionName(Math.abs(model.k))+' '+(model.k>0?'from':'to')+' both sides.';bothLabel=state.l===state.r?actionName(remainL)+' '+(model.k>0?'from':'to')+' both sides.':'';}
- $('balance-equation').innerHTML=showEquation(lhs,rhs,relation)+(state.check===2?'<span class="tick" aria-label="Correct">✓</span>':'');
- $('left').innerHTML=swapped?rtiles:ltiles;$('right').innerHTML=swapped?ltiles:rtiles;
- // A literal physical balance is valid for non-negative weights; signed tiles remain algebraic.
- const physical=model.k>=0&&model.c>=0&&n>=0&&lValue>=0&&rValue>=0;
- $('beam').style.transform='rotate('+(physical?Math.max(-15,Math.min(15,3*difference*(swapped?-1:1))):0)+'deg)';
- $('balance-hint').textContent=hint+(!physical&&!checking?' Signed tiles represent negative quantities.':'');
+function balance(){
+ const [n,den]=solution(model),lValue=model.k+sideDelta()*state.l,rValue=model.c+sideDelta()*state.r;
+ const finished=state.phase==='solved',remainL=Math.abs(model.k)-state.l,remainR=Math.abs(model.k)-state.r;
+ let lhs,rhs,ltiles,rtiles,relation='=',difference=0,hint='',bothLabel='';
+ if(state.check===3){
+  lhs=num(model.c);rhs=num(model.c);ltiles=unitBlocks(model.c);rtiles=unitBlocks(model.c);
+  hint='Both sides are equal.';
+ }else if(state.check===1){
+  lhs=variable(model)+(model.k?op(model.k):'');rhs=num(model.c);
+  ltiles=variableTiles()+unitBlocks(model.k);rtiles=unitBlocks(model.c);
+  hint='This is the original equation. Replace x with the solution.';
+ }else if(state.check===2){
+  lhs=substituted(model);rhs=num(model.c);ltiles=substitutionTiles();rtiles=unitBlocks(model.c);
+  hint='Substitute the solution into the original equation.';
+ }else if(finished){
+  lhs=x;rhs=exact(n,den);
+  ltiles=n<0?liftTiles(1,'<i>x</i>'):'<button class="unknown" disabled>x</button>';
+  rtiles=unitBlocks(n,den);
+  hint='Swipe across the solution or tap it to verify in the original equation.';
+ }else if(state.phase==='scale'){
+  lhs=variable(model);rhs=num(rValue);ltiles=variableTiles();rtiles=unitBlocks(rValue);
+  bothLabel=model.div!==1?'Multiply both sides by '+model.div:'Divide both sides by '+model.a;
+  hint=bothLabel+' to isolate x.';
+ }else{
+  lhs=variable(model)+(lValue?op(lValue):'');rhs=num(rValue);
+  // Positive difference means the right pan is greater, so that end goes down.
+  difference=sideDelta()*(state.r-state.l);
+  relation=difference>0?'&lt;':difference<0?'&gt;':'=';
+  ltiles=variableTiles()+unitBlocks(lValue,1,remainL&&model.k*lValue>0?'l':null);
+  rtiles=unitBlocks(rValue,1,remainR&&model.k*rValue>0?'r':null);
+  hint=difference?'Restore equality by doing the same thing on the other side.':actionName(remainL)+' '+(model.k>0?'from':'to')+' both sides.';
+  bothLabel=state.l===state.r?hint:'';
+ }
+ const shown=showEquation(lhs,rhs,relation);
+ const verifyLabels=['Verify in the original equation','Substitute the solution for x','Simplify both sides','Verified ✓'];
+ const canVerify=finished&&state.check<3;
+ $('balance-equation').innerHTML=canVerify?
+  '<span role="button" class="flow-target" data-dir="across" aria-label="'+verifyLabels[state.check]+'" tabindex="0">'+shown+'</span>':
+  shown+(state.check===3?'<span class="tick" aria-label="Correct">✓</span>':'');
+ if(canVerify)wire($('balance-equation').querySelector('.flow-target'),keyboard=>{
+  $('balance-check').click();
+  if(keyboard)$(state.check===3?'model-next':'balance-check').focus();
+ });
+ $('left').innerHTML=swapped?rtiles:ltiles;
+ $('right').innerHTML=swapped?ltiles:rtiles;
+ const tilt=Math.max(-7,Math.min(7,3*difference*(swapped?-1:1)));
+ $('beam').style.transform='rotate('+tilt+'deg)';
+ const lift=(ltiles+rtiles).includes('lift-unit');
+ const note=lift?' A positive block pulls down. A negative balloon pulls up.':'';
+ $('balance-hint').textContent=hint+note+(lift&&model.k<0&&state.phase==='constant'?' Adding 1 cancels a −1 balloon.':'');
  $('model-side-actions').hidden=state.phase!=='constant';
- ['left','right'].forEach((side,i)=>{const logical=(i===0)!==swapped?'l':'r',btn=$(side+'-action');btn.textContent=actionName(1);btn.disabled=state.phase!=='constant'||state[logical]>=Math.abs(model.k);btn.onclick=()=>changeSide(logical);});
- $('model-action').hidden=!bothLabel;$('model-action').textContent=bothLabel;$('model-action').onclick=state.phase==='constant'?completeConstant:scaleBoth;
- $('balance-check').disabled=!checkable||state.check===2;$('balance-check').textContent=state.check===1?'Simplify both sides':state.check===2?'Verified ✓':'Verify in the original equation';
- $('balance-undo').disabled=!modelHistory.length;$('swap-sides').textContent=swapped?'Swap sides back':'Swap sides';
+ ['left','right'].forEach((side,i)=>{
+  const logical=(i===0)!==swapped?'l':'r',btn=$(side+'-action');
+  btn.textContent=actionName(1);
+  btn.disabled=state.phase!=='constant'||state[logical]>=Math.abs(model.k);
+  btn.onclick=()=>changeSide(logical);
+ });
+ $('model-action').hidden=!bothLabel;
+ $('model-action').textContent=bothLabel;
+ $('model-action').onclick=state.phase==='constant'?completeConstant:scaleBoth;
+ $('balance-check').disabled=!canVerify;
+ $('balance-check').textContent=verifyLabels[state.check];
+ $('balance-undo').disabled=!modelHistory.length;
+ $('swap-sides').textContent=swapped?'Swap sides back':'Swap sides';
  document.querySelectorAll('#concept [data-side]').forEach(el=>el.onclick=()=>changeSide(el.dataset.side));
 }
+
 function makeModelForm(){const m=modelFromSelection();const fields=type==='mul'?[['a','Coefficient',model.a,1,15],['c','Right-hand number',model.c,-20,20]]:type==='div'?[['div','Denominator',model.div,1,15],['c','Right-hand number',model.c,-20,20]]:type==='mix'?[['a','Coefficient',model.a,1,15],['k','Constant',model.k,-12,12],['c','Right-hand number',model.c,-20,20]]:[['k','Constant',Math.abs(model.k),1,12],['c','Right-hand number',model.c,-20,20]];
  $('model-form').innerHTML=fields.map(([id,label,value,min,max])=>'<label>'+label+'<input name="'+id+'" type="number" step="1" min="'+min+'" max="'+max+'" required value="'+value+'"></label>').join('')+'<button type="submit">Build</button>';
 }
 $('model-form').onsubmit=e=>{e.preventDefault();const inputs=new FormData(e.target);model={...model};for(const [key,val] of inputs)model[key]=Number(val);if(type==='sub')model.k=-Math.abs(model.k);resetModel(true);makeModelForm();};
 $('swap-sides').onclick=()=>{swapped=!swapped;balance()};
-$('balance-check').onclick=()=>{if(state.phase==='solved'&&state.check<2){saveModel();state.check++;balance()}};
+$('balance-check').onclick=()=>{if(state.phase==='solved'&&state.check<3){saveModel();state.check++;balance()}};
 $('balance-reset').onclick=()=>resetModel(true);
 $('balance-undo').onclick=()=>{if(modelHistory.length){state=modelHistory.pop();balance()}};
 $('model-next').onclick=()=>nextQuestion();
@@ -707,12 +1015,12 @@ function showAssessment(moveFocus=false){
  if(moveFocus&&box.getBoundingClientRect().top<0)box.scrollIntoView({block:'start'});
 }
 
-function resetForSelection(){model=modelFromSelection();resetModel();makeModelForm();render();if(activeTab==='literacy')literacy();if(activeTab==='assessment')showAssessment();}
+function resetForSelection(){follow=0;model=modelFromSelection();resetModel();makeModelForm();render();if(activeTab==='literacy')literacy();if(activeTab==='assessment')showAssessment();}
 function nextQuestion(){q=(q+1)%sets[type].length;stage=0;resetForSelection();}
 function tab(t){
  activeTab=t;const working=t==='practice'||t==='explanation';
  const nextMethod=t==='explanation'?'first':'refined';
- if(working&&method!==nextMethod){method=nextMethod;stage=0}
+ if(working&&method!==nextMethod){method=nextMethod;stage=0;follow=0}
  const panel=working?'practice':t;
  $('shared-toolbar').classList.toggle('assessing',t==='assessment');
  ['practice','explanation','concept','literacy','assessment'].forEach(id=>$(id).hidden=id!==panel);
@@ -726,5 +1034,6 @@ function syncFullscreen(){const on=!!document.fullscreenElement;$('fullscreen').
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{alert('Use your browser’s full-screen command (F11 on Windows).')}}catch{alert('Use your browser’s full-screen command (F11 on Windows).')}};
 document.addEventListener('fullscreenchange',syncFullscreen);
 resetForSelection();
-if(query.get('activity')==='assessment')tab('assessment');
+if(query.get('method')==='first')tab('explanation');
+if(['assessment','concept','literacy'].includes(query.get('activity')))tab(query.get('activity'));
 </script></body></html>
