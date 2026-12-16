@@ -405,7 +405,7 @@ header{align-items:center}
 const $=id=>document.getElementById(id);
 const sets={
  add:[[4,12],[4,7],[4,3],[5,11],[7,2],[9,-4],[2,9],[6,-3],[8,0]],
- sub:[[4,12],[4,8],[4,3],[5,-1],[7,-3],[9,-6],[2,11],[6,2],[8,-4]],
+ sub:[[4,8],[4,12],[4,3],[5,-1],[7,-3],[9,-6],[2,11],[6,2],[8,-4]],
  mul:[[7,2],[11,3],[5,2],[3,7],[8,3],[9,4],[5,7],[13,2],[7,11]],
  div:[[3,5],[4,2],[7,3],[5,-2],[6,3],[8,-1],[9,2],[11,3],[7,-4]],
  mix:[[3,7,13],[4,3,11],[5,2,17],[2,5,12],[7,4,6],[11,2,5],[3,-5,2],[5,-3,9],[7,6,9]]
@@ -776,7 +776,7 @@ function literacy(){const m=modelFromSelection();let detail='';
  <dt>Substitute</dt><dd>Replace a letter with a value.</dd>
  </dl>`+detail;
 }
-let model=modelFromSelection(),state,modelHistory=[],swapped=false,activeTab='practice',groupedMode=true,conceptLineVisible=true;
+let model=modelFromSelection(),state,modelHistory=[],swapped=false,activeTab='practice',groupedMode=true,conceptLineVisible=true,lastConceptLine=null;
 function initialPhase(m){return m.k?'constant':m.a!==1||m.div!==1?'scale':'solved';}
 function resetModel(keepSwap=false){state={l:0,r:0,phase:initialPhase(model),check:0};modelHistory=[];if(!keepSwap)swapped=false;balance();}
 function saveModel(){modelHistory.push({...state});}
@@ -826,20 +826,25 @@ function conceptLesson(){
  $('inverse-example').hidden=!k;$('inverse-example').textContent=add?'Try subtraction (move left)':'Try addition (move right)';
  $('toggle-line').hidden=!k||model.div!==1;$('toggle-line').setAttribute('aria-pressed',String(conceptLineVisible));
  line.hidden=!conceptLineVisible||!k||model.div!==1||state.check!==0;
- if(line.hidden)return;
+ if(line.hidden){lastConceptLine=null;return;}
  const start=model.c,end=start-k,low=Math.min(start,end),high=Math.max(start,end),direction=add?'right':'left';
  const pos=n=>10+80*(n-low)/(high-low),format=n=>String(n).replace('-','−');
  const expression=n=>(model.a===1?'':model.a)+'<i>x</i>'+(n?' '+(n>0?'+':'−')+' '+Math.abs(n):'');
  const pathStart=Math.min(pos(start),pos(end)),pathEnd=Math.max(pos(start),pos(end));
+ const key=[model.k,model.c,model.a,model.div,swapped,q,type].join(':');
+ const previous=lastConceptLine?.key===key?lastConceptLine:null;
  function track(side,count){
   const isL=side==='l',name=(isL!==swapped?'Left':'Right')+' side';
-  const ticks=Array.from({length:Math.min(amount,14)+1},(_,i)=>'<span class="tickmark" style="left:'+(10+80*i/Math.min(amount,14))+'%"></span>').join('');
+  const stride=Math.max(1,Math.ceil(amount/14));
+  const ticks=Array.from({length:Math.floor(amount/stride)+1},(_,i)=>'<span class="tickmark" style="left:'+pos(low+i*stride)+'%"></span>').join('');
   const startLabel=isL?expression(k):format(start),endLabel=isL?expression(0):format(end);
   return '<div class="movement"><span>'+name+'</span><div class="track" role="img" aria-label="'+name+' moves '+count+' of '+amount+' units '+direction+'"><div class="axis"></div>'+ticks+
    '<span class="travel '+direction+'" style="left:'+pathStart+'%;width:'+(pathEnd-pathStart)+'%"></span><span class="travel-label" style="left:50%">'+(add?'+':'−')+amount+'</span>'+
-   '<span class="endpoint" style="left:'+pos(start)+'%">'+startLabel+'</span><span class="endpoint" style="left:'+pos(end)+'%">'+endLabel+'</span><span class="position" style="left:'+pos(start+sideDelta()*count)+'%"></span></div></div>';
+   '<span class="endpoint" style="left:'+pos(start)+'%">'+startLabel+'</span><span class="endpoint" style="left:'+pos(end)+'%">'+endLabel+'</span><span class="position" style="left:'+pos(start+sideDelta()*(previous?.[side]??count))+'%" data-destination="'+pos(start+sideDelta()*count)+'%"></span></div></div>';
  }
  line.innerHTML='<h3>Moving '+direction+' on the number line</h3><p>'+(add?'Adding':'Subtracting')+' '+amount+' means moving '+amount+' '+(amount===1?'unit':'units')+' '+direction+'. Do the same to both sides to keep them equal.</p>'+(swapped?track('r',state.r)+track('l',state.l):track('l',state.l)+track('r',state.r));
+ lastConceptLine={key,l:state.l,r:state.r};
+ requestAnimationFrame(()=>requestAnimationFrame(()=>line.querySelectorAll('.position').forEach(p=>{p.style.left=p.dataset.destination;})));
 }
 $('grouped-mode').onclick=()=>{groupedMode=true;balance();};
 $('unit-mode').onclick=()=>{groupedMode=false;balance();};
