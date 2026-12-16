@@ -17,19 +17,20 @@ button:disabled{cursor:default}
 :focus-visible{outline:3px solid #cb640e;outline-offset:3px}
 .primary{color:white;background:#494aac;border-color:transparent}
 #board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:20px 0}
-.slot{position:relative;height:clamp(115px,21vh,190px)}
+.slot{position:relative;height:clamp(96px,17vh,164px)}
+.dots{display:grid;grid-template-rows:clamp(115px,21vh,190px) 44px;gap:10px;height:auto}
 .card{position:relative;display:grid;place-items:center;width:100%;height:100%;border:2px solid #dee1ef;border-radius:20px;box-shadow:0 4px #e6e8f3;padding:6px;color:#303558;font-size:clamp(42px,6vw,78px)}
 .card svg{position:absolute;width:100%;height:100%;padding:10px;fill:#155e72}
-.card[aria-pressed=true]{border-color:#5050c5;background:#ebeaff;box-shadow:0 0 0 3px #cacafe}
-.card.matched{background:#e2f6ec;border-color:#76b59e;box-shadow:none;color:#236650}
-.card.matched::after,.slot:has(.turn:is(:hover,:focus-visible))::after{
- position:absolute;display:grid;place-items:center;top:-7px;width:20px;height:20px;
- font:700 14px/1 system-ui;border-radius:50%;color:white;pointer-events:none
+.card[aria-pressed=true],.dots:has(.match[aria-pressed=true]) .card{border-color:#5050c5;background:#ebeaff;box-shadow:0 0 0 3px #cacafe}
+.card.matched,.match.matched{background:#e2f6ec;border-color:#76b59e;box-shadow:none;color:#236650}
+.card[data-kind="0"].matched::after{
+ content:'✓';position:absolute;display:grid;place-items:center;top:-7px;right:-5px;
+ width:20px;height:20px;font:700 14px/1 system-ui;border-radius:50%;color:white;background:#167357
 }
-.card.matched::after{content:'✓';right:-5px;background:#167357}
-.turn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(44px,40%,68px);height:clamp(44px,40%,68px);min-height:44px;background:transparent;border:0;padding:0}
-.slot:has(.turn:is(:hover,:focus-visible)) .card:not([aria-pressed=true]){border-color:#378b96}
-.slot:has(.turn:is(:hover,:focus-visible))::after{content:'↻';left:-3px;background:#155e72}
+.match{padding:0 5px;min-height:0;border-color:#b9bce3;color:#454797;font-size:16px}
+.match:enabled:hover{background:#efefff}
+.match[aria-pressed=true],.match[aria-pressed=true]:hover{background:#494aac;color:white}
+.dots .card:enabled:hover{border-color:#378b96}
 #track{height:8px;border-radius:6px;background:#dfe3ef;overflow:hidden;margin-top:16px}
 #fill{height:100%;background:#168260}
 footer{margin-top:20px}
@@ -48,13 +49,17 @@ footer{margin-top:20px}
  .card{border-radius:14px}
  .card svg{padding:5px}
  footer{margin:0;flex-wrap:nowrap;font-size:14px;min-height:48px}
- .card.matched::after,.slot:has(.turn:is(:hover,:focus-visible))::after{width:16px;height:16px;font-size:12px}
+ .card[data-kind="0"].matched::after{width:16px;height:16px;font-size:12px}
+ .match{font-size:14px}
 }
 @media(max-width:700px) and (orientation:portrait){
  body{display:flex;flex-direction:column;height:100svh}
  body>*{flex:none}
- #board{flex:1 1 0;min-height:346px;max-height:711px;grid-template-columns:1fr 1.65fr;grid-template-rows:repeat(5,minmax(0,1fr));grid-auto-flow:column}
+ #board{flex:1 1 0;min-height:346px;max-height:711px;grid-template-columns:1fr 2.65fr;grid-template-rows:repeat(5,minmax(0,1fr));grid-auto-flow:column}
  .slot{height:100%}
+ .dots{grid-template-rows:100%;grid-template-columns:minmax(0,1fr) clamp(72px,20vw,96px);gap:8px}
+ .match{height:100%;padding:0 2px}
+ .match.matched{font-size:13px}
 }
 @media(max-width:700px) and (max-height:700px) and (orientation:portrait){
  body{padding:8px 12px}
@@ -71,9 +76,11 @@ footer{margin-top:20px}
  p,#track{margin:4px 0}
  button,select{padding:4px 10px;min-height:36px}
  #board{margin:8px 0;gap:8px}
- .slot{height:clamp(70px,calc((100svh - 220px)/2),130px)}
+ .slot{height:clamp(58px,16svh,80px)}
+ .dots{height:auto;grid-template-rows:clamp(68px,calc(84svh - 238px),135px) 36px;gap:6px}
+ .match{min-height:0;font-size:14px}
  .card svg{padding:4px}
- footer{margin-top:8px}
+ footer{margin-top:0;min-height:36px}
 }
 </style>
 </head>
@@ -98,7 +105,7 @@ footer{margin-top:20px}
     <button id="restart">↻ New game</button>
   </div>
 </header>
-<p>Tap a number. Tap a dot card’s <strong>edge</strong> to match or its <strong>centre</strong> to rearrange.</p>
+<p>Choose a number. Tap the dots to rearrange them. Press <strong>Match</strong>.</p>
 <div class="controls"><b id="round"></b><span id="score"></span></div>
 <div id="track"><div id="fill"></div></div>
 <main id="board" aria-label="Match the numbers and dots"></main>
@@ -124,10 +131,11 @@ function arrayPattern(height, width, spaced = false) {
   return {points, factors: [height, width], label};
 }
 
-// Offset each square layer so no two dots coincide in the projection.
+// The 45° projection leaves a larger gap between successive groups
+// than between the dots receding from each point on the front face.
 function cube(side) {
-  const [dx, dy] = side === 2 ? [.5, .5] : [.5, .25];
-  const project = (x, y, z) => [x + dx*z, y - dy*z, z];
+  const step = .86 / side;
+  const project = (x, y, z) => [x + z*step, y - z*step, z];
   const points = [], edges = [];
   const last = side - 1;
   for (let z = last; z >= 0; z--) {
@@ -135,14 +143,21 @@ function cube(side) {
       for (let x = 0; x < side; x++) points.push(project(x, y, z));
     }
   }
-  for (const i of [0, last]) {
-    for (const j of [0, last]) {
-      edges.push([project(0,i,j), project(last,i,j)],
-                 [project(i,0,j), project(i,last,j)],
-                 [project(i,j,0), project(i,j,last)]);
-    }
+  // Corners run clockwise from the top left of each square.
+  const face = z => [[0,0],[last,0],[last,last],[0,last]].map(([x,y]) => project(x,y,z));
+  const front = face(0), back = face(last);
+  for (let i=0; i<4; i++) {
+    const next = (i+1) % 4;
+    edges.push({from:front[i], to:front[next]},
+               {from:front[i], to:back[i], hidden:i === 3},
+               {from:back[i], to:back[next], hidden:i === 3 || next === 3});
   }
-  return {points, edges, radius: side === 2 ? .25 : .19,
+  const faces = [
+    {vertices: front, fill:'#f1f8fb'},
+    {vertices: [front[0],back[0],back[1],front[1]], fill:'#d6edf0'},
+    {vertices: [front[1],back[1],back[2],front[2]], fill:'#b7dce3'}
+  ];
+  return {points, edges, faces, radius: .42*Math.SQRT2*step,
           factors: [side, side, side], label: 'Cube number'};
 }
 
@@ -188,20 +203,26 @@ function patterns(n) {
   return arrays;
 }
 
-function drawing({points, edges = [], radius = .335}) {
+function drawing({points, edges = [], faces = [], radius = .335}) {
   const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
   const minX = Math.min(...xs), maxX = Math.max(...xs);
   const minY = Math.min(...ys), maxY = Math.max(...ys);
-  const minimum = edges.length ? 2.85 : 3.8;
+  const minimum = edges.length ? 0 : 3.8;
   const w = Math.max(minimum, maxX-minX + radius*2.7);
   const h = Math.max(minimum, maxY-minY + radius*2.7);
   const box = [(maxX+minX-w)/2, (maxY+minY-h)/2, w, h].join(' ');
-  const lines = edges.map(([[x,y],[u,v]]) => `M${x} ${y}L${u} ${v}`).join('');
-  const layers = ['#155e72','#34788a','#518d9e','#72a4b0'];
+  const polygons = faces.map(({vertices,fill}) => {
+    const coords = vertices.map(([x,y]) => x + ',' + y).join(' ');
+    return `<polygon points="${coords}" fill="${fill}"/>`;
+  }).join('');
+  const lines = edges.map(({from:[x,y], to:[u,v], hidden}) => {
+    const style = hidden ? 'stroke="#9abac4" stroke-dasharray=".07 .07"' : 'stroke="#468393"';
+    return `<path d="M${x} ${y}L${u} ${v}" ${style} stroke-width=".038"/>`;
+  }).join('');
+  const layers = ['#0b526a','#227f91','#4b9eaa','#77b6bf'];
   const circles = points.map(([x,y,z=0]) =>
-    `<circle cx="${x}" cy="${y}" r="${radius}" fill="${layers[z]}"/>`).join('');
-  return `<svg viewBox="${box}" aria-hidden="true">
-    <path d="${lines}" fill="none" stroke="#88acb8" stroke-width=".038"/>${circles}</svg>`;
+    `<circle cx="${x}" cy="${y}" r="${radius}" fill="${edges.length ? layers[z] : '#155e72'}"/>`).join('');
+  return `<svg viewBox="${box}" aria-hidden="true">${polygons}${lines}${circles}</svg>`;
 }
 
 function shuffle(a) {
@@ -251,42 +272,50 @@ function addCard(n, isDots) {
   card.className = 'card';
   card.dataset.kind = isDots ? '1' : '0';
   card.value = n;
-  card.setAttribute('aria-pressed', 'false');
-  card.onclick = () => pick(card);
   slot.append(card);
   $('board').append(slot);
   if (!isDots) {
+    card.setAttribute('aria-pressed', 'false');
     card.textContent = n;
+    card.onclick = () => pick(card);
     return;
   }
+
+  // Every point on the picture has the same action. Only the separate
+  // Match button participates in pair selection.
+  slot.classList.add('dots');
+  const match = document.createElement('button');
+  match.className = 'match';
+  match.textContent = 'Match';
+  match.value = n;
+  match.dataset.kind = '1';
+  match.setAttribute('aria-pressed', 'false');
+  const total = n + (n === 1 ? ' dot' : ' dots');
+  match.setAttribute('aria-label', 'Match ' + total);
+  match.onclick = () => pick(match);
+  slot.append(match);
 
   const views = patterns(n);
   let index = 0;
   function show() {
     const view = views[index];
-    const total = n + (n === 1 ? ' dot' : ' dots');
     const fact = view.factors ? n + ' = ' + view.factors.join(' × ') : total;
     card.innerHTML = drawing(view);
-    card.dataset.description = n === 1 ? total : fact + ' · ' + view.label;
-    const matched = card.classList.contains('matched');
-    card.setAttribute('aria-label', (matched ? 'Rearrange ' : '') + total + ', ' + view.label);
+    match.dataset.description = n === 1 ? total : fact + ' · ' + view.label;
+    card.setAttribute('aria-label', n === 1 ? total : 'Rearrange ' + total + ', ' + view.label);
   }
   show();
-  if (views.length === 1) return;
-
-  // Separate buttons keep repeated centre taps independent of selection and scoring.
-  const turn = document.createElement('button');
-  turn.className = 'turn';
-  turn.setAttribute('aria-label', 'Rearrange ' + n + ' dots');
-  turn.title = 'Rearrange dots (R)';
-  slot.append(turn);
+  if (views.length === 1) {
+    card.disabled = true;
+    return;
+  }
   function rearrange() {
     index = (index + 1) % views.length;
     show();
-    if (card.classList.contains('matched')) feedback(card);
+    if (match.disabled) feedback(match);
   }
-  turn.onclick = rearrange;
-  card.onclick = () => card.classList.contains('matched') ? rearrange() : pick(card);
+  card.onclick = rearrange;
+  card.title = 'Rearrange dots (R)';
   card.setAttribute('aria-keyshortcuts', 'R');
   slot.onkeydown = event => {
     if (event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey && !event.altKey) {
@@ -318,13 +347,10 @@ function pick(card) {
   }
   const dots = card.dataset.kind === '1' ? card : other;
   const number = card === dots ? other : card;
-  number.disabled = true;
-  // After a match the whole dot card has a single action.
-  const turn = dots.nextElementSibling;
-  if (turn) {
-    turn.remove();
-    dots.setAttribute('aria-label', 'Rearrange ' + dots.getAttribute('aria-label'));
-  } else dots.disabled = true;
+  number.disabled = dots.disabled = true;
+  dots.textContent = '✓ Matched';
+  dots.setAttribute('aria-label', 'Matched ' + dots.value);
+  dots.previousElementSibling.classList.add('matched');
   for (const item of [number, dots]) {
     item.removeAttribute('aria-pressed');
     item.classList.add('matched');
