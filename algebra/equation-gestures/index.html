@@ -53,13 +53,16 @@ math{font-size:clamp(33px,7vw,50px);font-family:"Latin Modern Math","STIX Two Ma
 #type{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:27px;min-width:205px;min-height:56px;padding:7px 36px 7px 13px}
 .small{font-size:16px}
 .board{padding:24px 12px 30px}
-.step-line{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,25%);align-items:end;column-gap:12px}
+.step-line{width:100%;display:grid;grid-template-columns:100%;position:relative}
+.step-line .annotation{position:absolute;right:0;width:18%;bottom:0}
+#board.solved .step-line:last-child .mathrow{min-height:0;padding:14px 0 6px}
+#board.solved .step-line:last-child .annotation{align-self:center;bottom:auto;margin:0}
 .mathrow{padding:16px 0 32px;min-height:90px}
 .mathrow.arc-row{padding-top:76px;padding-bottom:16px}
 .mathrow.completed:not(.arc-row){padding-bottom:16px}
 .mathrow.completed{cursor:pointer;border-radius:6px}
 .mathrow.completed:hover{background:#fafafa}
-.mathrow math{font-size:clamp(31px,6vw,50px)}
+.mathrow math,.check-line math{font-size:clamp(31px,6vw,50px)}
 .annotation{font-size:17px;font-weight:500;line-height:1.45;color:#333;align-self:end;margin:0 0 32px;padding:0 4px;animation:appear .24s ease}
 .step-line:has(.completed) .annotation{margin-bottom:26px}
 .cue{position:absolute;pointer-events:none;white-space:nowrap;transform:translateX(-50%);font-size:15px;font-weight:600;color:#444;padding:3px 6px;border-bottom:1px dotted #999}
@@ -80,7 +83,7 @@ math{font-size:clamp(33px,7vw,50px);font-family:"Latin Modern Math","STIX Two Ma
 .units{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;justify-content:center}
 .units+.units{margin-left:8px}
 #balance-check{font-weight:650}
-@media(max-width:480px){#type{min-width:176px;font-size:23px}.step-line{grid-template-columns:minmax(0,1fr) minmax(81px,25%);gap:4px}.mathrow math{font-size:clamp(25px,6.6vw,35px)}.annotation{font-size:14px;padding:0 2px}.cue{font-size:13px}.hint{font-size:15px}.board{padding-inline:6px}.explain-math math{font-size:clamp(22px,6vw,32px)}.controls{gap:6px}}
+@media(max-width:480px){#type{min-width:176px;font-size:23px}.mathrow math,.check-line math{font-size:clamp(25px,6.6vw,35px)}.annotation{font-size:14px;padding:0 2px}.cue{font-size:13px}.hint{font-size:15px}.board{padding-inline:6px}.explain-math math{font-size:clamp(22px,6vw,32px)}.controls{gap:6px}}
 
 /* Teaching sequence and shared full-screen controls. */
 header{align-items:center}
@@ -100,28 +103,15 @@ header{align-items:center}
 #literacy dd{margin:0}
 #literacy .example{margin:22px 0 0;text-align:center}
 #steps{display:contents}
-#board.solved{display:grid;grid-template-columns:minmax(0,1fr) max(29%,225px);align-content:center;column-gap:12px}
-#board.solved .step-line{grid-column:1/-1;grid-template-columns:minmax(0,1fr) max(29%,225px)}
-#board.solved .step-line:last-child{grid-column:1;display:flex;flex-direction:column;align-items:center}
-#board.solved .step-line:last-child .mathrow{padding-block:12px 4px;min-height:0}
-#board.solved .step-line:last-child .annotation{align-self:center;text-align:center;margin:4px 0}
-#verification{min-width:0;text-align:center;align-self:center}
-#check-answer{background:#1b3d5d;color:white;border:1px solid #1b3d5d;min-height:48px}
+#verification{width:100%;text-align:center;margin-top:8px}
+#check-answer{background:#1b3d5d;color:white;border:1px solid #1b3d5d;min-height:48px;font-size:17px;font-weight:650;max-width:100%}
 #check-answer:hover{background:#102e48}
 #check-answer[aria-expanded=true]{background:transparent;color:#253f57;border-color:transparent;min-height:36px;padding:4px 7px}
 #check-answer[aria-expanded=true]:hover{text-decoration:underline}
 #answer-check{scroll-margin-block:14px}
-@media(max-width:740px){
- #board.solved{display:flex}
- #board.solved .step-line{grid-template-columns:100%;gap:0}
- #board.solved .annotation{align-self:center;text-align:center;margin:3px 0 8px}
- #verification{width:100%;margin-top:8px}
-}
-.check-line{display:flex;align-items:center;justify-content:center;gap:10px;margin:9px 0}
-.check-line math{font-size:clamp(25px,3.8vw,32px)}
-:fullscreen .check-line math{font-size:clamp(25px,3.6vw,37px)}
+.check-line{display:flex;align-items:center;justify-content:center;position:relative;margin:12px auto;width:fit-content}
 .tick{color:#20823a;font-size:33px;font-weight:750}
-#check-answer{font-size:17px;font-weight:650}
+.check-line .tick{position:absolute;left:calc(100% + .35em);font-size:clamp(23px,4vw,40px)}
 #model-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
 #model-build{border:1px solid #ddd;border-radius:7px;padding:8px 12px;margin-bottom:12px}
 #model-build summary{cursor:pointer;font-size:16px}
@@ -146,7 +136,7 @@ header{align-items:center}
 #concept .hint{min-height:44px}
 :fullscreen main{width:min(1120px,100%);padding:clamp(18px,4vw,48px)}
 :fullscreen .board{min-height:45vh}
-:fullscreen .mathrow math{font-size:clamp(38px,6vw,72px)}
+:fullscreen .mathrow math,:fullscreen .check-line math{font-size:clamp(38px,6vw,72px)}
 :fullscreen .explain-math math{font-size:clamp(35px,6vw,58px)}
 :fullscreen .concept .explain-math mtd{padding:.52em .19em}
 :fullscreen #balance-equation math{font-size:clamp(40px,7vw,72px)}
@@ -166,14 +156,22 @@ header{align-items:center}
 #step-action,#check-answer{scroll-margin-block:85px}
 .cue{padding-block:1px;font-size:14px}
 @media(max-width:600px){
- .step-line{grid-template-columns:100%;gap:0}
- .mathrow math{font-size:clamp(23px,6.6vw,35px)}
- .step-line .annotation,.step-line:has(.completed) .annotation{text-align:center;margin:3px 0 10px;font-size:14px}
- .annotation:empty{display:none}
+
+ .mathrow math,.check-line math{font-size:clamp(23px,6.6vw,35px)}
+
  .mathrow{min-height:68px;padding-block:12px 30px}
  .mathrow.completed{min-height:54px}
  .mathrow.arc-row{padding-top:70px}
  #hint{font-size:14px}
+}
+
+@media(max-width:820px){
+ .step-line .annotation,.step-line:has(.completed) .annotation,#board.solved .step-line:last-child .annotation{position:static;width:auto;text-align:center;margin:4px 0 8px;font-size:15px}
+ .annotation:empty{display:none}
+}
+@media(max-width:600px){
+ :fullscreen .mathrow math,:fullscreen .check-line math{font-size:clamp(22px,6.6vw,36px)}
+ #check-answer{font-size:15px}
 }
 </style>
 </head>
@@ -186,7 +184,7 @@ header{align-items:center}
 <div class="board" id="board" role="group" aria-label="Equation working">
   <div id="steps"></div>
   <div id="verification" hidden>
-    <button id="check-answer" type="button" aria-controls="answer-check" aria-expanded="false" hidden>Verify our solution</button>
+    <button id="check-answer" type="button" aria-controls="answer-check" aria-expanded="false" hidden>Verify in the original equation</button>
     <div id="answer-check" hidden aria-live="polite"></div>
   </div>
 </div>
@@ -201,7 +199,7 @@ header{align-items:center}
 <div id="model-tools"><button id="swap-sides" type="button">Swap sides</button></div>
 <details id="model-build"><summary>Build an equation</summary><form id="model-form"></form></details>
 <div class="board"><div id="balance-equation"></div><div class="seesaw" id="beam"><div class="pan"><div id="left" class="blocks"></div><div class="bar"></div></div><div class="pan"><div id="right" class="blocks"></div><div class="bar"></div></div></div><div class="pivot"></div><div id="model-side-actions" class="toolbar" style="width:92%;max-width:640px;margin-top:8px"><button id="left-action" class="model-pan-action"></button><button id="right-action" class="model-pan-action"></button></div><button id="model-action" hidden></button><div class="hint" id="balance-hint"></div></div>
-<div class="controls"><div><button id="balance-undo" aria-label="Undo block removal">↶</button><button id="balance-reset">Reset</button></div><button id="balance-check" disabled>Verify our solution</button><button id="model-next">Next question ›</button></div>
+<div class="controls"><div><button id="balance-undo" aria-label="Undo block removal">↶</button><button id="balance-reset">Reset</button></div><button id="balance-check" disabled>Verify in the original equation</button><button id="model-next">Next question ›</button></div>
 </section>
 </main><script>
 "use strict";
@@ -292,6 +290,7 @@ function render(){
  $('verification').hidden=!done;
  $('check-answer').hidden=!done;
  $('check-answer').setAttribute('aria-expanded','false');
+ $('check-answer').textContent='Verify in the original equation';
  $('answer-check').hidden=true;
  $('answer-check').innerHTML='';
  $('steps').innerHTML=steps.slice(0,stage+1).map((v,i)=>{
@@ -399,13 +398,25 @@ $('check-answer').onclick=()=>{
  if(show)result.innerHTML=checkHtml(modelFromSelection());
  result.hidden=!show;
  $('check-answer').setAttribute('aria-expanded',String(show));
+ $('check-answer').textContent=show?'Always verify in the original equation':'Verify in the original equation';
  if(show&&result.getBoundingClientRect().bottom>window.innerHeight)result.scrollIntoView({block:'nearest'});
 };
 function literacy(){const m=modelFromSelection();let detail='';
  if(m.k)detail='<p>Subtract or add the same number on both sides. <strong>Change side, change sign.</strong> For an added or subtracted term, this is shorthand for applying the same inverse operation to both sides.</p><div class="example">'+aligned([[variable(m)+op(m.k),num(m.c)],[variable(m),num(m.c)+op(-m.k)]])+'</div>';
  else if(m.div!==1)detail='<p>To undo division, multiply both sides by the denominator. The denominator becomes a factor in the expression on the other side.</p><div class="example">'+aligned([[frac(x,mn(m.div)),num(m.c)],[x,num(m.c)+mo('×')+mn(m.div)]])+'</div>';
  else detail='<p>To undo multiplication, divide both sides by the non-zero coefficient.</p><div class="example">'+aligned([[variable(m),num(m.c)],[x,frac(num(m.c),mn(m.a))]])+'</div>';
- $('literacy').innerHTML='<h2>Mathematical language</h2><dl><dt>Equation</dt><dd>A statement that two expressions have the same value.</dd><dt>Isolate x</dt><dd>Leave x on its own on one side of the equation.</dd><dt>Inverse operation</dt><dd>An operation that undoes another operation.</dd><dt>Left-hand side</dt><dd>The expression to the left of the equals sign.</dd><dt>Right-hand side</dt><dd>The expression to the right of the equals sign.</dd><dt>Substitute</dt><dd>Replace x with its proposed value to check the solution.</dd></dl>'+detail;
+ $('literacy').innerHTML=`<h2>Mathematical language</h2>
+ <dl>
+ <dt>Equation</dt><dd>A statement that two expressions have the same value.</dd>
+ <dt>Equivalent equations</dt><dd>Equations with exactly the same solutions.</dd>
+ <dt>Solving an equation</dt><dd>Solving an equation means writing a sequence of equivalent equations until <i>x</i> is on its own on the left.</dd>
+ <dt>Verifying your solution</dt><dd>Substitute the value you found for <i>x</i> back into the <strong>original equation</strong> you started with. Simplify both sides. If they have the same value, your solution is correct.</dd>
+ <dt>Isolate <i>x</i></dt><dd>Leave <i>x</i> on its own on one side of the equation.</dd>
+ <dt>Inverse operation</dt><dd>An operation that undoes another operation.</dd>
+ <dt>Left-hand side</dt><dd>The expression to the left of the equals sign.</dd>
+ <dt>Right-hand side</dt><dd>The expression to the right of the equals sign.</dd>
+ <dt>Substitute</dt><dd>Replace a letter with a value.</dd>
+ </dl>`+detail;
 }
 let model=modelFromSelection(),state,modelHistory=[],swapped=false,activeTab='practice';
 function initialPhase(m){return m.k?'constant':m.a!==1||m.div!==1?'scale':'solved';}
@@ -438,7 +449,7 @@ function balance(){const [n,den]=solution(model),lValue=model.k+sideDelta()*stat
  $('model-side-actions').hidden=state.phase!=='constant';
  ['left','right'].forEach((side,i)=>{const logical=(i===0)!==swapped?'l':'r',btn=$(side+'-action');btn.textContent=actionName(1);btn.disabled=state.phase!=='constant'||state[logical]>=Math.abs(model.k);btn.onclick=()=>changeSide(logical);});
  $('model-action').hidden=!bothLabel;$('model-action').textContent=bothLabel;$('model-action').onclick=state.phase==='constant'?completeConstant:scaleBoth;
- $('balance-check').disabled=!checkable||state.check===2;$('balance-check').textContent=state.check===1?'Simplify both sides':state.check===2?'Verified ✓':'Verify our solution';
+ $('balance-check').disabled=!checkable||state.check===2;$('balance-check').textContent=state.check===1?'Simplify both sides':state.check===2?'Verified ✓':'Verify in the original equation';
  $('balance-undo').disabled=!modelHistory.length;$('swap-sides').textContent=swapped?'Swap sides back':'Swap sides';
  document.querySelectorAll('#concept [data-side]').forEach(el=>el.onclick=()=>changeSide(el.dataset.side));
 }
