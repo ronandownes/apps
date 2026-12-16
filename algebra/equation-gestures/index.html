@@ -80,28 +80,84 @@ math{font-size:clamp(33px,7vw,50px);font-family:"Latin Modern Math","STIX Two Ma
 .units+.units{margin-left:8px}
 #balance-check{font-weight:650}
 @media(max-width:480px){#type{min-width:176px;font-size:23px}.step-line{grid-template-columns:minmax(0,1fr) minmax(81px,25%);gap:4px}.mathrow math{font-size:clamp(25px,6.6vw,35px)}.annotation{font-size:14px;padding:0 2px}.cue{font-size:13px}.hint{font-size:15px}.board{padding-inline:6px}.explain-math math{font-size:clamp(22px,6vw,32px)}.controls{gap:6px}}
+
+/* Teaching sequence and shared full-screen controls. */
+header{align-items:center}
+#fullscreen{font-size:15px;display:flex;align-items:center;gap:6px}
+#shared-toolbar{margin:0 0 12px}
+#shared-toolbar #type{font-size:29px;font-weight:500;min-width:215px}
+.tabs button{font-size:17px}
+.concept .explain-math{margin:24px auto 28px}
+.explain-math mtd{padding:.49em .15em}
+.explain-math mtd:first-child{text-align:right}
+.explain-math mtd:last-child{text-align:left}
+#principle-reason{font-size:18px}
+#literacy{padding:24px;text-align:left}
+#literacy h2{margin:0 0 12px}
+#literacy dl{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:12px 22px;margin:0;font-size:17px}
+#literacy dt{font-weight:650}
+#literacy dd{margin:0}
+#literacy .example{margin:22px 0 0;text-align:center}
+.check-result{margin:15px auto 0;padding:16px 8px;border-top:1px solid #ddd;text-align:center;width:100%}
+.check-line{display:flex;align-items:center;justify-content:center;gap:10px;margin:9px 0}
+.check-line math{font-size:clamp(29px,6vw,43px)}
+.tick{color:#20823a;font-size:33px;font-weight:750}
+#check-answer{font-size:17px;font-weight:650}
+#model-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+#model-build{border:1px solid #ddd;border-radius:7px;padding:8px 12px;margin-bottom:12px}
+#model-build summary{cursor:pointer;font-size:16px}
+#model-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:14px 0 4px}
+#model-form label{display:grid;gap:4px;font-size:15px}
+#model-form input{font:inherit;width:100px;border:1px solid #aaa;border-radius:6px;padding:7px;background:white;color:#111}
+.model-pan-action{margin:9px auto 0;display:block;font-size:14px}
+#model-action{min-height:44px;font-weight:650;margin-top:12px}
+#balance-equation{display:flex;align-items:center;justify-content:center;gap:8px}
+#balance-hint{max-width:95%;line-height:1.55}
+.blocks{gap:4px}
+.blocks button{width:auto;min-width:31px;height:34px;padding:2px 6px}
+.blocks .unknown{height:48px;min-width:34px;font-size:22px}
+.blocks .fraction-tile{min-width:32px;height:43px}
+.blocks math{font-size:18px}
+.blocks .negative{border-style:dashed;background:#fff}
+.blocks .group{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;border:1px solid #bbb;padding:4px;border-radius:5px}
+.group .fraction-tile{min-width:26px}
+.seesaw{max-width:640px;align-items:flex-end}
+.pan{min-width:0}
+#concept .pivot{margin-top:0}
+#concept .hint{min-height:44px}
+:fullscreen main{width:min(1120px,100%);padding:clamp(18px,4vw,48px)}
+:fullscreen .board{min-height:45vh}
+:fullscreen .mathrow math{font-size:clamp(38px,6vw,72px)}
+:fullscreen .explain-math math{font-size:clamp(35px,6vw,58px)}
+:fullscreen .concept .explain-math mtd{padding:.52em .19em}
+:fullscreen #balance-equation math{font-size:clamp(40px,7vw,72px)}
+:fullscreen .seesaw{max-width:800px}
+:fullscreen .blocks button{min-width:40px;height:40px;font-size:20px}
+@media(max-width:480px){#shared-toolbar #type{font-size:23px;min-width:165px}.tabs button{font-size:14px}.explain-math mtd{padding:.28em .1em}#literacy{padding:16px}#literacy dl{display:block}#literacy dt{margin-top:12px}#model-form input{width:80px}.blocks{gap:3px}.blocks button{min-width:26px;height:30px;font-size:13px;padding:1px 3px}.seesaw{width:96%;gap:12px}#model-action{font-size:15px}}
 </style>
 </head>
 <body><main>
-<header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 5V25M25 5V25M5 5L25 25M25 5L5 25" stroke="#999" fill="none"/><circle cx="5" cy="5" r="4" fill="#d93f38"/><circle cx="25" cy="5" r="4" fill="#3ba34c"/><circle cx="15" cy="15" r="4" fill="#999"/><circle cx="5" cy="25" r="4" fill="#2589cb"/><circle cx="25" cy="25" r="4" fill="#222"/></svg>Well Connected Maths</div></header>
-<nav class="tabs" aria-label="Activity"><button id="solve" aria-selected="true">Solve equations</button><button id="why" aria-selected="false">Explain the maths</button><button id="concept-tab" aria-selected="false">Concept builder</button></nav>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 5V25M25 5V25M5 5L25 25M25 5L5 25" stroke="#999" fill="none"/><circle cx="5" cy="5" r="4" fill="#d93f38"/><circle cx="25" cy="5" r="4" fill="#3ba34c"/><circle cx="15" cy="15" r="4" fill="#999"/><circle cx="5" cy="25" r="4" fill="#2589cb"/><circle cx="25" cy="25" r="4" fill="#222"/></svg>Well Connected Maths</div><button id="fullscreen" type="button" aria-label="Full screen">⛶ Full screen</button></header>
+<nav class="tabs" aria-label="Activity"><button id="why" aria-selected="false">First principles</button><button id="solve" aria-selected="true">Refined</button><button id="concept-tab" aria-selected="false">Concept builder</button><button id="literacy-tab" aria-selected="false">Literacy</button></nav>
+<div class="toolbar" id="shared-toolbar"><select id="type" aria-label="Equation type"><option value="add">x + a = b</option><option value="sub">x − a = b</option><option value="mul">ax = b</option><option value="div">x/a = b</option><option value="mix">ax + b = c</option></select><span style="font-size:18px;font-weight:600">Isolate <i>x</i></span><span class="small" id="progress"></span></div>
 <section id="practice">
-<div class="toolbar"><select id="type" aria-label="Equation type"><option value="add">x + a = b</option><option value="sub">x − a = b</option><option value="mul">ax = b</option><option value="div">x/a = b</option><option value="mix">ax + b = c</option></select><span style="font-size:18px;font-weight:600">Isolate <i>x</i></span><span class="small" id="progress"></span></div>
-<div class="board" id="board" aria-label="Equation working"></div>
+<div class="board" id="board" aria-label="Equation working"></div><section id="answer-check" class="check-result" hidden aria-live="polite"></section>
 <div class="hint" id="hint" aria-live="polite"></div>
-<div class="controls"><div><button id="undo" aria-label="Undo step" title="Undo">↶</button><button id="reset" aria-label="Restart equation" title="Restart">↻</button></div><button id="generalise-button" aria-expanded="false" aria-controls="literal">Generalise</button><button id="next">Next question ›</button></div><section id="literal" hidden></section>
+<div class="controls"><div><button id="undo" aria-label="Undo step" title="Undo">↶</button><button id="reset" aria-label="Restart equation" title="Restart">↻</button></div><button id="check-answer" hidden>Check</button><button id="generalise-button" aria-expanded="false" aria-controls="literal">Generalise</button><button id="next">Next question ›</button></div><section id="literal" hidden></section>
 </section>
-<section id="explanation" class="concept" hidden></section>
+<section id="explanation" class="concept" hidden></section><section id="literacy" class="concept" hidden></section>
 <section id="concept" hidden>
-<div class="board"><div id="balance-equation"></div><div class="seesaw" id="beam"><div class="pan"><div id="left" class="blocks"></div><div class="bar"></div></div><div class="pan"><div id="right" class="blocks"></div><div class="bar"></div></div></div><div class="pivot"></div><div class="hint" id="balance-hint"></div></div>
-<div class="controls"><button id="balance-undo" aria-label="Undo block removal">↶</button><button id="balance-check" disabled>Check</button><button id="balance-reset">Reset</button></div>
+<div id="model-tools"><button id="swap-sides" type="button">Swap sides</button></div>
+<details id="model-build"><summary>Build an equation</summary><form id="model-form"></form></details>
+<div class="board"><div id="balance-equation"></div><div class="seesaw" id="beam"><div class="pan"><div id="left" class="blocks"></div><div class="bar"></div></div><div class="pan"><div id="right" class="blocks"></div><div class="bar"></div></div></div><div class="pivot"></div><div id="model-side-actions" class="toolbar" style="width:92%;max-width:640px;margin-top:8px"><button id="left-action" class="model-pan-action"></button><button id="right-action" class="model-pan-action"></button></div><button id="model-action" hidden></button><div class="hint" id="balance-hint"></div></div>
+<div class="controls"><div><button id="balance-undo" aria-label="Undo block removal">↶</button><button id="balance-reset">Reset</button></div><button id="balance-check" disabled>Check</button><button id="model-next">Next question ›</button></div>
 </section>
 </main><script>
 "use strict";
 const $=id=>document.getElementById(id);
 const sets={
- add:[[4,12],[4,8],[4,3],[4,1],[4,-3],[4,-6],[5,11],[7,2],[9,-4]],
- sub:[[4,12],[4,8],[4,3],[4,-1],[4,-3],[4,-6],[5,11],[7,2],[9,-4]],
+ add:[[4,12],[4,7],[4,3],[5,11],[7,2],[9,-4],[2,9],[6,-3],[8,0]],
+ sub:[[4,12],[4,8],[4,3],[5,-1],[7,-3],[9,-6],[2,11],[6,2],[8,-4]],
  mul:[[7,2],[11,3],[5,2],[3,7],[8,3],[9,4],[5,7],[13,2],[7,11]],
  div:[[3,5],[4,2],[7,3],[5,-2],[6,3],[8,-1],[9,2],[11,3],[7,-4]],
  mix:[[3,7,13],[4,3,11],[5,2,17],[2,5,12],[7,4,6],[11,2,5],[3,-5,2],[5,-3,9],[7,6,9]]
@@ -114,7 +170,7 @@ const query=new URLSearchParams(location.search);
 if(Object.hasOwn(sets,query.get('set'))){type=query.get('set');$('type').value=type;}
 function data(){let [a,b,c]=sets[type][q];
  if(type==='add'||type==='sub'){let k=type==='add'?a:-a;return [
- {plain:x+op(k)+eq+num(b),active:x+touch(op(k),'right','Transpose '+label(k))+eq+num(b),arc:true,sign:label(-k),note:'Transpose',explain:'Transpose '+label(k)+' from the left-hand side to the right-hand side as '+label(-k)+'.',hint:'Drag the constant across the equals sign.'},
+ {plain:x+op(k)+eq+num(b),active:x+touch(op(k),'right',(k>0?'Subtract ':'Add ')+Math.abs(k))+eq+num(b),arc:true,sign:label(-k),note:(k>0?'Subtract ':'Add ')+Math.abs(k),explain:(k>0?'Subtract ':'Add ')+Math.abs(k)+' '+(k>0?'from':'to')+' both sides.',hint:'Drag the constant across the equals sign.'},
  {plain:x+eq+num(b)+op(-k),active:x+eq+touch(num(b)+op(-k),'across','Evaluate the right-hand side'),note:'Simplify',explain:'Simplify the right-hand side.',hint:'Swipe across the calculation.'},
  {plain:x+eq+num(b-k)}];}
  if(type==='div'){return [
@@ -126,7 +182,7 @@ function data(){let [a,b,c]=sets[type][q];
  {plain:x+eq+exact(b,a)}];}
  const r=c-b,ans=exact(r,a);
  const s=[
- {plain:mn(a)+x+op(b)+eq+num(c),active:mn(a)+x+touch(op(b),'right','Transpose '+label(b))+eq+num(c),arc:true,sign:label(-b),note:'Transpose',explain:'Transpose '+label(b)+' from the left-hand side to the right-hand side as '+label(-b)+'.',hint:'Drag the constant across the equals sign.'},
+ {plain:mn(a)+x+op(b)+eq+num(c),active:mn(a)+x+touch(op(b),'right',(b>0?'Subtract ':'Add ')+Math.abs(b))+eq+num(c),arc:true,sign:label(-b),note:(b>0?'Subtract ':'Add ')+Math.abs(b),explain:(b>0?'Subtract ':'Add ')+Math.abs(b)+' '+(b>0?'from':'to')+' both sides.',hint:'Drag the constant across the equals sign.'},
  {plain:mn(a)+x+eq+num(c)+op(-b),active:mn(a)+x+eq+touch(num(c)+op(-b),'across','Evaluate the right-hand side'),note:'Simplify',explain:'Simplify the right-hand side.',hint:'Swipe across the calculation.'},
  {plain:mn(a)+x+eq+num(r),active:touch(mn(a),'down','Divide by '+a)+x+eq+num(r),note:'Divide both sides by '+a,explain:'Divide both sides by '+a+'.',hint:'Swipe the coefficient downwards.'},
  {plain:x+eq+frac(num(r),mn(a)),active:x+eq+touch(frac(num(r),mn(a)),'across','Simplify the fraction'),note:'Simplify',explain:'Express the fraction in simplest form.',hint:'Swipe across to simplify.'}];
@@ -141,7 +197,7 @@ function drawArcs(){document.querySelectorAll('.arc-row').forEach(el=>{
  svg.innerHTML='<defs><marker id="'+tag+'" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#222" stroke-width="1"/></marker></defs><path d="M '+sx+' '+sy+' Q '+mid+' '+(sy-86)+' '+ex+' '+ey+'" stroke="#222" stroke-width="1.5" fill="none" marker-end="url(#'+tag+')"/><text x="'+ex+'" y="'+(ey-13)+'" text-anchor="middle" fill="#222" font-family="Cambria Math, Georgia, serif" font-size="21">'+el.dataset.sign+'</text>';
  });positionCues();}
 function render(){
- const steps=data();stage=Math.min(stage,steps.length-1);
+ const steps=data();stage=Math.min(stage,steps.length-1);$('answer-check').hidden=true;$('check-answer').hidden=stage!==steps.length-1;
  $('board').innerHTML=steps.slice(0,stage+1).map((v,i)=>{
  const last=i===stage,done=last&&i===steps.length-1,showArc=!last&&v.arc;
  const annotation=i>0?steps[i-1].note||'':'';
@@ -168,18 +224,19 @@ function wire(el){let ghost=null,px=0,py=0;
  el.addEventListener('pointercancel',clear);
  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advance();}});
 }
-$('type').onchange=e=>{type=e.target.value;q=0;stage=0;render()};
+$('type').onchange=e=>{type=e.target.value;q=0;stage=0;resetForSelection()};
 $('undo').onclick=()=>{stage=Math.max(0,stage-1);render()};
 $('reset').onclick=()=>{stage=0;render()};
-$('next').onclick=()=>{q=(q+1)%sets[type].length;stage=0;render()};
+$('next').onclick=()=>nextQuestion();
 window.addEventListener('resize',drawArcs);
 function aligned(lines){return '<div class="explain-math"><math display="block"><mtable columnalign="right center left" rowspacing="0.8em">'+lines.map(([lhs,rhs])=>'<mtr><mtd>'+row(lhs)+'</mtd><mtd>'+mo('=')+'</mtd><mtd>'+row(rhs)+'</mtd></mtr>').join('')+'</mtable></math></div>'}
 function explanation(){let [a,b,c]=sets[type][q],k=type==='sub'?-a:a,lines=[],reason='';
- if(type==='add'||type==='sub'){lines=[[x+op(k),num(b)],[x+op(k)+op(-k),num(b)+op(-k)],[x,num(b)+op(-k)],[x,num(b-k)]];reason='We apply the same inverse operation to both sides to isolate x. Transposition is shorthand for this.';}
+ if(type==='add'||type==='sub'){lines=[[x+op(k),num(b)],[x+op(k)+op(-k),num(b)+op(-k)],[x,num(b)+op(-k)],[x,num(b-k)]];reason=(k>0?'Subtract ':'Add ')+Math.abs(k)+' '+(k>0?'from':'to')+' both sides to isolate x. The opposite terms on the left sum to zero.';}
  else if(type==='div'){lines=[[frac(x,mn(a)),num(b)],[mn(a)+mo('×')+frac(x,mn(a)),num(b)+mo('×')+mn(a)],[x,num(b)+mo('×')+mn(a)],[x,num(a*b)]];reason='Multiply both sides by the denominator to isolate x.';}
  else if(type==='mul'){lines=[[mn(a)+x,num(b)],[frac(mn(a)+x,mn(a)),frac(num(b),mn(a))],[x,exact(b,a)]];reason='Divide both sides by the non-zero coefficient to isolate x.';}
  else {lines=[[mn(a)+x+op(b),num(c)],[mn(a)+x+op(b)+op(-b),num(c)+op(-b)],[mn(a)+x,num(c-b)],[frac(mn(a)+x,mn(a)),frac(num(c-b),mn(a))],[x,exact(c-b,a)]];reason='Remove the constant first, then divide both sides by the non-zero coefficient to isolate x.';}
- $('explanation').innerHTML='<h2>Why it works</h2><p class="support-note">Revisit this method whenever you need it.</p>'+aligned(lines)+'<p>'+reason+'</p>';
+ $('explanation').innerHTML='<h2>First principles</h2>'+aligned(lines)+'<p id="principle-reason">'+reason+'</p><p class="support-note">Once you understand the method, move on to the refined working.</p><button id="principle-check">Check</button> <button id="to-refined">Refined working ›</button><div id="principle-check-result" class="check-result" hidden></div>';
+ $('principle-check').onclick=()=>{const el=$('principle-check-result');el.innerHTML=checkHtml(modelFromSelection());el.hidden=false};
 }
 function drawLiteral(){
  const a=mi('a'),b=mi('b'),c=mi('c');
@@ -187,24 +244,69 @@ function drawLiteral(){
  $('literal').innerHTML='<h2>Generalise — solve for x</h2>'+aligned(lines[type])+(['mul','div','mix'].includes(type)?'<p>where <math display="inline" style="font-size:1.15em;display:inline;margin:0">'+row(a+mo('≠')+mn(0))+'</math></p>':'');
 }
 $('generalise-button').onclick=()=>{let show=$('literal').hidden;$('literal').hidden=!show;$('generalise-button').setAttribute('aria-expanded',String(show));if(show)drawLiteral()};
-let left=4,right=7,history=[],checkStage=0;
-function balance(){const d=right-left-3,checking=checkStage>0,solved=left===0&&right===3;
- $('beam').style.transform='rotate('+(checking?0:Math.max(-15,Math.min(15,3*d)))+'deg)';
- const equation=checkStage===1?num(3)+mo('+')+num(4)+eq+num(7):checkStage===2?num(7)+eq+num(7):x+(left?op(left):'')+mo(d>0?'&lt;':d<0?'&gt;':'=')+num(right);
- $('balance-equation').innerHTML=math(equation);
- const unit=(side,disabled)=>'<button '+(disabled?'disabled':'data-side="'+side+'" aria-label="Remove one from '+(side==='l'?'left':'right')+'"')+'>1</button>';
- if(checkStage===1){$('left').innerHTML='<span class="units" aria-label="Three substituted for x">'+Array.from({length:3},()=>unit('l',true)).join('')+'</span><span class="units" aria-label="Four original units">'+Array.from({length:4},()=>unit('l',true)).join('')+'</span>';}
- else if(checkStage===2){$('left').innerHTML=Array.from({length:7},()=>unit('l',true)).join('');}
- else{$('left').innerHTML='<button class="unknown" disabled>x</button>'+Array.from({length:left},()=>unit('l',false)).join('');}
- $('right').innerHTML=Array.from({length:checking?7:right},()=>unit('r',checking)).join('');
- $('balance-hint').textContent=checkStage===1?'Substitute 3 for x in the original equation.':checkStage===2?'Both sides are equal. The solution is correct.':solved?'Balanced. x = 3.':d?'Restore balance.':'Remove a unit block.';
- $('balance-check').disabled=(!solved&&checkStage===0)||checkStage===2;$('balance-check').textContent=checkStage===1?'Check again':'Check';
- $('balance-undo').disabled=!history.length&&checkStage===0;
- document.querySelectorAll('[data-side]').forEach(el=>el.onclick=()=>{history.push([left,right]);el.dataset.side==='l'?left--:right--;balance();});
+const modelFromSelection=()=>{const [a,b,c]=sets[type][q];return type==='add'?{a:1,k:a,c:b,div:1}:type==='sub'?{a:1,k:-a,c:b,div:1}:type==='mul'?{a,k:0,c:b,div:1}:type==='div'?{a:1,k:0,c:b,div:a}:{a,k:b,c,div:1};};
+function solution(m){let n=(m.c-m.k)*m.div,d=m.a,g=gcd(n,d)||1;return [n/g,d/g];}
+function variable(m){return m.div!==1?frac(x,mn(m.div)):(m.a===1?x:mn(m.a)+x);}
+function termValue(m){const [n,d]=solution(m);return exact(n,d);}
+function substituted(m){const v=termValue(m);return (m.div!==1?frac(v,mn(m.div)):m.a===1?v:mn(m.a)+mo('×')+v)+(m.k?op(m.k):'');}
+function checkHtml(m){return '<div class="check-line">'+math(substituted(m)+eq+num(m.c))+'</div><div class="check-line">'+math(num(m.c)+eq+num(m.c))+'<span class="tick" aria-label="Correct">✓</span></div>';}
+$('check-answer').onclick=()=>{$('answer-check').innerHTML=checkHtml(modelFromSelection());$('answer-check').hidden=false;};
+function literacy(){const m=modelFromSelection();let detail='';
+ if(m.k)detail='<p>Subtract or add the same number on both sides. <strong>Change side, change sign.</strong> For an added or subtracted term, this is shorthand for applying the same inverse operation to both sides.</p><div class="example">'+aligned([[variable(m)+op(m.k),num(m.c)],[variable(m),num(m.c)+op(-m.k)]])+'</div>';
+ else if(m.div!==1)detail='<p>To undo division, multiply both sides by the denominator. The denominator becomes a factor in the expression on the other side.</p><div class="example">'+aligned([[frac(x,mn(m.div)),num(m.c)],[x,num(m.c)+mo('×')+mn(m.div)]])+'</div>';
+ else detail='<p>To undo multiplication, divide both sides by the non-zero coefficient.</p><div class="example">'+aligned([[variable(m),num(m.c)],[x,frac(num(m.c),mn(m.a))]])+'</div>';
+ $('literacy').innerHTML='<h2>Mathematical language</h2><dl><dt>Equation</dt><dd>A statement that two expressions have the same value.</dd><dt>Isolate x</dt><dd>Leave x on its own on one side of the equation.</dd><dt>Inverse operation</dt><dd>An operation that undoes another operation.</dd><dt>Left-hand side</dt><dd>The expression to the left of the equals sign.</dd><dt>Right-hand side</dt><dd>The expression to the right of the equals sign.</dd><dt>Substitute</dt><dd>Replace x with its proposed value to check the solution.</dd></dl>'+detail;
 }
-$('balance-check').onclick=()=>{if(checkStage<2&&left===0&&right===3){checkStage++;balance();}};
-$('balance-reset').onclick=()=>{left=4;right=7;history=[];checkStage=0;balance()};
-$('balance-undo').onclick=()=>{if(checkStage>0)checkStage--;else if(history.length)[left,right]=history.pop();balance()};
-function tab(t){['practice','explanation','concept'].forEach(id=>$(id).hidden=id!==t);[['solve','practice'],['why','explanation'],['concept-tab','concept']].forEach(([id,v])=>$(id).setAttribute('aria-selected',String(v===t)));if(t==='explanation')explanation();if(t==='practice')requestAnimationFrame(drawArcs);}
-$('solve').onclick=()=>tab('practice');$('why').onclick=()=>tab('explanation');$('concept-tab').onclick=()=>tab('concept');render();balance();
+let model=modelFromSelection(),state,modelHistory=[],swapped=false,activeTab='practice';
+function initialPhase(m){return m.k?'constant':m.a!==1||m.div!==1?'scale':'solved';}
+function resetModel(keepSwap=false){state={l:0,r:0,phase:initialPhase(model),check:0};modelHistory=[];if(!keepSwap)swapped=false;balance();}
+function saveModel(){modelHistory.push({...state});}
+function sideDelta(){return model.k>0?-1:1;}
+function sideCount(side){return state[side];}
+function actionName(n){return (model.k>0?'Subtract ':'Add ')+n;}
+function transition(){if(state.l===Math.abs(model.k)&&state.r===Math.abs(model.k))state.phase=model.a!==1||model.div!==1?'scale':'solved';}
+function changeSide(side){if(state.phase!=='constant'||state[side]>=Math.abs(model.k))return;saveModel();state[side]++;transition();balance();}
+function completeConstant(){saveModel();state.l=state.r=Math.abs(model.k);transition();balance();}
+function scaleBoth(){saveModel();state.phase='solved';balance();}
+function unitBlocks(n,d=1,side=null){const count=Math.abs(n),negative=n<0,kind=(negative?' negative':'')+(d!==1?' fraction-tile':''),value=d===1?(negative?'−1':'1'):math((negative?mo('−'):'')+frac(mn(1),mn(d))),attrs=side?' data-side="'+side+'" aria-label="'+actionName(1)+' on this side"':' disabled';if(count>25)return '<button class="'+kind+'"'+attrs+'>'+count+' × '+value+'</button>';return Array.from({length:count},()=>'<button class="'+kind+'"'+attrs+'>'+value+'</button>').join('');}
+function variableTiles(){return model.div!==1?'<button class="unknown fraction-tile" disabled>'+math(frac(x,mn(model.div)))+'</button>':Array.from({length:model.a},()=>'<button class="unknown" disabled>x</button>').join('');}
+function substitutionTiles(){const [n,d]=solution(model);if(model.div!==1)return unitBlocks(model.c);const group=unitBlocks(n,d),groups=Array.from({length:model.a},()=>'<span class="group">'+(group||'<span>0</span>')+'</span>').join('');return groups+unitBlocks(model.k);}
+function showEquation(l,r,relation='='){const symbol=swapped&&relation!=='='?(relation==='&lt;'?'&gt;':'&lt;'):relation;return math((swapped?r:l)+mo(symbol)+(swapped?l:r));}
+function balance(){const [n,den]=solution(model),lValue=model.k+sideDelta()*state.l,rValue=model.c+sideDelta()*state.r,finished=state.phase==='solved',checking=state.check>0,remainL=Math.abs(model.k)-state.l,remainR=Math.abs(model.k)-state.r;
+ let lhs,rhs,ltiles,rtiles,relation='=',difference=0,hint='',bothLabel='',checkable=finished;
+ if(state.check===2){lhs=num(model.c);rhs=num(model.c);ltiles=unitBlocks(model.c);rtiles=unitBlocks(model.c);hint='Both sides are equal.';}
+ else if(state.check===1){lhs=substituted(model);rhs=num(model.c);ltiles=substitutionTiles();rtiles=unitBlocks(model.c);hint='Substitute the solution into the original equation.';}
+ else if(finished){lhs=x;rhs=exact(n,den);ltiles='<button class="unknown" disabled>x</button>';rtiles=unitBlocks(n,den);hint='The unknown is isolated. Check the solution.';}
+ else if(state.phase==='scale'){lhs=variable(model);rhs=num(rValue);ltiles=variableTiles();rtiles=unitBlocks(rValue);bothLabel=model.div!==1?'Multiply both sides by '+model.div:'Divide both sides by '+model.a;hint=bothLabel+' to isolate x.';}
+ else {lhs=variable(model)+(lValue?op(lValue):'');rhs=num(rValue);difference=sideDelta()*(state.r-state.l);relation=difference>0?'&lt;':difference<0?'&gt;':'=';ltiles=variableTiles()+unitBlocks(lValue,1,remainL&&((model.k>0&&lValue>0)||(model.k<0&&lValue<0))?'l':null);rtiles=unitBlocks(rValue,1,remainR&&((model.k>0&&rValue>0)||(model.k<0&&rValue<0))?'r':null);hint=difference?'Restore equality by doing the same thing on the other side.':actionName(Math.abs(model.k))+' '+(model.k>0?'from':'to')+' both sides.';bothLabel=state.l===state.r?actionName(remainL)+' '+(model.k>0?'from':'to')+' both sides.':'';}
+ $('balance-equation').innerHTML=showEquation(lhs,rhs,relation)+(state.check===2?'<span class="tick" aria-label="Correct">✓</span>':'');
+ $('left').innerHTML=swapped?rtiles:ltiles;$('right').innerHTML=swapped?ltiles:rtiles;
+ // A literal physical balance is valid for non-negative weights; signed tiles remain algebraic.
+ const physical=model.k>=0&&model.c>=0&&n>=0&&lValue>=0&&rValue>=0;
+ $('beam').style.transform='rotate('+(physical?Math.max(-15,Math.min(15,3*difference*(swapped?-1:1))):0)+'deg)';
+ $('balance-hint').textContent=hint+(!physical&&!checking?' Signed tiles represent negative quantities.':'');
+ $('model-side-actions').hidden=state.phase!=='constant';
+ ['left','right'].forEach((side,i)=>{const logical=(i===0)!==swapped?'l':'r',btn=$(side+'-action');btn.textContent=actionName(1);btn.disabled=state.phase!=='constant'||state[logical]>=Math.abs(model.k);btn.onclick=()=>changeSide(logical);});
+ $('model-action').hidden=!bothLabel;$('model-action').textContent=bothLabel;$('model-action').onclick=state.phase==='constant'?completeConstant:scaleBoth;
+ $('balance-check').disabled=!checkable||state.check===2;$('balance-check').textContent=state.check===1?'Check again':'Check';
+ $('balance-undo').disabled=!modelHistory.length;$('swap-sides').textContent=swapped?'Swap sides back':'Swap sides';
+ document.querySelectorAll('#concept [data-side]').forEach(el=>el.onclick=()=>changeSide(el.dataset.side));
+}
+function makeModelForm(){const m=modelFromSelection();const fields=type==='mul'?[['a','Coefficient',model.a,1,15],['c','Right-hand number',model.c,-20,20]]:type==='div'?[['div','Denominator',model.div,1,15],['c','Right-hand number',model.c,-20,20]]:type==='mix'?[['a','Coefficient',model.a,1,15],['k','Constant',model.k,-12,12],['c','Right-hand number',model.c,-20,20]]:[['k','Constant',Math.abs(model.k),1,12],['c','Right-hand number',model.c,-20,20]];
+ $('model-form').innerHTML=fields.map(([id,label,value,min,max])=>'<label>'+label+'<input name="'+id+'" type="number" step="1" min="'+min+'" max="'+max+'" required value="'+value+'"></label>').join('')+'<button type="submit">Build</button>';
+}
+$('model-form').onsubmit=e=>{e.preventDefault();const inputs=new FormData(e.target);model={...model};for(const [key,val] of inputs)model[key]=Number(val);if(type==='sub')model.k=-Math.abs(model.k);resetModel(true);makeModelForm();};
+$('swap-sides').onclick=()=>{swapped=!swapped;balance()};
+$('balance-check').onclick=()=>{if(state.phase==='solved'&&state.check<2){saveModel();state.check++;balance()}};
+$('balance-reset').onclick=()=>resetModel(true);
+$('balance-undo').onclick=()=>{if(modelHistory.length){state=modelHistory.pop();balance()}};
+$('model-next').onclick=()=>nextQuestion();
+function resetForSelection(){model=modelFromSelection();resetModel();makeModelForm();render();if(activeTab==='explanation'){explanation();$('to-refined').onclick=()=>tab('practice');}if(activeTab==='literacy')literacy();}
+function nextQuestion(){q=(q+1)%sets[type].length;stage=0;resetForSelection();}
+function tab(t){activeTab=t;['practice','explanation','concept','literacy'].forEach(id=>$(id).hidden=id!==t);[['solve','practice'],['why','explanation'],['concept-tab','concept'],['literacy-tab','literacy']].forEach(([id,v])=>$(id).setAttribute('aria-selected',String(v===t)));if(t==='explanation'){explanation();$('to-refined').onclick=()=>tab('practice')}if(t==='literacy')literacy();if(t==='practice')requestAnimationFrame(drawArcs);if(t==='concept')balance();}
+$('solve').onclick=()=>tab('practice');$('why').onclick=()=>tab('explanation');$('concept-tab').onclick=()=>tab('concept');$('literacy-tab').onclick=()=>tab('literacy');
+function syncFullscreen(){const on=!!document.fullscreenElement;$('fullscreen').innerHTML=on?'⛶ Exit full screen':'⛶ Full screen';$('fullscreen').setAttribute('aria-label',on?'Exit full screen':'Full screen');requestAnimationFrame(drawArcs);}
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{alert('Use your browser’s full-screen command (F11 on Windows).')}}catch{alert('Use your browser’s full-screen command (F11 on Windows).')}};
+document.addEventListener('fullscreenchange',syncFullscreen);
+resetForSelection();
 </script></body></html>
