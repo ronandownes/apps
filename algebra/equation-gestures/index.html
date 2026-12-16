@@ -300,11 +300,34 @@ header{align-items:center}
 #balance-equation math{font-size:clamp(23px,6.6vw,50px)}
 :fullscreen #balance-equation math{font-size:clamp(24px,6.6vw,72px)}
 #verification .tick{padding:0}
+.tabs{gap:5px}
+.tabs button{font-size:clamp(15px,1.55vw,16px);padding-inline:11px}
+#assessment .intro{margin:0 auto 15px;max-width:70ch;text-align:center;line-height:1.55}
+.task-modes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.task-modes button[aria-pressed=true]{background:#1b3d5d;color:#fff;border-color:#1b3d5d;font-weight:600}
+.mode-note{margin:10px 0 20px;text-align:center;color:#42505f;font-size:15px}
+#assess-body{border-top:1px solid #ddd;padding-top:18px}
+#assessment .word-move{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+#assessment .word-move>span{display:inline-block;transform:rotate(-90deg);font-size:27px;color:#365675}
+#assessment .word-move math{margin:2px 0}
+#assessment .speak{margin:10px 0 0;padding-top:9px;border-top:1px solid #c9dbcd}
+#assessment .choice:has(input[type=checkbox]:checked:disabled){background:#eff7f0;border-color:#358354}
+#assessment .choice input:disabled:checked+span{color:#143d25;font-weight:600}
+#assessment .choice input:disabled:checked{opacity:1}
+#literacy .example-note{max-width:none;margin:20px auto 0}
+#literacy .example-note strong{color:#174b78}
+#method-note{line-height:1.45}
+@media(max-width:750px){
+ .tabs button,.task-modes button{font-size:14px;padding-inline:9px}
+ #assessment .word-move{flex-direction:column;gap:0}
+ #assessment .word-move>span{transform:none;font-size:22px;line-height:1.15}
+ #assessment .intro,#assessment .mode-note{font-size:14px}
+}
 </style>
 </head>
 <body><main>
 <header><a class="brand" href="../../?topic=Algebra#junior-cycle" aria-label="Maths App Store, Algebra"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 5V25M25 5V25M5 5L25 25M25 5L5 25" stroke="#999" fill="none"/><circle cx="5" cy="5" r="4" fill="#d93f38"/><circle cx="25" cy="5" r="4" fill="#3ba34c"/><circle cx="15" cy="15" r="4" fill="#999"/><circle cx="5" cy="25" r="4" fill="#2589cb"/><circle cx="25" cy="25" r="4" fill="#222"/></svg>Maths App Store</a><button id="fullscreen" type="button" aria-label="Full screen">⛶ Full screen</button></header>
-<nav class="tabs" aria-label="Activity"><button id="why" aria-selected="false">First principles</button><button id="solve" aria-selected="true">Refined</button><button id="concept-tab" aria-selected="false">Concept builder</button><button id="literacy-tab" aria-selected="false">Literacy</button><button id="assessment-tab" aria-selected="false">Show your understanding</button></nav>
+<nav class="tabs" aria-label="Activity"><button id="why" aria-selected="false">First principles</button><button id="solve" aria-selected="true">Refined</button><button id="concept-tab" aria-selected="false">Concept builder</button><button id="literacy-tab" aria-selected="false">Literacy</button><button id="assessment-tab" aria-selected="false">Formative assessment for learning</button></nav>
 <div class="toolbar" id="shared-toolbar"><select id="type" aria-label="Equation type"><option value="add">x + a = b</option><option value="sub">x − a = b</option><option value="mul">ax = b</option><option value="div">x/a = b</option><option value="mix">ax + b = c</option></select><span style="font-size:18px;font-weight:600">Isolate <i>x</i></span><span class="small" id="progress"></span></div>
 <section id="practice">
 <p id="method-note" hidden>Show the operation on both sides.</p>
@@ -324,9 +347,17 @@ header{align-items:center}
 <div class="controls"><div><button id="undo" aria-label="Undo step" title="Undo">↶</button><button id="reset" aria-label="Restart equation" title="Restart">↻</button></div><button id="next">Next question ›</button></div>
 </section>
 <section id="explanation" class="concept" hidden></section><section id="literacy" class="concept" hidden></section>
-<section id="assessment" aria-labelledby="assess-heading" hidden></section>
+<section id="assessment" aria-label="Formative assessment for learning" hidden>
+<p class="intro">Check your own learning. Can you explain <strong>why</strong> each step works? Try it on your own first. Use a hint or revisit Literacy, then try again.</p>
+<div class="task-modes" role="group" aria-label="Choose what to practise">
+ <button id="word-mode" aria-pressed="true">Explain the maths</button>
+ <button id="solve-mode" aria-pressed="false">Solve and check</button>
+</div>
+<p class="mode-note" id="mode-note"></p>
+<div id="assess-body"></div>
+</section>
 <section id="concept" hidden>
-<div id="model-tools"><button id="swap-sides" type="button">Swap sides</button><button id="assess-model" type="button">Try the six tasks</button></div>
+<div id="model-tools"><button id="swap-sides" type="button">Swap sides</button><button id="assess-model" type="button">Check your learning</button></div>
 <details id="model-build"><summary>Build an equation</summary><form id="model-form"></form></details>
 <div class="board"><div id="balance-equation"></div><div class="seesaw" id="beam"><div class="pan"><div id="left" class="blocks"></div><div class="bar"></div></div><div class="pan"><div id="right" class="blocks"></div><div class="bar"></div></div></div><div class="pivot"></div><div id="model-side-actions" class="toolbar" style="width:92%;max-width:640px;margin-top:8px"><button id="left-action" class="model-pan-action"></button><button id="right-action" class="model-pan-action"></button></div><button id="model-action" hidden></button><div class="hint" id="balance-hint"></div></div>
 <div class="controls"><div><button id="balance-undo" aria-label="Undo block removal">↶</button><button id="balance-reset">Reset</button></div><button id="balance-check" disabled>Verify in the original equation</button><button id="model-next">Next question ›</button></div>
@@ -401,6 +432,15 @@ function firstPrinciplesData(){
  action(v+eq+calculation,v+eq+touch(calculation,'across','Simplify'),'Simplify','Evaluate the right-hand side.','Swipe across the calculation.')];
  if(mix)out.push(...firstMulSteps(a,rhs-k));else out.push({plain:x+eq+num(rhs-k)});
  return out;
+}
+function transposePrompt(k,index){
+ const signed=label(k);
+ if(index<3)return 'Transpose the '+signed+' term to the right as '+label(-k);
+ if(index<6)return 'Transpose '+signed;
+ return 'Transpose';
+}
+function inverseWords(k){
+ return k>0?'Subtract '+k+' from both sides':'Add '+(-k)+' to both sides';
 }
 function data(){return method==='first'?firstPrinciplesData():refinedData();}
 function drawCancellation(){document.querySelectorAll('.cancel-row').forEach(el=>{
@@ -489,8 +529,9 @@ function render(animateMove=false){
  $('steps').innerHTML=steps.slice(0,stage+1).map((v,i)=>{
  const last=i===stage,done=last&&i===steps.length-1,showArc=method==='refined'&&!last&&v.arc,showCancel=!last&&v.cancel;
  const annotation=i>0?steps[i-1].note||'':'';
+ const shownNote=method==='refined'&&i===1&&steps[0].arc&&q>=3?transposePrompt(m.k,q):annotation;
  const cue=last&&!done?'<span class="cue" aria-hidden="true">'+(v.active?.includes('data-dir="up"')?'Tap or swipe ↑':v.active?.includes('data-dir="down"')?'Tap or swipe ↓':v.active?.includes('data-dir="right"')?'Tap or drag →':'Tap or swipe ↔')+'</span>':'';
- return '<div class="step-line"><div class="mathrow'+(showArc?' arc-row':'')+(showCancel?' cancel-row':'')+(!last?' completed':'')+'" data-i="'+i+'"'+(showArc?' data-sign="'+v.sign+'"':'')+(!last?' role="button" tabindex="0" aria-label="Return to this step"':'')+'>'+(done?'<span '+(follow?'class="answer" aria-label="Final answer"':'class="answer flow-target" role="button" aria-label="Verify in the original equation" data-dir="across" tabindex="0"')+'>'+math(v.plain)+'</span>':math(last?v.active||v.plain:showArc?v.active:v.plain))+(showArc?'<svg class="arc" aria-hidden="true"></svg>':'')+(showCancel?'<svg class="cancel-ink" aria-hidden="true"></svg>':'')+cue+'</div><div class="annotation"'+(annotation?' title="'+steps[i-1].explain+'"':'')+'>'+annotation+'</div></div>';
+ return '<div class="step-line"><div class="mathrow'+(showArc?' arc-row':'')+(showCancel?' cancel-row':'')+(!last?' completed':'')+'" data-i="'+i+'"'+(showArc?' data-sign="'+v.sign+'"':'')+(!last?' role="button" tabindex="0" aria-label="Return to this step"':'')+'>'+(done?'<span '+(follow?'class="answer" aria-label="Final answer"':'class="answer flow-target" role="button" aria-label="Verify in the original equation" data-dir="across" tabindex="0"')+'>'+math(v.plain)+'</span>':math(last?v.active||v.plain:showArc?v.active:v.plain))+(showArc?'<svg class="arc" aria-hidden="true"></svg>':'')+(showCancel?'<svg class="cancel-ink" aria-hidden="true"></svg>':'')+cue+'</div><div class="annotation"'+(annotation?' title="'+steps[i-1].explain+'"':'')+'>'+shownNote+'</div></div>';
  }).join('');
  $('progress').textContent=(q+1)+' / 9';$('undo').disabled=stage===0;
  const move=$('step-action');
@@ -506,6 +547,10 @@ function render(animateMove=false){
    if(/^Subtract \d+$/.test(name))name+=' from both sides';
    if(/^Add \d+$/.test(name))name+=' to both sides';
    name=name.replace(/^(Multiply|Divide) by /,'$1 both sides by ');
+   if(method==='refined'&&steps[stage].arc){
+    name=transposePrompt(m.k,q);
+    if(q<3)$('hint').textContent=inverseWords(m.k)+'. Tap the term, drag it across or use the button.';
+   }
    term.setAttribute('aria-label',name);
    move.textContent=name;
    move.title=steps[stage].hint;
@@ -671,7 +716,7 @@ function termValue(m){const [n,d]=solution(m);return exact(n,d);}
 function substituted(m,v=termValue(m)){if(m.a!==1&&v.startsWith(mo('−')))v=row(mo('(')+v+mo(')'));return (m.div!==1?frac(v,mn(m.div)):m.a===1?v:mn(m.a)+mo('×')+v)+(m.k?op(m.k):'');}
 function checkHtml(m){return '<div class="check-line">'+math(substituted(m)+eq+num(m.c))+'</div><div class="check-line">'+math(num(m.c)+eq+num(m.c))+'<span class="tick" aria-label="Correct">✓</span></div>';}
 function literacy(){const m=modelFromSelection();let detail='';
- if(m.k)detail='<p>Subtract or add the same number on both sides. <strong>Change side, change sign.</strong> For an added or subtracted term, this is shorthand for applying the same inverse operation to both sides.</p><div class="example">'+aligned([[variable(m)+op(m.k),num(m.c)],[variable(m),num(m.c)+op(-m.k)]])+'</div>';
+ if(m.k)detail='<p class="example-note"><strong>'+transposePrompt(m.k,0)+'.</strong> '+inverseWords(m.k)+' to see why this works.</p><div class="example">'+aligned([[variable(m)+op(m.k),num(m.c)],[variable(m)+op(m.k)+op(-m.k),num(m.c)+op(-m.k)],[variable(m),num(m.c)+op(-m.k)]])+'</div>';
  else if(m.div!==1)detail='<p>To undo division, multiply both sides by the denominator. The denominator becomes a factor in the expression on the other side.</p><div class="example">'+aligned([[frac(x,mn(m.div)),num(m.c)],[x,num(m.c)+mo('×')+mn(m.div)]])+'</div>';
  else detail='<p>To undo multiplication, divide both sides by the non-zero coefficient.</p><div class="example">'+aligned([[variable(m),num(m.c)],[x,frac(num(m.c),mn(m.a))]])+'</div>';
  $('literacy').innerHTML=`<h2>Mathematical language</h2>
@@ -680,6 +725,11 @@ function literacy(){const m=modelFromSelection();let detail='';
  <dt>Equivalent equations</dt><dd>Equations with exactly the same solutions.</dd>
  <dt>Solving an equation</dt><dd>Solving an equation means writing a sequence of equivalent equations until <i>x</i> is on its own on the left.</dd>
  <dt>Verifying your solution</dt><dd>Substitute the value you found for <i>x</i> back into the <strong>original equation</strong> you started with. Simplify both sides. If they have the same value, your solution is correct.</dd>
+ <dt>Term</dt><dd>A part of a sum, including its sign. In <i>x</i> − 4, the terms are <i>x</i> and −4.</dd>
+ <dt>Transpose terms</dt><dd>Write an added or subtracted term on the other side of the equation with the opposite sign. This is shorthand for applying the same inverse operation to both sides.</dd>
+ <dt>Say it in full</dt><dd>Transpose the −4 term to the right as +4. This means adding 4 to both sides.</dd>
+ <dt>Shorten it</dt><dd>“Transpose −4.” When the term is clear, simply say “Transpose.”</dd>
+ <dt>Factor and coefficient</dt><dd>In 4<i>x</i>, 4 is a factor and the coefficient of <i>x</i>. To solve 4<i>x</i> = 12, divide both sides by 4.</dd>
  <dt>Isolate <i>x</i></dt><dd>Leave <i>x</i> on its own on one side of the equation.</dd>
  <dt>Inverse operation</dt><dd>An operation that undoes another operation.</dd>
  <dt>Left-hand side</dt><dd>The expression to the left of the equals sign.</dd>
@@ -811,7 +861,172 @@ $('balance-reset').onclick=()=>resetModel(true);
 $('balance-undo').onclick=()=>{if(modelHistory.length){state=modelHistory.pop();balance()}};
 $('model-next').onclick=()=>nextQuestion();
 // Each assessment uses different numbers from the worked example. All progress stays on this page.
+// Each wording is judged independently. Some moves have several equally good explanations.
+function wordTasks(kind,roundNumber){
+ const r=roundNumber%9, n=[4,3,5,7,2,6,9,8,4][r], b=[7,11,12,10,9,8,15,13,6][r];
+ const a=kind==='mix'?2+r%3:1;
+ const k=kind==='sub'?-n:kind==='add'||kind==='mix'?n:0;
+ const model={a:kind==='mul'?n:a,k,c:kind==='mul'?n*b:kind==='mix'?a*(b-n)+n:b,div:kind==='div'?n:1};
+ const original=equation(model),positive=k>0,dividing=kind==='div';
+ const transposed=variable(model)+eq+num(model.c)+op(-k);
+ const result=k?transposed:x+eq+(dividing?mn(b)+mo('×')+mn(n):frac(mn(model.c),mn(n)));
+ const signed=label(k),opposite=label(-k);
+ const undo=k?(positive?'Subtract '+n+' from':'Add '+n+' to')+' both sides.':
+   (dividing?'Multiply':'Divide')+' both sides by '+n+'.';
+ const wrong=k?(positive?'Add '+n+' to':'Subtract '+n+' from')+' both sides.':
+   (dividing?'Divide':'Multiply')+' both sides by '+n+'.';
+ const truePhrase=text=>[text,true];
+ const falsePhrase=(text,why)=>[text,false,why];
+ const show=(l,r)=>'<div class="word-move">'+math(l)+'<span aria-label="becomes">↓</span>'+math(r)+'</div>';
+ const [answer]=solution(model);
+ const factor=2+r%4, total=factor*b+n;
+ const mixed=mn(factor)+x+op(n)+eq+mn(total);
+ const expand=mn(factor)+mo('(')+x+op(n)+mo(')')+eq+mn(factor*b);
+ const left=k?(a===1?'x':a+'x')+' '+(positive?'+':'−')+' '+n:dividing?'x ÷ '+n:n+'x';
+ const tasks=[
+  {
+   title:'Explain the move',display:show(original,result),
+   prompt:'Which sentences describe the step shown?',
+   items:[
+    truePhrase(undo),
+    truePhrase(k?'Transpose the term '+signed+' to the right as '+opposite+'.':dividing?'Undo division by '+n+' using multiplication.':'Undo multiplication by '+n+' using division.'),
+    truePhrase(k?'Undo the '+(positive?'addition':'subtraction')+' of '+n+' by '+(positive?'subtracting':'adding')+' '+n+' on both sides.':
+       dividing?'Multiply each side by the denominator.':'Divide each side by the coefficient of x.'),
+    falsePhrase(wrong,'That repeats the operation on x. Which operation undoes it?'),
+    falsePhrase(k?'Move '+signed+' to the right and keep its sign.':'Move the '+n+' to the right as −'+n+'.',
+      k?'The inverse of adding a signed term is subtracting that term.':'The '+n+' is a '+(dividing?'divisor':'factor')+'. A change of sign would undo addition or subtraction.')
+   ],
+   hint:k?'Explain the step in two ways. What did you do to both sides? How did the signed term change sides?':'Name the operation on x, then think of its inverse.',
+   reason:k?'Transposing '+signed+' as '+opposite+' is shorthand for applying the same inverse operation to both sides.':'Multiplication and division undo each other here because '+n+' is non-zero.',
+   speak:'Explain this move to a partner without saying “move it over”.'
+  },{
+   title:'Read the equation',display:math(original),prompt:'Which statements use the words expression, equation and solution correctly?',
+   items:[
+    truePhrase('The expression on the left is '+left+'.'),
+    truePhrase('The equals sign tells us that both sides have the same value for a solution.'),
+    falsePhrase('The expression on the left is an equation on its own.','An equation needs an equals sign connecting the two sides.'),
+    falsePhrase('The number on the right is always the value of x.','The right-hand side gives the value of the whole left-hand expression.'),
+    truePhrase('A solution is a value of x that makes this equation true.')
+   ],
+   hint:'Read what is on each side before reading the whole statement.',
+   reason:'An expression has a value. An equation states that two expressions have the same value.',
+   speak:'Read the equation aloud, then point to the left-hand side.'
+  },{
+   title:'Why is the balance preserved?',display:show(original,result),prompt:'Which explanations justify this step?',
+   items:[
+    truePhrase(k?'The two opposite terms on the left add to zero.':'The two inverse operations leave a single x on the left.'),
+    truePhrase('We can reverse this step and recover the original equation.'),
+    falsePhrase('The equals sign changes the sign of any number that passes it.','The equals sign expresses equality. It does not perform an operation.'),
+    falsePhrase('It is enough to change just the left-hand side.','Changing just one side can destroy the equality.'),
+    truePhrase(k?'Adding the same signed number to equal quantities keeps them equal.':
+      'Applying the same '+(dividing?'multiplication':'division')+' by a non-zero number to both sides preserves the solution.')
+   ],
+   hint:'Imagine reversing the move. Would you return to the original equation?',
+   reason:'A reversible operation applied to both sides keeps exactly the same solutions.',
+   speak:'Complete the sentence “I know these equations are equivalent because …”'
+  },{
+   title:'Terms and factors',display:math(mixed),prompt:'Which statements describe the structure on the left?',
+   items:[
+    truePhrase('The terms are '+factor+'x and +'+n+'.'),
+    truePhrase('The coefficient of x is '+factor+'.'),
+    truePhrase('The factors of the product '+factor+'x shown here are '+factor+' and x.'),
+    falsePhrase('The coefficient and x are separate terms.','Multiplication joins the coefficient and x in a single term.'),
+    falsePhrase('I can remove the coefficient by subtracting '+factor+' from both sides.','Subtracting a constant does not undo multiplication by the coefficient.')
+   ],
+   hint:'A plus or minus separates terms here. A product contains factors.',
+   reason:'In '+factor+'x, the number '+factor+' multiplies x. The added constant is a separate term.',
+   speak:'Describe the first step, then the operation that will isolate x.'
+  },{
+   title:'Equivalent or solved?',display:show(x+op(-n)+eq+mn(b),x+op(1-n)+eq+mn(b+1)),
+   prompt:'What can we say about these two equations?',
+   items:[
+    truePhrase('The second equation has the same solution as the first.'),
+    truePhrase('We added 1 to both sides.'),
+    falsePhrase('The second equation is solved because its numbers have changed.','Look at the left. Is x on its own yet?'),
+    falsePhrase('The two equations cannot be equivalent because their right-hand sides differ.','Compare the changes on both sides. Different constants can still give the same solution.')
+   ],
+   hint:'Compare each side with the line above. Has the same change happened on both sides?',
+   reason:'Adding 1 to both sides preserves the solution. There is still a constant beside x.',
+   speak:'Explain the difference between an equivalent equation and an equation solved for x.'
+  },{
+   title:'Follow the words',display:math(expand),
+   prompt:'A pupil says “I divided both sides by '+factor+'.” Which sentences describe what that means?',
+   items:[
+    truePhrase('The whole left-hand side was divided by '+factor+'.'),
+    truePhrase('The new left-hand side is x + '+n+'.'),
+    truePhrase('The new right-hand side is '+b+'.'),
+    falsePhrase('Only the x inside the brackets was divided.','The factor outside the brackets multiplies the whole expression.'),
+    falsePhrase('The factor '+factor+' was transposed as −'+factor+'.','A factor is removed by division. Changing the sign of a term undoes addition or subtraction.')
+   ],
+   hint:'Think of the expression inside the brackets as a single quantity.',
+   reason:'Dividing both sides by the outside factor leaves the expression inside the brackets on the left.',
+   worked:math(x+op(n)+eq+mn(b)),speak:'Describe the next move in two different ways.'
+  },{
+   title:'What does transpose mean?',display:show(x+op(-n)+eq+mn(b),x+eq+mn(b)+op(n)),
+   prompt:'Which instructions would give exactly this second line?',
+   items:[
+    truePhrase('Transpose the −'+n+' term to the other side as +'+n+'.'),
+    truePhrase('Add '+n+' to each side and cancel opposite terms on the left.'),
+    truePhrase('Undo the subtraction of '+n+' by adding '+n+' to both sides.'),
+    falsePhrase('Subtract '+n+' from each side.','Subtracting again would leave two negative terms on the left.'),
+    falsePhrase('Change the signs of both numbers on the right.','The original right-hand number stays as it was. Only the transposed term appears with the opposite sign.')
+   ],
+   hint:'Start by writing the operation on both sides in full.',
+   reason:'The short instruction “transpose” stands for a step that preserves equality.',
+   worked:math(x+op(-n)+op(n)+eq+mn(b)+op(n)),speak:'Say the full explanation first. Now shorten it to “Transpose −'+n+'”.'
+  },{
+   title:'Verify or solve?',display:show(original,substituted(model)+eq+num(model.c)),
+   prompt:'A pupil has found x = '+answer+'. Which statements describe how the pupil checks it?',
+   items:[
+    truePhrase('The pupil has substituted '+answer+' for x in the original equation.'),
+    truePhrase('The next step is to simplify both sides and compare their values.'),
+    falsePhrase('The pupil is transposing x to the other side.','The value has been put in place of x on the same side.'),
+    falsePhrase('It is enough to substitute into the final line x = '+answer+'.','That would only repeat the proposed answer. The original equation is what must be satisfied.')
+   ],
+   hint:'Which symbol disappeared? What was put in its place?',
+   reason:'Substitution tests the proposed solution in the equation you started with.',
+   worked:math(num(model.c)+eq+num(model.c)),speak:'Explain why the final equality verifies the solution.'
+  },{
+   title:'From numbers to letters',display:show(x+mo('+')+mi('a')+eq+mi('b'),x+eq+mi('b')+mo('−')+mi('a')),
+   prompt:'Which explanations work for every value of a and b?',
+   items:[
+    truePhrase('Subtract a from each side.'),
+    truePhrase('Transpose +a to the right as −a.'),
+    truePhrase('The terms +a and −a add to zero, whatever value a has.'),
+    falsePhrase('The answer must be negative because there is a minus sign.','The sign of b − a depends on the values of b and a.'),
+    falsePhrase('The order of subtraction makes no difference.','Try a = 4 and b = 7. Compare 7 − 4 with 4 − 7.')
+   ],
+   hint:'Imagine writing +a − a on the left. What is left after simplification?',
+   reason:'The same inverse operation works with letters. The order b − a matters.',
+   worked:math(x+mo('+')+mi('a')+mo('−')+mi('a')+eq+mi('b')+mo('−')+mi('a')),
+   speak:'Give an example where the answer is positive, then one where it is negative.'
+  }
+ ];
+ return tasks.map(t=>{
+   const order=t.items.map((_,i)=>i);
+   for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];
+   }
+   return {...t,order,chosen:[],attempts:0,hinted:false,done:false};
+ });
+}
+function markWords(t,chosen){
+ if(!chosen.length)return {correct:false,empty:true,message:'Select every phrase you think is correct.'};
+ const wrong=chosen.find(i=>!t.items[i][1]);
+ if(wrong!==undefined)return {correct:false,message:'Reconsider “'+t.items[wrong][0]+'” '+t.items[wrong][2]};
+ if(t.items.some((item,i)=>item[1]&&!chosen.includes(i)))return {correct:false,message:'Every phrase you chose is correct. There is at least one more. Look for another way to express the same idea.'};
+ return {correct:true,message:t.reason};
+}
+
 const assessments = new Map();
+let assessmentMode=query.get('mode')==='solve'?'solve':'words';
+function assessmentKey(){return assessmentMode+'-'+type}
+function setMode(mode){
+ assessmentMode=mode;
+ showAssessment();
+}
+$('word-mode').onclick=()=>setMode('words');
+$('solve-mode').onclick=()=>setMode('solve');
 const skills = ['Keep the balance','Choose the inverse operation','Recognise equivalent equations','Find and fix an error','Solve independently','Verify in the original equation'];
 const equation = m => variable(m)+(m.k?op(m.k):'')+eq+num(m.c);
 function assessmentProblem(kind,seed,i){
@@ -946,23 +1161,27 @@ function freshSeed(kind,start){
  return start;
 }
 function freshAssessment(){
- const last=assessments.get(type);
- const seed=freshSeed(type,last?last.seed+1:Math.floor(Math.random()*840));
- assessments.set(type,{seed,tasks:assessTasks(type,seed),i:0});
- showAssessment(true);
+ const key=assessmentKey(),last=assessments.get(key),language=assessmentMode==='words';
+ const seed=language?(last?last.seed+1:0):freshSeed(type,last?last.seed+1:Math.floor(Math.random()*840));
+ assessments.set(key,{seed,tasks:language?wordTasks(type,seed):assessTasks(type,seed),i:0});
+ showAssessment(false);
 }
 function showAssessment(moveFocus=false){
- if(!assessments.has(type))return freshAssessment();
- const round=assessments.get(type),t=round.tasks[round.i],box=$('assessment');
+ const key=assessmentKey(),language=assessmentMode==='words';
+ if(!assessments.has(key))return freshAssessment();
+ $('word-mode').setAttribute('aria-pressed',String(language));
+ $('solve-mode').setAttribute('aria-pressed',String(!language));
+ $('mode-note').textContent=language?'Nine language challenges. Choose every correct explanation. You can answer using words alone.':'Six tasks. Keep the balance, explain a step, repair a mistake, solve and verify.';
+ const round=assessments.get(key),t=round.tasks[round.i],box=$('assess-body');
  const heading='<div class="assess-head"><h2 tabindex="-1" id="assess-heading">'+(t?t.title:'Your progress')+'</h2><span>'+(t?'Task '+(round.i+1)+' of '+round.tasks.length:'Set complete')+'</span></div>';
  if(!t){
   const first=round.tasks.filter(task=>!task.hinted&&task.attempts===1).length;
-  box.innerHTML=heading+'<p><strong>'+first+' of '+round.tasks.length+' correct on the first try without a hint.</strong> You completed all six tasks.</p><ol class="skill-list">'+round.tasks.map(task=>'<li>'+task.title+'<strong>'+(task.hinted?'With a hint':task.attempts>1?'After a retry':'First try')+'</strong></li>').join('')+'</ol><div class="assess-actions"><button id="new-set" class="primary">Try fresh numbers</button><button id="back-model">Practise with the balance</button></div>';
-  $('new-set').onclick=freshAssessment;
+  box.innerHTML=heading+'<p><strong>'+first+' of '+round.tasks.length+' correct on the first try without a hint.</strong> You completed all '+round.tasks.length+' tasks.</p><ol class="skill-list">'+round.tasks.map(task=>'<li>'+task.title+'<strong>'+(task.hinted?'With a hint':task.attempts>1?'After a retry':'First try')+'</strong></li>').join('')+'</ol><div class="assess-actions"><button id="new-set" class="primary">'+(language?'Try new examples':'Try fresh numbers')+'</button><button id="back-model">Practise with the balance</button></div>';
+  $('new-set').onclick=()=>{freshAssessment();$('assess-heading').focus()};
   $('back-model').onclick=()=>{$('concept-tab').focus();tab('concept')};
  }else{
   const field=t.field?'<label class="answer-field">'+t.field+' <input id="assess-number" autocomplete="off" type="text" maxlength="24" spellcheck="false" placeholder="'+(t.fraction?'e.g. 3/5':'')+'"></label>':'';
-  const options=t.choices?'<fieldset><legend>'+(t.choiceLabel||'Choose one answer')+'</legend>'+t.order.map(i=>'<label class="choice"><input type="radio" name="choice" value="'+i+'"><span>'+t.choices[i]+'</span></label>').join('')+'</fieldset>':'';
+  const options=language?'<fieldset><legend>Select all that apply</legend>'+t.order.map(i=>'<label class="choice"><input type="checkbox" name="phrases" value="'+i+'"><span>'+t.items[i][0]+'</span></label>').join('')+'</fieldset>':t.choices?'<fieldset><legend>'+(t.choiceLabel||'Choose one answer')+'</legend>'+t.order.map(i=>'<label class="choice"><input type="radio" name="choice" value="'+i+'"><span>'+t.choices[i]+'</span></label>').join('')+'</fieldset>':'';
   box.innerHTML=heading+'<div class="assess-maths">'+t.display+'</div><p class="prompt">'+t.prompt+'</p>'+
     (t.extra?'<div class="assess-maths">'+t.extra+'</div>':'')+
     '<form id="assess-form">'+(t.choiceLabel?field+options:options+field)+
@@ -972,8 +1191,13 @@ function showAssessment(moveFocus=false){
   const form=$('assess-form'),feedback=$('task-feedback'),next=$('next-task');
   const fieldInput=$('assess-number');
   if(fieldInput)fieldInput.value=t.raw||'';
+  if(language)for(const i of t.chosen)form.querySelector('input[value="'+i+'"]').checked=true;
   if(t.choice!=null)form.querySelector('input[value="'+t.choice+'"]').checked=true;
   function capture(){
+    if(language){
+     t.chosen=Array.from(form.querySelectorAll('input:checked'),el=>Number(el.value));
+     return;
+    }
     t.raw=fieldInput?fieldInput.value:'';
     const selected=form.querySelector('input:checked');
     t.choice=selected?Number(selected.value):null;
@@ -992,14 +1216,16 @@ function showAssessment(moveFocus=false){
     form.querySelector('.assess-actions').hidden=true;
     $('task-hint').hidden=true;
     feedback.className='correct';
-    feedback.innerHTML='<strong>Correct.</strong> '+t.reason+'<div class="assess-maths">'+t.worked+'</div>';
+    feedback.innerHTML='<strong>Correct.</strong> '+t.reason+
+     (t.worked?'<div class="assess-maths">'+t.worked+'</div>':'')+
+     (t.speak?'<p class="speak"><strong>Say it aloud.</strong> '+t.speak+'</p>':'');
     next.hidden=false;
   }
   if(t.done)complete();
   form.onsubmit=e=>{
    e.preventDefault();if(t.done)return;
    capture();
-   const mark=assessmentMark(t,t.raw,t.choice);
+   const mark=language?markWords(t,t.chosen):assessmentMark(t,t.raw,t.choice);
    if(!mark.empty)t.attempts++;
    if(!mark.correct){
     feedback.className='retry';feedback.textContent=mark.message;
@@ -1029,7 +1255,7 @@ function tab(t){
 }
 $('solve').onclick=()=>tab('practice');$('why').onclick=()=>tab('explanation');$('concept-tab').onclick=()=>tab('concept');$('literacy-tab').onclick=()=>tab('literacy');
 $('assessment-tab').onclick=()=>tab('assessment');
-$('assess-model').onclick=()=>{$('assessment-tab').focus();tab('assessment')};
+$('assess-model').onclick=()=>{assessmentMode='solve';$('assessment-tab').focus();tab('assessment')};
 function syncFullscreen(){const on=!!document.fullscreenElement;$('fullscreen').innerHTML=on?'⛶ Exit full screen':'⛶ Full screen';$('fullscreen').setAttribute('aria-label',on?'Exit full screen':'Full screen');requestAnimationFrame(drawArcs);}
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{alert('Use your browser’s full-screen command (F11 on Windows).')}}catch{alert('Use your browser’s full-screen command (F11 on Windows).')}};
 document.addEventListener('fullscreenchange',syncFullscreen);
