@@ -173,11 +173,50 @@ header{align-items:center}
  :fullscreen .mathrow math,:fullscreen .check-line math{font-size:clamp(22px,6.6vw,36px)}
  #check-answer{font-size:15px}
 }
+#assessment{margin:18px auto 0;padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-radius:8px;scroll-margin:12px}
+.assess-head,.assess-actions,.skill-list li,.answer-field,.choice,.fault-line{display:flex;align-items:center;gap:12px}
+.assess-head,.skill-list li{justify-content:space-between}
+.assess-head,.assess-actions,.answer-field,.skill-list li{flex-wrap:wrap}
+.assess-head h2{margin:0;font-size:clamp(20px,3vw,25px);line-height:1.25;outline:none}
+.assess-head span{font-size:15px;color:#535d68}
+#assessment .prompt{font-size:clamp(17px,2.1vw,20px);line-height:1.45;margin:10px 0}
+.assess-maths{text-align:center;margin:14px 0;overflow-x:auto;padding:3px 0}
+.assess-maths math{font-size:clamp(25px,5.6vw,42px);margin:7px auto;touch-action:auto}
+.fault-line{justify-content:center;position:relative;padding-left:28px}
+.fault-line strong{position:absolute;left:8px}
+#assessment fieldset{margin:16px 0;padding:0;border:0;min-width:0}
+#assessment legend,.answer-field{font-weight:600;margin:0 0 7px;padding:0}
+.choice{padding:10px 14px;border:1px solid #c9cfd5;border-radius:7px;margin:6px 0;min-height:48px;cursor:pointer}
+.choice:has(input:checked){background:#edf4fc;border-color:#1b3d5d}
+.choice input{width:19px;height:19px;flex:none;margin:0;accent-color:#1b3d5d}
+.choice input:disabled+span{color:#555}
+#assess-number{font:inherit;font-weight:450;color:#111;min-height:46px;padding:7px 10px;width:150px;max-width:100%;border:1px solid #888;border-radius:6px}
+#assessment input:focus-visible,#assessment button:focus-visible{outline:3px solid #2362af;outline-offset:3px}
+#assessment .primary{color:white;background:#1b3d5d;border-color:#1b3d5d;font-weight:600}
+#assessment .primary:hover{background:#102e48}
+.assess-actions{margin-top:16px}
+#task-feedback:not(:empty),#task-hint{margin:14px 0;padding:12px 14px;background:#f2f5f8;line-height:1.55;border-radius:6px}
+#task-feedback.correct{background:#eff7f0}
+#task-feedback.retry{background:#fff5e3}
+#task-feedback .assess-maths{margin-bottom:0}
+.skill-list{margin:18px 0;padding:0}
+.skill-list li{border-top:1px solid #ddd;padding:12px 0}
+.skill-list strong{font-size:15px;color:#1b3d5d}
+#shared-toolbar.assessing>span{display:none}
+#shared-toolbar.assessing:before{content:"Equation type";font-weight:600}
+#shared-toolbar.assessing{justify-content:flex-start}
+@media(min-width:821px){.tabs button{padding-inline:11px}}
+@media(max-width:480px){
+ #shared-toolbar.assessing:before{font-size:14px}
+ .assess-head,.assess-actions,.answer-field,.skill-list li{gap:7px}
+ .choice{padding:10px}
+ #task-feedback:not(:empty),#task-hint{padding:9px}
+}
 </style>
 </head>
 <body><main>
 <header><a class="brand" href="../../?topic=Algebra#junior-cycle" aria-label="Maths App Store, Algebra"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 5V25M25 5V25M5 5L25 25M25 5L5 25" stroke="#999" fill="none"/><circle cx="5" cy="5" r="4" fill="#d93f38"/><circle cx="25" cy="5" r="4" fill="#3ba34c"/><circle cx="15" cy="15" r="4" fill="#999"/><circle cx="5" cy="25" r="4" fill="#2589cb"/><circle cx="25" cy="25" r="4" fill="#222"/></svg>Maths App Store</a><button id="fullscreen" type="button" aria-label="Full screen">⛶ Full screen</button></header>
-<nav class="tabs" aria-label="Activity"><button id="why" aria-selected="false">First principles</button><button id="solve" aria-selected="true">Refined</button><button id="concept-tab" aria-selected="false">Concept builder</button><button id="literacy-tab" aria-selected="false">Literacy</button></nav>
+<nav class="tabs" aria-label="Activity"><button id="why" aria-selected="false">First principles</button><button id="solve" aria-selected="true">Refined</button><button id="concept-tab" aria-selected="false">Concept builder</button><button id="literacy-tab" aria-selected="false">Literacy</button><button id="assessment-tab" aria-selected="false">Show your understanding</button></nav>
 <div class="toolbar" id="shared-toolbar"><select id="type" aria-label="Equation type"><option value="add">x + a = b</option><option value="sub">x − a = b</option><option value="mul">ax = b</option><option value="div">x/a = b</option><option value="mix">ax + b = c</option></select><span style="font-size:18px;font-weight:600">Isolate <i>x</i></span><span class="small" id="progress"></span></div>
 <section id="practice">
 <p id="method-note" hidden>Show the operation on both sides.</p>
@@ -195,8 +234,9 @@ header{align-items:center}
 <div class="controls"><div><button id="undo" aria-label="Undo step" title="Undo">↶</button><button id="reset" aria-label="Restart equation" title="Restart">↻</button></div><button id="generalise-button" aria-expanded="false" aria-controls="literal">Generalise</button><button id="next">Next question ›</button></div><section id="literal" hidden></section>
 </section>
 <section id="explanation" class="concept" hidden></section><section id="literacy" class="concept" hidden></section>
+<section id="assessment" aria-labelledby="assess-heading" hidden></section>
 <section id="concept" hidden>
-<div id="model-tools"><button id="swap-sides" type="button">Swap sides</button></div>
+<div id="model-tools"><button id="swap-sides" type="button">Swap sides</button><button id="assess-model" type="button">Try the six tasks</button></div>
 <details id="model-build"><summary>Build an equation</summary><form id="model-form"></form></details>
 <div class="board"><div id="balance-equation"></div><div class="seesaw" id="beam"><div class="pan"><div id="left" class="blocks"></div><div class="bar"></div></div><div class="pan"><div id="right" class="blocks"></div><div class="bar"></div></div></div><div class="pivot"></div><div id="model-side-actions" class="toolbar" style="width:92%;max-width:640px;margin-top:8px"><button id="left-action" class="model-pan-action"></button><button id="right-action" class="model-pan-action"></button></div><button id="model-action" hidden></button><div class="hint" id="balance-hint"></div></div>
 <div class="controls"><div><button id="balance-undo" aria-label="Undo block removal">↶</button><button id="balance-reset">Reset</button></div><button id="balance-check" disabled>Verify in the original equation</button><button id="model-next">Next question ›</button></div>
@@ -391,7 +431,7 @@ const modelFromSelection=()=>{const [a,b,c]=sets[type][q];return type==='add'?{a
 function solution(m){let n=(m.c-m.k)*m.div,d=m.a,g=gcd(n,d)||1;return [n/g,d/g];}
 function variable(m){return m.div!==1?frac(x,mn(m.div)):(m.a===1?x:mn(m.a)+x);}
 function termValue(m){const [n,d]=solution(m);return exact(n,d);}
-function substituted(m){const v=termValue(m);return (m.div!==1?frac(v,mn(m.div)):m.a===1?v:mn(m.a)+mo('×')+v)+(m.k?op(m.k):'');}
+function substituted(m,v=termValue(m)){if(m.a!==1&&v.startsWith(mo('−')))v=row(mo('(')+v+mo(')'));return (m.div!==1?frac(v,mn(m.div)):m.a===1?v:mn(m.a)+mo('×')+v)+(m.k?op(m.k):'');}
 function checkHtml(m){return '<div class="check-line">'+math(substituted(m)+eq+num(m.c))+'</div><div class="check-line">'+math(num(m.c)+eq+num(m.c))+'<span class="tick" aria-label="Correct">✓</span></div>';}
 $('check-answer').onclick=()=>{
  const result=$('answer-check'),show=result.hidden;
@@ -462,20 +502,229 @@ $('balance-check').onclick=()=>{if(state.phase==='solved'&&state.check<2){saveMo
 $('balance-reset').onclick=()=>resetModel(true);
 $('balance-undo').onclick=()=>{if(modelHistory.length){state=modelHistory.pop();balance()}};
 $('model-next').onclick=()=>nextQuestion();
-function resetForSelection(){model=modelFromSelection();resetModel();makeModelForm();render();if(activeTab==='literacy')literacy();}
+// Each assessment uses different numbers from the worked example. All progress stays on this page.
+const assessments = new Map();
+const skills = ['Keep the balance','Choose the inverse operation','Recognise equivalent equations','Find and fix an error','Solve independently','Verify in the original equation'];
+const equation = m => variable(m)+(m.k?op(m.k):'')+eq+num(m.c);
+function assessmentProblem(kind,seed,i){
+ const n=seed+11*i;
+ const a=kind==='mul'||kind==='mix'?2+n%4:1;
+ const div=kind==='div'?2+n%4:1;
+ const k=kind==='add'?2+n%7:kind==='sub'?-(2+n%7):kind==='mix'?(n%2?1:-1)*(2+n%6):0;
+ let factor=2+(n*3+Math.floor(seed/8))%8;
+ if(i===4 && seed%2===1)factor=-factor;
+ const c=a*factor+k+(i===4&&kind==='mul'?1:0);
+ return {a,div,k,c};
+}
+function assessTasks(kind,seed){
+ const problem=i=>assessmentProblem(kind,seed,i);
+ const balanced=problem(0), change=2+seed%4;
+ const first=problem(1), magnitude=Math.abs(first.k);
+ const sign=first.k>0, dividing=first.div>1;
+ const correct=first.k?(sign?'Subtract '+magnitude+' from':'Add '+magnitude+' to')+' both sides':
+   (dividing?'Multiply both sides by '+first.div:'Divide both sides by '+first.a);
+ const reverse=first.k?(sign?'Add '+magnitude+' to':'Subtract '+magnitude+' from')+' both sides':
+   (dividing?'Divide both sides by '+first.div:'Multiply both sides by '+first.a);
+ const undoReason=first.k?'Opposite terms add to zero. The same change on the right keeps the equation balanced.':
+   dividing?'Multiplication by the denominator undoes the division.':'Dividing by the non-zero coefficient leaves one copy of x.';
+ const same=problem(2), shift=same.k<0?-2:2;
+ const equivalent=Math.floor(seed/8)%2===0;
+ const newRight=same.c+(equivalent?shift:shift/2);
+ const other=variable(same)+(same.k+shift?op(same.k+shift):'')+eq+num(newRight);
+ const fix=problem(3), wrongA=seed%2===0;
+ const left=variable(fix)+(fix.k?op(fix.k):'');
+ const undo=expr=>fix.k?expr+op(-fix.k):fix.div>1?mn(fix.div)+mo('×')+row(expr):frac(expr,mn(fix.a));
+ const error=fix.k?num(fix.c)+op(fix.k):fix.div>1?frac(num(fix.c),mn(fix.div)):mn(fix.a)+mo('×')+num(fix.c);
+ const repair=fix.k?fix.c-fix.k:fix.div>1?fix.c*fix.div:fix.c/fix.a;
+ const wrong=fix.k?num(fix.c+fix.k):fix.div>1?exact(fix.c,fix.div):num(fix.c*fix.a);
+ const remaining=fix.k?variable(fix):x;
+ const own=problem(4), candidate=problem(5);
+ const real=solution(candidate)[0], proposed=real+(Math.floor(seed/2)%2?candidate.div:0);
+ const value=candidate.a*proposed/candidate.div+candidate.k, valid=value===candidate.c;
+ const evaluated=substituted(candidate,num(proposed));
+ const comparison=valid?eq:mo('≠');
+ const tasks=[
+  {
+   display:math(equation(balanced)),prompt:'I add '+change+' to the left-hand side. What number must go on the right to keep the same solution?',
+   extra:math(variable(balanced)+(balanced.k?op(balanced.k):'')+op(change)+eq+mo('□')),
+   field:'Number in the box',answer:[balanced.c+change,1],
+   hint:'Imagine a balance. If you add the same weight to each side, what happens?',
+   numberError:'Start with the original right-hand side, '+balanced.c+'. Apply the same change to it.',
+   reason:'Both sides increased by '+change+', so the balance was preserved.',
+   worked:math(variable(balanced)+(balanced.k?op(balanced.k):'')+op(change)+eq+num(balanced.c+change))
+  },{
+   display:math(equation(first)),prompt:first.k?'Which operation cancels the constant term on the left in one step?':'Which operation isolates x in one step?',
+   choices:[correct,reverse,'Change only the left-hand side'],
+   errors:['','That repeats the operation. Which operation undoes it?','Changing just one side can change the solution.'],
+   hint:first.k?'Which two numbers add to zero?':dividing?'What undoes division?':'What undoes multiplication?',
+   reason:undoReason,worked:math((first.k?variable(first):x)+eq+(first.k?num(first.c-first.k):termValue(first)))
+  },{
+   display:math(equation(same))+math(other),prompt:'Are these equations equivalent? Choose the best reason.',
+   choices:equivalent?
+     ['Yes. The same number was '+(shift>0?'added to':'subtracted from')+' both sides.','No. The numbers on the right are different.','No. The second equation still has x to solve for.']:
+     ['No. The two sides changed by different amounts.','Yes. Both sides got '+(shift>0?'larger.':'smaller.'),'Yes. The coefficient of x stayed the same.'],
+   errors:equivalent?
+     ['','Compare what changed on the left as well as on the right.','An equivalent step can preserve a solution even when it does not isolate x.']:
+     ['','Did both sides change by the same amount?','Look at the constant terms as well as the coefficient.'],
+   hint:'Equivalent equations have exactly the same solutions. Compare the changes on both sides.',
+   reason:equivalent?'Both equations have the same solution. A step can preserve equality without making x easier to find.':
+     'The left-hand side changed by 2 and the right-hand side by 1. Here are the two different solutions, in order.',
+   worked:math(x+eq+termValue(same))+(equivalent?'':math(x+eq+termValue({...same,k:same.k+shift,c:newRight})))
+  },{
+   display:math(equation(fix)),prompt:'Which line is the first mistake? Then enter the correct right-hand side for line B.',
+   extra:'<div class="fault-line"><strong>A</strong>'+math(undo(left)+eq+(wrongA?error:undo(num(fix.c))))+'</div>'+
+         '<div class="fault-line"><strong>B</strong>'+math(remaining+eq+wrong)+'</div>',
+   choices:[wrongA?'Line A':'Line B',wrongA?'Line B':'Line A'],
+   errors:['',wrongA?'Look again at line A. Was the same operation applied on both sides?':'The same inverse operation was applied on both sides in A. Check how it was simplified.'],
+   field:'Correct number on the right in B',answer:[repair,1],
+   hint:'Check the operation on each side in A before checking the arithmetic in B.',
+   numberError:'Use the inverse operation on the original right-hand side. Give the simplified number for B.',
+   reason:wrongA?'Line A applies different operations to the two sides. Here is the correct working.':'Line A is correct. The right-hand side was simplified incorrectly in B.',
+   worked:math(undo(left)+eq+undo(num(fix.c)))+math(remaining+eq+num(repair))
+  },{
+   display:math(equation(own)),prompt:'Solve this equation on paper. Enter the value of x in simplest form.',
+   field:'x =',answer:solution(own),fraction:true,
+   hint:own.k?'Undo the constant term on both sides first.'+(own.a!==1?' Then divide by the coefficient of x.':''):own.div>1?'Multiply both sides by the denominator.':'Divide both sides by the coefficient of x.',
+   numberError:'Substitute your value into the original equation. Do the two sides have the same value?',
+   reason:'Your solution makes both sides equal. Here it is in the original equation.',worked:checkHtml(own)
+  },{
+   display:math(equation(candidate)),prompt:'A pupil suggests x = '+proposed+'. Substitute that value into the original equation. What is the value of the left-hand side?',
+   field:'Value of the left-hand side',answer:[value,1],choiceLabel:'Is the proposed value a solution?',
+   choices:[valid?'Yes':'No',valid?'No':'Yes'],
+   errors:['','Compare the value you calculated with '+candidate.c+'. Are the two sides equal?'],
+   hint:'Replace x with '+proposed+' in the original left-hand side. Keep every operation in place.',
+   numberError:'Evaluate the expression on the left with x replaced by '+proposed+'. You are testing the suggested value.',
+   reason:valid?'The values are equal, so the proposed value is a solution.':'The values are different, so the proposed value is not a solution.',
+   worked:math(evaluated+comparison+num(candidate.c))+math(num(value)+comparison+num(candidate.c))
+  }
+ ];
+ return tasks.map((task,i)=>{
+   const order=(task.choices||[]).map((_,j)=>j);
+   for(let j=order.length-1;j>0;j--){
+     const pick=Math.floor(Math.random()*(j+1));
+     [order[pick],order[j]]=[order[j],order[pick]];
+   }
+   return {...task,order,title:skills[i],hinted:false,attempts:0,done:false};
+ });
+}
+function assessmentMark(task,raw,choice){
+ const text=raw.trim().replace(/−/g,'-');
+ let n,d;
+ if(task.answer){
+  const parts=text.match(/^([+-]?\d+)(?:\s*\/\s*([+-]?\d+))?$/);
+  if(!parts)return {empty:true,message:task.fraction?'Enter a whole number or a fraction such as 3/5.':'Enter a whole number.'};
+  n=Number(parts[1]);d=Number(parts[2]||1);
+  if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||!d)return {empty:true,message:'Use a whole number or a fraction with a non-zero denominator.'};
+ }
+ if(task.choices&&choice===null)return {empty:true,message:'Choose an answer before checking.'};
+ if(task.choices&&choice!==0)return {message:task.errors[choice]};
+ if(task.answer){
+  if(n*task.answer[1]!==d*task.answer[0])return {message:task.numberError};
+  if(d<0||gcd(n,d)>1||text.includes('/')&&d===1)return {message:'Your value is correct. Write it in simplest form with a positive denominator, or as a whole number.'};
+ }
+ return {correct:true,message:task.reason};
+}
+function freshSeed(kind,start){
+ const seen=sets[kind];
+ for(let offset=0;offset<168;offset++){
+  const seed=start+offset;
+  const repeated=skills.some((_,i)=>{
+   const m=assessmentProblem(kind,seed,i);
+   const coefficients=kind==='mix'?[m.a,m.k,m.c]:[m.div!==1?m.div:m.k?Math.abs(m.k):m.a,m.c];
+   return seen.some(q=>q.every((number,index)=>number===coefficients[index]));
+  });
+  if(!repeated)return seed;
+ }
+ return start;
+}
+function freshAssessment(){
+ const last=assessments.get(type);
+ const seed=freshSeed(type,last?last.seed+1:Math.floor(Math.random()*840));
+ assessments.set(type,{seed,tasks:assessTasks(type,seed),i:0});
+ showAssessment(true);
+}
+function showAssessment(moveFocus=false){
+ if(!assessments.has(type))return freshAssessment();
+ const round=assessments.get(type),t=round.tasks[round.i],box=$('assessment');
+ const heading='<div class="assess-head"><h2 tabindex="-1" id="assess-heading">'+(t?t.title:'Your progress')+'</h2><span>'+(t?'Task '+(round.i+1)+' of '+round.tasks.length:'Set complete')+'</span></div>';
+ if(!t){
+  const first=round.tasks.filter(task=>!task.hinted&&task.attempts===1).length;
+  box.innerHTML=heading+'<p><strong>'+first+' of '+round.tasks.length+' correct on the first try without a hint.</strong> You completed all six tasks.</p><ol class="skill-list">'+round.tasks.map(task=>'<li>'+task.title+'<strong>'+(task.hinted?'With a hint':task.attempts>1?'After a retry':'First try')+'</strong></li>').join('')+'</ol><div class="assess-actions"><button id="new-set" class="primary">Try fresh numbers</button><button id="back-model">Practise with the balance</button></div>';
+  $('new-set').onclick=freshAssessment;
+  $('back-model').onclick=()=>{$('concept-tab').focus();tab('concept')};
+ }else{
+  const field=t.field?'<label class="answer-field">'+t.field+' <input id="assess-number" autocomplete="off" type="text" maxlength="24" spellcheck="false" placeholder="'+(t.fraction?'e.g. 3/5':'')+'"></label>':'';
+  const options=t.choices?'<fieldset><legend>'+(t.choiceLabel||'Choose one answer')+'</legend>'+t.order.map(i=>'<label class="choice"><input type="radio" name="choice" value="'+i+'"><span>'+t.choices[i]+'</span></label>').join('')+'</fieldset>':'';
+  box.innerHTML=heading+'<div class="assess-maths">'+t.display+'</div><p class="prompt">'+t.prompt+'</p>'+
+    (t.extra?'<div class="assess-maths">'+t.extra+'</div>':'')+
+    '<form id="assess-form">'+(t.choiceLabel?field+options:options+field)+
+    '<div class="assess-actions"><button class="primary" type="submit" id="submit-task">Check my answer</button><button id="hint-task" type="button" aria-expanded="false" aria-controls="task-hint">Hint</button></div></form>'+
+    '<p id="task-hint" hidden></p><div id="task-feedback" role="status" aria-live="polite"></div>'+
+    '<button id="next-task" class="primary" hidden>'+(round.i===round.tasks.length-1?'See my progress':'Next task ›')+'</button>';
+  const form=$('assess-form'),feedback=$('task-feedback'),next=$('next-task');
+  const fieldInput=$('assess-number');
+  if(fieldInput)fieldInput.value=t.raw||'';
+  if(t.choice!=null)form.querySelector('input[value="'+t.choice+'"]').checked=true;
+  function capture(){
+    t.raw=fieldInput?fieldInput.value:'';
+    const selected=form.querySelector('input:checked');
+    t.choice=selected?Number(selected.value):null;
+  }
+  form.oninput=()=>{capture();feedback.textContent=''};
+  function revealHint(open){
+   $('task-hint').hidden=!open;$('task-hint').textContent=t.hint;
+   $('hint-task').setAttribute('aria-expanded',String(open));
+   $('hint-task').textContent=open?'Hide hint':'Hint';
+   t.openHint=open;
+  }
+  $('hint-task').onclick=()=>{t.hinted=true;revealHint(!t.openHint)};
+  if(t.openHint)revealHint(true);
+  function complete(){
+    form.querySelectorAll('input').forEach(el=>el.disabled=true);
+    form.querySelector('.assess-actions').hidden=true;
+    $('task-hint').hidden=true;
+    feedback.className='correct';
+    feedback.innerHTML='<strong>Correct.</strong> '+t.reason+'<div class="assess-maths">'+t.worked+'</div>';
+    next.hidden=false;
+  }
+  if(t.done)complete();
+  form.onsubmit=e=>{
+   e.preventDefault();if(t.done)return;
+   capture();
+   const mark=assessmentMark(t,t.raw,t.choice);
+   if(!mark.empty)t.attempts++;
+   if(!mark.correct){
+    feedback.className='retry';feedback.textContent=mark.message;
+    if(feedback.getBoundingClientRect().bottom>window.innerHeight)feedback.scrollIntoView({block:'nearest'});
+    return;
+   }
+   t.done=true;complete();next.focus({preventScroll:true});
+   if(next.getBoundingClientRect().bottom>window.innerHeight)next.scrollIntoView({block:'nearest'});
+  };
+  next.onclick=()=>{if(t.done){round.i++;showAssessment(true)}};
+ }
+ if(moveFocus)$('assess-heading').focus({preventScroll:true});
+ if(moveFocus&&box.getBoundingClientRect().top<0)box.scrollIntoView({block:'start'});
+}
+
+function resetForSelection(){model=modelFromSelection();resetModel();makeModelForm();render();if(activeTab==='literacy')literacy();if(activeTab==='assessment')showAssessment();}
 function nextQuestion(){q=(q+1)%sets[type].length;stage=0;resetForSelection();}
 function tab(t){
  activeTab=t;const working=t==='practice'||t==='explanation';
  const nextMethod=t==='explanation'?'first':'refined';
  if(working&&method!==nextMethod){method=nextMethod;stage=0}
  const panel=working?'practice':t;
- ['practice','explanation','concept','literacy'].forEach(id=>$(id).hidden=id!==panel);
- [['solve','practice'],['why','explanation'],['concept-tab','concept'],['literacy-tab','literacy']].forEach(([id,v])=>$(id).setAttribute('aria-selected',String(v===t)));
- if(t==='literacy')literacy();if(working)render();if(t==='concept')balance();
+ $('shared-toolbar').classList.toggle('assessing',t==='assessment');
+ ['practice','explanation','concept','literacy','assessment'].forEach(id=>$(id).hidden=id!==panel);
+ [['solve','practice'],['why','explanation'],['concept-tab','concept'],['literacy-tab','literacy'],['assessment-tab','assessment']].forEach(([id,v])=>$(id).setAttribute('aria-selected',String(v===t)));
+ if(t==='literacy')literacy();if(working)render();if(t==='concept')balance();if(t==='assessment')showAssessment();
 }
 $('solve').onclick=()=>tab('practice');$('why').onclick=()=>tab('explanation');$('concept-tab').onclick=()=>tab('concept');$('literacy-tab').onclick=()=>tab('literacy');
+$('assessment-tab').onclick=()=>tab('assessment');
+$('assess-model').onclick=()=>{$('assessment-tab').focus();tab('assessment')};
 function syncFullscreen(){const on=!!document.fullscreenElement;$('fullscreen').innerHTML=on?'⛶ Exit full screen':'⛶ Full screen';$('fullscreen').setAttribute('aria-label',on?'Exit full screen':'Full screen');requestAnimationFrame(drawArcs);}
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{alert('Use your browser’s full-screen command (F11 on Windows).')}}catch{alert('Use your browser’s full-screen command (F11 on Windows).')}};
 document.addEventListener('fullscreenchange',syncFullscreen);
 resetForSelection();
+if(query.get('activity')==='assessment')tab('assessment');
 </script></body></html>
