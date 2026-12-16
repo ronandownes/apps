@@ -1,6 +1,16 @@
 # Well Connected Maths Apps
 
-The active student-facing site is the standalone root `index.html`. Its small `apps` catalogue lists only reviewed activities; Slope is the first. Add new activities alongside the book, using a topic and a learning intention. Older activities, lessons and assets remain in place but are not listed in the new menu.
+[Open the Maths App Store](https://ronandownes.github.io/apps/?topic=Maths) · [Junior Cycle algebra](https://ronandownes.github.io/apps/?topic=Algebra) · [Leaving Cert](https://ronandownes.github.io/apps/?topic=Maths#leaving-cert)
+
+## Publishing an app
+
+The root `index.html` is the live catalogue. List each new maths activity there in the same commit that publishes it. Keep Junior Cycle first, followed by Leaving Cert, Transition Year and shared maths tools. Preserve the Science collection.
+
+1. Add one `a.activity` in the relevant topic grid. Give it a direct link, a short title in `strong`, and a clear instruction in `small`. Link to the maintained version, including for activities hosted by a book or another Pages project.
+2. Use `data-tags` for alternative names and search terms. Additional topic filters can go in `data-topics`, separated by a vertical bar. The group supplies the primary topic. The page builds its jump links and topic list from this markup.
+3. Run `python3 tests/check_catalogue.py` from the repository root. Check the link on the live site after the Pages deployment, including any external book link. Test touch, mouse and keyboard interaction where relevant.
+
+Keep version archives, copies, routing pages and ordinary reading pages out of the catalogue. A named interactive inside a lesson can link directly to its fragment.
 
 **Do not run the legacy `build_site.py` to rebuild the current homepage.** Its original generated homepage is recoverable in Git history, and the generator refuses to overwrite the new standalone homepage. The notes below document the parked site, not the active navigation.
 
