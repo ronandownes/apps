@@ -1168,3 +1168,73 @@ details:last-child {
     font-size: 18pt;
   }
 }
+
+.mode-picker {
+  display: none;
+}
+@media screen and (max-width: 720px) {
+  .tabs,
+  .eyebrow {
+    display: none;
+  }
+  .mode-picker,
+  .focus .mobile-nav,
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: 3.3rem minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+    margin: 6px 0;
+  }
+  .mode-picker {
+    margin-bottom: 13px;
+    font-size: 0.92rem;
+  }
+  .mode-picker select,
+  .mobile-nav select {
+    width: 100%;
+    min-width: 0;
+    padding: 7px 4px;
+    font-size: 0.88rem;
+  }
+  .lesson-head {
+    margin-block: 10px 6px;
+  }
+  .step-nav {
+    display: none;
+  }
+  .top-actions {
+    justify-content: space-between;
+  }
+  .top-actions #calculator {
+    margin-left: 0;
+  }
+  .intro {
+    margin-bottom: 10px;
+  }
+  .lesson-head h1 {
+    font-size: clamp(1.34rem, 5.9vw, 1.8rem);
+  }
+  .panel h2 {
+    margin-bottom: 9px;
+  }
+  .tablebox {
+    max-height: 370px;
+  }
+  .top-actions #fullscreen {
+    font-size: 0;
+    width: 38px;
+    min-height: 38px;
+  }
+  .top-actions #fullscreen::before {
+    content: '⛶';
+    font-size: 1rem;
+  }
+  .top-actions,
+  .top .brand {
+    column-gap: 4px;
+  }
+  .graph text {
+    font-size: 16px;
+  }
+}

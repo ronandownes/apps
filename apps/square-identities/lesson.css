@@ -71,7 +71,9 @@ body.compact header{justify-content:flex-end;padding:.3rem 0}
   :root{font-size:16px}
   main{width:92%}
   header{padding:.75rem 0 .9rem;gap:.5rem}
-  header a:not(.brand){display:none}
+  header a:not(.brand){order:3;display:block;font-size:.89rem;margin-right:.75rem}
+  header::after{content:"";order:2;flex-basis:100%;height:0}
+  body.compact header::after{display:none}
   nav{gap:.3rem}
   nav a{font-size:.9rem;padding:.45rem .52rem;display:flex;align-items:center}
   .tools{margin:.8rem 0;gap:.45rem;padding-bottom:.7rem}

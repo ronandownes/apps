@@ -68,6 +68,7 @@ function navigate(to, m = 'concept') {
   if (location.hash === hash) renderRoute();
   else location.hash = hash;
 }
+$('#mode-select').onchange = (e) => navigate(id, e.target.value);
 $('#lesson-select').onchange = (e) => navigate(e.target.value);
 $('#prev').onclick = () => navigate(lessons[Math.max(0, lessons.findIndex((l) => l.id === id) - 1)].id);
 $('#next').onclick = () =>
@@ -136,6 +137,18 @@ function renderRoute() {
     b.hidden =
       !['practice', 'concept', 'worksheet'].includes(b.dataset.mode) && !engagement[id]?.[b.dataset.mode];
   });
+  const picker = $('#mode-select');
+  picker.replaceChildren(
+    ...$$('.tabs button')
+      .filter((b) => !b.hidden)
+      .map((b) => {
+        const option = document.createElement('option');
+        option.textContent = b.textContent;
+        option.value = b.dataset.mode;
+        return option;
+      }),
+  );
+  picker.value = mode;
   if (lastId !== id) {
     resetState();
     q = null;
@@ -219,6 +232,10 @@ function graphic(v, interactive = false) {
   }
   const reflected = interactive && id === 'negative' && state.reflect && v.z < 0;
   if (reflected) marks.push(-v.z);
+  // When limits nearly coincide, move their labels apart without shifting
+  // either boundary. This also keeps the labels clear of the horizontal axis.
+  const labelX = (z, i) =>
+    X(z) + (marks.length > 1 && Math.abs(marks[0] - marks[1]) < 0.95 ? (i ? 31 : -31) : 0);
   const marker = (z, i) =>
     '<line x1="' +
     X(z) +
@@ -233,13 +250,13 @@ function graphic(v, interactive = false) {
     '" cy="' +
     Y(z) +
     '" r="5" fill="#245b96"/><rect x="' +
-    (X(z) - 27) +
+    (labelX(z, i) - 28) +
     '" y="' +
-    (Math.max(3, Y(z) - 29) - (i === 1 && Math.abs(z - marks[0]) < 0.86 ? -28 : 0)) +
-    '" width="54" height="23" rx="4" fill="white" stroke="#a8bfd5"/><text x="' +
-    X(z) +
+    Math.max(3, Y(z) - 29) +
+    '" width="56" height="23" rx="4" fill="white" stroke="#a8bfd5"/><text x="' +
+    labelX(z, i) +
     '" y="' +
-    (Math.max(3, Y(z) - 29) - (i === 1 && Math.abs(z - marks[0]) < 0.86 ? -28 : 0) + 16) +
+    (Math.max(3, Y(z) - 29) + 16) +
     '" text-anchor="middle" fill="#245b96" font-size="12" font-weight="650">' +
     zText(z) +
     '</text>';
@@ -484,7 +501,7 @@ function paintTable(force = false) {
     $('#ztable th[data-r="' + r + '"]')?.classList.add('cross');
     $('#ztable th[data-c="' + c + '"]')?.classList.add('cross');
     $('#selection-label').textContent =
-      'Row ' + (r / 10).toFixed(1) + ' + column ' + (c / 100).toFixed(2) + ' = z ' + zText(val / 100);
+      'Row ' + (r / 10).toFixed(1) + ' + column ' + (c / 100).toFixed(2) + ' gives z = ' + zText(val / 100);
     $('#selection-value').textContent = pText(table[val]);
     const selected = el.querySelector('.selected-cell');
     if (selected && drag?.type !== 'table') {
@@ -549,12 +566,13 @@ function bindTable() {
   });
   el.addEventListener('click', (e) => {
     const cell = e.target.closest('[data-i]');
-    if (cell && (e.pointerType === 'touch' || e.detail === 0)) selectCell(Number(cell.dataset.i));
+    if (cell && (!e.pointerType || e.pointerType === 'touch' || e.detail === 0))
+      selectCell(Number(cell.dataset.i));
   });
   el.addEventListener('pointermove', (e) => {
     if (drag?.type !== 'table' || drag.pointer !== e.pointerId) return;
     let cell = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-i]');
-    if (cell) selectCell(Number(cell.dataset.i));
+    if (cell && !cell.classList.contains('selected-cell')) selectCell(Number(cell.dataset.i));
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
     el.addEventListener(type, () => {
@@ -688,6 +706,10 @@ function syncConcept() {
     $('#row-out').textContent = (Math.floor(i / 10) / 10).toFixed(1);
     $('#col').value = i % 10;
     $('#col-out').textContent = ((i % 10) / 100).toFixed(2);
+  }
+  for (const key of ['p', 'row', 'col', 'z', 'x', 'mu', 'sd', 'a', 'b']) {
+    const field = $('#' + key);
+    if (field) field.setAttribute('aria-valuetext', $('#' + key + '-out').textContent);
   }
   $('#result').innerHTML = result();
   updateTeaching(z);
@@ -1235,6 +1257,7 @@ function complementLesson(intro) {
     $('#part-a').textContent = 'Known ' + pText(n);
     $('#part-b').textContent = 'Remaining ' + pText(10000 - n);
     $('#given').value = n;
+    $('#given').setAttribute('aria-valuetext', pText(n));
     $('#given-out').textContent = pText(n);
     $('#subtraction').innerHTML =
       '<div class="equation">1.0000 − ' +
