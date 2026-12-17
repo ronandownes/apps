@@ -152,6 +152,10 @@ loadDevice('meantest');
 function openLink(){
  if(location.hash==='#exam')setTab('exam');
  else if(location.hash==='#tt5')setTab('tt5');
+ else if(location.hash.startsWith('#device=')){
+  const key=new URLSearchParams(location.hash.slice(1)).get('device');
+  if(Object.hasOwn(devices,key)){setTab('devices');loadDevice(key)}
+ }
  else if(location.hash.startsWith('#example=')){
   const ref = new URLSearchParams(location.hash.slice(1)).get('example');
   const p=presets.find(item=>item.ref===ref);

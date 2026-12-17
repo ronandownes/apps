@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Understanding p-values · Higher Level Maths · Well Connected</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><a href="../../../">App Store</a><span aria-hidden="true">/</span><a href="../">Inferential statistics (HL)</a><a class="right" href="../#device=pvalue">Calculator</a></nav></header>
+<main>
+<h1>Understanding p-values</h1>
+<p class="subtitle">Leaving Certificate Higher Level · Inferential Statistics</p>
+<div class="reading-bar"><label for="register">Reading level</label><select id="register"><option value="clear">Simpler language</option><option value="standard" selected>Standard</option><option value="extended">More detail</option></select><button id="speak">Read explanation aloud</button><button id="stop">Stop reading</button></div>
+<p class="quiet register-note">The language changes; the mathematics does not.</p>
+<nav class="contents" aria-label="Lesson sections"><a href="#learn">Concept</a><a href="#words">Vocabulary</a><a href="#model">Visual model</a><a href="#tails">Normal table</a><a href="#worked">Worked example</a><a href="#practice">Practice</a></nav>
+
+<section id="learn">
+<h2>What will I be able to do?</h2>
+<ul class="outcomes"><li>Explain the meaning of a p-value.</li><li>Find the two-tailed p-value from a z-score.</li><li>Compare the p-value with 0.05 and state a conclusion in context.</li></ul>
+<h3>Start with a claim</h3>
+<p data-reading="intro"></p>
+<div class="claim"><div><strong>Claim about the population</strong><span class="math">μ₀ = 500 mL</span></div><div><strong>Mean from a sample</strong><span class="math">x̄ = 502.08 mL</span></div></div>
+<p data-reading="question"></p>
+<div class="definition"><strong>p-value</strong><p data-reading="definition"></p></div>
+<div class="check" data-quiz="purpose"></div>
+</section>
+<section id="words">
+<h2>Words and symbols</h2>
+<p>Read each word, say it aloud and connect it to its mathematical meaning.</p>
+<dl class="vocabulary">
+<div><dt>Population</dt><dd>All the items or people being studied; here, all bottles made under the same conditions.</dd></div>
+<div><dt>Sample</dt><dd>A smaller group taken from the population.</dd></div>
+<div><dt>Null hypothesis <span class="math">H₀</span></dt><dd>The claim we test. We assume it is true when calculating the p-value.</dd></div>
+<div><dt>Alternative hypothesis <span class="math">H₁</span></dt><dd>What we consider as an alternative to the null hypothesis. In a two-tailed test, the population mean differs from the claimed mean.</dd></div>
+<div><dt>Standard error <span class="math">SE</span></dt><dd>The standard deviation of sample means when we repeatedly take samples of the same size.</dd></div>
+<div><dt>z-score <span class="math">z</span></dt><dd>How many standard errors the sample mean is above or below the claimed mean.</dd></div>
+<div><dt>Tail</dt><dd>An extreme end of the probability distribution.</dd></div>
+<div><dt>Significance level <span class="math">α</span></dt><dd>The threshold chosen before testing. In this lesson use 5% (0.05).</dd></div>
+</dl>
+<div class="check" data-quiz="vocabulary"></div>
+</section>
+
+<section id="model">
+<h2>Imagine repeating the experiment</h2>
+<p data-reading="sampling"></p>
+<figure class="figure">
+ <div class="sim-grid">
+ <div><label for="zslide">Observed z-score <output id="zread" class="math">2.08</output></label><input id="zslide" type="range" min="-3.5" max="3.5" step=".01" value="2.08"><div class="range-labels"><span>−3.5</span><span>0</span><span>3.5</span></div></div>
+ <div class="sim-buttons"><button id="draw100" class="primary">Simulate 100 samples</button><button id="draw1000">+ 1,000 samples</button><button id="resetSim">Reset</button></div>
+ </div>
+ <canvas id="samples" width="1000" height="270" role="img" aria-label="Simulated distribution of z-scores"></canvas>
+ <figcaption id="sim-caption" aria-live="polite">Simulate samples to see which results are at least as far from zero as the observed z-score.</figcaption>
+ <div class="legend"><span><i class="swatch blue"></i>Other simulated results</span><span><i class="swatch green"></i>At least as extreme</span></div>
+ <div class="results"><div><span>Extreme results</span><strong id="extremeCount">—</strong></div><div><span>Simulated proportion</span><strong id="simProp">—</strong></div><div><span>Theoretical p-value</span><strong id="trueP">0.0375</strong></div></div>
+</figure>
+<p data-reading="simMeaning"></p>
+<div class="check" data-quiz="simulation"></div>
+</section>
+
+<section id="tails">
+<h2>See the two tails</h2>
+<p data-reading="tails"></p>
+<figure class="figure">
+<canvas id="curve" width="1000" height="320" role="img" aria-label="Standard normal distribution with two extreme tails shaded"></canvas>
+<div class="legend"><span><i class="swatch green"></i>Two tails: the p-value</span><span><i class="swatch outline"></i>Observed distance from zero</span></div>
+<figcaption id="curve-caption"></figcaption>
+<div class="results"><div><span>Area of left tail</span><strong id="leftP"></strong></div><div><span>Area of right tail</span><strong id="rightP"></strong></div><div><span>Both tails (p-value)</span><strong id="bothP"></strong></div></div>
+<label for="zcurve">Change observed z-score <output id="zcurveRead" class="math"></output></label><input id="zcurve" type="range" min="-3.5" max="3.5" step=".01" value="2.08"><div class="range-labels"><span>−3.5</span><span>0</span><span>3.5</span></div>
+<div class="actions"><button data-z="0">z = 0</button><button data-z="1">z = 1</button><button data-z="1.96">z = 1.96</button><button data-z="2.08">z = 2.08</button><button data-z="3">z = 3</button></div>
+<p class="decision" id="decision" aria-live="polite"></p>
+</figure>
+<div class="check" data-quiz="tails"></div>
+<h3>Use the standard normal table</h3>
+<p>Use the positive distance <span class="math">|z|</span>, even if the observed z-score is negative. The cumulative table gives the area to its left.</p>
+<div class="table-work"><div>
+<table aria-label="Illustrative extract from the standard normal cumulative table"><caption>Normal cumulative probability table (extract)</caption><thead><tr><th>z</th><th>0.06</th><th>0.07</th><th>0.08</th><th>0.09</th></tr></thead><tbody><tr><th>2.0</th><td>0.9803</td><td>0.9808</td><td class="selected">0.9812</td><td>0.9817</td></tr><tr><th>2.1</th><td>0.9846</td><td>0.9850</td><td>0.9854</td><td>0.9857</td></tr></tbody></table>
+<p class="quiet">For z = 2.08, row 2.0 and column 0.08 give 0.9812.</p>
+<a href="../../normal_distribution/">Explore the normal table</a>
+</div><div class="calculation">
+<p>Area to the left of +2.08:</p><p class="math">Φ(2.08) ≈ 0.9812</p>
+<p>Area to the right:</p><p class="math">1 − 0.9812 = 0.0188</p><p>Double for both tails:</p><p class="math">2 × 0.0188 = 0.0376</p>
+<p class="quiet">Using unrounded probabilities gives approximately 0.0375. Both are legitimate rounded answers when the method is shown.</p></div></div>
+<div class="formula math"><math display="block"><mi>p</mi><mo>=</mo><mn>2</mn><mo>[</mo><mn>1</mn><mo>−</mo><mi>Φ</mi><mo>(</mo><mo>|</mo><mi>z</mi><mo>|</mo><mo>)</mo><mo>]</mo></math></div>
+<div class="check" data-quiz="table"></div>
+</section>
+
+<section id="worked">
+<h2>Worked example: test a population mean</h2>
+<p>A filling machine is claimed to fill bottles to a mean of 500 mL. A random sample of 100 bottles has a mean of 502.08 mL. The population standard deviation is 10 mL. Test the claim at the 5% significance level.</p>
+<p class="quiet">Assume independent observations and an approximately normal sampling distribution of the mean. This is a two-tailed test: the claim could be wrong in either direction.</p>
+<ol class="steps">
+<li><strong>State the hypotheses.</strong><p class="math">H₀: μ = 500 mL<br>H₁: μ ≠ 500 mL</p><p>μ is the population mean, not the sample mean.</p></li>
+<li><strong>Find the standard error.</strong><div class="formula math"><math display="block"><mi>SE</mi><mo>=</mo><mfrac><mi>σ</mi><msqrt><mi>n</mi></msqrt></mfrac><mo>=</mo><mfrac><mn>10</mn><msqrt><mn>100</mn></msqrt></mfrac></math><math display="block"><mi>SE</mi><mo>=</mo><mn>1</mn><mtext> mL</mtext></math></div><p>Sample means vary less than individual bottle volumes.</p></li>
+<li><strong>Standardise the sample mean.</strong><div class="formula math"><math display="block"><mi>z</mi><mo>=</mo><mfrac><mrow><mover><mi>x</mi><mo>¯</mo></mover><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub></mrow><mi>SE</mi></mfrac><mo>=</mo><mfrac><mrow><mn>502.08</mn><mo>−</mo><mn>500</mn></mrow><mn>1</mn></mfrac></math><math display="block"><mi>z</mi><mo>=</mo><mn>2.08</mn></math></div><p>The observed mean is 2.08 standard errors above the claimed mean.</p></li>
+<li><strong>Find the p-value.</strong><p class="math">p = 2[1 − Φ(2.08)]</p><p class="math">p ≈ 0.0375</p><p>Include the two equally extreme tails.</p></li>
+<li><strong>Compare with the significance level.</strong><p class="math">0.0375 &lt; 0.05</p><p>Reject H₀ at the 5% significance level.</p></li>
+<li><strong>Conclude in context.</strong><p>There is sufficient statistical evidence at the 5% significance level that the true mean fill is different from 500 mL.</p></li>
+</ol>
+<div class="decision-rules"><div><strong class="math">p ≤ 0.05</strong><p>Reject H₀. Sufficient evidence against the claim.</p></div><div><strong class="math">p &gt; 0.05</strong><p>Fail to reject H₀. Insufficient evidence against the claim.</p></div></div>
+<p data-reading="interpret"></p>
+<div class="check" data-quiz="conclusion"></div>
+</section>
+
+<section id="practice">
+<h2>Now you try</h2>
+<p>Work in your copybook first. Enter your values and use the feedback to improve your solution.</p>
+<div class="figure" id="practiceCard">
+<p id="problem"></p>
+<div class="practice-grid"><label for="answerZ">1. z-score (2 decimal places)<input id="answerZ" type="number" step="any" placeholder="e.g. −1.23"></label><label for="answerP">2. Two-tailed p-value (4 decimal places)<input id="answerP" type="number" step="any" min="0" max="1" placeholder="Decimal between 0 and 1"></label><label for="answerDecision">3. Decision at 5%<select id="answerDecision"><option value="">Choose</option><option value="reject">Reject H₀</option><option value="retain">Fail to reject H₀</option></select></label></div>
+<div class="actions"><button class="primary" id="checkPractice">Check my answer</button><button id="hintPractice">Hint</button><button id="solutionPractice">Reveal solution</button><button id="newPractice">New question</button></div>
+<div id="practiceFeedback" aria-live="polite"></div><div id="practiceHint" class="hint" hidden>First find SE = σ ÷ √n. Then subtract the claimed mean from the sample mean and divide by SE. Find both tails using |z|. Compare the result with 0.05.</div>
+</div>
+<h3>Literacy: explain the result</h3>
+<p>Complete this sentence in your own words:</p>
+<blockquote>Assuming ... is true, the p-value tells us ... . Since our p-value is ... than 0.05, we ... the null hypothesis. In context, this means ... .</blockquote>
+<label for="sentence">My explanation<textarea id="sentence" rows="3" placeholder="Write or dictate your explanation here."></textarea></label>
+<details><summary>Self-check your explanation</summary><ul><li>Did I say “assuming the null hypothesis is true”?</li><li>Did I refer to results at least as extreme as observed?</li><li>Did I compare the p-value with 0.05?</li><li>Did I state the conclusion about the population, not just the sample?</li><li>Did I avoid saying the p-value is the probability that H₀ is true?</li></ul></details>
+<div class="check" data-quiz="exit"></div>
+<div class="completion" aria-live="polite"><strong id="progress"></strong><p>Revisit any question until you can explain why the answer is correct.</p><button id="resetChecks">Restart quick checks</button></div>
+<div class="end-links"><a class="button primary" href="../#device=pvalue">Use the p-value calculator</a><a class="button" href="../#device=meantest">Full hypothesis-test calculator</a><a class="button" href="../#exam">Leaving Cert questions</a></div>
+</section>
+</main>
+<script type="module" src="lesson.mjs"></script>
+</body></html>
