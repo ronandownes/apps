@@ -1,5 +1,5 @@
 import {outcomes,paperSections} from './curriculum.mjs';
-import {question,fmt,cdf,dieQuestion} from './lessons.mjs?v=rolls1';
+import {question,fmt,cdf,dieQuestion} from './lessons.mjs?v=samples1';
 const $=s=>document.querySelector(s);
 const groups=['Counting','Probability rules','Random processes','Statistical reasoning','Data collection','Representing data','Statistical inference'];
 let selected=outcomes[0],mode='concept',level='all',current,attempts=0,correct=0,answered=false,choice=null,sheet=[];
@@ -7,7 +7,29 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const filtered=()=>outcomes.filter(o=>level==='all'||(level==='hl'?o.higher:!o.higher));
 function nav(){let list=filtered();$('#nav').innerHTML=groups.map((g,i)=>'<details class="section" '+(i+1===selected.section?'open':'')+'><summary>1.'+(i+1)+' '+g+'</summary>'+list.filter(o=>o.section===i+1).map(o=>'<a class="'+(o.code===selected.code?'current':'')+'" href="#'+o.code+'"><span class="code">'+o.code+'</span><span>'+esc(o.title)+'</span>'+(o.higher?'<span class="higher">HL</span>':'')+'</a>').join('')+'</details>').join('');$('#mobile').innerHTML=list.map(o=>'<option value="'+o.code+'">'+o.code+' '+esc(o.title)+(o.higher?' (HL)':'')+'</option>').join('');$('#mobile').value=selected.code;
 let i=list.indexOf(selected);$('#prevnext').innerHTML=(i>0?'<a href="#'+list[i-1].code+'">← '+esc(list[i-1].title)+'</a>':'<a href="../?topic=Maths#leaving-cert">← Maths Apps</a>')+(i<list.length-1?'<a href="#'+list[i+1].code+'">'+esc(list[i+1].title)+' →</a>':'');}
-function load(){selected=outcomes.find(o=>o.code===location.hash.slice(1))||outcomes[0];if(!filtered().includes(selected)){level='all';updateLevel()}current=selected.code==='1.25'&&mode==='concept'?dieQuestion():question(selected.code);attempts=correct=0;answered=false;sheet=[];nav();$('#code').textContent=selected.code+' · '+groups[selected.section-1]+' · '+(selected.higher?'Higher Level':'Ordinary & Higher Level');$('#title').textContent=selected.title;$('#normal-suite').hidden=!['1.38','1.713'].includes(selected.code);$('#normal-suite a').href='normal_distribution/#'+(selected.code==='1.713'?'p_value':'bell');document.title=selected.title+' · Leaving Cert Maths';$('#outcome').href='https://ronandownes.github.io/lchlmaths/#'+selected.anchor;render()}
+function investigation(code) {
+  const links={
+    '1.37':['samples','Compare sample sizes'],
+    '1.41':['means','Which mean do we know?'],
+    '1.71':['means','Draw a new sample'],
+    '1.72':['means','Compare sample means'],
+    '1.73':['poll','How close is the survey?'],
+    '1.75':['shape','Explore the empirical rule'],
+    '1.76':['poll','Check a survey claim'],
+    '1.77':['poll','Change the margin of error'],
+    '1.78':['poll','Test a population proportion'],
+    '1.79':['interval','Compare interval widths'],
+    '1.710':['interval','Build a confidence interval'],
+    '1.711':['samples','Collect sample means'],
+    '1.712':['interval','Could the mean be 500 ml?']
+  };
+  const entry=links[code],box=$('#samples-link');
+  box.hidden=!entry;
+  if(!entry)return;
+  box.innerHTML='<a href="sampling/#'+entry[0]+'">'+entry[1]+' →</a>';
+  if(code==='1.710')box.innerHTML+=' · <a href="sampling/#limits">Compare proportion intervals →</a>';
+}
+function load(){selected=outcomes.find(o=>o.code===location.hash.slice(1))||outcomes[0];if(!filtered().includes(selected)){level='all';updateLevel()}current=selected.code==='1.25'&&mode==='concept'?dieQuestion():question(selected.code);attempts=correct=0;answered=false;sheet=[];nav();$('#code').textContent=selected.code+' · '+groups[selected.section-1]+' · '+(selected.higher?'Higher Level':'Ordinary & Higher Level');$('#title').textContent=selected.title;investigation(selected.code);$('#normal-suite').hidden=!['1.38','1.713'].includes(selected.code);$('#normal-suite a').href='normal_distribution/#'+(selected.code==='1.713'?'p_value':'bell');document.title=selected.title+' · Leaving Cert Maths';$('#outcome').href='https://ronandownes.github.io/lchlmaths/#'+selected.anchor;render()}
 function updateLevel(){document.querySelectorAll('[data-level]').forEach(x=>{x.classList.toggle('active',x.dataset.level===level);x.setAttribute('aria-pressed',String(x.dataset.level===level))})}
 function newQ(){const old=current.prompt;current=question(selected.code);if(current.visual?.kind==='die'&&current.prompt===old)current=dieQuestion(3-current.visual.rolls,current.visual.variant);answered=false;choice=null;render()}
 function dieDiagram(box,v,interactive){
@@ -65,6 +87,22 @@ if(v.kind==='sample'){box.innerHTML='<div class="slots">'+Array.from({length:v.n
 const canvas=document.createElement('canvas');canvas.width=720;canvas.height=285;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',v.kind+' illustration');box.append(canvas);const g=canvas.getContext('2d');const blue='#2476b6',green='#00765b',grey='#52665e',light='#dbe9e2';const W=720,H=285;function line(x1,y1,x2,y2,c=grey){g.strokeStyle=c;g.lineWidth=1.5;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}function label(s,x,y,align='center'){g.fillStyle='#25382e';g.font='17px system-ui';g.textAlign=align;g.fillText(s,x,y)}function dot(x,y,c=green,r=5){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
 function clear(){g.clearRect(0,0,W,H);g.fillStyle='white';g.fillRect(0,0,W,H)}
 function draw(){clear();
+if(v.kind==='means'){
+  const centre=v.mean,spread=v.sd/Math.sqrt(v.n);
+  canvas.setAttribute('aria-label','Normal models of sample means for sizes '+v.n+' and '+4*v.n+', both centred at '+centre+'.');
+  label('Sample means · same population, two sample sizes',360,26);
+  for(const [factor,col] of [[1,blue],[2,green]]){
+    g.beginPath();g.strokeStyle=col;g.lineWidth=2.6;
+    for(let i=-300;i<=300;i++){
+      const y=230-86*factor*Math.exp(-.5*(i*factor/72)**2);
+      if(i===-300)g.moveTo(360+i,y);else g.lineTo(360+i,y);
+    }
+    g.stroke();
+  }
+  line(50,230,670,230);
+  label('n = '+v.n+' (wider)',154,130);label('n = '+4*v.n+' (narrower)',526,72);
+  for(let i=-3;i<=3;i++)label(fmt(centre+i*spread,2),360+i*72,257);
+}
 if(v.kind==='bars'||v.kind==='simulation'){let labels=v.labels,nums=v.nums;if(v.kind==='simulation'){let bins=Array(11).fill(0);for(let t=0;t<400;t++){let h=0;for(let i=0;i<v.n;i++)h+=Math.random()<.5;bins[Math.round(10*h/v.n)]++}labels=bins.map((_,i)=>fmt(i/10,1));nums=bins;label('400 simulated sample proportions (true p = 0.5)',360,23)}let max=Math.max(...nums,1e-9),bw=620/nums.length;line(55,235,685,235);nums.forEach((n,i)=>{let h=n/max*175,x=60+i*bw;g.fillStyle=green;g.fillRect(x+5,235-h,bw-10,h);label(fmt(n,2),x+bw/2,229-h);label(labels[i],x+bw/2,257)});}
 if(v.kind==='grid'){let w=Math.min(68,560/v.b),h=Math.min(42,210/v.a);for(let i=0;i<v.a;i++)for(let j=0;j<v.b;j++){let x=360-v.b*w/2+j*w,y=30+i*h;g.fillStyle=(i+j)%2?'#e7f2eb':'#f1f5f2';g.fillRect(x+1,y+1,w-2,h-2);label((i+1)+','+(j+1),x+w/2,y+h/2+6)}}
 if(v.kind==='venn'){g.fillStyle='#edf3f0';g.fillRect(35,25,650,230);for(let [x,c] of [[285,'rgba(31,119,180,.27)'],[435,'rgba(0,118,91,.27)']]){g.fillStyle=c;g.beginPath();g.arc(x,140,110,0,Math.PI*2);g.fill();g.strokeStyle=grey;g.stroke()}label('A',246,66);label('B',474,66);label(v.a,238,145);label(v.b,360,145);label(v.c,482,145);label('Neither: '+v.d,609,235)}
