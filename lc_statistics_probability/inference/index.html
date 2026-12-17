@@ -4,6 +4,71 @@
 <link rel="icon" href="/favicon.svg">
 <style>
 :root{color-scheme:light;--green:#006554;--ink:#1d211f;--sub:#55615d;--rule:#dfe5e2;--wash:#eef6f2;--blue:#226aa8;--red:#a12c2c}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:white}a{color:var(--green);text-underline-offset:.2em}header{border-bottom:1px solid var(--rule)}.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:13px 20px;flex-wrap:wrap;font-weight:650}.bar a{text-decoration:none}.mark{display:grid;grid-template-columns:repeat(2,7px);gap:4px}.mark i{width:7px;height:7px;border-radius:100%}.mark i:nth-child(1){background:#b21c26}.mark i:nth-child(2){background:#167545}.mark i:nth-child(3){background:#175c9e}.mark i:nth-child(4){background:#222}.bar .spacer{flex:1}main{max-width:1180px;margin:auto;padding:28px 20px 60px}h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.13;margin:0 0 7px;letter-spacing:-.04em}h2{font-size:1.35rem;margin:0 0 10px}h3{font-size:1.06rem;margin:0}p{margin:.5rem 0 1rem}.sub{color:var(--sub);font-size:.93rem}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0;border-bottom:1px solid var(--rule);padding:0 0 13px}button,input,select{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}button,select,input{border:1px solid #bec9c3;border-radius:7px;background:white;padding:.65rem .85rem}button:hover{border-color:var(--green);background:var(--wash)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1977b0;outline-offset:3px}.active,.primary{color:white;background:var(--green);border-color:var(--green);font-weight:650}.active:hover,.primary:hover{color:white;background:#004d40}.layout{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}.left{border-right:1px solid var(--rule);padding:0 20px 0 0}.devices{display:grid;gap:6px}.devices button{text-align:left;padding:.65rem .75rem;line-height:1.3}.work{min-width:0}.panel{border:1px solid var(--rule);border-radius:11px;padding:18px;margin:12px 0;background:white}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}label{display:grid;gap:5px;font-weight:650;font-size:.92rem}label input,label select{width:100%;font-weight:450}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.hint{padding:10px 12px;border-left:3px solid var(--green);background:var(--wash)}.steps{counter-reset:step;display:grid;gap:12px}.step{border-top:1px solid var(--rule);padding-top:12px}.step h3{color:var(--green)}.formula{white-space:pre-line;font-family:Cambria,"STIX Two Text","Times New Roman",serif;font-size:clamp(1.25rem,2.5vw,1.65rem);line-height:1.5;padding:.5rem 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.step p{margin:0;color:var(--sub)}.warning{border-left:3px solid var(--red);background:#fff5f4;padding:10px 12px;color:#742424}canvas{width:100%;height:auto;max-height:210px;display:block;margin:10px 0}.filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}.examcard{border-bottom:1px solid var(--rule);padding:15px 0;display:grid;grid-template-columns:minmax(135px,190px) 1fr;gap:14px}.examcard h3{font-size:1.1rem}.examcard p{margin:0 0 8px}.links{display:flex;gap:12px;flex-wrap:wrap;font-size:.91rem}.tags{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}.tags button{font-size:.82rem;padding:.3rem .6rem;color:var(--green)}.stats{font-weight:650;color:var(--sub)}.vocab{font-size:.96rem;border-bottom:1px solid var(--rule);padding-bottom:10px}.vocab summary{cursor:pointer;color:var(--green);font-weight:620}.vocab dl{display:grid;grid-template-columns:80px 1fr;gap:6px;margin:.7rem 0}.vocab dt{font-weight:750}.vocab dd{margin:0}.source{font-size:.88rem;color:var(--sub);margin-top:24px}.wide{width:100%}.note{white-space:pre-line;padding:12px;background:var(--wash);border-radius:6px}.placeholder{color:var(--sub)}@media(max-width:730px){main{padding:22px 14px}.layout{display:block}.left{border:0;padding:0 0 15px}.devices{grid-template-columns:repeat(2,minmax(0,1fr))}.devices button{font-size:.85rem}.examcard{grid-template-columns:1fr;gap:2px}.formula{font-size:1.25rem}.panel{padding:13px}.bar{padding:10px 14px;font-size:.9rem}.bar .spacer{display:none}}@media print{header,.tabs,.left,.actions,.fields,.filter,.source{display:none!important}.layout{display:block}.panel{border:0;padding:0}.step{break-inside:avoid}}
+/* Working and mark choices use the same inks as the printed solutions. */
+:root{--working:#0000ff;--marks:#00832d}
+.step h3{color:var(--ink)}
+.step,.step p,.math-line,.math-inline,.mark-groups,.mark-group,.examcard>div{min-width:0}
+.math-line,.math-inline{color:var(--working);font-family:"Cambria Math","Latin Modern Math","STIX Two Math","Noto Sans Math",math;font-weight:400;line-height:normal;font-variant-numeric:lining-nums}
+.math-line{display:block;width:100%;max-width:100%;padding:.28em 0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;font-size:clamp(1.24rem,2.1vw,1.58rem);break-inside:avoid}
+.math-inline{font-size:1.15em}
+.math-line math,.math-inline math{font-family:inherit;font-size:inherit;color:inherit}
+.math-line math{width:max-content;margin:0;text-align:left}
+.math-line math mtext,.math-inline math mtext{font-family:system-ui;font-size:.81em}
+.formula{padding:.35rem 0;white-space:normal}
+.step p{color:var(--ink);line-height:1.6}
+.step h3{margin-bottom:.35rem}
+.note{background:transparent;padding:10px 0;white-space:normal;line-height:1.6}
+.exam-marks{margin-top:.85rem}
+.exam-marks summary,.mark-label{font-size:.92rem;font-weight:700;color:var(--marks)}
+.exam-marks summary{cursor:pointer}
+.mark-groups{display:flex;flex-flow:row wrap;gap:.75rem 1.65rem;align-items:flex-start;margin:.45rem 0}
+.mark-group{color:var(--marks);font-weight:650;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:1fr;justify-items:center;gap:.15rem;break-inside:avoid}
+.part-label{font-size:.9rem}
+.scale-code{font-size:1.05rem}
+.score-options{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem}
+.score{display:grid;place-items:center;min-width:2rem;height:2rem}
+#marks{padding:0 0 .45rem;border-bottom:1px solid var(--rule);margin-bottom:1rem}
+#marks .mark-group{padding:0 .25rem}
+#marks .score{font-size:1.1rem}
+@media (min-width:950px), print {
+ #marks:has(.mark-group:only-child){float:right;margin:0 0 .75rem 1.2rem;padding:.1rem .7rem .7rem;border-left:1px solid var(--rule);border-bottom:0}
+ #marks:has(.mark-group:only-child) .score-options{flex-direction:column;gap:.55rem}
+ #marks:has(.mark-group:only-child) .mark-groups{justify-content:center}
+ #inputs{display:flow-root}
+}
+@media(max-width:580px){
+ .math-line{font-size:1.22rem}
+ .math-inline{font-size:1.05em}
+ .mark-groups{gap:.65rem}
+ .mark-groups:has(.mark-group:nth-child(2)) .mark-group{width:100%;border-top:1px solid var(--rule);padding-top:.55rem}
+ #marks .mark-group{padding:0}
+}
+@media print{
+ .math-line,.math-inline,.mark-group,.exam-marks summary,.mark-label{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .math-line{font-size:15pt;overflow:visible}
+ .step{break-inside:avoid}
+ .step h3{break-after:avoid}
+ .score{min-width:9mm}
+ .mark-groups{gap:4mm}
+ #marks{break-inside:avoid}
+ .vocab{display:none}
+ @page{size:A4;margin:13mm}
+ main{padding:0}
+ h1{font-size:15pt;margin-bottom:0}
+ main>p.sub{display:none}
+ h2{font-size:13pt;margin:.65rem 0 0}
+ .panel{margin:0}
+ .step{padding-top:.4rem}
+ .steps{gap:.65rem}
+ .step p,.note,#caption{font-size:10pt;line-height:1.35}
+ .formula,.note{padding:0}
+ .math-line{padding:.16em 0}
+ #visual{max-width:145mm;margin:0 auto}
+ #caption,#origin{margin:.25rem 0}
+ #inputs{display:block}
+ #marks:has(.mark-group:only-child){margin-left:4mm;padding:0 2mm}
+ .mark-label{font-size:10pt}
+}
 </style></head>
 <body><header><nav class="bar" aria-label="Main"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><a href="../../">App Store</a><span> / </span><a href="../#1.71">Statistics and Probability</a><span class="spacer"></span><a href="/past_papers_lc_maths_hl/?view=questions&amp;section=1.7">Past papers</a></nav></header>
 <main><h1>Inferential statistics <small>(HL)</small></h1><p class="sub">Leaving Certificate · Section 1.7</p>
@@ -12,8 +77,8 @@
 <section id="exam" hidden><h2>Higher Level Paper 2</h2><p class="sub">Main sitting, 2015–2026. Filter by question section and skill. The exam papers, full worked solutions and marking schemes stay in your past-paper archive.</p>
 <div class="filter"><label>Question length<select id="length"><option value="">All</option><option value="short">Short · Section A</option><option value="long">Long · Section B</option></select></label><label>Device<select id="skill"><option value="">All devices</option></select></label><label>Search<input id="search" type="search" placeholder="e.g. 2022, mean, p-value"></label></div><p id="count" class="stats" role="status"></p><div id="results"></div><p id="loaderror" class="warning" hidden>Could not load the live archive. <a href="/past_papers_lc_maths_hl/?view=questions&amp;section=1.7">Open the source archive.</a></p></section>
 <div id="study" class="layout"><aside class="left"><h2 id="lefttitle">Choose a device</h2><div class="devices" id="devices"></div>
-<div id="tt5" hidden><label>Source section<select id="group"></select></label><label style="margin-top:12px">Question reference<select id="preset"></select></label><p class="sub" style="margin-top:12px">Open your own Text &amp; Tests 5 book at Chapter 10. Only exercise references and the numerical inputs needed for the independently written solutions appear here.</p><p id="coverage" class="sub"></p></div></aside>
+<div id="tt5" hidden><label>Source section<select id="group"></select></label><label style="margin-top:12px">Question reference<select id="preset"></select></label><p id="bookHelp" class="sub" style="margin-top:12px">Open your own Text &amp; Tests 5 book at Chapter 10. Only exercise references and the numerical inputs needed for the independently written solutions appear here.</p><p id="coverage" class="sub"></p></div></aside>
 <section class="work"><h2 id="title"></h2><p id="origin" class="sub"></p><div class="panel" id="inputs"><div class="fields" id="fields"></div><label id="modeWrap" hidden>Method<select id="mode"></select></label><p id="hint" class="hint" hidden></p><div class="actions"><button id="hintBtn">Show hint</button><button id="next" class="primary">Reveal first step</button><button id="all">Show full solution</button><button id="reset">Reset</button></div>
-<div id="error" class="warning" role="alert" hidden></div><div id="steps" class="steps" aria-live="polite"></div><canvas id="visual" width="780" height="210" role="img" aria-label="Diagram of statistical solution" hidden></canvas><p id="caption" class="sub" hidden></p><p id="warning" class="warning" hidden></p><p id="note" class="note" hidden></p><div class="actions" id="speech" hidden><button id="read">Read revealed solution aloud</button><button id="stop">Stop reading</button></div></div><p class="source">Conventions: retain full precision until the requested final rounding; a printed z-table can produce slightly different rounded values. <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21">Current syllabus §1.7</a> · <a href="../normal_distribution/">Normal tables and curves</a> · <a href="../sampling/">Sampling explorer</a></p></section></div></main>
-<script type="module" src="app.mjs"></script>
+<div id="error" class="warning" role="alert" hidden></div><aside id="marks" aria-label="SEC marking scale" hidden></aside><div id="steps" class="steps" aria-live="polite"></div><canvas id="visual" width="780" height="210" role="img" aria-label="Diagram of statistical solution" hidden></canvas><p id="caption" class="sub" hidden></p><p id="warning" class="warning" hidden></p><p id="note" class="note" hidden></p><div class="actions" id="speech" hidden><button id="read">Read revealed solution aloud</button><button id="stop">Stop reading</button></div></div><p class="source">Conventions: retain full precision until the requested final rounding; a printed z-table can produce slightly different rounded values. <a href="https://www.curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21">Current syllabus $1.7</a> · <a href="../normal_distribution/">Normal tables and curves</a> · <a href="../sampling/">Sampling explorer</a></p></section></div></main>
+<script type="module" src="app.mjs?v=2"></script>
 </body></html>

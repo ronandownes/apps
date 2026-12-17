@@ -14,3 +14,44 @@ assert.throws(()=>solve('propci',{k:101,n:100}));
 assert.throws(()=>solve('sample',{mu:10,s:2,n:50,a:12,b:11},'between'));
 for(const p of presets){if(p.id==='explain')continue;assert.ok(solve(p.id,p.values,p.mode).steps.length,p.ref);}
 console.log(presets.length,'presets checked; representative numeric cases passed');
+
+import temml from './vendor/temml.mjs';
+import {devices} from './engine.mjs';
+import {scales} from './scales.mjs';
+import {presetScales} from './notation.mjs';
+let fractions=0;
+function checkMath(line){
+  if(/^(Reject|Fail to reject) H₀\.$/.test(line))return;
+  assert.ok(!line.includes('/'), 'Use display fractions in '+line);
+  const html=temml.renderToString(line,{displayMode:true,throwOnError:true});
+  if(line.includes('\\dfrac')){
+    assert.match(html,/<mfrac/);
+    assert.match(html,/displaystyle="true"/);
+    fractions++;
+  }
+}
+function checkNotes(text){
+  for(const m of text.matchAll(/(\2)([^$]+)\1/g))checkMath(m[2]);
+}
+for(const [id,d] of Object.entries(devices)){
+  checkNotes(d.hint);
+  const values=Object.fromEntries(d.fields.map(f=>[f.key,f.value]));
+  for(const step of solve(id,values).steps)step.math.split('\n').forEach(checkMath);
+}
+for(const p of presets){
+  assert.equal(!!presetScales(p).length,p.ref.startsWith('LC '),p.ref);
+  checkNotes(p.note);
+  if(p.id!=='explain')for(const step of solve(p.id,p.values,p.mode).steps)step.math.split('\n').forEach(checkMath);
+}
+assert.ok(fractions>300);
+assert.equal(Object.keys(scales).length,13);
+assert.equal(Object.values(scales).flat().length,66);
+for(const groups of Object.values(scales)){
+  for(const [,code,scores] of groups){
+    assert.equal(scores[0],0);
+    assert.equal(scores.at(-1),parseInt(code,10));
+    assert.deepEqual(scores,[...new Set(scores)].sort((a,b)=>a-b));
+  }
+}
+assert.deepEqual(scales['2026-2-2'][1],['(b)(i)–(ii)','15D',[0,3,8,12,15]]);
+console.log('Display fractions, equation rendering and mark scales passed.');

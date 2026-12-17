@@ -1,11 +1,12 @@
-import {devices,solve,fmt} from './engine.mjs';
-import {presets,groupFor} from './presets.mjs';
+import {devices,solve,fmt} from './engine.mjs?v=2';
+import {presets,groupFor} from './presets.mjs?v=2';
+import {equation,richText,spokenText,presetMarks,examMarks} from './notation.mjs';
 const $=id=>document.getElementById(id);
 const mk=(tag,txt,cls)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
 const opt=(label,value)=>new Option(label,value);
 let id='meantest',mode='max',activePreset=null,revealed=0,current=null,view='devices';
 let inputs={};
-const modeOptions={proptest:[['Maximum radius 1/√n (LC syllabus)','max'],['Estimated SE using p̂ (TT5 method)','sample'],['Null-based SE using claimed p₀','null']],sample:[['Above boundary','above'],['Below boundary','below'],['Between boundaries','between'],['Outside boundaries','outside']]};
+const modeOptions={proptest:[['Maximum margin (LC syllabus)','max'],['Estimated SE using p̂ (TT5 method)','sample'],['Null-based SE using claimed p₀','null']],sample:[['Above boundary','above'],['Below boundary','below'],['Between boundaries','between'],['Outside boundaries','outside']]};
 const groups=[...new Set(presets.map(p=>groupFor(p.ref)))];
 const groupTitles={'10.1':'10.1 · Proportion intervals','10.2':'10.2 · Proportion tests','10.3':'10.3 · Sampling distributions','10.4':'10.4 · Mean intervals','10.5':'10.5 · Mean tests'};
 groups.forEach(g=>$('group').add(opt(groupTitles[g]||g,g)));
@@ -22,12 +23,16 @@ function loadDevice(key){
 }
 function renderFields(values={}){
  const dev=devices[id];
- $('title').textContent=dev?.title||'Conceptual explanation';
+ const exam=activePreset?.ref.startsWith('LC ');
+ $('bookHelp').hidden=$('coverage').hidden=!!exam;
+ $('title').textContent=dev?.title||(exam?'Worked solution':'Conceptual explanation');
  $('origin').textContent=activePreset?activePreset.ref+' · '+(groupFor(activePreset.ref)==='Leaving Cert'?'Past paper':'Text & Tests 5'):('Device · '+(dev?.section||''));
  $('fields').replaceChildren();inputs={};
- if(dev){for(const d of dev.fields){let label=mk('label',d.label),inp=mk('input');inp.type='number';inp.step=d.integer?'1':'any';inp.min=d.min;inp.max=d.max;inp.value=values[d.key]??d.value;inp.dataset.key=d.key;inp.addEventListener('input',()=>{activePreset&&( $('origin').textContent=activePreset.ref+' · edited values');resetReveal()});label.append(inp);$('fields').append(label);inputs[d.key]=inp;}}
+ if(dev){for(const d of dev.fields){let label=mk('label',d.label),inp=mk('input');inp.type='number';inp.step=d.integer?'1':'any';inp.min=d.min;inp.max=d.max;inp.value=values[d.key]??d.value;inp.dataset.key=d.key;inp.addEventListener('input',()=>{activePreset&&( $('marks').hidden=true, $('origin').textContent=activePreset.ref+' · edited values');resetReveal()});label.append(inp);$('fields').append(label);inputs[d.key]=inp;}}
  $('modeWrap').hidden=!modeOptions[id];$('mode').replaceChildren(...(modeOptions[id]||[]).map(([label,v])=>opt(label,v)));$('mode').value=mode;
- $('hint').textContent=dev?.hint||'Read the question carefully. Explain the mathematical idea in words before calculating.';$('hint').hidden=true;$('hintBtn').textContent='Show hint';
+ richText($('hint'),dev?.hint||'Read the question carefully. Explain the mathematical idea in words before calculating.');
+ presetMarks($('marks'),activePreset);
+ $('hint').hidden=true;$('hintBtn').textContent='Show hint';
  $('reset').hidden=id==='explain';$('hintBtn').hidden=id==='explain';
  $('mode').onchange=()=>{mode=$('mode').value;toggleBoundary();resetReveal()};
  toggleBoundary();resetReveal();
@@ -38,17 +43,35 @@ function values(){return Object.fromEntries(Object.entries(inputs).map(([k,i])=>
 function resetReveal(){revealed=0;update();}
 function calculate(){
  if(id==='explain')return {steps:[{heading:'Explanation',math:'',why:activePreset?.note||''}],visual:null,warning:''};
- return solve(id,values(),mode);
+ const result=solve(id,values(),mode);
+ // Apply the question's final rounding only after calculating with full precision.
+ const spec={
+  'LC 2026 P2 Q2 (b)(i)':[1,'minutes'],
+  'LC 2025 P2 Q10 (b)':[1,''],
+  'LC 2022 P2 Q5 (a)(i–ii)':[4,''],
+  'LC 2022 P2 Q5 (a)(iii)':[4,'']
+ }[activePreset?.ref];
+ if(spec&&result.visual?.type==='interval'){
+  const [digits,unit]=spec,{lo,hi}=result.visual;
+  result.steps.push({heading:'Round the endpoints',math:'('+lo.toFixed(digits)+', '+hi.toFixed(digits)+')'+(unit?'\\,\\text{'+unit+'}':'')});
+ }
+ return result;
 }
 function update(){
  try{current=calculate();$('error').hidden=true;}catch(e){current=null;$('error').textContent=e.message;$('error').hidden=false;}
  const steps=current?.steps||[];
  revealed=Math.min(revealed,steps.length);
- $('steps').replaceChildren(...steps.slice(0,revealed).map((s,i)=>{const a=mk('article',undefined,'step');a.append(mk('h3',(i+1)+'. '+s.heading));if(s.math)a.append(mk('div',s.math,'formula'));if(s.why)a.append(mk('p',s.why));return a}));
+ $('steps').replaceChildren(...steps.slice(0,revealed).map((s,i)=>{const a=mk('article',undefined,'step');a.append(mk('h3',(i+1)+'. '+s.heading));if(s.math){
+   const lines=mk('div',undefined,'formula');
+   for(const line of s.math.split('\n'))lines.append(equation(line));
+   a.append(lines);
+  }
+  if(s.why){const why=mk('p');richText(why,s.why);a.append(why)}
+  return a}));
  $('next').disabled=!current||revealed>=steps.length;$('all').disabled=!current||revealed>=steps.length;
  $('next').textContent=revealed?'Reveal next step':'Reveal first step';
  const full=!!current&&revealed===steps.length;
- $('note').hidden=!full||!activePreset?.note||id==='explain';$('note').textContent=activePreset?.note||'';
+ $('note').hidden=!full||!activePreset?.note||id==='explain';if(!$('note').hidden)richText($('note'),activePreset.note);else $('note').replaceChildren();
  $('warning').hidden=!full||!current?.warning;$('warning').textContent=current?.warning||'';
  $('visual').hidden=!full||!current?.visual;$('caption').hidden=$('visual').hidden;
  if(!$('visual').hidden)draw(current.visual);
@@ -58,7 +81,7 @@ $('next').onclick=()=>{revealed++;update()};
 $('all').onclick=()=>{revealed=current?.steps.length||0;update()};
 $('reset').onclick=()=>activePreset?renderFields(activePreset.values):loadDevice(id);
 $('hintBtn').onclick=()=>{$('hint').hidden=!$('hint').hidden;$('hintBtn').textContent=$('hint').hidden?'Show hint':'Hide hint'};
-$('read').onclick=()=>{if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let t=$('steps').innerText+( $('note').hidden?'':' '+$('note').textContent);t=t.replace(/x̄/g,'sample mean').replace(/p̂/g,'sample proportion').replace(/μ₀/g,'claimed population mean').replace(/μ/g,'population mean').replace(/σ/g,'standard deviation').replace(/H₀/g,'null hypothesis').replace(/H₁/g,'alternative hypothesis').replace(/√/g,' square root of ').replace(/Φ/g,'normal cumulative probability at ').replace(/±/g,' plus or minus ').replace(/≈/g,' approximately ').replace(/≤/g,' less than or equal to ').replace(/≠/g,' not equal to ').replace(/×/g,' times ');const u=new SpeechSynthesisUtterance(t);u.lang='en-IE';u.rate=.9;window.speechSynthesis.speak(u)};
+$('read').onclick=()=>{if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let t=[...$('steps').children].map(spokenText).join('. ')+($('note').hidden?'':' '+spokenText($('note')));t=t.replace(/\.{2,}/g,'.').replace(/x̄/g,'sample mean').replace(/p̂/g,'sample proportion').replace(/μ₀/g,'claimed population mean').replace(/μ/g,'population mean').replace(/σ/g,'standard deviation').replace(/H₀/g,'null hypothesis').replace(/H₁/g,'alternative hypothesis').replace(/√/g,' square root of ').replace(/Φ/g,'normal cumulative probability at ').replace(/±/g,' plus or minus ').replace(/≈/g,' approximately ').replace(/≤/g,' less than or equal to ').replace(/≠/g,' not equal to ').replace(/×/g,' times ');const u=new SpeechSynthesisUtterance(t);u.lang='en-IE';u.rate=.9;window.speechSynthesis.speak(u)};
 $('stop').onclick=()=>window.speechSynthesis?.cancel();
 function draw(v){
  const c=$('visual'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);g.fillStyle='white';g.fillRect(0,0,W,H);
@@ -119,10 +142,21 @@ function renderExam(){
   links.append(link('Original question',root+'papers/'+q.year+'-P2.pdf#page='+page),link('Full worked solution',root+'worked/'+q.year+'-P2.pdf#page='+page),link('SEC marking scheme',root+'papers/'+q.year+'-scheme.pdf#page='+(q.marks||q.scheme)));
   body.append(links);let examples=presets.filter(p=>p.ref.startsWith('LC '+q.year+' P2 Q'+q.number+' '));
   if(examples.length){const p=mk('div',undefined,'tags');for(const ex of examples){const b=mk('button',ex.ref.replace(/^LC \d+ P2 Q\d+ /,''));b.onclick=()=>showExamPreset(ex);p.append(b)}body.append(mk('p','Interactive worked parts:','sub'),p)}
+  const marks=examMarks(q.id);if(marks)body.append(marks);
   row.append(label,body);return row;
  }));
  if(!filtered.length)$('results').append(mk('p','No questions match these filters.','sub'));
 }
 for(const key of ['search','length','skill'])$(key).addEventListener('input',()=>questions&&renderExam());
 loadDevice('meantest');
-if(location.hash==='#exam')setTab('exam');else if(location.hash==='#tt5')setTab('tt5');
+function openLink(){
+ if(location.hash==='#exam')setTab('exam');
+ else if(location.hash==='#tt5')setTab('tt5');
+ else if(location.hash.startsWith('#example=')){
+  const ref = new URLSearchParams(location.hash.slice(1)).get('example');
+  const p=presets.find(item=>item.ref===ref);
+  if(p){showExamPreset(p);$('all').click()}
+ }
+}
+openLink();
+window.addEventListener('hashchange',openLink);
