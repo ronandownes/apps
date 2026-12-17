@@ -24,6 +24,11 @@ function investigation(code) {
     '1.712':['interval','Could the mean be 500 ml?']
   };
   const entry=links[code],box=$('#samples-link');
+  if(['1.11','1.12','1.13','1.14'].includes(code)){
+    box.hidden=false;
+    box.innerHTML='<a href="counting/'+(code==='1.14'?'#pascal':'')+'">'+(code==='1.14'?'Explore Pascal’s triangle':'Arrange or select? · Interactive counting lab')+' →</a>';
+    return;
+  }
   box.hidden=!entry;
   if(!entry)return;
   box.innerHTML='<a href="sampling/#'+entry[0]+'">'+entry[1]+' →</a>';
