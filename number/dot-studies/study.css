@@ -9,6 +9,7 @@
 body { margin:auto; padding:clamp(10px,2.4vw,36px) 4vw; max-width:1100px }
 nav,header,footer,.controls,.modes,.picker { display:flex; align-items:center; justify-content:space-between; gap:12px }
 nav,footer { font-size:.92rem }
+nav { flex-wrap:wrap; row-gap:0 }
 a { color:#454797; font-weight:600; text-decoration:none; padding:10px 0 }
 a:hover,summary:hover { text-decoration:underline; text-underline-offset:.2em }
 header { margin:16px 0 22px; gap:24px }
@@ -85,12 +86,15 @@ footer { margin-top:16px; flex-wrap:wrap }
   .modes button { flex:1 }
   #board { min-height:180px }
 }
+@media(max-width:620px) {
+  nav a:last-child { width:100%; text-align:center; padding-top:3px }
+}
 @media(max-width:540px) {
   :root { font-size:16px }
   body { padding:6px 3vw 14px }
   header { margin:10px 0 13px; gap:12px 4px }
   nav,footer { font-size:.83rem; gap:4px }
-  nav a:last-child { text-align:right }
+  nav { row-gap:0 }
   h1 { font-size:clamp(1.6rem,7.8vw,2rem) }
   .picker select { min-width:42px; padding:2px }
   .picker button { min-width:42px }

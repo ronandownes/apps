@@ -30,6 +30,7 @@ def check_links(page):
     assert page.locator('a[href="../first-digits/"]').is_visible()
     page.locator('a[href="../dot-studies/"]').click()
     assert page.url == DOTS
+    assert page.locator('a[href="/maths-book-pretext/looking-dot-studies.html"]').is_visible()
     assert page.locator('a[href="/jcmaths/specification/#U.4"]').is_visible()
 
 
