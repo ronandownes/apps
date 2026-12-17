@@ -1,13 +1,79 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Normal distribution | Leaving Certificate Mathematics</title><link rel="icon" href="../../assets/maths-logo.svg"><link rel="stylesheet" href="style.css"></head>
-<body>
-<header class="top"><div class="brand"><a href="../../">Maths apps</a><span> / </span><a href="../">Statistics &amp; probability</a></div><div class="top-actions"><a href="https://ronandownes.github.io/ft/" target="_blank" rel="noopener">Formulae &amp; Tables</a><button id="fullscreen" type="button" aria-label="Toggle full screen">⛶ Full screen</button></div></header>
-<div class="layout"><aside class="sidebar"><h2>Normal distribution</h2><nav id="nav" aria-label="Learning sequence"></nav></aside><main>
-<div class="mobile-nav"><label for="lesson-select">Lesson</label><select id="lesson-select"></select></div>
-<div class="lesson-head"><div><p class="eyebrow">Leaving Certificate Mathematics · Higher Level</p><h1 id="title"></h1></div><div class="step-nav"><button id="prev" aria-label="Previous lesson">← Previous</button><button id="next" aria-label="Next lesson">Next →</button></div></div>
-<div class="tabs" aria-label="Learning mode"><button data-mode="concept">Concept builder</button><button data-mode="practice">Formative assessment</button><button data-mode="worksheet">Worksheet · 6 questions</button></div>
-<div id="content"></div>
-<footer><span>Normal distribution · Version 1</span><a href="../">All statistics &amp; probability topics</a></footer>
-</main></div>
-<script type="module" src="app.mjs"></script>
-</body></html>
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Normal distribution | Leaving Certificate Mathematics</title>
+    <link rel="icon" href="/well-connected-mark.svg" />
+    <link rel="stylesheet" href="style.css?v=2" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <a class="wordmark" href="/"
+          ><img src="/well-connected-mark.svg" width="30" height="30" alt="" />Well Connected</a
+        >
+        <a href="../../?topic=Maths">Maths apps</a>
+        <a href="../#1.38">Statistics &amp; probability</a>
+      </div>
+      <div class="top-actions">
+        <a href="/maths-book-pretext/lc-normal-tables.html" id="book" target="_blank" rel="noopener"
+          >HL book</a
+        >
+        <a href="/ft/#page=36" id="booklet" target="_blank" rel="noopener">Tables · p. 36</a>
+        <button id="calculator" aria-haspopup="dialog">Calculator</button>
+        <button id="fullscreen" type="button" aria-label="Toggle full screen">⛶ Full screen</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2>Normal distribution</h2>
+        <nav id="nav" aria-label="Learning sequence"></nav>
+      </aside>
+      <main>
+        <div class="mobile-nav">
+          <label for="lesson-select">Lesson</label
+          ><select id="lesson-select"></select>
+        </div>
+        <div class="lesson-head">
+          <div>
+            <p class="eyebrow">Leaving Certificate Mathematics · Higher Level</p>
+            <h1 id="title"></h1>
+          </div>
+          <div class="step-nav">
+            <button id="prev" aria-label="Previous lesson">← Previous</button
+            ><button id="next" aria-label="Next lesson">Next →</button>
+          </div>
+        </div>
+        <div class="tabs" aria-label="Learning mode">
+          <button data-mode="reading">Reading</button>
+          <button data-mode="concept">Concept builder</button>
+          <button data-mode="fluency">Procedural fluency</button>
+          <button data-mode="problem-solving">Problem solving</button>
+          <button data-mode="looking-back">Looking back</button>
+          <button data-mode="practice">Formative assessment for learning</button>
+          <button data-mode="worksheet">Worksheet</button>
+        </div>
+        <div id="content"></div>
+        <footer>
+          <span>Normal distribution · Version 2</span
+          ><a href="../">All statistics &amp; probability topics</a>
+        </footer>
+      </main>
+    </div>
+    <dialog id="keypad" aria-labelledby="calc-title">
+      <div class="calc-top">
+        <strong id="calc-title">Calculator</strong>
+        <span id="calc-context"></span>
+        <a href="/calculator/compare/#both" target="_blank" rel="noopener">Open separately ↗</a>
+        <form method="dialog"><button>Close ×</button></form>
+      </div>
+      <iframe title="Well Connected calculators" allowfullscreen></iframe>
+    </dialog>
+    <noscript
+      >Enable JavaScript for the interactive table or
+      <a href="/maths-book-pretext/lc-normal-tables.html">read the lesson</a>.</noscript
+    >
+    <script type="module" src="app.mjs?v=2"></script>
+  </body>
+</html>
