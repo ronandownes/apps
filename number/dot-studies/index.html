@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dot studies · Well Connected Maths</title>
+  <meta name="description" content="Split a number into parts, compare partitions and rearrange the same dots into equal groups. Junior Cycle Maths, U.4 and N.1.">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <nav aria-label="Maths">
+    <a href="../../#2.1">‹ Maths apps</a>
+    <a href="/jcmaths/specification/#U.4">1.4 · Representing mathematics <span aria-hidden="true">↗</span><span class="sr"> (U.4)</span></a>
+  </nav>
+  <header>
+    <h1>Dot studies</h1>
+    <div class="picker" role="group" aria-label="Number of dots">
+      <button id="less" aria-label="One fewer dot">−</button>
+      <select id="number" aria-label="Number of dots"></select>
+      <button id="more" aria-label="One more dot">+</button>
+    </div>
+    <div class="modes" role="group" aria-label="Study">
+      <button id="split" aria-pressed="true">Partitions</button>
+      <button id="equal" aria-pressed="false">Equal groups</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="study" aria-labelledby="prompt">
+      <button id="screen" hidden title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+      <h2 id="prompt"></h2>
+      <p id="hint"></p>
+      <div id="board">
+        <div id="row" role="group" aria-label="Split or join the dots"></div>
+        <div id="array" hidden role="img"></div>
+      </div>
+      <div role="status" aria-atomic="true">
+        <div id="expression"></div>
+        <p id="words"></p>
+      </div>
+      <div class="controls" id="partition-tools">
+        <button id="reset">Start again</button>
+        <button class="primary" id="next">Another way →</button>
+      </div>
+      <div class="controls" id="group-tools" hidden>
+        <label for="size">Dots per group</label>
+        <div class="picker">
+          <button id="smaller" aria-label="One fewer in each group">−</button>
+          <select id="size" aria-label="Dots per group"></select>
+          <button id="bigger" aria-label="One more in each group">+</button>
+        </div>
+        <button id="turn">Turn array</button>
+      </div>
+    </section>
+    <noscript>Turn on JavaScript to move the dots.</noscript>
+
+    <details id="ways">
+      <summary id="ways-title">How many partitions are there?</summary>
+      <div class="inside">
+        <p id="explain"></p>
+        <div id="choices"></div>
+        <div id="pages" class="controls" hidden>
+          <button id="back" aria-label="Previous partitions">←</button>
+          <span id="range" role="status"></span>
+          <button id="forward" aria-label="Next partitions">→</button>
+        </div>
+        <p id="conclusion"></p>
+      </div>
+    </details>
+    <details id="compare">
+      <summary>Compare representations · U.4</summary>
+      <div class="inside">
+        <p id="hands"></p>
+        <figure>
+          <div id="bar" role="img"></div>
+          <figcaption id="caption"></figcaption>
+        </figure>
+        <p id="algebra"></p>
+        <p id="discuss"></p>
+      </div>
+    </details>
+  </main>
+  <footer>
+    <a href="../count-them/?start=question">‹ Count them</a>
+    <a href="../first-digits/">Extension · First digits</a>
+    <a href="../dot-match/">Dot match →</a>
+  </footer>
+</body>
+</html>

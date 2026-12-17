@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First digits · Benford’s law | Maths apps</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#202942;--teal:#155e72;--blue:#494aac;--orange:#b64c0c;--rule:#dfe3ef}
+body{margin:auto;max-width:900px;padding:24px 4vw 36px;background:#f6f7fc;color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+nav,.controls,.stepper,.jumps,.compare{display:flex;align-items:center;gap:8px}
+nav,.controls{justify-content:space-between;flex-wrap:wrap}
+a{display:inline-flex;align-items:center;min-height:44px;color:#454797;text-decoration:none;font-weight:650}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.04em;margin:16px 0 8px}
+p{margin:8px 0 16px}
+mark{background:#ffead8;color:#963c06;border-radius:4px;padding:0 2px;font-weight:750}
+section{background:white;border:1px solid var(--rule);border-radius:20px;padding:18px 24px 12px}
+.controls{margin:0 0 14px}
+.stepper{gap:0}
+.stepper label{font-weight:650;margin-right:14px}
+button,input{color:inherit;background:white;font:inherit;font-weight:650;border:1px solid #c9cfe3;border-radius:10px;min-height:44px;min-width:44px}
+button{padding:5px 13px;color:#454797;cursor:pointer;touch-action:manipulation}
+button:hover:enabled{border-color:var(--blue);background:#f1f2fe}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:#e8e9fb;border-color:var(--blue)}
+.stepper button{font-size:22px;border-radius:10px 0 0 10px}
+#more{border-radius:0 10px 10px 0}
+#size{text-align:center;width:4.2em;appearance:textfield;border-width:1px 0;border-radius:0}
+#size::-webkit-inner-spin-button,#size::-webkit-outer-spin-button{appearance:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;z-index:1}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{padding:4px 10px}
+th:first-child{width:4em;text-align:center;padding-left:0}
+thead th{color:var(--teal);line-height:1.3;padding-bottom:10px}
+thead th:first-child{color:var(--ink)}
+thead th:nth-child(3){color:var(--blue)}
+thead th:last-child,tbody td:last-child{width:5.7em;color:var(--orange);text-align:right;padding-right:2px}
+thead small{display:block;color:#495573;font-size:.9em;font-weight:500;margin-top:3px}
+tr{border-bottom:1px solid #ebedf6}
+tbody tr:last-child{border:0}
+td:nth-child(2){border-right:1px solid #ebedf6}
+.bar{display:flex;align-items:center;padding-right:var(--space);position:relative}
+.bar::before{content:"";height:.76em;flex:0 0 var(--width);background:var(--teal);border-radius:2px 6px 6px 2px}
+td:nth-child(3) .bar::before{background:var(--blue)}
+.bar span{position:absolute;right:0}
+tbody{--space:3ch}
+.show-law tbody{--space:7ch}
+.compare{cursor:pointer;min-height:48px;width:fit-content;font-weight:650;color:#454797;margin-top:4px}
+#law{min-width:0;min-height:0;width:20px;height:20px;accent-color:var(--blue);margin:0}
+#note{margin:0 0 8px;max-width:70ch}
+#prompt{margin:14px 4px 0;font-weight:550}
+summary{cursor:pointer;width:fit-content;padding:12px 4px;color:#454797;font-weight:650}
+#lists{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#lists strong{color:var(--teal)}
+#lists div+div strong{color:var(--blue)}
+#lists p{margin:4px 0;max-height:14em;overflow:auto;overflow-wrap:anywhere;line-height:1.75}
+@media(max-width:700px){
+ body{padding:10px 3vw 24px;font-size:16px}
+ section{padding:14px 12px 8px}
+ .stepper,.jumps{width:100%;justify-content:center}
+ .stepper label{margin-right:auto}
+ .jumps button{flex:1}
+ th,td{padding:5px}
+ th:first-child{width:3.3em}
+ thead small{font-size:.82em}
+ thead th:last-child,tbody td:last-child{width:4.8em}
+ .show-law table{font-size:14px}
+ .show-law .bar{display:grid;grid-template-rows:auto 6px;gap:2px;padding:0}
+ .show-law .bar::before{grid-row:2;height:6px;width:var(--width)}
+ .show-law .bar span{grid-row:1;position:static;margin:auto}
+}
+@media(max-width:390px){
+ nav{font-size:14px}
+ .stepper label{font-size:14px;max-width:7em}
+ .show-law thead small{display:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Maths activities">
+  <a href="../../#2.1">‹ Maths apps</a>
+  <a href="../count-them/?start=question">Count them</a>
+  <a href="../dot-studies/">Dot studies</a>
+</nav>
+<main>
+<h1>What is the first digit?</h1>
+<p>In <mark>1</mark>28 it’s <strong>1</strong>. Start two lists at 1. Add 1 each time in one list and double each time in the other. Which digit starts the most numbers in each list?</p>
+<section aria-label="First digit investigation">
+  <div class="controls">
+    <div class="stepper">
+      <label for="size">Numbers in each list</label>
+      <button id="less" aria-label="One fewer number">−</button>
+      <input id="size" type="number" inputmode="numeric" min="1" max="1000" value="12">
+      <button id="more" aria-label="One more number">+</button>
+    </div>
+    <div class="jumps" role="group" aria-label="Set the length of both lists">
+      <button data-size="99">99</button><button data-size="100">100</button><button data-size="1000">1,000</button>
+    </div>
+  </div>
+  <table>
+    <thead><tr>
+      <th scope="col">Digit</th>
+      <th scope="col">Add 1<small id="counting"></small></th>
+      <th scope="col">Double<small id="doubling"></small></th>
+      <th scope="col" class="prediction" hidden>Benford</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <label class="compare"><input type="checkbox" id="law">Compare with Benford’s law</label>
+  <p id="note" hidden>In some lists, about 30% of numbers start with 1 and about 5% start with 9. Benford’s law describes this pattern. As you keep doubling, the percentages for the powers of two approach Benford’s values. Counting to 100 gives a different pattern.</p>
+</section>
+<p id="prompt" role="status"></p>
+<details>
+  <summary>Check both lists</summary>
+  <div id="lists">
+    <div><strong>Add 1</strong><p tabindex="0" aria-label="Counting numbers"></p></div>
+    <div><strong>Double</strong><p tabindex="0" aria-label="Powers of two"></p></div>
+  </div>
+</details>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const input = $('#size');
+const presets = document.querySelectorAll('[data-size]');
+const max = Number(input.max);
+// Keep every first digit exact, even when a power has hundreds of digits.
+const add = Array.from({length:max}, (_,i) => String(i+1));
+const double = add.map((_,i) => String(2n ** BigInt(i)));
+const percent = part => (100*part).toFixed(1)+'%';
+const predictions = Array.from({length:9}, (_,i) => Math.log10(1+1/(i+1)));
+const rows = predictions.map((share,i) => {
+  const row = $('tbody').insertRow();
+  row.innerHTML = '<th scope="row">'+(i+1)+'</th>'+
+    '<td><div class="bar"><span></span></div></td>'.repeat(2)+
+    '<td class="prediction" hidden>'+percent(share)+'</td>';
+  return row.querySelectorAll('.bar');
+});
+let lengthShown = Number(input.value);
+function preview(list,n){
+  const first = list.slice(0,Math.min(n-1,4));
+  const last = list[n-1];
+  if(n>5) first.push('…');
+  const end = last.length>7 ? last.slice(1,5)+'…' : last.slice(1);
+  first.push('<mark>'+last[0]+'</mark>'+end);
+  return first.join(', ');
+}
+function tally(list,n){
+  const counts = Array(9).fill(0);
+  for(let i=0;i<n;i++) counts[Number(list[i][0])-1]++;
+  return counts;
+}
+function showLists(){
+  if(!$('details').open) return;
+  document.querySelectorAll('#lists p').forEach((box,i) => {
+    const list = i===0 ? add : double;
+    box.innerHTML = list.slice(0,lengthShown).map(v => '<mark>'+v[0]+'</mark>'+v.slice(1)).join(', ');
+  });
+}
+$('details').ontoggle = showLists;
+function render(n){
+  lengthShown = n;
+  input.value = n;
+  $('#less').disabled = n===1;
+  $('#more').disabled = n===max;
+  presets.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.size)===n));
+  $('#counting').innerHTML = preview(add,n);
+  $('#doubling').innerHTML = preview(double,n);
+  showLists();
+  const compare = $('#law').checked;
+  $('section').classList.toggle('show-law',compare);
+  document.querySelectorAll('.prediction, #note').forEach(cell => cell.hidden = !compare);
+  const counts = [tally(add,n),tally(double,n)];
+  const peak = Math.max(...counts[0],...counts[1]);
+  rows.forEach((bars,i) => bars.forEach((bar,j) => {
+    const value = counts[j][i];
+    bar.style.setProperty('--width',100*value/peak+'%');
+    bar.firstElementChild.textContent = compare ? percent(value/n) : value;
+  }));
+  let prompt = 'Try 99 numbers in each list. What do you expect to change when you add one more?';
+  if(n===12) prompt = '1, 10, 11 and 12 start with 1. Can you find four numbers starting with 1 in the other list?';
+  if(n===99) prompt = 'Every first digit occurs 11 times when you count to 99. Which row will change at 100?';
+  if(n===100) prompt = 'How many numbers start with 1 in each list? Try 1,000. Do the proportions change much?';
+  if(n===1000) prompt = compare ? 'Which list comes closer to Benford’s prediction for 1? How about 9?' :
+    'Compare the counts for 1 and 9 in each list. What do you notice?';
+  if(n<10) prompt = 'Watch the highlighted digits as you press +. What will happen when you reach 10?';
+  $('#prompt').textContent = prompt;
+}
+function applyInput(){
+  render(input.validity.valid && input.value ? input.valueAsNumber : lengthShown);
+}
+input.addEventListener('change',applyInput);
+input.addEventListener('keydown',e => { if(e.key==='Enter') applyInput(); });
+$('#less').onclick = () => render(lengthShown-1);
+$('#more').onclick = () => render(lengthShown+1);
+presets.forEach(button => button.onclick = () => render(Number(button.dataset.size)));
+$('#law').onchange = () => render(lengthShown);
+render(lengthShown);
+</script>
+</body>
+</html>

@@ -184,11 +184,18 @@ footer{margin-top:20px}
 @media(max-height:590px) and (orientation:landscape){
  #board[data-long-lines] .dots{grid-template-rows:110px 36px}
 }
+@media(max-width:440px){
+ nav{font-size:clamp(12px,3.35vw,14px)}
+ nav a{min-height:40px;display:flex;align-items:center}
+ #try3d svg{width:18px}
+}
+@media(max-width:355px){#try3d svg{display:none}}
 </style>
 </head>
 <body>
 <nav>
   <a href="../../?topic=Maths#junior-cycle-number">‹ Maths apps</a>
+  <a href="../dot-studies/">Dot studies</a>
   <a id="try3d" href="?set=3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path fill="#d6edf0" d="M2 7 11 2 22 6 13 11Z"/><path fill="#b7dce3" d="M13 11 22 6V17L13 22Z"/><path d="M2 7V18L13 22"/></svg>Try 3D</a>
   <a href="../place-value/">Place value →</a>
 </nav>
