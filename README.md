@@ -2,6 +2,12 @@
 
 [Open the app index](https://ronandownes.github.io/apps/) · [Junior Cycle algebra](https://ronandownes.github.io/apps/#4) · [Leaving Cert](https://ronandownes.github.io/apps/#6)
 
+## Teaching with the book
+
+Use the [shared lesson guide](https://github.com/ronandownes/maths-book-pretext/blob/main/docs/LESSON_WRITING.md) when writing or revising activities. Match the objects, terms, diagrams and starting values in the book. Introduce the words before asking pupils to use them. Let pupils predict, change the model and explain what they see. Use a short quiz to find out what needs another look. Give a hint that fits the error, let pupils correct it and check with a fresh example.
+
+For a working example see [Recognising Multiples](apps/number/skip-counting-lcm/groups.html) and [the paired lesson](https://ronandownes.github.io/maths-book-pretext/number-multiples-foundations.html). Run `python3 tests/check_multiples.py` to check the model, quiz and links.
+
 ## Publishing an app
 
 The root `index.html` is the live catalogue. List each new maths activity there in the same commit that publishes it. Keep Junior Cycle first, followed by Leaving Cert, Transition Year and shared maths tools. Preserve the Science collection.

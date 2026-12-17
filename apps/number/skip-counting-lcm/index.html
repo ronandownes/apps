@@ -1,15 +1,51 @@
 <!doctype html>
 <html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skip counting and LCM | Well Connected Maths Apps</title><link rel="icon" href="../../../assets/favicon.svg"><style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:17px system-ui,sans-serif;color:#222;background:white}main{max-width:1450px;margin:auto;padding:12px 20px}h1{font-size:22px;margin:8px 0}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #aeb4ba;border-radius:5px;padding:7px 11px}button{cursor:pointer}button.primary,button[aria-pressed=true]{background:#41474d;color:white;border-color:#41474d}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2D7DD2;outline-offset:2px}button:disabled{opacity:.45;cursor:default}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px;margin:12px 0}.controls label{display:inline-flex;align-items:center;gap:6px}.tabs{display:flex;flex-wrap:wrap;gap:5px}.toolbar{border-bottom:1px solid #e3e5e6;padding-bottom:10px}.question{font-size:clamp(23px,3vw,34px);margin:22px 0 14px}.rows{display:grid;gap:14px;margin:12px 0 20px}.row{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;padding:5px 0}.rowlabel{width:62px;flex:none;align-self:center;font-weight:650;color:#545b61}.sequence{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;flex:1;min-width:0}.cell{display:flex;flex-direction:column;align-items:center;min-width:52px}.number{font-variant-numeric:tabular-nums;min-width:64px;min-height:49px;padding:7px 8px;text-align:center;border:1px solid #d2d5d7;border-radius:4px;font-size:clamp(20px,2.7vw,32px);background:white;color:#222}.counting .number{border:0;border-bottom:2px solid #92989e;font-size:clamp(24px,4vw,42px);border-radius:0}.number[aria-pressed=true]{background:#d9dce0;color:#222;outline:2px solid #535a61;outline-offset:1px}.number.common{background:#e5e8ea;border:2px solid #8a949c;font-weight:650}.number.lowest{background:#fbe7e7;color:#a61e24;border:2px solid #c82b32;font-weight:750}.number.common[aria-pressed=true],.number.lowest[aria-pressed=true]{outline:2px solid #41474d;outline-offset:2px}.more{border:0;background:transparent;color:#626970;font-size:32px;line-height:1;min-height:49px;padding:4px 14px}.more:hover{background:#f0f1f2}.dots{display:flex;flex-direction:column;align-items:center;gap:5px;margin-bottom:9px}.dot{display:block;border-radius:50%;width:clamp(10px,1.6vw,18px);height:clamp(10px,1.6vw,18px);background:#444}.feedback{font-weight:650;min-height:1.5em;margin:10px 0}.good{color:#236941}.bad{color:#984222}.reason{font-weight:650;font-size:clamp(19px,2.5vw,28px);margin:8px 0}.reason .red{color:#b82026}.muted{color:#626970;font-size:14px;margin:8px 0}.answer-input{width:115px;font-size:22px}input[type=range]{accent-color:#535a61;width:clamp(100px,18vw,230px);padding:0}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:14px;height:14px;border:2px solid #8a949c;background:#e5e8ea;border-radius:3px}.swatch.red{background:#fbe7e7;border-color:#c82b32}.found{font-size:20px;min-height:1.5em}.found:empty{display:none}@media(max-width:600px){main{padding:8px 10px}.controls{gap:7px}.rowlabel{width:42px}.number{min-width:46px;min-height:40px;padding:4px 6px}.cell{min-width:38px}.sequence{gap:5px}.row{gap:4px}}
-</style></head><body><header data-wcm-nav data-topic="Number"><button id="full" title="Full screen" aria-label="Full screen">⛶</button></header><main><div class="wcm-crumb"><a class="wcm-back" href="../../../index.html?topic=Number">‹ Number</a> / <strong>Skip counting and LCM</strong></div><h1>Skip counting and LCM</h1>
+
+main .wcm-crumb{flex-wrap:wrap;gap:6px 12px}
+.wcm-crumb a:not(.wcm-back){color:#295d7c;text-underline-offset:3px}
+#words{line-height:1.45;margin:8px 0;max-width:60ch}
+#thinking{color:#424d54;line-height:1.4;margin:0 0 12px}
+.question{margin:16px 0 6px}
+.feedback:empty,.reason:empty{display:none}
+.feedback,.reason{max-width:62ch;line-height:1.4}
+.controls #choices{margin:0}
+.toolbar{padding-bottom:0}
+.practice{border-top:1px solid #e3e5e6;padding-top:12px}
+@media (max-width:600px){
+  .controls.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .controls.tabs button{font-size:14px;min-height:44px;padding:5px 2px}
+  .question{font-size:21px}
+  body .wcm-bar{position:static}
+  .controls #choices label{gap:4px}
+  body{font-size:16px}
+}
+</style></head><body><header data-wcm-nav data-topic="Number"><button id="full" title="Full screen" aria-label="Full screen">⛶</button></header><main>
+<nav class="wcm-crumb" aria-label="Related activities">
+  <a class="wcm-back" href="../../../index.html?topic=Number">‹ Number</a>
+  <a href="groups.html">Recognising multiples</a>
+  <a href="/maths-book-pretext/number-multiples-foundations.html" target="_top">Book · N20.1</a>
+</nav><h1>Skip counting and LCM</h1>
 <div class="controls tabs" aria-label="Activity"><button id="skip" aria-pressed="true">Skip counting</button><button id="common" aria-pressed="false">Common multiples</button><button id="lcm" aria-pressed="false">Lowest common multiple</button></div>
-<div class="toolbar"><div class="controls"><label id="skipLabel">Count in <select id="step"></select></label><label id="compareLabel" hidden>Numbers <select id="compare"><option value="2">Two</option><option value="3">Three</option></select></label><div id="choices" class="controls" hidden><label>× <select id="a" aria-label="First number"></select></label><label>× <select id="b" aria-label="Second number"></select></label><label id="cLabel" hidden>× <select id="c" aria-label="Third number"></select></label></div><label>Multiples shown <input id="steps" type="range" min="1" max="12" value="3"><output id="stepsOut">3</output></label><button id="dots">Hide dots</button></div><div class="controls"><label>Difficulty <select id="difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Difficult</option></select></label><button id="random">Random question</button><button id="hint" hidden>Show common multiples</button></div></div>
-<p class="question" id="question"></p><div class="rows" id="rows"></div><form id="quiz" class="controls"><label>Answer <input id="answer" class="answer-input" type="number" min="1" step="1" required autocomplete="off"></label><button class="primary">Check</button><button type="button" id="next" hidden>Next</button></form><p class="feedback" id="feedback" role="status"></p><p class="reason" id="reason"></p><p class="found" id="found"></p><div id="legend" class="legend" hidden><span><i class="swatch"></i> Common multiples</span><span id="lowestLegend" hidden><i class="swatch red"></i> Lowest common multiple</span></div><p class="muted" id="note"></p></main>
+<p id="words"></p>
+<div class="toolbar"><div class="controls"><label id="skipLabel">Count in <select id="step"></select></label><label id="compareLabel" hidden>Numbers <select id="compare"><option value="2">Two</option><option value="3">Three</option></select></label><div id="choices" class="controls" hidden><label>× <select id="a" aria-label="First number"></select></label><label>× <select id="b" aria-label="Second number"></select></label><label id="cLabel" hidden>× <select id="c" aria-label="Third number"></select></label></div><label>Multiples shown <input id="steps" type="range" min="1" max="12" value="3"><output id="stepsOut">3</output></label><button id="dots">Hide dots</button></div></div>
+<p class="question" id="question"></p><p id="thinking"></p>
+<div class="rows" id="rows"></div>
+<form id="quiz" class="controls" novalidate><label>Answer <input id="answer" class="answer-input" type="number" min="1" step="1" inputmode="numeric" required aria-describedby="question" autocomplete="off"></label><button class="primary">Check</button><button type="button" id="next" hidden>Next</button></form><p class="feedback" id="feedback" role="status"></p><p class="reason" id="reason"></p><p class="found" id="found"></p><div id="legend" class="legend" hidden><span><i class="swatch"></i> Common multiples</span><span id="lowestLegend" hidden><i class="swatch red"></i> Lowest common multiple</span></div><p class="muted" id="note"></p>
+<div class="controls practice"><label>Difficulty <select id="difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Difficult</option></select></label><button id="random">Random question</button><button id="hint" hidden>Show common multiples</button></div>
+</main>
 <script>
 'use strict';const $=id=>document.getElementById(id),gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
 const names=['','ones','twos','threes','fours','fives','sixes','sevens','eights','nines','tens','elevens','twelves'];
-let mode='skip',dots=true,show=false,solved=false,selected=[],found=new Set(),expected=0;
-for(const [id,v] of [['step',1],['a',2],['b',3],['c',4]]){for(let k=1;k<=12;k++){const o=document.createElement('option');o.value=k;o.textContent=k;$(id).append(o)}$(id).value=v}
+const params = new URLSearchParams(location.search);
+function readNumber(key, fallback, max) {
+  const value = Number(params.get(key));
+  return Number.isInteger(value) && value >= 1 && value <= max ? value : fallback;
+}
+let mode = ['skip', 'common', 'lcm'].includes(params.get('mode')) ? params.get('mode') : 'skip';
+if (params.get('compare') === '3') $('compare').value = '3';
+let dots=true,show=false,solved=false,selected=[],found=new Set(),expected=0;
+for(const [id,v] of [['step',3],['a',2],['b',3],['c',4]]){for(let k=1;k<=12;k++){const o=document.createElement('option');o.value=k;o.textContent=k;$(id).append(o)}$(id).value=readNumber(id,v,12)}
 const comparing=()=>mode!=='skip',vals=()=>comparing()?[$('a').value,$('b').value,...($('compare').value==='3'?[$('c').value]:[])].map(Number):[Number($('step').value)];
 const words=v=>v.length===1?String(v[0]):v.slice(0,-1).join(', ')+' and '+v[v.length-1];
 function count(){return Number($('steps').value)}
@@ -17,18 +53,128 @@ function maxCount(v){return comparing()?Math.max(12,3*v.reduce(lcm)/Math.min(...
 function setLimit(v){$('steps').max=maxCount(v);if(count()>maxCount(v))$('steps').value=maxCount(v)}
 function setCount(n){$('steps').value=Math.max(1,Math.min(Number($('steps').max),n));render()}
 function note(txt,good){$('feedback').textContent=txt;$('feedback').className='feedback '+(good?'good':'bad')}
-function selectCell(i,n){if(mode==='skip')return;if(solved){solved=false;$('reason').textContent='';$('lowestLegend').hidden=true}selected[i]=selected[i]===n?null:n;const active=selected.filter(x=>x!=null);if(active.length&&active.every(x=>x===active[0]))$('answer').value=active[0];else $('answer').value='';$('feedback').textContent='';render()}
+function clearResponse() {
+  solved = false;
+  $('feedback').textContent = '';
+  $('reason').textContent = '';
+  $('next').hidden = true;
+}
+function selectCell(i,n) {
+  if (mode === 'skip') return;
+  clearResponse();
+  selected[i] = selected[i] === n ? null : n;
+  const active = selected.filter(x => x != null);
+  const agree = active.every(x => x === active[0]);
+  $('answer').value = agree && active.length ? active[0] : '';
+  if (!agree) note('Look at the numbers you picked. Can you find the same number in each row?', false);
+  render();
+  $('rows').children[i].querySelectorAll('button')[n / vals()[i] - 1].focus({preventScroll:true});
+}
+
+function explain(v) {
+  const step = v[0], k = count(), largest = Math.max(...v);
+  if (mode === 'skip') {
+    $('words').textContent = 'Each whole group of ' + step + ' adds ' + step + ' to the total. These totals are multiples of ' + step + '.';
+    $('question').textContent = 'Count in ' + names[step] + '. What comes next?';
+    $('thinking').textContent = 'I have ' + k + (k === 1 ? ' group' : ' groups') + ' of ' + step + '. That gives ' + k + ' × ' + step + ' = ' + k * step + '.';
+  } else {
+    $('words').textContent = mode === 'common'
+      ? 'A common multiple is a multiple of all your numbers. Keep counting until you find a match in every row.'
+      : 'The lowest common multiple (LCM) is the first positive number the lists have in common.';
+    $('question').textContent = mode === 'common'
+      ? 'Find a positive common multiple of ' + words(v) + '.'
+      : 'Find the lowest common multiple of ' + words(v) + '.';
+    $('thinking').textContent = 'I count in ' + names[largest] + ' from ' + largest + '. At each step I check the other ' + (v.length === 2 ? 'row.' : 'rows.');
+  }
+}
+function products(n, v) {
+  return v.map(step => (n / step) + ' × ' + step).join(' = ') + ' = ' + n;
+}
 function render(){const v=vals(),multi=comparing(),low=v.reduce(lcm);setLimit(v);expected=multi?low:v[0]*(count()+1);
-for(const id of ['skip','common','lcm'])$(id).setAttribute('aria-pressed',String(mode===id));$('skipLabel').hidden=multi;$('compareLabel').hidden=!multi;$('choices').hidden=!multi;$('cLabel').hidden=!multi||v.length!==3;$('dots').hidden=multi;$('dots').textContent=dots?'Hide dots':'Show dots';$('hint').hidden=!multi;$('hint').textContent=show?'Hide common multiples':'Show common multiples';$('stepsOut').textContent=count();$('next').hidden=mode!=='skip'||!solved;$('question').textContent=mode==='skip'?'Count in '+names[v[0]]+'. What comes next?':mode==='common'?'Find common multiples of '+words(v)+'.':'Find the lowest common multiple of '+words(v)+'.';
+for(const id of ['skip','common','lcm'])$(id).setAttribute('aria-pressed',String(mode===id));$('skipLabel').hidden=multi;$('compareLabel').hidden=!multi;$('choices').hidden=!multi;$('cLabel').hidden=!multi||v.length!==3;$('dots').hidden=multi;$('dots').textContent=dots?'Hide dots':'Show dots';$('hint').hidden=!multi;$('hint').textContent=show?'Hide common multiples':'Show common multiples';$('stepsOut').textContent=count();$('next').hidden=mode!=='skip'||!solved;explain(v);
 $('rows').replaceChildren();v.forEach((step,i)=>{const row=document.createElement('div');row.className='row'+(!multi?' counting':'');if(multi){const label=document.createElement('span');label.className='rowlabel';label.textContent='× '+step;row.append(label)}const seq=document.createElement('div');seq.className='sequence';for(let k=1;k<=count();k++){const n=k*step,cell=document.createElement('div');cell.className='cell';if(!multi&&dots){const stack=document.createElement('div');stack.className='dots';stack.setAttribute('aria-hidden','true');for(let j=0;j<step;j++){const d=document.createElement('span');d.className='dot';stack.append(d)}cell.append(stack)}const b=document.createElement(multi?'button':'div');b.className='number';b.textContent=n;if(multi){b.type='button';b.setAttribute('aria-label','Multiples of '+step+': '+n);b.setAttribute('aria-pressed',String(selected[i]===n));if((show||found.has(n)||solved)&&n%low===0)b.classList.add('common');if(mode==='lcm'&&solved&&n===low)b.classList.add('lowest');b.onclick=()=>selectCell(i,n)}cell.append(b);seq.append(cell)}const more=document.createElement('button');more.type='button';more.className='more';more.textContent='…';more.title='Show three more multiples';more.setAttribute('aria-label','Show three more multiples');more.disabled=count()>=Number($('steps').max);more.onclick=()=>{if(!multi){solved=false;$('answer').value='';$('feedback').textContent='';$('reason').textContent=''}setCount(count()+3)};seq.append(more);row.append(seq);$('rows').append(row)});
 $('legend').hidden=!multi||!(show||solved||found.size);$('lowestLegend').hidden=mode!=='lcm'||!solved;$('found').textContent=mode==='common'&&found.size?'Found: '+[...found].sort((a,b)=>a-b).join(', '):'';$('note').textContent=multi?'Select the same number in each row, or type an answer. Use the slider or … to extend the lists.':'Use the slider or … to show more numbers.'}
 function reset(){show=false;solved=false;selected=[];found.clear();$('answer').value='';$('feedback').textContent='';$('reason').textContent='';render()}
 function newMode(m){if(mode===m)return;mode=m;$('steps').value=3;reset()}
 for(const id of ['skip','common','lcm'])$(id).onclick=()=>newMode(id);for(const id of ['step','a','b','c','compare'])$(id).onchange=()=>{$('steps').value=3;reset()};
-$('steps').oninput=()=>{if(!comparing()){solved=false;$('answer').value='';$('feedback').textContent='';$('reason').textContent=''}render()};$('dots').onclick=()=>{dots=!dots;render()};
+$('steps').oninput=()=>{if(!comparing()){clearResponse();$('answer').value=''}else{selected.forEach((value,i)=>{if(value>count()*vals()[i])selected[i]=null})}render()};$('dots').onclick=()=>{dots=!dots;render()};
 $('hint').onclick=()=>{show=!show;if(show){const v=vals();setLimit(v);$('steps').value=Math.max(count(),3*v.reduce(lcm)/Math.min(...v))}render()};
-$('quiz').onsubmit=e=>{e.preventDefault();const n=Number($('answer').value),v=vals();if(!Number.isSafeInteger(n)||n<1)return;const chosen=selected.filter(x=>x!=null);if(comparing()&&chosen.some(x=>x!==n)){note('Select the same number in each list, or clear your selections.',false);return}if(mode==='skip'){solved=n===expected;note(solved?'Correct!':'Try again.',solved);$('reason').textContent=solved?'Add '+v[0]+' each time.':'';render();return}if(n%expected!==0){note('Not quite. That number must appear in every list.',false);return}if(mode==='lcm'&&n!==expected){note(n+' is a common multiple. Can you find a smaller one?',false);found.add(n);render();return}if(mode==='common'){if(found.has(n)){note('You already found '+n+'. Find another common multiple.',false);return}found.add(n);note('Correct! '+n+' is a common multiple.',true);$('reason').textContent='Can you find another?';const needed=Math.max(...v.map(x=>n/x));if(needed<=Number($('steps').max))$('steps').value=Math.max(count(),needed);selected=[];$('answer').value='';render();return}solved=true;note('Correct!',true);$('reason').textContent='';const span=document.createElement('span');span.className='red';span.textContent='LCM = '+expected;$('reason').append(span);$('steps').value=Math.max(count(),expected/Math.min(...v));render()};
+$('quiz').onsubmit = event => {
+  event.preventDefault();
+  const raw = $('answer').value.trim(), n = Number(raw), v = vals(), step = v[0];
+  const chosen = selected.filter(x => x != null);
+  if (comparing() && chosen.some(x => x !== n)) {
+    note('Find the same number in each row, or type a new answer.', false);
+    return;
+  }
+  if (!raw || !Number.isSafeInteger(n) || n < 0) {
+    note('Enter a positive whole number. Start at 1 and count up.', false);
+    return;
+  }
+  if (n === 0) {
+    note('Zero is a multiple too. We want a positive multiple here. ' +
+      (comparing() ? 'Start at the first number in each row.' : 'Add one group of ' + step + ' to ' + count() * step + '.'), false);
+    return;
+  }
+  if (mode === 'skip') {
+    const total = count() * step;
+    solved = n === expected;
+    if (solved) {
+      note('Yes. ' + total + ' + ' + step + ' = ' + n + '. You now have ' + (count() + 1) + ' groups of ' + step + '.', true);
+      $('reason').textContent = 'Say why ' + n + ' is a multiple of ' + step + '.';
+    } else {
+      const first = n === total ? 'That is the total so far.'
+        : n % step === 0 ? 'That is a multiple of ' + step + '. We need the very next one.'
+        : 'Each step adds a whole group of ' + step + '.';
+      note(first + ' What is ' + total + ' + ' + step + '? Change your answer and check again.', false);
+    }
+    render();
+    return;
+  }
+  const missed = v.find(x => n % x !== 0);
+  if (missed) {
+    const remainder = n % missed;
+    note('Grouping ' + n + ' in ' + names[missed] + ' leaves ' + remainder +
+      ' over. Pick a multiple of ' + missed + ' and check every row again.', false);
+    return;
+  }
+  if (mode === 'lcm' && n !== expected) {
+    note(n + ' is a common multiple. Look for an earlier match, starting with ' + Math.max(...v) + '.', false);
+    found.add(n);
+    render();
+    return;
+  }
+  if (mode === 'common' && found.has(n)) {
+    note('You already found ' + n + '. Can you use it to make a bigger common multiple?', false);
+    return;
+  }
+  const needed = Math.max(...v.map(x => n / x));
+  if (needed <= Number($('steps').max)) $('steps').value = Math.max(count(), needed);
+  if (mode === 'common') {
+    found.add(n);
+    note('Yes. ' + products(n,v) + '. Can you find another common multiple?', true);
+    selected = [];
+    $('answer').value = '';
+  } else {
+    solved = true;
+    note('Yes. ' + products(n,v) + '. How can you rule out a smaller positive match?', true);
+    const span = document.createElement('span');
+    span.className = 'red';
+    span.textContent = 'LCM = ' + expected;
+    $('reason').replaceChildren(span);
+  }
+  render();
+};
 const pools={easy:{2:[[2,3],[2,4],[3,4],[2,5],[3,6],[4,6]],3:[[2,3,4],[2,3,6],[2,4,8],[3,4,6],[2,5,10]]},medium:{2:[[4,6],[5,8],[6,8],[6,9],[4,10],[8,12]],3:[[3,4,6],[4,6,8],[3,5,6],[4,5,10],[6,8,12]]},hard:{2:[[7,9],[8,11],[9,10],[10,12],[7,12]],3:[[4,6,9],[5,6,8],[6,8,9],[5,7,9],[7,8,12]]}};
 function random(){const level=$('difficulty').value;if(!comparing()){const ranges={easy:[1,4],medium:[5,8],hard:[9,12]},[min,max]=ranges[level];const options=Array.from({length:max-min+1},(_,i)=>i+min).filter(n=>n!==Number($('step').value));$('step').value=options[Math.floor(Math.random()*options.length)]}else{const pool=pools[level][$('compare').value],old=vals().join(','),choices=pool.filter(x=>x.join(',')!==old),v=choices[Math.floor(Math.random()*choices.length)];['a','b','c'].slice(0,v.length).forEach((id,i)=>$(id).value=v[i])}$('steps').value=3;reset()}
-$('random').onclick=random;$('next').onclick=()=>{$('step').value=Number($('step').value)%12+1;$('steps').value=3;reset();$('answer').focus()};$('answer').oninput=()=>{if(comparing()){selected=[];if(solved){solved=false;$('reason').textContent='';$('feedback').textContent=''}render()}};$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){note('Full screen is unavailable.',false)}};reset();
+$('random').onclick=random;$('next').onclick=()=>{$('step').value=Number($('step').value)%12+1;$('steps').value=3;reset();$('answer').focus()};
+$('answer').oninput = () => {
+  const redraw = comparing() && (selected.length || solved);
+  clearResponse();
+  selected = [];
+  if (redraw) render();
+};
+$('steps').max = maxCount(vals());
+$('steps').value = readNumber('steps', comparing() ? 3 : 4, maxCount(vals()));
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){note('Full screen is unavailable.',false)}};reset();
 </script><script src="../../../assets/wcm-nav.js"></script></body></html>

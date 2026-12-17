@@ -1,0 +1,94 @@
+:root {
+  font: 112.5%/1.45 system-ui, sans-serif;
+  color: #17364b;
+  background: #fff;
+  --teal: #096867;
+  --line: #c4d5d9;
+  --dim: #466070;
+}
+* { box-sizing: border-box }
+body, p, h1, h2 { margin: 0 }
+[hidden], .embedded :is(nav, h1, footer) { display: none !important }
+#lesson { max-width: 46rem; margin: auto; padding: 0 1rem 2rem }
+nav, .line, .bar, #answers { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .55rem }
+nav, footer { font-size: .9rem; padding: 1rem 0 }
+nav { justify-content: space-between; border-bottom: 1px solid var(--line) }
+footer { text-align: right }
+a { color: #145782; text-underline-offset: .18em }
+h1 { margin: 1.3rem 0 .9rem; font: bold clamp(1.7rem,5vw,2.4rem)/1.15 Georgia,serif }
+main { text-align: center; border: 1px solid var(--line); border-radius: 1rem; background: #f9fcfc; overflow: hidden }
+button, select {
+  font: inherit; font-size: .94rem; font-weight: 550; color: inherit; background: white;
+  min-height: 44px; min-width: 44px; border: 1px solid #9bb5bd; border-radius: .55rem;
+  padding: .35rem .8rem; cursor: pointer; touch-action: manipulation;
+}
+select { padding: .35rem; margin-left: .1rem }
+button:hover:not(:disabled), select:hover { background: #e7f2f2 }
+button.primary, button.primary:hover:not(:disabled) { background: var(--teal); color: white; border-color: var(--teal) }
+button:disabled { opacity: .48; cursor: default }
+:focus-visible { outline: 3px solid #2966b0; outline-offset: 3px }
+.bar { border-bottom: 1px solid var(--line); gap: 0; background: white; padding: 0 .6rem }
+.bar button { flex: 1; border-radius: 0; border: 0; border-bottom: 3px solid transparent; padding: .6rem .1rem; color: var(--dim) }
+.bar button[aria-pressed=true] { border-color: var(--teal); color: var(--teal); font-weight: 700 }
+.bar button:focus-visible { outline-offset: -4px }
+#stage { padding: 1rem .85rem 1.15rem }
+#controls { gap: .6rem 1.6rem; font-size: .93rem; font-weight: 550 }
+.counter { display: flex; align-items: center; gap: .3rem }
+.counter button { padding: .05rem; font-weight: 500; font-size: 1.4rem }
+output { min-width: 6.3em; font-variant-numeric: tabular-nums }
+#picture {
+  --slot: min(calc(96% / var(--cols)), 5.6rem);
+  display: grid; grid-template-columns: repeat(var(--cols), var(--slot));
+  justify-content: center; align-items: end; margin: 1.15rem auto .7rem;
+  font-variant-numeric: tabular-nums; container-type: inline-size;
+}
+.stack { display: grid; justify-items: center; gap: .25rem; font-weight: 650; color: var(--teal); font-size: clamp(.85rem, calc(48cqw / var(--cols)), 1.23rem) }
+.tray {
+  --d: min(1.35rem, calc(48cqw / var(--cols)));
+  padding: calc(var(--d) * .36) 0; border-radius: 2rem; width: min(86%, calc(2 * var(--d)));
+  display: grid; justify-items: center; gap: calc(.36 * var(--d));
+  border: 1.5px solid #8bbbbb; background: #e3f3ef;
+}
+.dot { width: var(--d); height: var(--d); border-radius: 50%; background: var(--teal) }
+.partial { color: #8a4218 }
+.partial .tray { border: 2px dashed #b26a38; background: #fff2dd }
+.partial .dot { background: #a44c16 }
+.partial .gap { border: 1px dashed #905530; background: transparent }
+.stack.emphasis .tray { outline: 2px solid var(--teal); outline-offset: 2px }
+.zero { padding: 1rem 0; border: 2px dashed var(--line); border-radius: 1rem; color: var(--dim); grid-column: 1/-1 }
+#picture:has(.zero) { display: block; max-width: 17rem }
+#sum { font: 650 clamp(1.45rem,5vw,2rem)/1.25 Georgia, serif; margin-bottom: .28rem }
+#explanation, #feedback, h2 { max-width: 34em; margin-inline: auto; text-wrap: pretty }
+#explanation { color: var(--dim); font-size: 1rem }
+#progress { font-size: .82rem; font-weight: 650; color: var(--teal); letter-spacing: .035em; margin-bottom: .2rem }
+h2 { font-size: 1.15rem; line-height: 1.34 }
+h2:focus { outline: none }
+:is(#actions, #walk, #answers) { margin-top: 1rem }
+#answers { gap: .55rem }
+#answers button { min-width: 4.4rem; font-weight: 600 }
+#answers.sentences { display: grid; max-width: 25rem; margin-inline: auto }
+#answers button[aria-pressed=true] { border: 2px solid #a85824; color: #864014; background: #fff1df; opacity: 1 }
+#answers.solved button[aria-pressed=true] { color: #065758; background: #deefed; border-color: var(--teal) }
+#feedback:not(:empty) { margin: .85rem auto 0; color: #854114; font-weight: 500 }
+#answers.solved + #feedback { color: var(--teal) }
+#next { margin-top: .8rem }
+.embedded #lesson { padding: .15rem 0 }
+.embedded #stage { padding-block: .75rem .85rem }
+.embedded #picture { margin-block: .8rem .5rem }
+@media (max-width: 520px) {
+  :root { font-size: 100% }
+  #lesson { padding-inline: .5rem }
+  #controls { gap: .5rem .85rem }
+  #stage { padding-inline: .4rem }
+  button { padding-inline: .55rem }
+  .bar { padding: 0 .1rem }
+  .bar button { font-size: .9rem }
+  .line { gap: .4rem }
+  .counter { gap: .05rem }
+  .tray { --d: min(1.15rem, calc(47cqw / var(--cols))) }
+}
+@media (max-width: 355px) {
+  .bar button { font-size: .83rem }
+  #actions button { padding-inline: .42rem }
+  #controls { gap: .35rem }
+}

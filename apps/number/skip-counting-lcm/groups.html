@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recognising Multiples · First Steps in Maths</title>
+  <link rel="icon" href="../../../assets/favicon.svg">
+  <link rel="stylesheet" href="groups.css">
+  <script defer src="groups.js"></script>
+</head>
+<body>
+  <div id="lesson">
+    <nav aria-label="Maths">
+      <a href="../../../#2.1">‹ Maths apps</a>
+      <a href="/maths-book-pretext/number-multiples-foundations.html">N20.1 · Back to the book</a>
+    </nav>
+    <h1>Recognising Multiples</h1>
+    <main>
+      <div class="bar" role="group" aria-label="Activity">
+        <button id="explore" aria-pressed="true">Explore</button>
+        <button id="model" aria-pressed="false">Show me</button>
+        <button id="quiz" aria-pressed="false">Quick quiz</button>
+      </div>
+      <div id="stage">
+        <div id="controls" class="line">
+          <div class="counter">
+            <button id="less" aria-label="Take away one counter">−</button>
+            <output id="total" for="less more">12 counters</output>
+            <button id="more" aria-label="Add one counter">+</button>
+          </div>
+          <label>Groups of
+            <select id="size" aria-label="Counters in each group">
+              <option>2</option><option selected>3</option><option>4</option>
+              <option>5</option><option>6</option>
+            </select>
+          </label>
+        </div>
+        <div id="task" hidden>
+          <p id="progress"></p>
+          <h2 tabindex="-1" id="question"></h2>
+        </div>
+        <div id="picture" role="img"></div>
+        <div id="reading" aria-live="polite" aria-atomic="true">
+          <p id="sum"></p>
+          <p id="explanation"></p>
+        </div>
+        <div id="actions" class="line">
+          <button id="add">Add a group</button>
+          <button id="empty">Clear</button>
+          <button id="reset">Reset</button>
+        </div>
+        <div id="walk" class="line" hidden>
+          <button id="back">Back</button>
+          <button id="forward" class="primary">Next</button>
+        </div>
+        <div id="check" hidden>
+          <div id="answers" role="group" aria-labelledby="question"></div>
+          <div id="feedback" role="status" aria-atomic="true"></div>
+          <div class="line"><button class="primary" id="next" hidden>Next question</button></div>
+        </div>
+      </div>
+    </main>
+    <footer><a href="./?mode=skip&amp;step=3&amp;steps=4">Practise skip counting →</a></footer>
+    <noscript>Make four groups of three counters. Count 3, 6, 9, 12. Add one counter. Can you still make complete groups of three?</noscript>
+  </div>
+</body>
+</html>
