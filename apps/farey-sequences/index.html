@@ -3,29 +3,115 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Interactive Farey sequences: order fractions, explore a number line, find new terms, investigate mediants and discover sequence patterns.">
-<title>Farey Sequences Explorer · Maths Apps</title>
+<meta name="description" content="Build Farey sequences from halves to sixths. See why equivalent fractions share a place, then explore larger denominators, patterns and mediants.">
+<title>Farey sequences · Maths apps · Well Connected</title>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <style>
-:root{font-family:Arial,Helvetica,sans-serif;color:#162438;background:#edf2f7;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;line-height:1.48}
-a{color:#15568f}a:hover{text-decoration-thickness:2px}button,input,select{font:inherit}
-button{cursor:pointer;border-radius:9px;border:1px solid #b6c8d9;padding:.58rem .92rem;background:white;color:#17344d;font-weight:650}
-button:hover{background:#eaf4fd}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f7a521;outline-offset:2px}
-button.primary{background:#16639d;color:white;border-color:#16639d}button.primary:hover{background:#104e7d}
-button:disabled{opacity:.5;cursor:default}.top{background:#fff;border-bottom:1px solid #cad7e3;padding:12px max(24px,calc((100vw - 1230px)/2));display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.top img{display:block;width:106px;height:auto}.top strong{font-size:1.1rem}.top nav{margin-left:auto;display:flex;gap:15px;flex-wrap:wrap;font-size:.94rem}
-main{max-width:1230px;margin:0 auto;padding:24px}.eyebrow{font-size:.79rem;text-transform:uppercase;letter-spacing:.08em;color:#446a8b;font-weight:800}
-h1{font-size:clamp(1.85rem,3.1vw,2.7rem);margin:6px 0 8px;letter-spacing:-.02em}h2{font-size:1.36rem;margin:0 0 14px}h3{font-size:1.04rem;margin:.5em 0}p{margin:.45rem 0 .9rem}
-.lead{max-width:75ch;color:#41586c;font-size:1.03rem}
-.panel{background:#fff;border:1px solid #d4dfe9;border-radius:15px;padding:22px;margin:17px 0;box-shadow:0 2px 12px #183b5809}
+:root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#142c42;background:#f4f7fa;--ink:#142c42;--blue:#116398;--muted:#465e72;--rule:#d6e1ea;--warm:#974700}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;min-width:0;accent-color:var(--blue)}
+button,select{border-radius:8px;border:1px solid #b6c8d9;padding:.53rem .88rem;background:#fff;color:var(--ink);font-weight:620;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:hover:enabled,select:hover{background:#eaf4fd}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button.primary:hover:enabled{background:#104e7d}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #bc6104;outline-offset:3px}
+.wrap{width:min(1160px,94%);margin:auto}
+.top{background:white;border-bottom:1px solid var(--rule)}
+.bar,.brand,.crumbs,.heading,.intro-row,.language,#openGuide,.build-head,.caption,.array-note,.check-line,.related,.equation,.example,#guide form{display:flex;align-items:center}
+.bar{gap:20px;min-height:64px;padding:8px 0}
+.brand,.crumbs a{text-decoration:none}
+.brand{font-size:19px;font-weight:690;letter-spacing:-.04em;color:#1d211f;gap:10px;white-space:nowrap}
+.brand svg{height:34px;width:34px}
+.crumbs{font-size:.92rem;gap:12px}
+.crumbs a:before{content:'⁄';margin-right:12px;color:#97acb9}
+.crumbs a:hover,.brand:hover{text-decoration:underline}
+#openGuide{margin-left:auto;gap:9px;font-size:.94rem}
+#guide{width:min(44rem,94%);max-height:90dvh;padding:1.3rem 1.5rem;color:inherit;border:1px solid var(--rule);border-radius:12px}
+#guide::backdrop{background:#12243a66}
+#guide form{justify-content:space-between}
+#guide form button{font-size:1.5rem;line-height:1;border:0}
+.cycles{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:12px 0}
+.cycles a{display:flex;gap:.45rem;align-items:baseline;color:inherit;padding:.62rem .4rem;text-decoration:none;border-radius:6px}
+.cycles a span{color:var(--blue);min-width:2ch;font-weight:700}
+.cycles a:hover,.cycles [aria-current]{background:#e8f4fc}
+.related{flex-wrap:wrap;gap:10px 20px;border-top:1px solid var(--rule);padding-top:16px}
+.heading,.intro-row,.build-head,.caption,.array-note,.check-line{justify-content:space-between;gap:16px}
+.heading{padding:24px 0 12px}
+h1{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.18;letter-spacing:-.035em}
+h2{font-size:1.32rem;line-height:1.3;letter-spacing:-.018em;margin:0 0 12px}
+h3{font-size:1.06rem;margin:.5em 0}
+p{margin:.45rem 0 .9rem}
+.lead{max-width:74ch;color:#2e495f;font-size:1.08rem;margin:0;text-wrap:pretty}
+.language{gap:9px;font-size:.85rem;color:var(--muted)}
+.language select{width:9rem;font-size:.88rem;font-weight:500;min-height:38px;padding:6px 8px}
+.section-tabs{display:flex;gap:4px;padding:3px;border:1px solid var(--rule);background:white;border-radius:10px}
+.section-tabs button{border:0;min-height:40px;font-size:.95rem;font-weight:580;padding:6px 15px;border-radius:7px}
+.section-tabs button[aria-selected=true]{background:#163b58;color:white}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 2px 8px #183b5805}
+.build-head{padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.build-head h2,#guide h2,.check h2{margin:0}
+.build-head p{margin:5px 0 0;color:var(--muted)}
+.build-head .task-row{flex-shrink:0}
+#addRow{min-width:154px}
+#restart{border:0;font-size:.9rem;color:var(--blue);background:transparent;white-space:nowrap}
+#restart:hover{background:#fff}
+.board{padding:22px 28px 14px}
+#array{--label:100px;--pad:25px;--row:76px;position:relative;margin:14px 0;container-type:inline-size}
+.strip{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center}
+.row-name{font-size:.97rem;font-weight:630;color:var(--muted)}
+.track{position:relative;margin:0 var(--pad);height:var(--row)}
+.band{position:absolute;inset:52px 0 auto;display:flex;gap:3px;height:11px;border-radius:4px;overflow:hidden}
+.band span{flex:1;background:#cbdde9}
+.band span:nth-child(even){background:#b3cddd}
+.strip:nth-last-child(2) .band span{background:#7dbde5}
+.strip:nth-last-child(2) .band span:nth-child(even){background:#58a3d4}
+.mark{position:absolute;top:3px;left:var(--pos);transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:44px;height:45px;padding:0;border:1px solid transparent;line-height:1;background:white;color:#314c61;font-size:.96rem;z-index:1}
+.mark::after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:3px;height:17px;top:45px;background:#546f83;border-radius:2px}
+.mark.fresh,.key i{background:var(--blue);color:white;border:1px solid var(--blue)}
+.mark.fresh:hover:enabled{background:#0b4e7b}
+.mark.fresh::after{background:var(--blue);width:5px}
+.mark[aria-pressed=true],.mark[aria-pressed=true]:hover:enabled{color:#703200;background:#fff0d3;border:2px solid #c36b0d}
+.mark[aria-pressed=true]::after{background:var(--warm);top:44px}
+.mark:focus-visible{z-index:2}
+.picked .track::after{content:'';position:absolute;left:var(--picked);top:0;bottom:0;border-left:2px dashed #c36b0d;transform:translateX(-1px)}
+.result{margin-top:5px;background:#f0f6fa;border-radius:9px;box-shadow:0 0 0 6px #f0f6fa}
+.result .row-name{color:var(--ink);font-weight:750}
+.result .track{height:85px}
+.result .track::before{content:'';position:absolute;top:17px;left:0;right:0;height:2px;background:#47667e}
+.result .mark{top:31px;background:transparent;font-size:1rem}
+.result .fresh{background:var(--blue)}
+.result .mark::after,.result .mark[aria-pressed=true]::after{top:-14px;height:10px;width:10px;border-radius:50%;transform:translate(-50%,-50%)}
+.result .mark[aria-pressed=true]::after{top:-15px}
+.picked .result .track::after{bottom:auto;height:16px}
+#array[data-n="6"] .result .mark{width:min(3.2%,44px)}
+#array[data-n="5"] .result .mark{width:min(4.85%,44px)}
+#array[data-n="4"] .result .mark{width:min(8%,44px)}
+.array-note{margin-top:22px;min-height:52px;color:#23455f}
+#observation,.equation,.example{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}
+.equation{gap:.42rem;color:#824100}
+.caption{border-top:1px solid var(--rule);padding-top:12px;color:var(--muted);font-size:.92rem}
+.caption strong{font-size:1.06rem;color:var(--blue)}
+.key{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.key i{width:14px;height:14px;border-radius:4px}
+.check{padding:16px 28px}
+.check h2{font-size:1.1rem}
+.check .feedback{margin-bottom:0}
+#answers button{min-width:64px}
+#answers [aria-pressed=true]{border-color:#175c8e;background:#e6f4ff}
+.help{margin:0 4px}
+.help p{max-width:75ch}
+.example{justify-content:flex-start;gap:.5rem;padding:10px 0;font-weight:600}
+.example strong{margin-right:.5rem}
 .controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
 .controls label{font-weight:750}.controls input[type=range]{flex:1;min-width:165px;accent-color:#19669f}
 .big-number{font-size:1.45rem;min-width:46px;text-align:center;color:#135889;font-weight:800}
 .meta{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.meta span{display:block;background:#edf6fe;padding:9px 14px;border-radius:9px}
 .meta strong{font-size:1.13rem}.muted{color:#5b6d7d}.small{font-size:.9rem}.fine{font-size:.82rem;color:#55697a}
-.stack{display:grid;grid-template-columns:1.35fr .85fr;gap:17px}
-@media(max-width:800px){.stack{grid-template-columns:1fr}.top nav{margin-left:0}main{padding:14px}.panel{padding:16px}}
+
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.08;align-items:center;justify-content:center;min-width:1.15em;font-size:1.1em;color:inherit}
 .frac .num{display:block;border-bottom:1.7px solid currentColor;padding:0 .18em .09em}
 .frac .den{display:block;padding:.07em .18em 0}
@@ -40,7 +126,7 @@ h1{font-size:clamp(1.85rem,3.1vw,2.7rem);margin:6px 0 8px;letter-spacing:-.02em}
 .selected-head{display:flex;align-items:center;gap:18px;margin:6px 0 12px}.selected-head .frac{font-size:2.1rem;color:#145d97}
 .selected-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:.93rem}
 .selected-details b{display:block;color:#243a4e}
-.section-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 10px}.section-tabs button[aria-selected=true]{background:#1769a4;color:#fff;border-color:#1769a4}
+
 [hidden]{display:none!important}.question{background:#fff9ed;border-left:4px solid #e7aa3a;padding:13px 15px;margin:12px 0;border-radius:5px;font-weight:600}
 .task-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}@media(max-width:670px){.game-grid{grid-template-columns:1fr}}
@@ -49,34 +135,189 @@ h1{font-size:clamp(1.85rem,3.1vw,2.7rem);margin:6px 0 8px;letter-spacing:-.02em}
 input[type=number]{width:95px;padding:9px;border:1px solid #9fb3c6;border-radius:7px}
 details{border-top:1px solid #d9e5ec;padding:11px 0}summary{font-weight:700;cursor:pointer}
 svg text{font-family:Arial,Helvetica,sans-serif}footer{padding:8px 0 35px;color:#667889;font-size:.88rem}
+/* Keep close neighbours distinct. Narrow screens read a flowing list below the strips. */
+.result .mark[aria-pressed=true]{background:#fff0d3}
+@container(max-width:1000px){
+  [data-n="6"] .result .track{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;height:auto;margin:0;padding:4px 0}
+  #array[data-n="6"] .result .mark{position:relative;transform:none;left:auto;top:auto;width:40px}
+  [data-n="6"] .result .track::before,[data-n="6"] .result .track::after,[data-n="6"] .result .mark::after{display:none}
+}
+@container(max-width:720px){
+  [data-n="5"] .result .track{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;height:auto;margin:0;padding:4px 0}
+  #array[data-n="5"] .result .mark{position:relative;transform:none;left:auto;top:auto;width:40px}
+  [data-n="5"] .result .track::before,[data-n="5"] .result .track::after,[data-n="5"] .result .mark::after{display:none}
+}
+@container(max-width:530px){
+  .strip{grid-template-columns:1fr;--pad:20px;--row:65px}
+  .row-name{display:block;font-size:.81rem;line-height:1.15;background:white;z-index:1}
+  .result .row-name{background:transparent}
+  .mark,.result .mark{font-size:.84rem;width:min(16%,39px);height:40px;min-height:40px}
+  .band{top:48px;height:9px}
+  .strip:not(.result) .mark::after{top:41px;height:14px}
+  .strip:not(.result) .mark[aria-pressed=true]::after{top:40px}
+  .result .track{height:74px}
+  #array:is([data-n="5"],[data-n="6"]) .result .mark{width:34px}
+}
+@container(max-width:345px){
+  #array[data-n="4"] .result .mark{width:8.2%;border-radius:5px;font-size:.78rem}
+}
+@media(max-width:940px){
+  .bar{gap:10px}.crumbs a:first-child{display:none}
+  .heading{flex-wrap:wrap;gap:12px;padding:18px 0 12px}
+  .section-tabs button{padding:7px 10px}
+  .language{flex-direction:column;align-items:flex-start;gap:3px}
+  .board{padding:18px 20px 12px}
+}
+@media(max-width:760px){
+  .crumbs{display:none}
+  .heading,.build-head,.intro-row,.check-line{flex-direction:column;align-items:flex-start;gap:10px}
+  .heading{position:relative}
+  .section-tabs{width:100%;gap:0;justify-content:space-between}
+  .section-tabs button{padding:6px;flex:auto;font-size:.89rem}
+  .intro-row{display:block}
+  .language{display:flex;flex-direction:row;align-items:center;margin-top:8px;gap:8px}
+  .language select{min-height:32px;width:auto;max-width:65%;padding:4px 6px}
+  .lead{font-size:1rem}
+  .build-head{padding-bottom:12px}
+  .build-head .task-row{width:100%;justify-content:space-between}
+  .check,.panel{padding:15px;margin:12px 0}
+  #array{--label:80px;margin:10px 0}
+  .array-note,.caption{flex-wrap:wrap;gap:4px;font-size:.88rem}
+  .array-note{margin-top:19px}
+  #restart{padding:5px 0;text-decoration:underline}
+  .key{font-size:.8rem}
+  .cycles{grid-template-columns:1fr;gap:4px}
+  #guide{padding:12px 16px}
+  .chips{max-height:350px}
+  #leftPair{max-width:100%}
+  h2{font-size:1.15rem}
+  .controls{gap:8px}
+  .controls input[type=range]{min-width:100px}
+  #size{order:1;flex-basis:100%}
+  .meta{gap:6px;font-size:.9rem}
+  .meta span{flex:auto}
+}
+@media(max-width:480px){
+  .bar{min-height:53px;padding:4px 0}
+  .brand{gap:6px;font-size:1rem}
+  .brand svg{width:26px;height:26px}
+  #openGuide{font-size:.8rem;padding:6px 8px;gap:6px;min-height:38px}
+  .section-tabs button{font-size:clamp(.72rem,3.55vw,.9rem);padding:6px 3px}
+  .section-tabs{padding:2px}
+  .lead{font-size:.94rem}
+  .panel{padding:13px 12px}
+  .build-head p{font-size:.92rem}
+  .caption{font-size:.8rem}
+  #answers{gap:8px}
+  .example{gap:4px}
+  .big-number{min-width:30px}
+}
+@media(max-width:360px){
+  #openGuide svg{display:none}
+  #addRow{min-width:0}
+  .build-head button{padding:7px 10px}
+  .selected-details{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <header class="top">
-<a href="../../index.html" aria-label="Maths home"><img src="../../assets/maths-logo.svg" alt="Maths four-dot logo"></a>
-<strong>Maths Apps <span class="muted">/ Farey Sequences</span></strong>
-<nav aria-label="App navigation"><a href="../../number/index.html">Number</a><a href="../../number/fractions/index.html">Fractions</a><a href="../../number/sequences/index.html">Sequences</a><a href="../../index.html">Maths home</a></nav>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Well Connected home"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 7V37M37 7V37M7 7L37 37M7 37L37 7" stroke="#969696" stroke-width="2" fill="none"/><circle cx="7" cy="7" r="6" fill="#db352c"/><circle cx="37" cy="7" r="6" fill="#359844"/><circle cx="7" cy="37" r="6" fill="#2779c9"/><circle cx="37" cy="37" r="6" fill="#1d1d1f"/><circle cx="22" cy="22" r="6" fill="#898989"/></svg>Well Connected</a>
+    <nav aria-label="App location" class="crumbs">
+      <a href="../../">Maths apps</a><a href="../../#2">2 Number</a><a href="../../#2.2">2.2 Rational numbers</a>
+    </nav>
+    <button id="openGuide" aria-haspopup="dialog" aria-controls="guide">
+      <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 3h16M1 9h16M1 15h16"/></svg>
+      Contents · 1–10
+    </button>
+  </div>
 </header>
-<main>
-<div class="eyebrow">Number · Fractions · Sequences</div>
-<h1>Farey Sequences Explorer</h1>
-<p class="lead" id="intro">Build a list of fractions between 0 and 1. Put them in order, notice what changes and explain the patterns.</p>
-<div class="controls"><label for="language">Language</label><select id="language"><option value="short">Concise</option><option value="guided" selected>Guided</option><option value="precise">Mathematically precise</option></select><span class="fine">Explore first. Formal explanations come later.</span></div>
-<div class="section-tabs" role="tablist" aria-label="Choose activity">
-<button role="tab" id="tab-explore" aria-selected="true" aria-controls="explore" data-tab="explore">1 · Explore</button>
-<button role="tab" id="tab-order" aria-selected="false" aria-controls="order" data-tab="order">2 · Order fractions</button>
-<button role="tab" id="tab-patterns" aria-selected="false" aria-controls="patterns" data-tab="patterns">3 · Find patterns</button>
-<button role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-tab="challenge">4 · Investigate</button>
-</div>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <form method="dialog"><h2 id="guideTitle">Maths apps by strand</h2><button aria-label="Close contents" autofocus>×</button></form>
+  <div class="cycles">
+
+    <nav aria-label="Junior Cycle strands"><h3>Junior Cycle</h3>
+      <a href="../../#1"><span>1</span>Unifying strand</a>
+      <a href="../../#2" aria-current="location"><span>2</span>Number</a>
+      <a href="../../#3"><span>3</span>Geometry and Trigonometry</a>
+      <a href="../../#4"><span>4</span>Algebra and Functions</a>
+      <a href="../../#5"><span>5</span>Statistics and Probability</a>
+    </nav>
+    <nav aria-label="Leaving Certificate strands"><h3>Leaving Certificate</h3>
+      <a href="../../#6"><span>6</span>Statistics and Probability</a>
+      <a href="../../#7"><span>7</span>Geometry and Trigonometry</a>
+      <a href="../../#8"><span>8</span>Number</a>
+      <a href="../../#9"><span>9</span>Algebra</a>
+      <a href="../../#10"><span>10</span>Functions</a>
+    </nav>
+
+  </div>
+  <nav class="related" aria-label="Farey sequence topics">
+    <strong>In this activity</strong>
+    <a href="../../#2.2">2.2 Rational numbers</a>
+    <a href="../../#2.4">2.4 Numerical patterns</a>
+  </nav>
+</dialog>
+<main class="wrap">
+  <div class="heading">
+    <h1>Farey sequences</h1>
+    <div class="section-tabs" role="tablist" aria-label="Choose activity">
+      <button role="tab" id="tab-build" aria-selected="true" aria-controls="build" data-tab="build">Build</button>
+      <button role="tab" id="tab-explore" aria-selected="false" aria-controls="explore" data-tab="explore">Explore</button>
+      <button role="tab" id="tab-order" aria-selected="false" aria-controls="order" data-tab="order">Order</button>
+      <button role="tab" id="tab-patterns" aria-selected="false" aria-controls="patterns" data-tab="patterns">Patterns</button>
+      <button role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-tab="challenge">Investigate</button>
+    </div>
+  </div>
+  <div class="intro-row">
+    <p class="lead" id="intro">A Farey sequence lists fractions from 0 to 1 in order. Set a limit on the bottom number (the denominator). Keep each value once, in its simplest form.</p>
+    <label class="language">Language <select id="language"><option value="short">Concise</option><option value="guided" selected>Guided</option><option value="precise">Mathematically precise</option></select></label>
+  </div>
+  <section id="build" role="tabpanel" aria-labelledby="tab-build">
+    <div class="panel board">
+      <div class="build-head">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="stepTitle">Where will one third go?</h2>
+          <p id="stepPrompt">Will it go to the left or right of one half?</p>
+        </div>
+        <div class="task-row">
+          <button id="backStep">← Back</button>
+          <button id="addRow" class="primary">Add thirds →</button>
+        </div>
+      </div>
+      <div id="array" role="group" aria-label="Fraction array from zero to one"></div>
+      <div class="array-note">
+        <div id="observation" role="status" aria-atomic="true"></div>
+        <button id="restart">Start again</button>
+      </div>
+      <div class="caption">
+        <span id="ruleText"></span>
+        <span class="key"><i aria-hidden="true"></i> New here</span>
+      </div>
+    </div>
+    <div class="panel check">
+      <div class="check-line"><h2 id="checkQuestion"></h2><div class="task-row" id="answers"></div></div>
+      <p class="feedback" id="checkFeedback" role="status" hidden></p>
+    </div>
+    <details class="help">
+      <summary>How do I read a Farey sequence?</summary>
+      <p>The <strong>denominator</strong> is the bottom number. It tells you how many equal parts make one whole. The top number, the <strong>numerator</strong>, tells you how many parts to count from zero.</p>
+      <p>For <strong>F₄</strong>, use denominators 1, 2, 3 and 4. Read the marks from left to right. If two marks line up, keep the simplest fraction. For example, two quarters and one half share a mark. Divide the top and bottom of 2/4 by 2 to get 1/2.</p>
+      <div class="example" id="example"></div>
+      <p>The little 4 in F₄ sets the largest denominator. There are <strong>seven</strong> fractions in the list.</p>
+      <button id="showFour">Show me the quarters</button>
+    </details>
+  </section>
 <section id="explore" role="tabpanel" aria-labelledby="tab-explore">
 <div class="panel">
-<h2>Build the sequence</h2>
-<p>Choose the largest denominator. Which fractions appear for the first time?</p>
-<div class="controls"><button id="down" aria-label="Decrease n">−</button><label for="size">Sequence F<sub>n</sub></label><input type="range" id="size" min="1" max="30" value="5"><output id="sizeValue" class="big-number" for="size">F₅</output><button id="up" aria-label="Increase n">+</button><label><input id="highlight" type="checkbox" checked> Highlight new fractions</label></div>
-<div class="meta"><span><strong id="count">11</strong><br>fractions</span><span><strong id="added">4</strong><br>new at this step</span><span><strong id="rule">Denominators ≤ 5</strong><br>in simplest form</span></div>
+<h2>Explore larger denominators</h2>
+<p>Move the slider one step at a time. Which fractions appear for the first time?</p>
+<div class="controls"><button id="down" aria-label="Decrease n">−</button><label for="size">Largest denominator</label><input type="range" id="size" min="1" max="30" value="2"><output id="sizeValue" class="big-number" for="size">F₂</output><button id="up" aria-label="Increase n">+</button><label><input id="highlight" type="checkbox" checked> Highlight new fractions</label></div>
+<div class="meta"><span><strong id="count">3</strong><br>fractions</span><span><strong id="added">1</strong><br>new at this step</span><span><strong id="rule">Denominators ≤ 2</strong><br>in simplest form</span></div>
 <p class="legend"><span><span class="dot"></span>Previously present</span><span><span class="dot new"></span>New at this step</span><span><span class="dot pick"></span>Selected fraction</span></p>
 <svg class="numberline" id="numberline" viewBox="0 0 1000 165" role="img" aria-label="Farey fractions marked on the number line from zero to one"></svg>
-<p class="small muted">Click a fraction below to inspect it. At larger values of n, the labels stay in the list so the line remains readable.</p>
+<p class="small muted">Select any fraction to see its value and its neighbours.</p>
 <div class="chips" id="fractionList" aria-label="Fractions in the sequence"></div>
 </div>
 <div class="panel">
@@ -89,7 +330,7 @@ svg text{font-family:Arial,Helvetica,sans-serif}footer{padding:8px 0 35px;color:
 <div class="panel">
 <h2>Put the fractions in order</h2>
 <p>Start with <strong>F₃</strong>, then try F₄, F₅ or F₆. Click fractions from smallest to largest. Decide before checking.</p>
-<div class="controls"><label for="sortSize">Difficulty</label><select id="sortSize"><option value="3">F₃ · 5 fractions</option><option value="4">F₄ · 7 fractions</option><option value="5" selected>F₅ · 11 fractions</option><option value="6">F₆ · 13 fractions</option></select><button id="mix">Shuffle</button></div>
+<div class="controls"><label for="sortSize">Difficulty</label><select id="sortSize"><option value="3" selected>F₃ · 5 fractions</option><option value="4">F₄ · 7 fractions</option><option value="5">F₅ · 11 fractions</option><option value="6">F₆ · 13 fractions</option></select><button id="mix">Shuffle</button></div>
 <div class="game-grid"><div><h3>Unsorted fractions</h3><div class="chips" id="choices"></div></div><div><h3>Your sequence</h3><div id="ordered" class="answer" aria-live="polite"><span class="muted">Choose the smallest fraction first.</span></div><div class="task-row" style="margin-top:10px"><button id="undo">Undo last</button><button id="checkOrder" class="primary">Check my order</button></div></div></div>
 <div id="orderFeedback" class="feedback" role="status" aria-live="polite">Tip: use equivalent fractions, common denominators or cross-multiplication. You may also use the number line.</div>
 </div>
@@ -101,7 +342,7 @@ svg text{font-family:Arial,Helvetica,sans-serif}footer{padding:8px 0 35px;color:
 <div class="task-row"><button id="showPrime">Show new fractions for F₅ and F₆</button></div><div id="primeAnswer" class="feedback" hidden></div>
 <h3>Length of the sequence</h3><p>How many fractions are in F₁, F₂, F₃, … ? Is there a pattern in how quickly the lists grow?</p>
 <svg class="numberline" id="growth" viewBox="0 0 960 255" role="img" aria-label="Bar chart: number of fractions in Farey sequences one through twenty"></svg>
-<p class="small">The number added at step n is the number of integers from 1 to n − 1 that share no common factor with n except 1.</p>
+<p class="small">For n ≥ 2, count the whole numbers from 1 to n − 1 that share no factor greater than 1 with n. Each gives a new fraction.</p>
 <details><summary>Why does each new list get longer?</summary><p>For n ≥ 2, the fraction 1/n is in simplest form and did not occur earlier. So every step adds at least one fraction.</p></details>
 <details><summary>Why are the lengths odd, apart from F₁?</summary><p>For every fraction a/b below 1/2 there is a matching fraction (b − a)/b above 1/2. The fraction 1/2 sits in the middle. Each pair contributes two terms, so |Fₙ| is odd when n ≥ 2. F₁ has two terms.</p></details>
 </div>
@@ -116,17 +357,17 @@ svg text{font-family:Arial,Helvetica,sans-serif}footer{padding:8px 0 35px;color:
 <h3>The fraction between two neighbours</h3><p>Take two neighbouring fractions in Fₙ. Add their numerators. Add their denominators. The result is called the <strong>mediant</strong>.</p>
 <div class="task-row"><label for="leftPair">First neighbour</label><select id="leftPair"></select><button id="findMediant" class="primary">Find mediant</button></div>
 <div id="mediantAnswer" class="feedback" role="status" aria-live="polite"></div>
-<details><summary>Extension: prove the neighbour rule</summary><p>If a/b and c/d are consecutive in a Farey sequence, with a/b &lt; c/d, then bc − ad = 1. The mediant (a+c)/(b+d) lies strictly between them and first appears in F<sub>b+d</sub>. Look for these properties in your own examples before reading a proof.</p></details>
+<details><summary>Extension · Prove the neighbour rule</summary><p>If a/b and c/d are consecutive in a Farey sequence, with a/b &lt; c/d, then bc − ad = 1. The mediant (a+c)/(b+d) lies strictly between them and first appears in F<sub>b+d</sub>. Check the rule for several pairs. Can you explain why the mediant lies between its neighbours?</p></details>
 <details><summary>Further rich tasks</summary><p>Can you find two consecutive fractions whose denominators add to 15? When does a fraction enter a Farey sequence? Can you show that the mean of all fractions in Fₙ is exactly 1/2?</p></details>
 </div>
 </section>
-<div class="panel">
-<h2>Connections</h2>
-<div class="game-grid"><div><h3>Fractions and decimals</h3><p>Every point is both a fraction and a decimal. Compare exact fractions first; use decimals to check your estimate.</p><p><a href="../../number/fractions/index.html">Fractions topic →</a></p></div><div><h3>Sequences</h3><p>The lists F₁, F₂, F₃, … form a growing family of sequences. Their lengths make another sequence: 2, 3, 5, 7, 11, 13, …</p><p><a href="../../number/sequences/index.html">Sequences topic →</a></p></div></div>
+<details class="help">
+<summary>Connections and further reading</summary>
+<div class="game-grid"><div><h3>Fractions and decimals</h3><p>Every point is both a fraction and a decimal. Compare exact fractions first. Use decimals to check your estimate.</p><p><a href="../../number/fraction-strips/">Compare fraction strips</a> · <a href="../../#2.2">2.2 Rational numbers</a></p></div><div><h3>Sequences</h3><p>The lists F₁, F₂, F₃, … form a growing family of sequences. Their lengths make another sequence: 2, 3, 5, 7, 11, 13, …</p><p><a href="../../#2.4">2.4 Numerical patterns</a> · <a href="../../#8.1b">8.1b Sequences and series</a></p></div></div>
 <details><summary>Inspiration and further reading</summary><p>Original interactive teaching activity developed for Maths Apps. Investigations informed by <a href="https://nrich.maths.org/problems/farey-sequences-0">NRICH · Farey Sequences</a>, <a href="https://nrich.maths.org/problems/mediant-madness">NRICH · Mediant Madness</a>, <a href="https://www.geogebra.org/m/KBNGsksv">GeoGebra · Farey Fraction Number Line</a>, and <a href="https://www.desmos.com/calculator/n8gbfriai9">Desmos · Sequences</a>. The Desmos link illustrates sequences generally, not a dedicated Farey app.</p></details>
-</div>
+</details>
 </main>
-<footer style="max-width:1230px;margin:0 auto;padding:0 24px 25px">Maths Apps · Ronan Downes · Learn, explore, explain</footer>
+<footer class="wrap">Well Connected Maths · Ronan Downes</footer>
 <script>
 (function(){
 'use strict';
@@ -140,12 +381,195 @@ const farey=function(n){
   list.sort(function(x,y){return x.a*y.b-y.a*x.b;});
   return list;
 };
-const S={n:5,selected:'1/2',highlight:true,order:[],shuffled:[],gameN:5,tab:'explore'};
+const S={n:2,selected:'1/2',highlight:true,order:[],shuffled:[],gameN:3,tab:'build'};
 const key=function(x){return x.a+'/'+x.b;};
 const fracValue=function(x){return x.a/x.b;};
-const frec=function(a,b){return String(a)+'/'+String(b);};
+
 const seqCache={};
 const getSeq=function(n){return seqCache[n]||(seqCache[n]=farey(n));};
+// The array keeps unreduced labels. A point and all its names share one key.
+function reduce(a,b){
+  const k=gcd(a,b);
+  return {a:a/k,b:b/k};
+}
+const names=['','Wholes','Halves','Thirds','Quarters','Fifths','Sixths'];
+const F=n=>'F'+String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+const steps=[
+  null,
+  {
+    title:'Start at 0 and finish at 1.',
+    prompt:'We have one whole. Where would you put a mark to split it in two?',
+    note:'0/1 is zero. 1/1 is one whole. Tap either end of the line.',
+    question:'How many equal parts make halves?', choices:['Two','Three'], answer:0,
+    why:'Two equal parts make one whole. Each part is a half.',
+    hint:'Imagine folding a strip of paper once, end to end.'
+  },
+  {
+    title:'Where will one third go?',
+    prompt:'We have marked one half. Will one third land to its left or right?',
+    note:'One half is halfway between 0 and 1. Tap a fraction to see what lines up.',
+    question:'Which is smaller?', choices:[fmt(1,2),fmt(1,3)], answer:1,
+    why:'One third is smaller. When you split the same whole into more equal parts, each part is smaller.',
+    hint:'Think of sharing one bar equally between two people or three. When do you get less?'
+  },
+  {
+    title:'One third is to the left of one half.',
+    prompt:'Two thirds is to the right. Now predict where two quarters will land.',
+    note:'Both thirds are new. The half stays exactly where it was.',
+    question:'Does two quarters need a new mark?', choices:['Yes','No'], answer:1,
+    why:'Two of four equal parts cover half of the whole. Add quarters to see the marks line up.',
+    hint:'Fold a strip in half, then in half again. Which crease separates the first two parts from the last two?'
+  },
+  {
+    title:'Two quarters land on one half.',
+    prompt:'Only one quarter and three quarters need new marks. See how 2/4 lines up with 1/2.',
+    note:'2/4 = 1/2. Keep the simpler name, 1/2, in the bottom row.',
+    question:'How many places are in this sequence?', choices:['4','7','8'], answer:1,
+    why:'Seven. The five earlier values stay, and two new ones fit between them.',
+    hint:'Count along the bottom row. Include both ends and count the halfway mark once.'
+  },
+  {
+    title:'Four new places for fifths.',
+    prompt:'None of the four marks inside the fifths row lines up with an earlier one.',
+    note:'Look at 1/5 and 1/4. The closer the marks, the smaller the difference between the fractions.',
+    question:'Which sixth will land on one third?', choices:[fmt(1,6),fmt(2,6),fmt(3,6)], answer:1,
+    why:'Each third splits into two sixths. Add sixths and check the alignment.',
+    hint:'Double the denominator of 1/3. What must you do to the numerator to keep its value?'
+  },
+  {
+    title:'Five marks inside, just two new places.',
+    prompt:'Tap 2/6, 3/6 and 4/6. Which fractions have you met before?',
+    note:'Only 1/6 and 5/6 are new. The other three marks already have simpler names.',
+    question:'How many new fractions will sevenths add?', choices:['2','6','7'], answer:1,
+    why:'Six. Each of 1/7 through 6/7 is in simplest form. Open Explore and increase the limit to 7 to check.',
+    hint:'Seven is prime. Can you simplify any of the fractions from 1/7 to 6/7?'
+  }
+];
+let buildN=2;
+function point(f,n,result){
+  const simple=reduce(f.a,f.b);
+  const fresh=simple.b===n;
+  const btn=document.createElement('button');
+  btn.className='mark'+(fresh?' fresh':'');
+  btn.dataset.value=key(simple);
+  btn.dataset.raw=key(f);
+  btn.style.setProperty('--pos',(100*f.a/f.b)+'%');
+  btn.setAttribute('aria-pressed','false');
+  btn.setAttribute('aria-label',f.a+' over '+f.b+(fresh?', new':'')+(result?', in the sequence':''));
+  btn.innerHTML=fmt(f.a,f.b);
+  return btn;
+}
+function makeRow(label,fractions,n,result=false){
+  const row=document.createElement('div');
+  row.className='strip'+(result?' result':'');
+  row.setAttribute('role','group');
+  row.setAttribute('aria-label',label);
+  const title=document.createElement('strong');
+  title.className='row-name';
+  title.textContent=label;
+  const track=document.createElement('div');
+  track.className='track';
+  if(!result){
+    const band=document.createElement('div');
+    band.className='band';
+    for(let i=1;i<fractions.length;i++) band.append(document.createElement('span'));
+    track.append(band);
+  }
+  for(const f of fractions) track.append(point(f,n,result));
+  row.append(title,track);
+  return row;
+}
+function pickPoint(btn){
+  const value=btn.dataset.value;
+  const [a,b]=value.split('/').map(Number);
+  const [rawA,rawB]=btn.dataset.raw.split('/').map(Number);
+  const matches=[];
+  for(const mark of document.querySelectorAll('#array .mark')){
+    const same=mark.dataset.value===value;
+    mark.setAttribute('aria-pressed',String(same));
+    if(same&&!matches.includes(mark.dataset.raw)) matches.push(mark.dataset.raw);
+  }
+  $('#array').style.setProperty('--picked',(100*a/b)+'%');
+  $('#array').classList.add('picked');
+  const equality=matches.map(v=>fmt(...v.split('/'))).join(' = ');
+  let message;
+  if(rawB!==b){
+    message='Divide top and bottom by '+gcd(rawA,rawB)+'. Keep '+value+' in the sequence.';
+  }else if(matches.length>1){
+    message='These fractions line up. They share one place in the sequence.';
+  }else if(b===1){
+    message=a?'This is one whole, the end of the line.':'This is zero, the start of the line.';
+  }else{
+    message='Count '+a+' of the '+b+' equal parts from 0. This fraction first appears in '+F(b)+'.';
+  }
+  $('#observation').innerHTML='<strong class="equation">'+equality+'</strong><span>'+message+'</span>';
+  S.selected=value;
+}
+function renderBuild(n){
+  buildN=n;
+  const step=steps[n], list=getSeq(n), board=$('#array');
+  $('#stepTitle').textContent=step.title;
+  $('#stepPrompt').textContent=step.prompt;
+  $('#addRow').textContent=n===6?'Explore →':'Add '+names[n+1].toLowerCase()+' →';
+  $('#backStep').disabled=n===1;
+  board.dataset.n=n;
+  board.classList.remove('picked');
+  board.replaceChildren();
+  for(let d=1;d<=n;d++){
+    const row=Array.from({length:d+1},(_,a)=>({a,b:d}));
+    board.append(makeRow(names[d],row,n));
+  }
+  board.append(makeRow('In order',list,n,true));
+  $('#observation').textContent=step.note;
+  $('#ruleText').innerHTML='<strong>'+F(n)+'</strong> &nbsp; Largest denominator <b>'+n+'</b> &nbsp; · &nbsp; <b>'+list.length+'</b> fractions';
+  $('#checkQuestion').textContent=step.question;
+  $('#checkFeedback').hidden=true;
+  const choices=$('#answers');
+  choices.replaceChildren();
+  step.choices.forEach((text,i)=>{
+    const button=document.createElement('button');
+    button.innerHTML=text;
+    button.setAttribute('aria-pressed','false');
+    button.addEventListener('click',()=>{
+      for(const choice of choices.children) choice.setAttribute('aria-pressed',String(choice===button));
+      const feedback=$('#checkFeedback'), correct=i===step.answer;
+      feedback.hidden=false;
+      feedback.className='feedback '+(correct?'good':'bad');
+      feedback.textContent=correct?'Yes. '+step.why:step.hint+' Try again.';
+    });
+    choices.append(button);
+  });
+  // Keep the larger explorer and neighbour investigation at the same order.
+  S.n=n;
+  S.selected=n===1?'0/1':'1/2';
+  if(n===4) pickPoint(board.querySelector('[data-raw="2/4"]'));
+}
+$('#array').addEventListener('click',event=>{
+  const btn=event.target.closest('.mark');
+  if(btn) pickPoint(btn);
+});
+$('#backStep').addEventListener('click',()=>renderBuild(Math.max(1,buildN-1)));
+$('#addRow').addEventListener('click',()=>{
+  if(buildN===6) activateTab($('#tab-explore'));
+  else renderBuild(buildN+1);
+});
+$('#restart').addEventListener('click',()=>{
+  renderBuild(1);
+  $('#addRow').focus();
+});
+$('#example').innerHTML='<strong>F₄</strong>'+getSeq(4).map(f=>fmt(f.a,f.b)).join('<span>,</span>');
+$('#showFour').addEventListener('click',()=>{
+  renderBuild(4);
+  $('#addRow').focus();
+  $('#build').scrollIntoView({block:'start'});
+});
+$('#openGuide').addEventListener('click',()=>$('#guide').showModal());
+$('#guide').addEventListener('click',e=>{
+  if(e.target===$('#guide')){
+    const r=e.target.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) e.target.close();
+  }
+});
 function txtSvg(svg,txt,x,y,size,anchor,fill){
  const node=document.createElementNS(NS,'text');node.setAttribute('x',x);node.setAttribute('y',y);node.setAttribute('font-size',size||'15');node.setAttribute('text-anchor',anchor||'middle');node.setAttribute('fill',fill||'#35516a');node.textContent=txt;svg.appendChild(node);return node;
 }
@@ -171,7 +595,7 @@ function renderSelection(list){
  const idx=Math.max(0,list.findIndex(function(f){return key(f)===S.selected;})),f=list[idx]||list[0];
  const before=idx>0?list[idx-1]:null,after=idx<list.length-1?list[idx+1]:null;
  const decimal=fracValue(f).toFixed(6).replace(/0+$/,'').replace(/\.$/,'');
- const content='<div class="selected-head">'+fmt(f.a,f.b)+'<div><b>Exact value</b><div class="muted">'+(f.b===S.n?'New in F'+S.n:'Appeared in F'+f.b)+'</div></div></div>'+
+ const content='<div class="selected-head">'+fmt(f.a,f.b)+'<div><b>Exact value</b><div class="muted">'+(f.b===S.n?'New in '+F(S.n):'First appeared in '+F(f.b))+'</div></div></div>'+
  '<div class="selected-details"><div><b>Decimal</b>'+decimal+'</div><div><b>Percentage</b>'+(100*fracValue(f)).toFixed(2).replace(/\.00$/,'')+'%</div>'+
  '<div><b>Previous</b>'+(before?fmt(before.a,before.b):'—')+'</div><div><b>Next</b>'+(after?fmt(after.a,after.b):'—')+'</div></div>'+
  (after?'<p class="small">Neighbour check: '+f.b+' × '+after.a+' − '+f.a+' × '+after.b+' = <strong>'+(f.b*after.a-f.a*after.b)+'</strong></p>':'');
@@ -180,7 +604,10 @@ function renderSelection(list){
 }
 function render(){
  const n=S.n,list=getSeq(n);
- $('#size').value=n;$('#sizeValue').textContent='F'+String(n);$('#count').textContent=list.length;
+ $('#size').value=n;$('#sizeValue').textContent=F(n);
+ $('#down').disabled=n===1;$('#up').disabled=n===30;
+ if(!list.some(f=>key(f)===S.selected)) S.selected=key(list[Math.floor(list.length/2)]);
+ $('#count').textContent=list.length;
  $('#added').textContent=n===1?'2':list.filter(function(f){return f.b===n;}).length;
  $('#rule').textContent='Denominators ≤ '+n;
  $('#highlight').checked=S.highlight;
@@ -189,17 +616,22 @@ function render(){
  const btn=document.createElement('button');btn.type='button';btn.className='chip'+(f.b===n&&S.highlight?' new':'')+(key(f)===S.selected?' selected':'');
  btn.innerHTML=fmt(f.a,f.b)+(f.b===n&&S.highlight?'<span class="label">new</span>':'');
  btn.setAttribute('aria-label','Select '+f.a+' over '+f.b);btn.setAttribute('aria-pressed',String(key(f)===S.selected));
- btn.addEventListener('click',function(){S.selected=key(f);render();});container.appendChild(btn);
+ btn.addEventListener('click',function(){
+   S.selected=key(f);
+   const prev=container.querySelector('.selected');
+   if(prev){prev.classList.remove('selected');prev.setAttribute('aria-pressed','false');}
+   btn.classList.add('selected');btn.setAttribute('aria-pressed','true');
+   renderLine(list);renderSelection(list);
+ });container.appendChild(btn);
  });
- if(!list.some(function(f){return key(f)===S.selected;})) S.selected=key(list[Math.floor(list.length/2)]);
- renderLine(list);renderSelection(list);renderPairSelector();
+ renderLine(list);renderSelection(list);
 }
 function renderPairSelector(){
  const options=$('#leftPair');const list=getSeq(S.n),old=options.value;options.replaceChildren();
  list.slice(0,-1).forEach(function(f,i){
  const opt=document.createElement('option');opt.value=i;opt.textContent=f.a+'/'+f.b+'  and  '+list[i+1].a+'/'+list[i+1].b;options.appendChild(opt);
  });options.value=old&&Number(old)<list.length-1?old:Math.floor((list.length-1)/2);
- $('#mediantAnswer').textContent='Choose two neighbours, then predict their mediant.';
+ $('#mediantAnswer').textContent='Choose two neighbours in '+F(S.n)+', then predict their mediant.';
 }
 $('#size').addEventListener('input',function(){S.n=+this.value;render();});
 $('#down').addEventListener('click',function(){S.n=Math.max(1,S.n-1);render();});
@@ -208,17 +640,39 @@ $('#highlight').addEventListener('change',function(){S.highlight=this.checked;re
 $('#previous').addEventListener('click',function(){const list=getSeq(S.n),i=list.findIndex(function(f){return key(f)===S.selected;});S.selected=key(list[Math.max(0,i-1)]);render();});
 $('#nextFraction').addEventListener('click',function(){const list=getSeq(S.n),i=list.findIndex(function(f){return key(f)===S.selected;});S.selected=key(list[Math.min(list.length-1,i+1)]);render();});
 const language={
- short:'Put the fractions between 0 and 1 in order. What changes?',
- guided:'Build a list of fractions between 0 and 1. Put them in order, notice what changes and explain the patterns.',
- precise:'Fₙ is the increasing sequence of reduced fractions in [0, 1] whose denominators do not exceed n. Investigate its structure.'
+ short:'From 0 to 1, list fractions in order. Keep the simplest name for each place.',
+ guided:$('#intro').textContent,
+ precise:'The Farey sequence Fₙ lists all fractions a/b in increasing order with 0 ≤ a ≤ b, 1 ≤ b ≤ n and no common factor of a and b greater than 1. Here a, b and n are integers.'
 };
 $('#language').addEventListener('change',function(){$('#intro').textContent=language[this.value];});
-document.querySelectorAll('[data-tab]').forEach(function(b){
- b.addEventListener('click',function(){
-  S.tab=b.dataset.tab;
-  document.querySelectorAll('[data-tab]').forEach(function(t){t.setAttribute('aria-selected',String(t===b));});
-  ['explore','order','patterns','challenge'].forEach(function(id){$('#'+id).hidden=id!==S.tab;});
- });
+const tabs=Array.from(document.querySelectorAll('[data-tab]'));
+function activateTab(button,focus=true){
+  S.tab=button.dataset.tab;
+  for(const tab of tabs){
+    tab.tabIndex=tab===button?0:-1;
+    tab.setAttribute('aria-selected',String(tab===button));
+    $('#'+tab.dataset.tab).hidden=tab!==button;
+  }
+  if(S.tab==='build'){
+    if(S.n!==buildN) renderBuild(Math.min(6,S.n));
+  }else if(S.tab==='explore'){
+    render();
+  }else if(S.tab==='patterns'){
+    renderGrowth();
+  }else if(S.tab==='challenge'){
+    renderPairSelector();
+  }
+  if(focus) button.focus();
+}
+tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>activateTab(tab));
+  tab.addEventListener('keydown',e=>{
+    const positions={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1};
+    if(Object.hasOwn(positions,e.key)){
+      e.preventDefault();
+      activateTab(tabs[positions[e.key]]);
+    }
+  });
 });
 function shuffle(list){
  const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;
@@ -246,7 +700,7 @@ $('#checkOrder').addEventListener('click',function(){
  if(S.order.length!==correct.length){f.textContent='You have selected '+S.order.length+' of '+correct.length+' fractions. Complete the list first.';f.className='feedback bad';return;}
  const i=correct.findIndex(function(k,j){return S.order[j]!==k;});
  f.className=i<0?'feedback good':'feedback bad';
- f.textContent=i<0?'Correct. You have constructed F'+S.gameN+' in ascending order. Which fractions first appear at this step?':'Look again at positions '+(i+1)+' and '+Math.min(i+2,correct.length)+'. Use a common denominator or cross-multiplication.';
+ f.textContent=i<0?'Correct. You have constructed '+F(S.gameN)+' in ascending order. Which fractions first appear at this step?':'Look again at positions '+(i+1)+' and '+Math.min(i+2,correct.length)+'. Use a common denominator or cross-multiplication.';
 });
 $('#showPrime').addEventListener('click',function(){
  const a=$('#primeAnswer'),f5=getSeq(5).filter(function(f){return f.b===5;}),f6=getSeq(6).filter(function(f){return f.b===6;});
@@ -280,8 +734,9 @@ $('#findMediant').addEventListener('click',function(){
  '<p>('+a.a+' + '+b.a+') / ('+a.b+' + '+b.b+') = '+c+'/'+d+'. This fraction lies strictly between them. It first appears at F'+d+'.</p>'+
  '<p>Neighbour check: '+a.b+' × '+b.a+' − '+a.a+' × '+b.b+' = <b>'+(a.b*b.a-a.a*b.b)+'</b>.</p>';
 });
-render();startGame();renderGrowth();
+renderBuild(2);
+activateTab($('#tab-build'),false);
+startGame();
 })();
 </script>
-<script src="../../assets/navigation.js" defer></script>
 </body></html>
