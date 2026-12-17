@@ -38,7 +38,8 @@ def check_index(page):
         if key[0].isdigit():
             assert page.locator('#results .outcome a').count()
     assert reachable == all_apps, all_apps - reachable
-    for term, suffix in [('3³', '3d'), ('1–50', '50'), ('35', 'semiprimes')]:
+    for term, suffix in [('3³', '3d'), ('1–50', '50'), ('35', 'semiprimes'),
+                         ('sphenic', 'triprimes'), ('scoubes', 'scoubes'), ('fifth', 'climb')]:
         page.locator('#search').fill(term)
         assert GAME + suffix in page.locator('#results .activity').evaluate_all(links)
     page.set_viewport_size({'width': 360, 'height': 780})
@@ -90,6 +91,108 @@ def check_match(page):
     print('Cube powers, cuboid dimensions and all 17 semiprimes passed.')
 
 
+def check_number_families(page):
+    def values():
+        return page.locator('.match').evaluate_all('aa => aa.map(a => Number(a.value))')
+
+    def match(n):
+        page.locator(f'.card[data-kind="0"][value="{n}"]').tap()
+        page.locator(f'.match[value="{n}"]').tap()
+        return page.locator('#msg').text_content()
+
+    def finish_round():
+        page.locator('.match:enabled').evaluate_all("""buttons => {
+            for (const button of buttons) {
+                document.querySelector('.card[data-kind="0"][value="' + button.value + '"]').click();
+                button.click();
+            }
+        }""")
+        assert page.locator('#next').is_visible()
+
+    page.goto(BASE + GAME.split('?')[0])
+    assert page.input_value('#range') == '30'
+    assert page.locator('#format').is_hidden() and page.locator('#definition').is_hidden()
+    page.select_option('#range', 'primes')
+    seen = []
+    for i in range(3):
+        if i:
+            page.locator('#next').tap()
+        seen.extend(values())
+        finish_round()
+    assert sorted(seen) == [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47]
+    page.locator('#advance').tap()
+    assert page.input_value('#range') == 'semiprimes'
+
+    page.select_option('#range', 'triprimes')
+    assert '?set=triprimes' in page.url
+    page.locator('#more summary').tap()
+    assert 'sphenic' in page.inner_text('#answer')
+    page.locator('#more summary').tap()
+    seen = values()
+    for n, label in {12:'2 × 2 × 3', 27:'3 × 3 × 3', 30:'2 × 3 × 5', 42:'2 × 3 × 7'}.items():
+        assert n in seen
+        assert page.locator(f'.match[value="{n}"]').text_content() == label
+        assert page.locator(f'.dots .card[value="{n}"] circle').count() == n
+    assert 'repeats' in match(12)
+    assert 'different' in match(30)
+    page.locator('.dots .card[value="30"]').press('r')
+    assert '2 × 3 × 5' in page.inner_text('#msg')
+    page.locator('#orders').check()
+    page.select_option('#format', 'from-factors')
+    assert page.locator('.card[value="42"]').first.text_content() == '2 × 3 × 7'
+    finish_round()
+    for _ in range(2):
+        page.locator('#next').tap()
+        seen.extend(values())
+        finish_round()
+    assert sorted(seen) == [8,12,18,20,27,28,30,42,44,45,50]
+    page.locator('#advance').tap()
+    assert sorted(values()) == [4,9,25,49]
+    page.select_option('#range', 'squares')
+    assert '6 is composite' in match(36)
+    assert '7 is prime' in match(49)
+
+    for exponent, key in enumerate(['squares','cubes','fourth','fifth','scoubes'], 2):
+        page.goto(BASE + GAME + key)
+        seen = []
+        for i in range(2):
+            if i:
+                page.locator('#next').tap()
+            seen.extend(values())
+            for n in values():
+                base = round(n ** (1 / exponent))
+                label = str(base) + '⁰¹²³⁴⁵⁶'[exponent]
+                assert page.locator(f'.match[value="{n}"]').text_content() == label
+            if key == 'scoubes' and not i:
+                assert '√64 = 8 · ∛64 = 4' in match(64)
+                card = page.locator('.dots .card[value="64"]')
+                assert '8 by 8' in card.get_attribute('aria-label')
+                card.tap()
+                assert '4 by 4 by 4' in card.get_attribute('aria-label')
+                assert card.locator('circle').count() == 64
+                assert '729 = 3⁶ = 27² = 9³' in match(729)
+                page.locator('.dots .card[value="729"]').tap()
+                assert page.locator('.card[value="729"] .dimension').text_content() == '9 × 9 × 9'
+                page.select_option('#format', 'dots')
+                assert page.locator('.match[value="1"]').text_content() == 'Match'
+                page.select_option('#format', 'to-factors')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            finish_round()
+        assert sorted(seen) == [b ** exponent for b in range(1,11)]
+
+    page.locator('#advance').tap()
+    assert page.input_value('#range') == 'climb'
+    for b in range(2,11):
+        if b > 2:
+            page.locator('#next').tap()
+        assert sorted(values()) == [b**e for e in range(2,7)]
+        for e in range(2,7):
+            assert page.locator(f'.match[value="{b**e}"]').text_content() == str(b) + '⁰¹²³⁴⁵⁶'[e]
+        finish_round()
+    assert page.inner_text('#score') == '45 of 45 matched'
+    print('Prime families, prime squares, powers 2–6, scoube roots and all nine bases passed.')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
@@ -100,5 +203,6 @@ if __name__ == '__main__':
         page.on('pageerror', lambda error: errors.append(str(error)))
         check_index(page)
         check_match(page)
+        check_number_families(page)
         assert not errors, errors
         browser.close()
