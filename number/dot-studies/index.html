@@ -4,15 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dot studies · Well Connected Maths</title>
-  <meta name="description" content="Split a number into parts, compare partitions and rearrange the same dots into equal groups. Junior Cycle Maths, U.4 and N.1.">
-  <link rel="stylesheet" href="study.css">
-  <script defer src="study.js"></script>
+  <meta name="description" content="See a number in different dot patterns. Add the parts, make equal groups and investigate factors, primes and composites.">
+  <link rel="icon" href="/favicon.svg?v=3dots" type="image/svg+xml">
+  <link rel="stylesheet" href="study.css?v=patterns1">
+  <script defer src="study.js?v=patterns1"></script>
 </head>
 <body>
   <nav aria-label="Maths">
-    <a href="../../#2.1">‹ Maths apps</a>
-    <a href="/maths-book-pretext/looking-dot-studies.html">N10 · Back to the book</a>
-    <a href="/jcmaths/specification/#U.4">1.4 · Representing mathematics <span aria-hidden="true">↗</span><span class="sr"> (U.4)</span></a>
+    <a class="brand" href="../../#2.1" aria-label="Well Connected Maths apps">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <path d="M7 7V37M37 7V37M7 7L37 37M7 37L37 7" fill="none" stroke="var(--grey)" stroke-width="2"/>
+        <circle cx="7" cy="7" r="6" fill="var(--red)"/><circle cx="37" cy="7" r="6" fill="var(--green)"/>
+        <circle cx="7" cy="37" r="6" fill="var(--blue)"/><circle cx="37" cy="37" r="6" fill="var(--ink)"/>
+        <circle cx="22" cy="22" r="6" fill="var(--grey)"/>
+      </svg>Maths apps
+    </a>
+    <a href="/maths-book-pretext/looking-dot-studies.html">N11 · <span class="wide">Back to the </span>book</a>
+    <a href="/learning-outcomes/?subject=jc-maths#U.4" aria-label="1.4 · Representing mathematics (U.4)"><span class="wide">1.4 · Representing mathematics</span><span class="narrow">U.4</span> ↗︎</a>
   </nav>
   <header>
     <h1>Dot studies</h1>
@@ -21,41 +29,89 @@
       <select id="number" aria-label="Number of dots"></select>
       <button id="more" aria-label="One more dot">+</button>
     </div>
-    <div class="modes" role="group" aria-label="Study">
-      <button id="split" aria-pressed="true">Partitions</button>
-      <button id="equal" aria-pressed="false">Equal groups</button>
+    <div class="modes" role="group" aria-label="Operation">
+      <button id="split" aria-pressed="true"><b aria-hidden="true">+</b> Addition</button>
+      <button id="equal" aria-pressed="false" title="Multiplication · Equal groups"><b aria-hidden="true">×</b> Multiplication</button>
     </div>
   </header>
 
   <main>
     <section class="study" aria-labelledby="prompt">
+      <button id="cover" title="Hide the number sentence" aria-label="Hide the number sentence" aria-controls="sentence" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.1"/><path class="slash" d="M2 2L22 22"/>
+        </svg>
+      </button>
       <button id="screen" hidden title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
       <h2 id="prompt"></h2>
       <p id="hint"></p>
       <div id="board">
-        <div id="row" role="group" aria-label="Split or join the dots"></div>
-        <div id="array" hidden role="img"></div>
+        <div id="row" role="group" aria-label="Split or join the dots" hidden></div>
+        <div id="gallery">
+          <button id="previous" class="arrow" aria-label="Previous pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button id="array"></button>
+          <button id="next" class="arrow" aria-label="Next pattern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
       </div>
-      <div role="status" aria-atomic="true">
+      <div id="hidden-sentence" hidden><button id="reveal">Show sum</button></div>
+      <div id="sentence" role="status" aria-atomic="true">
         <div id="expression"></div>
         <p id="words"></p>
+        <div id="connection" hidden>
+          <div id="repeated"></div>
+          <p id="link-words"></p>
+        </div>
       </div>
       <div class="controls" id="partition-tools">
-        <button id="reset">Start again</button>
-        <button class="primary" id="next">Another way →</button>
+        <div id="previews" role="group" aria-label="Dot patterns">
+          <button data-view="dice"><svg aria-hidden="true"></svg>Dice</button>
+          <button data-view="mirror"><svg aria-hidden="true"></svg>Mirror</button>
+          <button data-view="blocks"><svg aria-hidden="true"></svg>Blocks</button>
+          <button data-view="lines"><svg aria-hidden="true"></svg>Lines</button>
+        </div>
+        <div id="manual-tools" hidden>
+          <button id="reset">Start again</button>
+          <button id="another">Another way →</button>
+        </div>
+        <button id="edit">Split by hand</button>
       </div>
       <div class="controls" id="group-tools" hidden>
-        <label for="size">Dots per group</label>
-        <div class="picker">
-          <button id="smaller" aria-label="One fewer in each group">−</button>
-          <select id="size" aria-label="Dots per group"></select>
-          <button id="bigger" aria-label="One more in each group">+</button>
+        <div class="group-size">
+          <label for="size">Dots per group</label>
+          <div class="picker">
+            <button id="smaller" aria-label="One fewer in each group">−</button>
+            <select id="size" aria-label="Dots per group"></select>
+            <button id="bigger" aria-label="One more in each group">+</button>
+          </div>
         </div>
-        <button id="turn">Turn array</button>
+        <button id="turn">Swap factors</button>
+        <button id="bridge" aria-expanded="false" aria-controls="connection">Show addition</button>
       </div>
     </section>
     <noscript>Turn on JavaScript to move the dots.</noscript>
-
+    <details id="explore">
+      <summary>When does addition lead to multiplication?</summary>
+      <div class="inside">
+        <p>Look at seven. Can you see two threes in 3 + 1 + 3? Put the threes together. Which dot is left over?</p>
+        <p>Keep the groups of three. Add one dot at a time. Predict when the next group will be full.</p>
+        <button id="try-seven">Try 7, 8 and 9</button>
+      </div>
+    </details>
+    <details id="investigate" hidden>
+      <summary>How can you tell if a number is prime?</summary>
+      <div class="inside">
+        <p id="challenge"></p>
+        <div id="trials"></div>
+        <p id="finding" role="status"></p>
+        <details id="proof">
+          <summary>Why stop at the square root?</summary>
+          <p>Imagine a rectangle of dots. Turn it so the shorter side is across the top. That side can be no longer than the side of a square with the same area.</p>
+          <p>For a positive factor pair <i>a</i> ≤ <i>b</i>, we have <i>a</i>² ≤ <i>ab</i> = <i>n</i>. So <i>a</i> ≤ √<i>n</i>. If both factors were greater than √<i>n</i>, their product would be greater than <i>n</i>.</p>
+          <p>Include the square root itself when it is a whole number. Try 9. What would you miss if you stopped at 2?</p>
+        </details>
+        <a class="practice" href="../dot-match/?set=primes">Dot match · Prime numbers →</a>
+      </div>
+    </details>
     <details id="ways">
       <summary id="ways-title">How many partitions are there?</summary>
       <div class="inside">

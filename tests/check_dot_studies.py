@@ -31,13 +31,16 @@ def check_links(page):
     page.locator('a[href="../dot-studies/"]').click()
     assert page.url == DOTS
     assert page.locator('a[href="/maths-book-pretext/looking-dot-studies.html"]').is_visible()
-    assert page.locator('a[href="/jcmaths/specification/#U.4"]').is_visible()
+    assert page.locator('a[href="/learning-outcomes/?subject=jc-maths#U.4"]').is_visible()
+    assert page.locator('a[href="../dot-match/"]').is_visible()
 
 
 def check_four(page):
     page.goto(DOTS)
-    assert page.locator('#row .dot').count() == 4
+    assert page.text_content('#expression') == '4 = 3 + 1'
     assert 'prime' not in page.inner_text('body').lower()
+    page.goto(DOTS + '?n=4')  # The book opens directly on the editable row.
+    assert page.locator('#row .dot:visible').count() == 4
     cuts = page.locator('.cut')
     cuts.nth(0).tap()
     assert page.text_content('#expression') == '4 = 1 + 3'
@@ -47,28 +50,105 @@ def check_four(page):
     assert choices.nth(1).get_attribute('aria-pressed') == 'true'
     cuts.nth(0).press('Enter')
     assert page.text_content('#expression') == '4'
-    page.locator('#next').press('Space')
+    page.locator('#another').press('Space')
     assert page.text_content('#expression') == '4 = 3 + 1'
-    page.locator('#next').tap()
+    page.locator('#another').tap()
     assert page.text_content('#expression') == '4 = 2 + 2'
     page.locator('#equal').tap()
-    assert page.text_content('#expression') == '4 = 2 + 2 = 2 × 2'
+    assert page.text_content('#expression') == '4 = 2 × 2'
+    assert page.locator('#connection').is_hidden()
+    page.locator('#bridge').tap()
+    assert page.inner_text('#repeated') == '4 = 2 + 2'
     page.locator('#smaller').tap()
-    assert page.text_content('#expression') == '4 = 1 + 1 + 1 + 1 = 4 × 1'
+    assert page.text_content('#expression') == '4 = 4 × 1'
+    assert page.text_content('#repeated') == '4 = 1 + 1 + 1 + 1'
     page.locator('#turn').tap()
     assert page.text_content('#expression') == '4 = 1 × 4'
     page.locator('#ways summary').click()
     assert choices.all_text_contents() == ['4 × 1', '2 × 2', '1 × 4']
     page.select_option('#size','2')
     page.locator('#more').tap()
-    assert page.text_content('#expression') == '5 = 2 + 2 + 1 = (2 × 2) + 1'
+    assert page.text_content('#expression') == '5 = (2 × 2) + 1'
+    assert page.text_content('#repeated') == '5 = 2 + 2 + 1'
     assert page.locator('#array .remainder').count() == 1
     assert '5 is prime' in page.inner_text('#conclusion')
     page.locator('#split').tap()
+    assert page.locator('#connection').is_hidden()
     assert page.text_content('#expression') == '5 = 2 + 2 + 1'
     page.locator('#compare summary').click()
     assert '2 + 2 + x = 5' in page.inner_text('#algebra')
     assert page.locator('#bar span').all_text_contents() == ['2', '2', '1']
+
+
+def check_patterns(page):
+    page.goto(DOTS + '?n=7')
+    assert page.text_content('#expression') == '7 = 5 + 2'
+    page.locator('#cover').tap()
+    page.locator('#array').tap()
+    assert page.locator('#sentence').is_hidden()
+    page.locator('#reveal').press('Enter')
+    assert page.locator('#sentence').is_visible()
+    assert page.text_content('#expression') == '7 = 3 + 1 + 3'
+    page.locator('#previous').press('Enter')
+    assert page.text_content('#expression') == '7 = 5 + 2'
+    page.locator('[data-view="blocks"]').tap()
+    assert page.text_content('#expression') == '7 = 4 + 3'
+    page.locator('[data-view="mirror"]').tap()
+    page.locator('#equal').tap()
+    assert page.text_content('#expression') == '7 = (2 × 3) + 1'
+    page.locator('#array').press('Space')
+    assert 'column' in page.inner_text('#words')
+    assert page.text_content('#expression') == '7 = (2 × 3) + 1'
+    page.locator('#split').tap()
+    assert page.text_content('#expression') == '7 = 3 + 1 + 3'
+
+    # Check every rotation, including long diagonals. The part indices
+    # must account for the exact number of dots in each addend.
+    for n in range(1, 21):
+        pictures = page.evaluate('''n => arrangements(n).map(p =>
+            ({list:p.list, ...fit(p.points, 210, 180)}))''', n)
+        assert pictures
+        for picture in pictures:
+            points, diameter = picture['positions'], picture['d']
+            assert len(points) == n and diameter > 0
+            for index, count in enumerate(picture['list']):
+                assert sum(p[2] == index for p in points) == count
+            for i, (x, y, _) in enumerate(points):
+                assert min(x, y, 210-x, 180-y) >= diameter/2
+                assert all((x-u)**2 + (y-v)**2 >= diameter**2 for u, v, _ in points[:i]), (n, picture)
+
+
+def check_investigation(page):
+    page.goto(DOTS)
+    page.locator('#explore summary').tap()
+    page.locator('#try-seven').tap()
+    assert page.text_content('#expression') == '7 = (2 × 3) + 1'
+    page.goto(DOTS + '?n=7&size=3')
+    page.locator('#bridge').tap()
+    for n, product in [(7, '(2 × 3) + 1'), (8, '(2 × 3) + 2'), (9, '3 × 3')]:
+        if n > 7:
+            page.locator('#more').tap()
+        assert page.text_content('#expression') == f'{n} = {product}'
+        assert page.text_content('#repeated') == f'{n} = 3 + 3 + {n-6}'
+        assert page.locator('#array .remainder').count() == n % 3
+    page.locator('#bridge').tap()
+    assert page.locator('#connection').is_hidden()
+    page.locator('#investigate > summary').tap()
+    assert '9 is composite' in page.inner_text('#finding')
+    page.select_option('#number', '1')
+    assert 'neither prime nor composite' in page.inner_text('#challenge')
+    page.select_option('#number', '11')
+    trials = page.locator('#trials button')
+    trials.first.tap()
+    assert '11 is prime' not in page.inner_text('#finding')
+    trials.last.tap()
+    assert '11 is prime' in page.inner_text('#finding')
+    page.select_option('#size', '2')
+    page.select_option('#number', '9')
+    assert trials.count() == 2  # Include 3 itself, the square root.
+    assert '9 is composite' not in page.inner_text('#finding')
+    trials.last.tap()
+    assert '9 is composite' in page.inner_text('#finding')
 
 
 def check_range(page):
@@ -118,12 +198,18 @@ def check_layout(page):
     for width in [320,390,768,1280]:
         page.set_viewport_size(dict(width=width,height=780))
         page.goto(DOTS+'?n=20')
+        assert page.locator('#array .dot:visible').count() == 20
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('#edit').tap()
+        page.locator('#reset').tap()
         page.locator('#compare summary').tap()
         for i in range(19):
             page.locator('.cut').nth(i).tap()
         assert page.locator('#bar span').count()==20
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#equal').tap()
+        page.locator('#bridge').tap()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.select_option('#size', '19')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.goto(DIGITS)
@@ -139,7 +225,8 @@ if __name__ == '__main__':
         page.route('**/*',serve)
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
-        for check in (check_links,check_four,check_range,check_digits,check_layout):
+        for check in (check_links, check_four, check_patterns, check_investigation,
+                      check_range, check_digits, check_layout):
             check(page)
             assert not errors, errors
             print(check.__name__, 'passed')
