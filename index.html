@@ -26,6 +26,15 @@ header{border-bottom:1px solid var(--rule)}
 .brand svg{height:34px;width:34px}
 .brand:hover{text-decoration:none}
 .bar h1{font-size:19px;font-weight:500;line-height:1.15;padding-left:14px;border-left:1px solid #b8c2bc}
+.learn{font-weight:620;font-size:.95rem;margin-left:10px;text-underline-offset:.2em}
+@media(min-width:1041px) and (max-width:1220px){
+  header .filters input{width:26vw}
+  header .filters select{width:15vw}
+}
+@media(max-width:1040px){
+  header .bar{flex-wrap:wrap}
+  .learn{order:4;width:100%;margin-left:0;font-size:.92rem}
+}
 .filters{gap:10px;margin-left:auto}
 .filters input,.filters select,#toggle{height:42px;border:1px solid #bec9c3;border-radius:6px}
 .filters input{width:min(32vw,390px);padding:0 12px 0 39px}
@@ -132,7 +141,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
 }
 @media(max-width:850px) and (min-height:570px){
  header{position:sticky;top:0;background:white;z-index:2}
- #heading{scroll-margin-top:145px}
+ #heading{scroll-margin-top:163px}
 }
 @media(max-width:390px){
  .wrap{width:calc(100% - 24px)}
@@ -147,6 +156,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
 <header><div class="wrap bar">
 <a class="brand" href="/" aria-label="Well Connected home"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 7V37M37 7V37M7 7L37 37M7 37L37 7" stroke="#969696" stroke-width="2" fill="none"/><circle cx="7" cy="7" r="6" fill="#db352c"/><circle cx="37" cy="7" r="6" fill="#359844"/><circle cx="7" cy="37" r="6" fill="#2779c9"/><circle cx="37" cy="37" r="6" fill="#1d1d1f"/><circle cx="22" cy="22" r="6" fill="#898989"/></svg>Well Connected</a>
 <h1>Apps</h1>
+<a class="learn" href="apps/retrieval-practice/">Learn how to learn maths →</a>
 <button id="toggle" type="button" aria-controls="contents" aria-expanded="false" hidden>
 <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 3h16M1 9h16M1 15h16"/></svg>Contents</button>
 <div class="filters" role="search" hidden>
@@ -335,7 +345,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
   <a class="activity" href="algebra/second-year-homework/" data-step="4.7 1.8" data-tags="quadratic graphs handout worksheet V14 V17 factorising" data-topics="Algebra|Functions &amp; Graphs"><strong>Second Year Maths Homework</strong><small>Sketch graphs from the worksheet and check their roots and intercepts.</small></a>
   <a class="activity" href="algebra/second-year-practice/" data-step="2.3 1.8 3.2" data-tags="ratio distributive law discount markup compound interest circles areas triangles revision" data-topics="Algebra|Number|Financial Maths|Geometry|Area, Volume &amp; Measurement"><strong>Second-year practice</strong><small>Practise distribution, linear equations, proportion, geometry and percentages.</small></a>
   <a class="activity" href="second-year-christmas-v18/" data-step="1.8 1.9" data-tags="second year algebra revision" data-topics="Algebra|Number"><strong>Second Year Christmas revision</strong><small>Try each question on paper and reveal the working one step at a time.</small></a>
-  <a class="activity" href="apps/retrieval-practice/" data-step="1.1 1.12 1.13" data-tags="retrieval practice perfect squares problem solving" data-topics="Algebra"><strong>Recall and defend</strong><small>Recall a result, explain it in your own words and check your reasoning.</small></a>
+  <a class="activity" href="apps/retrieval-practice/" data-step="1.7 1.1 1.8 1.10 1.11 1.12 1.13 4.3 9.1" data-tags="retrieval practice recall and defend learning to learn metacognition mathematical schema generalisation toolbox Pólya Terence Tao Descartes perfect squares problem solving first principles" data-topics="Algebra|Problem solving"><strong>Learn how to learn maths</strong><small>Try a simpler case, explain the pattern and use it again. Explore perfect squares or bring your own problem.</small></a>
 </div></section>
 <section class="group geometry" id="junior-cycle-learning" data-step="support" data-topics="L1LP &amp; L2LP"><h3>L1LP &amp; L2LP</h3>
 <div class="grid">
