@@ -1,14 +1,15 @@
 # Well Connected Maths Apps
 
-[Open the Maths App Store](https://ronandownes.github.io/apps/?topic=Maths) · [Junior Cycle algebra](https://ronandownes.github.io/apps/?topic=Algebra) · [Leaving Cert](https://ronandownes.github.io/apps/?topic=Maths#leaving-cert)
+[Open the app index](https://ronandownes.github.io/apps/) · [Junior Cycle algebra](https://ronandownes.github.io/apps/#4) · [Leaving Cert](https://ronandownes.github.io/apps/#6)
 
 ## Publishing an app
 
 The root `index.html` is the live catalogue. List each new maths activity there in the same commit that publishes it. Keep Junior Cycle first, followed by Leaving Cert, Transition Year and shared maths tools. Preserve the Science collection.
 
 1. Add one `a.activity` in the relevant topic grid. Give it a direct link, a short title in `strong`, and a clear instruction in `small`. Link to the maintained version, including for activities hosted by a book or another Pages project.
-2. Use `data-tags` for alternative names and search terms. Additional topic filters can go in `data-topics`, separated by a vertical bar. The group supplies the primary topic. The page builds its jump links and topic list from this markup.
-3. Run `python3 tests/check_catalogue.py` from the repository root. Check the link on the live site after the Pages deployment, including any external book link. Test touch, mouse and keyboard interaction where relevant.
+2. Assign Junior Cycle and Leaving Cert apps to Well Connected steps. The app inherits its group’s `data-step` unless you give it its own. Use a space-separated list such as `data-step="2.1 3.2"` for one app that supports two topics. The reader links in `steps` follow Junior Cycle 1–5 and Leaving Cert 6–10. Step 8.1b opens the second part of the Number systems section. The readers hold the full learning outcomes.
+3. Use `data-tags` for alternative names and search terms. Additional topic filters can go in `data-topics`, separated by a vertical bar. The group supplies the primary topic. The page builds its jump links and topic list from this markup.
+4. Run `python3 tests/check_catalogue.py` from the repository root. With Python Playwright and Chromium installed, `python3 tests/check_app_index.py` checks the numbered contents and Dot match. Check the link on the live site after the Pages deployment, including any external book link. Test touch, mouse and keyboard interaction where relevant.
 
 Keep version archives, copies, routing pages and ordinary reading pages out of the catalogue. A named interactive inside a lesson can link directly to its fragment.
 
