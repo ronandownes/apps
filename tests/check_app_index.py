@@ -38,7 +38,7 @@ def check_index(page):
         if key[0].isdigit():
             assert page.locator('#results .outcome a').count()
     assert reachable == all_apps, all_apps - reachable
-    for term, suffix in [('3³', '3d'), ('1–50', '50'), ('35', 'semiprimes'),
+    for term, suffix in [('3³', '3d'), ('1–50', '50'), ('35', 'semiprimes'), ('subitise', 'primes'),
                          ('sphenic', 'triprimes'), ('scoubes', 'scoubes'), ('fifth', 'climb')]:
         page.locator('#search').fill(term)
         assert GAME + suffix in page.locator('#results .activity').evaluate_all(links)
@@ -89,6 +89,68 @@ def check_match(page):
             page.locator('#next').tap()
     assert sorted(seen) == [4,6,9,10,14,15,21,22,25,26,33,34,35,38,39,46,49]
     print('Cube powers, cuboid dimensions and all 17 semiprimes passed.')
+
+
+def check_prime_patterns(page):
+    page.goto(BASE + GAME + 'primes')
+    modes = page.locator('#primeModes')
+    card = page.locator('.dots .card[value="17"]')
+    page.locator('.card[data-kind="0"][value="17"]').tap()
+    modes.get_by_text('Lines', exact=True).tap()
+    card.press('r')
+    modes.get_by_text('Subitise', exact=True).tap()
+    assert page.locator('.match[value="17"]').text_content() == 'Match'
+    assert page.locator('.dots .card[value="37"] circle.extra').count() == 1
+    page.locator('.match[value="17"]').tap()
+    assert '17 = 4² + 1' in page.inner_text('#msg')
+    assert '17 ≡ 1 (mod 4)' in page.inner_text('#msg')
+    card.tap()
+    assert page.locator('.match[value="17"]').text_content() == '8 + 1 + 8'
+    modes.get_by_text('All patterns', exact=True).tap()
+    assert page.inner_text('#score') == '1 of 15 matched'
+    assert page.locator('.match[value="17"]').text_content() == '4² + 1'
+
+    for turn in range(3):
+        if turn:
+            page.locator('#next').tap()
+        # Inspect the rendered circles across the full tap cycle, including 2.
+        page.locator('.dots .card').evaluate_all("""cards => {
+            for (const card of cards) {
+                const n = Number(card.value), first = card.innerHTML;
+                const axes = new Set(), sides = new Set();
+                let turns = 0;
+                do {
+                    const dots = [...card.querySelectorAll('circle')];
+                    const xy = dots.map(c => [c.cx.baseVal.value, c.cy.baseVal.value]);
+                    if (xy.length !== n || new Set(xy.map(String)).size !== n)
+                        throw Error('Wrong dot count for ' + n);
+                    const spare = dots.filter(c => c.classList.contains('extra'));
+                    if (!spare.length) {
+                        for (const [a,b] of [[0,1],[1,0],[1,1],[1,-1]]) {
+                            const values = xy.map(([x,y]) => a*x + b*y);
+                            if (new Set(values).size === 1) axes.add([a,b].join());
+                        }
+                    } else if (spare.length === 1) {
+                        for (const axis of ['cx','cy']) {
+                            const v = spare[0][axis].baseVal.value;
+                            const rest = dots.filter(c => c !== spare[0]).map(c => c[axis].baseVal.value);
+                            if (v < Math.min(...rest)) sides.add(axis + '-');
+                            if (v > Math.max(...rest)) sides.add(axis + '+');
+                        }
+                    }
+                    card.click();
+                    if (++turns > 24) throw Error('Pattern cycle did not finish for ' + n);
+                } while (card.innerHTML !== first);
+                if (axes.size !== 4) throw Error('Missing line direction for ' + n);
+                if (Number.isInteger(Math.sqrt(n-1)) && sides.size !== 4)
+                    throw Error('Missing square + 1 direction for ' + n);
+            }
+        }""")
+        for value in page.locator('.match:enabled').evaluate_all('buttons => buttons.map(b => b.value)'):
+            page.locator(f'.card[data-kind="0"][value="{value}"]').tap()
+            page.locator(f'.match[value="{value}"]').tap()
+    assert page.inner_text('#score') == '15 of 15 matched'
+    print('Prime lines, square remainders, regrouping and matching passed.')
 
 
 def check_number_families(page):
@@ -203,6 +265,7 @@ if __name__ == '__main__':
         page.on('pageerror', lambda error: errors.append(str(error)))
         check_index(page)
         check_match(page)
+        check_prime_patterns(page)
         check_number_families(page)
         assert not errors, errors
         browser.close()

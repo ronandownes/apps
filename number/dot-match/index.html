@@ -17,6 +17,13 @@ a:hover{text-decoration:underline}
 .turns input{width:19px;height:19px;margin:0;accent-color:#494aac}
 .guide{margin:8px 0 12px;gap:0 12px}
 .guide p{margin:0}
+#primeModes{display:flex;align-items:stretch;gap:3px;padding:3px;background:#e6e8f4;border-radius:12px}
+#primeModes button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:5px 12px;border:0;border-radius:9px;background:transparent;color:#454797;font-size:.92em}
+#primeModes button:hover{background:#f5f6ff}
+#primeModes [aria-pressed=true]{background:white;color:#252b58;box-shadow:0 1px 4px #27294829}
+#primeModes svg{width:20px;height:20px;fill:#155e72}
+.extra{fill:#bf530c}
+.guide:has(#primeModes:not([hidden])){row-gap:6px}
 #definition{margin:0 0 10px;color:#40506d;font-size:.95em}
 #definition p{margin:0}
 #definition summary{cursor:pointer;width:fit-content;color:#454797;font-weight:650;padding:4px 0}
@@ -39,6 +46,7 @@ button:disabled{cursor:default}
  width:20px;height:20px;font:700 14px/1 system-ui;border-radius:50%;color:white;background:#167357
 }
 .match{padding:0 5px;min-height:0;border-color:#b9bce3;color:#454797;font-size:16px}
+.match.grouped{font-size:clamp(12px,11cqw,20px);line-height:1.15;letter-spacing:-.02em}
 .match.expression{font-size:clamp(17px,2.1vw,24px);line-height:1.1;white-space:nowrap;letter-spacing:-.02em}
 .match.expression:enabled:not([aria-pressed=true]){background:#f1f0ff}
 .match.expression.matched{font-size:clamp(14px,1.7vw,20px)}
@@ -76,6 +84,8 @@ footer{margin-top:20px}
  #restart{grid-area:1/2;justify-self:end;min-height:38px;white-space:nowrap}
  select{min-width:0;width:100%;font-size:clamp(13px,3.8vw,15px);padding:5px 3px;min-height:40px}
  #range:has(+ #format[hidden]){grid-column:span 2}
+ #primeModes{width:100%}
+ #primeModes button{flex:1;padding:4px 2px}
 }
 @media(max-width:350px){
  nav{font-size:14px}
@@ -90,6 +100,7 @@ footer{margin-top:20px}
  .dots{grid-template-rows:100%;grid-template-columns:minmax(0,1fr) clamp(72px,20vw,96px);gap:8px}
  .match{height:100%;padding:0 2px}
  .match.matched{font-size:12px}
+ .match.grouped{font-size:clamp(12px,3.3vw,16px)}
  #board[data-format=to-factors] .dots{grid-template-columns:minmax(0,1fr) clamp(90px,25vw,120px)}
  .match.expression{font-size:clamp(16px,4.4vw,20px)}
  .match.expression.matched{font-size:clamp(15px,4vw,18px)}
@@ -166,6 +177,13 @@ footer{margin-top:20px}
  #board[data-power] .match.expression{font-size:16px}
  #board[data-power] .match.expression.matched{font-size:12px}
 }
+/* Allow enough height to distinguish the dots in a long vertical line. */
+@media(max-width:700px) and (orientation:portrait){
+ #board[data-long-lines]{min-height:calc(var(--pairs) * 121px - 9px)}
+}
+@media(max-height:590px) and (orientation:landscape){
+ #board[data-long-lines] .dots{grid-template-rows:110px 36px}
+}
 </style>
 </head>
 <body>
@@ -217,6 +235,15 @@ footer{margin-top:20px}
 </header>
 <div class="controls guide">
   <p id="guide"></p>
+  <div id="primeModes" role="group" aria-label="Prime dot patterns" hidden>
+    <button value="all" aria-pressed="true">All patterns</button>
+    <button value="lines" aria-pressed="false">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="2.5"/><circle cx="10" cy="10" r="2.5"/><circle cx="16" cy="4" r="2.5"/></svg>Lines
+    </button>
+    <button value="groups" aria-pressed="false">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="3" cy="6.5" r="2.5"/><circle cx="10" cy="6.5" r="2.5"/><circle cx="3" cy="13.5" r="2.5"/><circle cx="10" cy="13.5" r="2.5"/><circle class="extra" cx="17.5" cy="10" r="2.5"/></svg>Subitise
+    </button>
+  </div>
   <label class="turns" title="Include turns such as 3 × 9 and 9 × 3"><input type="checkbox" id="orders">Show all orders</label>
 </div>
 <div id="definition" hidden>
@@ -275,7 +302,7 @@ const scoubeNote = [
   'Group six equal factors into two threes or three twos. For example, 2⁶ = (2³)² = (2²)³. So 64 makes an 8 × 8 square and a 4 × 4 × 4 cube. Its square root is 8 and its cube root is 4. On bigger shapes the grid shows groups. For 729, each of the nine blocks in the 27 × 27 square measures 9 × 9.'
 ];
 const hints = {
-  primes: 'A 1-prime is a prime number. It has exactly two positive factors, 1 and itself.',
+  primes: 'A prime has exactly two positive factors, 1 and itself.',
   semiprimes: 'A 2-prime (semiprime) is a product of two primes. They can be the same.',
   triprimes: 'A 3-prime (triprime) is a product of three primes. Count repeats too.',
   'prime-squares': 'A prime square is a prime multiplied by itself. Every prime square is a 2-prime.',
@@ -292,12 +319,19 @@ function showHint(key) {
     : hints[key];
   $('definition').hidden = !hint;
   $('hint').textContent = hint || '';
+  if (key === 'primes' && primeMode !== 'lines') {
+    $('hint').textContent += ' Orange dots show what’s left over.';
+  }
   let note;
   if (primeNames.includes(key)) note = [
     'Names and examples',
     'We use 1-prime, 2-prime and 3-prime to count prime factors, including repeats. The number 1 has none. The general term for a product of k primes is k-almost prime. ' +
     'When all three primes are different, the product is called a sphenic number. Compare 30 = 2 × 3 × 5 and 42 = 2 × 3 × 7 with 12 = 2 × 2 × 3. All three are 3-primes. Only 30 and 42 are sphenic.'
   ];
+  if (key === 'primes') {
+    note[0] = 'Groups, remainders and prime names';
+    note[1] = 'Can you see the groups without counting each dot? For example, 17 makes a square of 4 rows of 4 with 1 left over. We write 17 = 4² + 1. The notation 17 ≡ 1 (mod 4) tells us that dividing 17 by 4 leaves a remainder of 1. ' + note[1];
+  }
   if (['squares','prime-squares','powers'].includes(key)) note = squareNote;
   if (['scoubes','climb'].includes(key)) note = scoubeNote;
   $('more').hidden = !note;
@@ -350,6 +384,10 @@ function describe(n, view, key) {
     return view.divisions ? facts + ' · ' + grouping(n, view) : facts;
   }
   if (n === 1) return '1 dot';
+  if (view.sum) {
+    const mod = view.mod ? ' · ' + n + ' ≡ ' + view.extra + ' (mod ' + view.mod + ')' : '';
+    return n + ' = ' + view.sum + mod;
+  }
   if (!view.factors) return n + ' · Prime · ' + view.label;
   const primes = primeFactors(n);
   const terms = new Set([n, view.factors.join(' × '), expression(view.factors)]);
@@ -423,25 +461,93 @@ function cuboid(depth, height, width) {
           label: depth === height && height === width ? 'Cube' : 'Cuboid'};
 }
 
-function primePatterns(n) {
-  const diagonal = {points: Array.from({length:n}, (_, i) => [i, i]), label:'Diagonal'};
-  if (n === 2) return [diagonal, {points:rows([2]), label:'One row'}];
-  if (n === 3) return [diagonal, {points:rows([1,2]), label:'Triangle'}, {points:rows([3]), label:'One row'}];
-  if (n === 5) return [
-    {points:rows([2,1,2], 2), label:'Four corners and a centre'},
-    diagonal,
-    {points:rows([1,3,1]), label:'Cross'}
+function primeLines(n) {
+  // A small gap after each five helps the eye follow a long straight line.
+  return [[1,1,'Diagonal ↘'], [0,1,'Vertical'], [1,0,'Horizontal'], [1,-1,'Diagonal ↗']]
+    .map(([dx,dy,label]) => ({
+      label,
+      radius: n < 5 ? .335 : dx && dy ? .5 : .38,
+      points: Array.from({length:n}, (_,i) => {
+        const d = i + (n > 10 ? .35 * Math.floor(i / 5) : 0);
+        return [dx*d, dy*d];
+      })
+    }));
+}
+
+// Complete rows first, then a short, centred strip of spare dots. Keep
+// the spare dots last in each point list so a turn preserves their colour.
+function nearSquare(n) {
+  const side = n === 3 ? 2 : Math.floor(Math.sqrt(n));
+  const height = n === 2 ? 1 : Math.floor(n / side);
+  const extra = n - height*side;
+  const square = height === side;
+  const sum = (square ? side + '²' : height + ' × ' + side) + ' + ' + extra;
+  const points = rows([...Array(height).fill(side), extra]);
+  for (const p of points.slice(-extra)) p[1] += .55;
+  return ['below','on the left','above','on the right'].map((direction,i) => ({
+    label: (square ? 'Square' : 'Rectangle') + ' with spare dots ' + direction,
+    points: points.map(([x,y]) => [[x,y],[-y,x],[-x,-y],[y,-x]][i]),
+    sum, extra, mod:side > 1 ? side : null
+  }));
+}
+
+function mirrorGroups(n) {
+  // Two equal halves around one dot. Reflect the rows, then turn the
+  // whole pattern to see the same sum left to right and top to bottom.
+  const half = (n-1)/2;
+  const height = Math.max(1, Math.round(Math.sqrt(half/2)));
+  const lengths = Array.from({length:height}, (_,i) =>
+    Math.floor(half/height) + (i < half%height ? 1 : 0));
+  const points = rows(lengths).flatMap(([x,y]) => [[x,y+1.4],[x,-y-1.4]]);
+  points.push([0,0]);
+  const pair = {sum:half + ' + 1 + ' + half, extra:1, mod:2};
+  const views = [
+    {...pair, label:'Left and right', points:points.map(([x,y]) => [y,x])},
+    {...pair, label:'Above and below', points}
   ];
+  if (n < 5) return views;
+
+  // Mirror one corner across both axes. The centre has one or three dots.
+  const quarter = Math.floor(n/4), extra = n%4;
+  const width = Math.ceil(Math.sqrt(quarter));
+  const corners = [];
+  for (let i=0; i<quarter; i++) {
+    const x = 1 + i%width, y = 1.15 + Math.floor(i/width);
+    corners.push([x,y],[-x,y],[x,-y],[-x,-y]);
+  }
+  views.push({label:'Four equal corners', points:corners.concat(rows([extra])),
+              sum:'4 × ' + quarter + ' + ' + extra, extra, mod:4});
+  return views;
+}
+
+function groupsOfFive(n) {
+  const full = Math.floor(n/5), extra = n%5;
+  const width = Math.ceil(Math.sqrt(full));
+  const lengths = Array(Math.floor(full/width)).fill(width);
+  if (full%width) lengths.push(full%width);
+  const five = [[-1,-1],[1,-1],[0,0],[-1,1],[1,1]];
+  const step = 5;
+  const points = rows(lengths).flatMap(([x,y]) => five.map(([u,v]) => [x*step+u,y*step+v]));
+  for (const [x] of rows([extra],1.45)) points.push([x, (lengths.length-1)*step + 3.6]);
+  return {label:'Groups of five', points, radius:.45, sum:full + ' × 5 + ' + extra, extra, mod:5};
+}
+
+function primePatterns(n, mode = 'all') {
+  if (mode === 'lines') return primeLines(n);
+  const [below,left,above,right] = nearSquare(n);
+  const views = [below];
+  if (mode === 'all') views.push(...primeLines(n));
+  if (n > 2) views.push(...mirrorGroups(n));
+  views.push(left, above, right);
+  if (n > 5) views.push(groupsOfFive(n));
+  if (n === 5) views.push({points:rows([1,3,1]), label:'Cross'});
   const symmetric = {
     7:[3,1,3], 11:[4,3,4], 13:[5,3,5], 17:[3,4,3,4,3], 19:[3,4,5,4,3],
     23:[4,5,5,5,4], 29:[6,6,5,6,6], 31:[6,6,7,6,6], 37:[7,8,7,8,7],
     41:[5,6,6,7,6,6,5], 43:[6,6,6,7,6,6,6], 47:[6,7,7,7,7,7,6]
   };
-  const full = Math.floor(n / 5), rest = n % 5;
-  return [
-    {points:rows(symmetric[n]), label:'Symmetrical pattern'},
-    {points:rows([...Array(full).fill(5), rest]), label:full + ' × 5 + ' + rest}
-  ];
+  if (symmetric[n]) views.push({points:rows(symmetric[n]), label:'Symmetrical pattern'});
+  return views;
 }
 
 function orders(factors) {
@@ -542,7 +648,7 @@ function outline({factors, divisions}) {
     <span class="dimension">${factors.join(' × ')}</span>`;
 }
 
-function drawing({points, edges = [], faces = [], radius = .335}) {
+function drawing({points, edges = [], faces = [], radius = .335, extra = 0}) {
   const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
   const minX = Math.min(...xs), maxX = Math.max(...xs);
   const minY = Math.min(...ys), maxY = Math.max(...ys);
@@ -559,8 +665,11 @@ function drawing({points, edges = [], faces = [], radius = .335}) {
     return `<path d="M${x} ${y}L${u} ${v}" ${style} stroke-width=".038"/>`;
   }).join('');
   const layers = ['#0b526a','#237e90','#4b9eaa','#77b6bf'];
-  const circles = points.map(([x,y,z=0]) =>
-    `<circle cx="${x}" cy="${y}" r="${radius}" fill="${edges.length ? layers[z % layers.length] : '#155e72'}"/>`).join('');
+  const circles = points.map(([x,y,z=0],i) => {
+    const colour = edges.length ? `fill="${layers[z % layers.length]}"` :
+      i >= points.length - extra ? 'class="extra"' : '';
+    return `<circle cx="${x}" cy="${y}" r="${radius}" ${colour}/>`;
+  }).join('');
   return `<svg viewBox="${box}" aria-hidden="true">${polygons}${lines}${circles}</svg>`;
 }
 
@@ -572,7 +681,8 @@ function shuffle(a) {
   return a;
 }
 
-let deck, pos, selected, count, round, pairs;
+let deck, pos, selected, count, round, pairs, lastFeedback;
+let primeMode = 'all';
 const refreshViews = [];
 
 function configureFormat(requested) {
@@ -580,6 +690,7 @@ function configureFormat(requested) {
   const power = isPowerSet(key);
   const enabled = power || ['3d','powers','semiprimes','triprimes','prime-squares'].includes(key);
   $('orders').parentElement.hidden = power || key === 'primes' || key === 'prime-squares';
+  $('primeModes').hidden = key !== 'primes';
   $('board').toggleAttribute('data-power', power);
   $('board').setAttribute('aria-label', power ? 'Match powers and shapes' : 'Match the numbers and dots');
   const labels = power ? ['Number → power', 'Power → shape', 'Number → shape'] :
@@ -594,6 +705,12 @@ function guide() {
   const format = $('format').value;
   const key = $('range').value;
   $('board').dataset.format = format;
+  if (key === 'primes') {
+    const tip = {all:'Tap the dots to rearrange them.', lines:'Tap the dots to turn the line.',
+      groups:'Tap the dots to regroup them.'};
+    $('guide').textContent = 'Choose a number, then press Match. ' + tip[primeMode];
+    return;
+  }
   if (isPowerSet(key)) {
     const directions = {
       'to-factors': 'Choose a number, then its power.',
@@ -629,6 +746,8 @@ function start() {
     const values = bases.map(b => b ** exponents[key]);
     deck = key === 'squares' ? leadWith(values, [36,49,4,9,16]) :
       shuffle(values.slice(0,5)).concat(shuffle(values.slice(5)));
+  } else if (key === 'primes') {
+    deck = leadWith(sets[key], [17,37]);
   } else if (key === 'semiprimes') {
     deck = leadWith(sets[key], [35,49]);
   } else if (key === 'triprimes') {
@@ -649,7 +768,7 @@ function progress() {
 }
 
 function deal() {
-  selected = null;
+  selected = lastFeedback = null;
   refreshViews.length = 0;
   $('board').replaceChildren();
   $('next').hidden = true;
@@ -663,6 +782,7 @@ function deal() {
   showHint($('range').value);
   progress();
   const nums = deck.slice(pos,pos+pairs);
+  $('board').toggleAttribute('data-long-lines', nums.some(n => n >= 17 && sets.primes.includes(n)));
   let dots;
   do { dots = shuffle(nums.slice()); } while (dots.some((n,i) => n === nums[i]));
   nums.forEach(n => addCard(n, false));
@@ -681,6 +801,7 @@ function addCard(n, isDots) {
   const key = $('range').value;
   const power = isPowerSet(key);
   const getViews = () => power ? powerViews(n,key) :
+    key === 'primes' ? primePatterns(n,primeMode) :
     patterns(n, $('orders').checked, key === '3d' || key === 'triprimes', key === 'powers');
   const formula = view => {
     if (power) {
@@ -732,13 +853,19 @@ function addCard(n, isDots) {
     const label = factors ? formula(view) : total;
     const picture = view.factors ? view.label + ', ' + view.factors.join(' by ') : total;
     card.setAttribute('aria-label', n === 1 ? total : 'Rearrange ' + picture);
+    if (!power && !view.factors && n > 1) {
+      card.setAttribute('aria-description', view.label + (view.sum ? ', ' + view.sum : ''));
+    }
     if (view.divisions) {
       card.setAttribute('aria-description', grouping(n,view));
       card.title = grouping(n,view) + ' · Change arrangement (R)';
     }
     match.classList.toggle('expression', factors);
-    match.textContent = factors ? label : match.disabled ? '✓ Matched' : 'Match';
-    match.setAttribute('aria-label', match.disabled ? 'Matched ' + n : 'Match ' + (factors ? label : picture));
+    const sum = match.disabled && view.sum;
+    match.classList.toggle('grouped', !!sum);
+    match.textContent = factors ? label : sum || (match.disabled ? '✓ Matched' : 'Match');
+    match.setAttribute('aria-label', match.disabled ? 'Matched ' + n + (sum ? ' = ' + sum : '') :
+      'Match ' + (factors ? label : picture));
     if (factors && match.disabled) {
       const result = document.createElement('span');
       result.textContent = ' = ' + numeral(n);
@@ -747,12 +874,12 @@ function addCard(n, isDots) {
   }
   match.addEventListener('matched', show);
   show();
-  refreshViews.push(() => {
+  refreshViews.push((reset = false) => {
     const previous = views[index];
     views = getViews();
     const same = views.findIndex(view => view.label === previous.label &&
       String(view.factors) === String(previous.factors));
-    index = same < 0 ? 0 : same;
+    index = reset || same < 0 ? 0 : same;
     show();
   });
   if (views.length === 1) {
@@ -779,6 +906,7 @@ function addCard(n, isDots) {
 }
 
 function feedback(dots) {
+  lastFeedback = dots;
   const end = count === deck.length ? 'All ' + count + ' matched!' : 'Round complete!';
   $('msg').textContent = '✓ ' + dots.dataset.description + (count === pos+pairs ? '  ·  ' + end : '');
 }
@@ -786,7 +914,7 @@ function feedback(dots) {
 function pick(card) {
   const other = selected;
   if (other) other.setAttribute('aria-pressed', 'false');
-  selected = null;
+  selected = lastFeedback = null;
   $('msg').textContent = '';
   if (other === card) return;
   if (!other || other.dataset.kind === card.dataset.kind) {
@@ -863,6 +991,19 @@ $('format').onchange = () => {
   for (const refresh of refreshViews) refresh();
 };
 $('restart').onclick = start;
+for (const button of $('primeModes').children) {
+  button.onclick = () => {
+    if (primeMode === button.value) return;
+    primeMode = button.value;
+    for (const option of $('primeModes').children) {
+      option.setAttribute('aria-pressed', option === button);
+    }
+    guide();
+    showHint('primes');
+    for (const refresh of refreshViews) refresh(true);
+    if (lastFeedback) feedback(lastFeedback);
+  };
+}
 $('advance').onclick = () => {
   $('range').value = nextSet[$('range').value];
   $('range').onchange();
