@@ -29,6 +29,10 @@ def check_links(page):
         page.goto(BASE + '#' + step)
         links = page.locator('#results .activity').evaluate_all('links => links.map(a => a.href)')
         assert links.count(expected) == 1, (step, expected)
+    # The book uses year and strand numbering. Keep previous references searchable.
+    for term in ('N21.1', 'N20.1', 'recognising multiples'):
+        page.fill('#search', term)
+        page.wait_for_selector('#results a[href$="skip-counting-lcm/groups.html"]')
     page.goto(GROUPS)
     assert page.locator(f'a[href="{BOOK}"]').is_visible()
     page.locator('footer a').tap()
