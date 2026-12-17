@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+  --ink: #1d2724;
+  --muted: #505e59;
+  --accent: #006554;
+  --wash: #e7f5ef;
+  --rule: #dce5e1;
+  --paper: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #edf4f1;
+    --muted: #bdc9c4;
+    --accent: #7ce1c3;
+    --wash: #193d35;
+    --rule: #3a514b;
+    --paper: #151c1a;
+  }
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+nav, main { width: min(94%, 62rem); margin: auto }
+nav, .cue { display: flex; justify-content: space-between; align-items: center; gap: .5rem }
+nav { flex-wrap: wrap; padding: 1rem 0; font-size: .94rem }
+a { color: var(--accent); text-underline-offset: .22em }
+h1 { margin: clamp(1rem, 7vh, 5rem) 0 1rem; font-size: clamp(1.7rem, 4vw, 2.5rem) }
+.embedded nav, .touch { display: none }
+.embedded main { width: 100%; padding: 0 4px }
+.sr, .embedded h1 { position: absolute; display: block; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); overflow: hidden }
+.cue { margin: 0 0 .6rem; color: var(--muted) }
+p { margin: 0 }
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: .65rem;
+}
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px }
+#play { display: flex; justify-content: center; align-items: center; gap: .45rem; color: var(--accent); padding-inline: .5rem }
+#play svg { width: 1em; fill: currentColor }
+#steps, #groups {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3px, .7vw, 9px);
+}
+#steps button { background: color-mix(in srgb, var(--ink) 5%, var(--paper)); font-size: clamp(1.1rem, 2.6vw, 1.5rem) }
+#steps button[aria-pressed=true] { color: var(--paper); background: var(--accent) }
+@media (hover:hover) {
+  #play:hover, #steps button:hover:not([aria-pressed=true]) { background: var(--wash) }
+}
+#groups {
+  --dot: clamp(10px, 2vw, 17px);
+  --gap: calc(var(--dot) * .32);
+  margin: 1rem 0 0;
+  padding: 0 0 .4rem;
+  list-style: none;
+  text-align: center;
+  font-size: clamp(1.1rem, 3.6vw, 2.15rem);
+  font-weight: 550;
+}
+li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(6 * var(--dot) + 5 * var(--gap) + 1.65rem + 1.4em);
+  min-width: 0;
+  border-radius: .65rem;
+  padding: .6rem 0 .4rem;
+}
+.dots {
+  display: grid;
+  justify-content: center;
+  align-content: end;
+  grid-template-columns: repeat(2, var(--dot));
+  gap: var(--gap);
+  margin-bottom: .65rem;
+}
+.dots i { height: var(--dot); border-radius: 50%; background: currentColor }
+.dots i:first-child:nth-last-child(odd) { grid-column: span 2; justify-self: center; width: var(--dot) }
+li.current { background: var(--wash); color: var(--accent); font-weight: 750 }
+li.pending > * { visibility: hidden }
+li.pending::after { content: ''; display: block; border-bottom: 2px solid var(--rule); width: 55%; margin: -2px auto 0 }
+@media (hover:none) {
+  .mouse { display: none }
+  .touch { display: inline }
+}
+@media (max-width: 32rem) {
+  #steps, #groups { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px }
+  #groups { font-size: 1.25rem; --dot: clamp(9px, 2.6vw, 12px); margin-top: .6rem }
+  .cue { font-size: .94rem; margin-bottom: .25rem }
+  nav { font-size: .84rem }
+}
+@media (forced-colors: active) {
+  #steps button[aria-pressed=true], li.current { outline: 2px solid Highlight; outline-offset: -3px }
+  .dots i { forced-color-adjust: none; background: CanvasText }
+}

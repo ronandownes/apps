@@ -79,6 +79,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
 .activity::after{color:#7d9289;margin-right:2px;flex:none;width:6px;height:6px}
 .activity:hover{background:#f5f9f7;text-decoration:none}
 .activity:hover strong{text-decoration:underline}
+.activity:target{background:var(--wash);box-shadow:inset 3px 0 var(--green);padding-left:12px;scroll-margin-top:6rem}
 .activity strong{font-weight:520}
 .activity small{display:block;color:var(--sub);font-size:.92em;margin-top:3px}
 .activity b{display:none}
@@ -203,6 +204,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
 <div class="grid">
   <a class="activity" href="number/count-them/?start=question" data-step="2.1 1.1" data-tags="counting natural numbers whole numbers zero nought units words English Gaeilge multilingual first year"><strong>Count them</strong><small>How many are there? Count them, then take one away at a time until you reach zero.</small></a>
   <a class="activity" href="number/dot-studies/" data-step="2.1 1.4" data-path="Number 1 · Counting and operations" data-topics="L1LP &amp; L2LP" data-tags="dot studies U.4 representation partitions addition factors arrays groups packets counting first year"><strong>Dot studies</strong><small>How many ways can you split four dots? Make equal groups and compare the sums and products.</small></a>
+  <a class="activity" id="skip-counting" href="number/skip-counting/" data-step="2.1 2.4" data-path="Number 1 · Counting and operations" data-tags="multiples equal groups times tables first year"><strong>Skip counting</strong><small>Hover over a number or tap it. Count along as each group of dots appears.</small></a>
   <a class="activity" href="number/first-digits/" data-step="2.1 1.4 5.3" data-path="Number 1 · Counting and operations" data-topics="Statistics" data-tags="Benford leading digit extension doubling counting powers of two frequency bar chart"><strong>First digits · Benford’s law</strong><small>Count in ones, then try doubling. Which first digits appear most often?</small></a>
   <a class="activity" href="number/dot-match/" data-step="2.1 1.4" data-tags="dyscalculia subitising subitizing factors arrays rectangular patterns matching dots squares cubes cuboids" data-topics="L1LP &amp; L2LP"><strong>Dot match</strong><small>Choose a number and match it to a picture. Tap the dots to rearrange them.</small></a>
   <a class="activity" href="number/dot-match/?set=3d" data-topics="L1LP &amp; L2LP|Indices, Surds &amp; Logarithms|Geometry" data-step="2.1 3.2 1.5" data-tags="dot match three dimensional arrays layers dots factors powers index form 8 27 30 36 64 2³ 3³ 4³ N.1c N.1d GT.2d"><strong>Cubes and cuboids · 3D</strong><small>Match 27 to 3³ and 36 to 2 × 3 × 6. Tap a shape to find other arrangements.</small></a>
@@ -220,7 +222,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
   <a class="activity" href="/jcmaths/#writing-numbers" data-tags="place value numeral figures"><strong>Group ten ones</strong><small>Trade ten units for one ten and connect the groups to written digits.</small></a>
   <a class="activity" href="/jcmaths/#multiples-and-factors" data-tags="skip counting odd even"><strong>Multiples and factors</strong><small>Use groups of three to connect multiplication with division, then check your understanding.</small></a>
   <a class="activity" href="number/predecessor-successor/" data-tags="unit natural numbers integers number line true false"><strong>Predecessor &amp; successor</strong><small>Move one step each way. Why does 1 have no predecessor when we start counting at 1?</small></a>
-  <a class="activity" href="apps/number/number-investigations/" data-path="Number 1 · Counting and operations" data-step="2.1 1.11" data-tags="skip counting subitising subitizing operations multiples numeracy"><strong>Number investigations</strong><small>Try patterns of dots, place value, remainders and mental arithmetic. Explain how you know.</small></a>
+  <a class="activity" href="apps/number/number-investigations/" data-path="Number 1 · Counting and operations" data-step="2.1 1.11" data-tags="counting subitising subitizing operations multiples numeracy"><strong>Number investigations</strong><small>Try patterns of dots, place value, remainders and mental arithmetic. Explain how you know.</small></a>
   <a class="activity" href="apps/number/skip-counting-lcm/" data-step="2.1 2.4" data-tags="lowest least common multiple factors"><strong>Skip counting and LCM</strong><small>Count in steps to find the first positive multiple two numbers share.</small></a>
   <a class="activity" href="number/sieve-out-the-primes/" data-step="2.1 1.2" data-tags="prime composite eratosthenes factors sieve divisibility skip counting"><strong>Sieve out the primes</strong><small>Cross out multiples and explore factor pairs with dots. Why do 2 and 5 clear whole columns?</small></a>
   <a class="activity" href="number/number-studies/" data-path="Number 3 · Powers and proportion" data-step="2.1 8.2" data-tags="number study powers divisibility rectangular cubes" data-topics="Indices, Surds &amp; Logarithms"><strong>Number Studies</strong><small>Explore products, prime factors, dot arrays, semiprimes, squares and powers.</small></a>
@@ -695,7 +697,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     const query=normalise(search.value), filter=select.value;
     const hash=location.hash.slice(1);
     // Keep links from older lessons and bookmarks working alongside #2.1 etc.
-    const alias={'junior-cycle':'2','junior-cycle-number':'2','leaving-cert':'6','junior-cycle-statistics-probability':'5'};
+    const alias={'skip-counting':'2.1','junior-cycle':'2','junior-cycle-number':'2','leaving-cert':'6','junior-cycle-statistics-probability':'5'};
     let key=Object.hasOwn(alias,hash)?alias[hash]:hash;
     if(query || (filter && filter!=='Maths')) key=filter==='Science'?'science':'';
     else if(!key||key==='top') key='2';
