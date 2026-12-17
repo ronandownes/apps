@@ -1238,3 +1238,175 @@ details:last-child {
     font-size: 16px;
   }
 }
+
+/* The first lesson uses the same physical axes for all three machines. */
+.curves {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.curve-stages,
+.curve-buttons {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.curve-stages button {
+  font-size: .94rem;
+  padding: .42rem .85rem;
+  border-radius: 2rem;
+}
+.curve-stages [aria-pressed="true"] {
+  color: #174f87;
+  background: var(--pale);
+  border-color: #9ab9d6;
+  font-weight: 650;
+}
+.curve-question {
+  font-size: 1.08rem;
+  margin: 18px 0 16px;
+  max-width: 76ch;
+}
+.curve-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 33%);
+  align-items: start;
+  gap: 24px;
+}
+.curve-plot, .curve-chart {
+  min-width: 0;
+}
+.curve-chart.movable {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.curve-chart svg {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  margin: auto;
+  user-select: none;
+}
+.curve-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 7px;
+  margin-top: 9px;
+}
+.curve-legend > * {
+  padding: 8px 4px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: .91rem;
+  text-align: left;
+}
+.curve-legend [aria-pressed="true"] {
+  background: #f5f9fc;
+  border-color: var(--machine);
+  box-shadow: inset 0 0 0 1px var(--machine);
+}
+.curve-legend b {
+  color: var(--machine);
+  font-size: 1.2rem;
+}
+.curve-guide {
+  padding: 21px;
+  background: #f5f8fa;
+  border-radius: 12px;
+}
+.curve-guide h2 {
+  margin-bottom: 15px;
+}
+.curve-guide p:last-child {
+  margin-bottom: 0;
+}
+.curve-guide label, .curves .curve-marker {
+  display: grid;
+  gap: 2px 6px;
+  grid-template-columns: auto max-content;
+  align-items: center;
+  margin: 0 0 12px;
+}
+.curves .curve-marker {
+  margin: 18px 8px 0;
+}
+.curves output {
+  font-size: 1.02rem;
+  color: #174f87;
+  font-weight: 700;
+}
+.curves input[type=range] {
+  grid-column: 1 / -1;
+  accent-color: var(--blue);
+  width: 100%;
+  margin: 0;
+  height: 32px;
+  cursor: pointer;
+}
+.curves input:focus-visible, .curves summary:focus-visible {
+  outline: 2px solid #18568e;
+  outline-offset: 3px;
+}
+.curve-buttons {
+  margin-top: 19px;
+  font-size: .94rem;
+}
+.curve-buttons button {
+  padding: 9px 11px;
+}
+.curve-sum {
+  font: 1.45rem/1.35 Georgia, serif;
+  color: #174f87;
+}
+.curve-frac {
+  display: inline-grid;
+  vertical-align: middle;
+  text-align: center;
+}
+.curve-frac span {
+  padding: 2px 4px;
+}
+.curve-frac span + span {
+  border-top: 1.5px solid currentColor;
+}
+.curve-extra {
+  border-top: 1px solid var(--line);
+  margin: 23px 0 0;
+  padding: 15px 0 0;
+  max-width: 80ch;
+}
+.curve-extra:has(details) {
+  border-top: 0;
+  padding-top: 0;
+}
+.curve-extra summary {
+  color: #1c528a;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
+@container (max-width: 790px) {
+  .curve-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .curve-guide { padding: 16px; }
+  .curve-stages { gap: 4px; }
+  .curve-stages button { font-size: .87rem; padding: 7px 8px; }
+  .curve-question { font-size: 1rem; margin: 14px 0 6px; }
+  .curve-legend > * { gap: 7px; }
+}
+@container (max-width: 450px) {
+  .curve-legend > * { flex-direction: column; font-size: .86rem; gap: 1px; text-align: center; padding: 4px 1px; }
+  .curve-legend b { font-size: 1rem; }
+  .curve-stages button { padding: 7px 5px; font-size: .81rem; }
+  .curve-stages { justify-content: space-between; }
+}
+@container (max-width: 330px) {
+  .curve-stages { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .curves .curve-buttons, .curves .curve-stages, .curves input { display: none; }
+  .curve-guide { break-inside: avoid; }
+}

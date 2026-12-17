@@ -1,19 +1,21 @@
-# Normal distribution · Version 2
+# Normal distribution · Version 3
 
-The [interactive lesson](https://ronandownes.github.io/apps/lc_statistics_probability/normal_distribution/) accompanies the [Higher Level book](https://ronandownes.github.io/maths-book-pretext/lc-normal-tables.html). The calculator opens inside the activity. Formulae & Tables follows the selected page.
+The [interactive lesson](https://ronandownes.github.io/apps/lc_statistics_probability/normal_distribution/) accompanies the [Higher Level book](https://ronandownes.github.io/maths-book-pretext/lc-normal-curves.html). The calculator opens inside the activity. Formulae & Tables follows the selected page.
 
 ## Classroom sequence
 
-1. Read the bell curve and describe a z-score as a signed distance in standard deviations.
-2. Locate a positive z-score on pages 36–37. Enter 2.10, then compare 2.01. Open the integral to see how area relates to the printed probability.
-3. Read the same table backwards, starting with 0.9750. Try 0.9500 for a midpoint and 0.9990 for repeated rounded entries.
-4. Reflect a negative boundary and its shaded tail. Practise subtracting a four-place decimal from one.
-5. Apply the results to right tails, intervals, standardisation, introductory two-tailed p-values and linked Higher Level papers.
+1. [Why do normal curves look different?](https://ronandownes.github.io/apps/lc_statistics_probability/normal_distribution/#curves) Compare the differences from a 500 ml target. Change the mean and spread of A independently. Reset to match the book. Mark −4, 2 and 14 ml, subtract each mean and divide by the step size. All three are two steps above the mean. Use page 34 to name the calculation. Discuss why skewed data would stay skewed.
+2. Read the bell curve and describe a z-score as a signed distance in standard deviations.
+3. Locate a positive z-score on pages 36–37. Enter 2.10, then compare 2.01. Open the integral to see how area relates to the printed probability.
+4. Read the same table backwards, starting with 0.9750. Try 0.9500 for a midpoint and 0.9990 for repeated rounded entries.
+5. Reflect a negative boundary and its shaded tail. Practise subtracting a four-place decimal from one.
+6. Apply the results to right tails, intervals, standardisation, introductory two-tailed p-values and linked Higher Level papers.
 
-For the first five topics, append /reading, /fluency, /problem-solving or /looking-back to the lesson fragment. For example, use [one minus](https://ronandownes.github.io/apps/lc_statistics_probability/normal_distribution/#complement/fluency) for typed answers. Every topic has /practice and /worksheet. Questions are original variants. Scores belong to the current session.
+For topics 2–6, append /reading, /fluency, /problem-solving or /looking-back to the lesson fragment. For example, use [one minus](https://ronandownes.github.io/apps/lc_statistics_probability/normal_distribution/#complement/fluency) for typed answers. Every topic has /practice and /worksheet. Questions are original variants. Scores belong to the current session.
 
 ## Maintenance
 
+- curves.mjs draws the opening comparison and the three linked scales. Machine settings and questions live in normal.mjs.
 - normal.mjs calculates the table and supplies the question bank. Probabilities use integer ten-thousandths. For an inverse lookup, show every equally close printed cell. Select the one closest to the numerical quantile unless a pupil selects a specific tied cell.
 - tasks.mjs holds reading tasks, typed practice, contextual problems and checks.
 - app.mjs controls the graph, table, calculator, formative assessment and printable sheets.

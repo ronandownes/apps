@@ -1,4 +1,4 @@
-import { rand, table, pText, zText, shuffle } from './normal.mjs?v=2';
+import { rand, table, pText, zText, shuffle } from './normal.mjs?v=3';
 
 // Keep the same situation in Problem solving and Looking back. Each example
 // has a prompt, a first hint, an explanation, a check and a reason.

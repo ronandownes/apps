@@ -110,7 +110,19 @@ const probability = (prompt, value, candidates, why, visual, tableHint = true) =
 const nz = () => rand(12, 245) / 100;
 const t = (z, tail = 'left') => ({ kind: 'one', z, tail });
 const actual = (z, mu, sd, tail = 'left') => ({ kind: 'one', z, tail, mu, sd });
+export const machineSettings = [
+  { name: 'A', mu: -8, sd: 2 },
+  { name: 'B', mu: 0, sd: 1 },
+  { name: 'C', mu: 8, sd: 3 },
+];
 export const lessons = [
+  {
+    id: 'curves',
+    title: 'Why do normal curves look different?',
+    short: 'Compare curves',
+    intro: 'Which curve is tallest? Which is widest? Where would you put a mark for the mean of each curve?',
+    goal: 'Mark the mean, count in standard deviations and explain how three curves can share one scale.',
+  },
   {
     id: 'bell',
     title: 'Bell curve & z-value',
@@ -576,7 +588,100 @@ function zChoices(z) {
     .slice(0, 4)
     .map(zText);
 }
+const curveIdeas = [
+  [
+    'Only the mean changes, from −8 ml to 0 ml. What happens to the normal curve?',
+    'It moves 8 ml to the right.',
+    ['It moves 8 ml to the left.', 'It gets taller.', 'It gets wider.'],
+    'The peak follows the mean. The standard deviation stays the same, so the width stays the same.',
+  ],
+  [
+    'Keep the mean fixed. Increase the standard deviation from 1 ml to 3 ml. What happens on the same axes?',
+    'The curve gets wider and lower.',
+    ['It gets wider and taller.', 'It gets narrower and taller.', 'It moves 2 ml to the right.'],
+    'The values spread out. The whole area stays at 1, so the peak drops.',
+  ],
+  [
+    'On the same axes, B is taller and narrower than C. Which normal curve has more area under it?',
+    'They have equal areas.',
+    ['B, because it is taller.', 'C, because it is wider.', 'It depends on their means.'],
+    'Each whole curve represents all possible outcomes. Its area is 1.',
+  ],
+  [
+    'You subtract the mean from every value. What have you achieved so far?',
+    'The new mean is 0.',
+    ['The new standard deviation is 0.', 'The new standard deviation must be 1.', 'All the values are positive.'],
+    'The centre moves to zero. The distances between values stay the same.',
+  ],
+  [
+    'You have moved the mean to zero. How can you make one standard deviation count as one step on the new scale?',
+    'Divide each centred value by the standard deviation.',
+    ['Multiply by the standard deviation.', 'Subtract the standard deviation.', 'Divide by the original mean.'],
+    'If each step is 3 ml, a gap of 6 ml counts as 6 ÷ 3 = 2 steps.',
+  ],
+  [
+    'A distribution is skewed to the right. You standardise it using z = (x − μ) / σ. What happens to the shape?',
+    'It still has a long right tail.',
+    ['It becomes a normal curve.', 'The tail moves to the left.', 'The two sides become mirror images.'],
+    'This form of normalisation changes the centre and the unit of measurement. It preserves the shape.',
+  ],
+  [
+    'On machine A, −4 ml is two steps above the mean. Machine C has mean error 8 ml and standard deviation 3 ml. Which error on C has the same z-score?',
+    '14 ml',
+    ['2 ml', '10 ml', '11 ml'],
+    'Count two steps of 3 ml to the right from 8 ml. Both errors have z = 2, even though one is negative.',
+  ],
+  [
+    'After you standardise all three normal curves, where are their peaks and how big is one step?',
+    'All peak at 0. One step is 1.',
+    ['All peak at 1. One step is 1.', 'All peak at 0. The step sizes still differ.', 'The peaks still differ. One step is 1.'],
+    'Subtracting each mean puts the peaks at zero. Dividing by each standard deviation gives a common step of 1.',
+  ],
+];
+
+function curveQuestion() {
+  const { name, mu, sd } = pick(machineSettings);
+  const number = (v) => String(v).replace('-', '−');
+  const ml = (v) => number(v) + ' ml';
+  const context = `Machine ${name} has mean error ${ml(mu)} and standard deviation ${ml(sd)}.`;
+  const ask = (prompt, answer, choices, why) => Q(prompt, answer, choices, why, null, false, 'Compare curves');
+  switch (rand(0, 5)) {
+    case 0:
+      return ask(
+        `Machine ${name} fills bottles with an average of ${ml(500 + mu)}. The error is the fill minus 500 ml. Where is the centre of its error curve?`,
+        ml(mu),
+        [500 + mu, mu - sd, mu + sd].map(ml),
+        `${500 + mu} − 500 = ${number(mu)}. The centre shows the mean error in ml.`,
+      );
+    case 1: {
+      const n = rand(1, 3), side = pick([-1, 1]), z = n * side;
+      const direction = side < 0 ? 'left' : 'right';
+      const steps = n === 1 ? 'one step' : n + ' steps';
+      return ask(
+        `${context} Mark a step for each standard deviation. Which value is ${steps} to the ${direction} of the mean?`,
+        ml(mu + z * sd),
+        [mu, mu - z * sd, mu + side * (n === 1 ? 2 : n - 1) * sd].map(ml),
+        `Start at ${ml(mu)} and move ${steps} of ${ml(sd)} to the ${direction}. You reach ${ml(mu + z * sd)}.`,
+      );
+    }
+    case 2: {
+      const z = rand(-3, 3), x = mu + z * sd;
+      const choices = [...new Set([0, -z, z - 1, z + 1, 2])].filter((v) => v !== z && Math.abs(v) <= 3);
+      return ask(
+        `${context} What is the z-score for an error of ${ml(x)}?`,
+        number(z),
+        choices.slice(0, 3).map(number),
+        z === 0
+          ? 'The error is exactly at the mean, so you move zero steps.'
+          : `The error is ${ml(Math.abs(x - mu))} ${z < 0 ? 'below' : 'above'} the mean. Count in steps of ${ml(sd)} to get z = ${number(z)}.`,
+      );
+    }
+    default:
+      return ask(...pick(curveIdeas));
+  }
+}
 function forStep(id) {
+  if (id === 'curves') return curveQuestion();
   const pos = id === 'positive' ? rand(1, 309) / 100 : nz(),
     zz = zText(pos),
     neg = -pos,

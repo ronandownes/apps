@@ -1,4 +1,5 @@
-import { engagement, renderTask } from './tasks.mjs?v=2';
+import { renderCurves } from './curves.mjs?v=3';
+import { engagement, renderTask } from './tasks.mjs?v=3';
 import {
   cdf,
   roundZ as round,
@@ -21,7 +22,7 @@ import {
   shuffle,
   question,
   paperLinks,
-} from './normal.mjs?v=2';
+} from './normal.mjs?v=3';
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) =>
@@ -30,7 +31,8 @@ const esc = (s) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 
-let id = 'bell',
+let closeCurves, nextBellMark;
+let id = 'curves',
   mode = 'concept',
   q = null,
   answered = false,
@@ -117,6 +119,7 @@ function resetState() {
 function bookLinks() {
   const section =
     {
+      curves: 'curves',
       inverse: 'inverse',
       negative: 'symmetry',
       complement: 'symmetry',
@@ -126,12 +129,15 @@ function bookLinks() {
       exam: 'practice',
     }[id] || 'tables';
   $('#book').href = '/maths-book-pretext/lc-normal-' + section + '.html';
-  $('#booklet').href = '/ft/#page=' + tablePage;
-  $('#booklet').textContent = 'Tables · p. ' + tablePage;
+  const page = id === 'curves' ? 34 : tablePage;
+  $('#booklet').href = '/ft/#page=' + page;
+  $('#booklet').textContent = (id === 'curves' ? 'Formula · p. ' : 'Tables · p. ') + page;
 }
 function renderRoute() {
+  closeCurves?.();
+  closeCurves = null;
   let [step, m] = location.hash.slice(1).split('/');
-  id = lessons.some((l) => l.id === step) ? step : 'bell';
+  id = lessons.some((l) => l.id === step) ? step : 'curves';
   mode = ['practice', 'worksheet'].includes(m) || Object.hasOwn(engagement[id] || {}, m) ? m : 'concept';
   $$('.tabs button').forEach((b) => {
     b.hidden =
@@ -151,6 +157,8 @@ function renderRoute() {
   picker.value = mode;
   if (lastId !== id) {
     resetState();
+    if (id === 'bell' && nextBellMark !== undefined) state.z = nextBellMark;
+    nextBellMark = undefined;
     q = null;
     answered = false;
     sheet = [];
@@ -750,6 +758,13 @@ function graphBind() {
   });
 }
 function renderConcept() {
+  if (id === 'curves') {
+    closeCurves = renderCurves(content, z => {
+      nextBellMark = z;
+      navigate('bell');
+    });
+    return;
+  }
   const l = lessons.find((l) => l.id === id);
   let intro = '<p class="intro">' + esc(l.intro) + '</p>';
   if (id === 'complement') {
@@ -915,6 +930,8 @@ function renderPractice() {
     '</div><div id="feedback" aria-live="polite" hidden></div><div class="actions" style="margin-top:12px"><button id="new" class="primary">Next question →</button><button id="reset">Reset score</button></div></section>' +
     (q.tableHint
       ? tableMarkup(true)
+      : id === 'curves'
+        ? '<aside class="panel"><h2>Sketch it first</h2><p>Mark the mean under the peak. Take equal steps to the left and right. How big is one step on this machine?</p><a href="#curves">Compare the curves</a></aside>'
       : id === 'complement'
         ? '<aside class="panel"><h2>Quick check</h2><p>Write 1 as 1.0000. Line up the decimal points and subtract. Your answer and the given number should add to 1.</p></aside>'
         : '<section class="panel"><h2>Think it through</h2><p class="muted">Read the language carefully. Decide what the question asks before selecting an answer.</p><button id="show-table">Open electronic table</button><div id="extra-table"></div></section>') +

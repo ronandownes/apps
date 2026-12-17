@@ -8,6 +8,7 @@ import {
   inverse,
   twoTail,
   lessons,
+  machineSettings,
   literacyCount,
   literacyQuestion,
   question,
@@ -44,6 +45,17 @@ assert.equal(twoTail(1.96), 500);
 assert.equal(inverse(643).z, -1.52);
 assert.equal(inverse(9357).z, 1.52);
 assert.equal(zScore(95, 80, 10), 1.5);
+assert.equal(lessons[0].id, 'curves');
+assert.deepEqual(machineSettings.map(({ mu, sd }) => [mu - sd, mu, mu + sd]), [
+  [-10, -8, -6],
+  [-1, 0, 1],
+  [5, 8, 11],
+]);
+for (const [i, { mu, sd }] of machineSettings.entries()) {
+  assert.equal(zScore([-4, 2, 14][i], mu, sd), 2);
+  assert.equal(zScore(mu, mu, sd), 0);
+  assert.equal(zScore(mu - 3 * sd, mu, sd), -3);
+}
 assert.equal(roundZ(zScore(79.75, 80, 2)), -0.13);
 assert.equal(roundZ(2.005), 2.01);
 assert.equal(pageOf(1.09), 36);
@@ -82,6 +94,15 @@ for (const l of lessons)
     assert.equal(new Set(q.options).size, 4);
     assert.ok(q.options.includes(q.answer));
     assert.ok(q.prompt && q.why);
+    if (l.id === 'curves') {
+      assert.equal(q.tableHint, false);
+      assert.equal(q.category, 'Compare curves');
+      const inputs = q.prompt.replaceAll('−', '-').match(/-?\d+(?= ml)/g)?.map(Number);
+      if (q.prompt.includes('What is the z-score')) {
+        const [mu, sd, x] = inputs;
+        assert.equal(Number(q.answer.replace('−', '-')), zScore(x, mu, sd));
+      }
+    }
     if (engagement[l.id]) {
       const [prompt, answer, solution, dp] = exercise(l.id);
       assert.ok(prompt && solution && Number.isFinite(Number(answer)));
