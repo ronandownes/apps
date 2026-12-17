@@ -89,6 +89,19 @@ li {
 }
 .dots i { height: var(--dot); border-radius: 50%; background: currentColor }
 .dots i:first-child:nth-last-child(odd) { grid-column: span 2; justify-self: center; width: var(--dot) }
+/* Five on a die: four corners of a square and its centre. */
+.dots:has(> i:nth-child(5):last-child) {
+  align-self: center;
+  --pip: 29%;
+  width: min(70%, calc(3 * var(--dot) + 2 * var(--gap)));
+  aspect-ratio: 1;
+  grid-template-columns: repeat(2, var(--pip));
+  grid-template-rows: repeat(3, var(--pip));
+  place-content: space-between;
+  gap: 0;
+}
+.dots:has(> i:nth-child(5):last-child) i { height: 100% }
+.dots i:first-child:nth-last-child(5) { grid-row: 2; width: var(--pip, var(--dot)) }
 li.current { background: var(--wash); color: var(--accent); font-weight: 750 }
 li.pending > * { visibility: hidden }
 li.pending::after { content: ''; display: block; border-bottom: 2px solid var(--rule); width: 55%; margin: -2px auto 0 }
