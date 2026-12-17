@@ -1,0 +1,160 @@
+/* Shared by the lesson and the calculator. Adapt to the width of the table pane. */
+.table-panel {
+  --table-blue: #1c519e;
+  --table-line: #dce1e5;
+  min-width: 0;
+  container-type: inline-size;
+}
+.table-panel h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+.table-panel .muted, .table-panel .table-help {
+  font-size: .87rem;
+  color: #536171;
+  margin: 0;
+}
+.table-panel .table-help {
+  margin-top: 7px;
+}
+.table-panel #pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 9px 0;
+}
+.table-panel #pages button {
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 7px 10px;
+  border: 1px solid var(--table-line);
+  background: white;
+  color: #20354b;
+  font-size: .86rem;
+}
+.table-panel #pages button.active {
+  background: var(--table-blue);
+  border-color: var(--table-blue);
+  color: white;
+}
+.table-panel #pages button:hover {
+  border-color: var(--table-blue);
+}
+.tablebox {
+  overflow: auto;
+  max-height: clamp(280px, 41vh, 435px);
+  overscroll-behavior: contain;
+  border: 1px solid var(--table-line);
+  border-radius: 5px;
+  scroll-padding: 42px 0 0 47px;
+}
+.ztable {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  color: #142941;
+  font-size: clamp(.74rem, 2.32cqw, .94rem);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  user-select: none;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.ztable th, .ztable td {
+  padding: 6px 3px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e6ecf1;
+  border-right: 1px solid #edf1f5;
+}
+.ztable th {
+  font-weight: 650;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #edf2f7;
+  color: #174b84;
+  padding: 0;
+}
+.ztable tbody th {
+  top: auto;
+  left: 0;
+  z-index: 1;
+}
+.ztable thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+.ztable th button {
+  display: block;
+  width: 100%;
+  min-width: 2.5em;
+  min-height: 34px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0;
+  padding: 5px 3px;
+}
+.ztable td {
+  cursor: pointer;
+}
+.ztable .cross {
+  background: #e7f1fc;
+}
+.ztable td:hover, .ztable th.cross {
+  background: #cfe2fa;
+}
+.ztable th.cross button {
+  box-shadow: inset 0 -3px var(--table-blue);
+}
+.ztable tbody th.cross button {
+  box-shadow: inset 3px 0 var(--table-blue);
+}
+.ztable th button:hover:not(:disabled) {
+  background: #b6d6f8;
+  color: #0b315c;
+  outline: none;
+}
+.ztable .selected-cell {
+  background: var(--table-blue) !important;
+  color: white;
+  font-weight: 700;
+}
+.ztable .alternative {
+  outline: 2px solid #a34a15;
+  outline-offset: -2px;
+  background: #fff2e6;
+}
+.ztable th button:focus-visible, .ztable td:focus-visible {
+  outline: 3px solid #ad5010 !important;
+  outline-offset: -3px;
+}
+.ztable .selected-cell:focus-visible {
+  outline-color: #ffcd78 !important;
+}
+.lookup {
+  display: flex;
+  gap: 4px 10px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+  min-height: 1.75rem;
+  font-size: .93rem;
+  font-variant-numeric: tabular-nums;
+}
+.lookup strong {
+  font-size: 1.15rem;
+  color: var(--table-blue);
+}
+@container (max-width: 500px) {
+  .ztable td { padding-inline: 2px; }
+  .lookup { font-size: .86rem; }
+}
+@container (max-width: 430px) {
+  .ztable { font-size: .81rem; }
+  .ztable td { padding: 9px 5px; }
+  .ztable th button { min-width: 39px; min-height: 39px; }
+  .table-panel #pages button { flex: 1; padding-inline: 3px; white-space: nowrap; font-size: .78rem; }
+}

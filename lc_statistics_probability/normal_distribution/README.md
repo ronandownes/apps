@@ -1,6 +1,12 @@
-# Normal distribution · Version 3
+# Normal distribution · Version 4
 
 The [interactive lesson](https://ronandownes.github.io/apps/lc_statistics_probability/normal_distribution/) accompanies the [Higher Level book](https://ronandownes.github.io/maths-book-pretext/lc-normal-curves.html). The calculator opens inside the activity. Formulae & Tables follows the selected page.
+
+## Reading the table
+
+Choose a row and a column in either order. The blue cell shows the area to the left of the non-negative z-value. Try row 2.0 and column 0.05 on page 37. The area is 0.9798. On a keyboard use the arrow keys on a heading or cell. In practice, the table starts blank.
+
+**Calculator & table** opens the same lookup beside the calculator. On a phone, use **Calculator** and **Normal table** to switch views. For the right tail, key in 1 −, choose **Insert area**, then press = or EXE. The result is 0.0202, also shown as 101/5000 in exact form. [Try the calculator at z = 2.05](https://ronandownes.github.io/calculator/compare/?table=normal&z=2.05#both).
 
 ## Classroom sequence
 
@@ -18,7 +24,8 @@ For topics 2–6, append /reading, /fluency, /problem-solving or /looking-back t
 - curves.mjs draws the opening comparison and the three linked scales. Machine settings and questions live in normal.mjs.
 - normal.mjs calculates the table and supplies the question bank. Probabilities use integer ten-thousandths. For an inverse lookup, show every equally close printed cell. Select the one closest to the numerical quantile unless a pupil selects a specific tied cell.
 - tasks.mjs holds reading tasks, typed practice, contextual problems and checks.
-- app.mjs controls the graph, table, calculator, formative assessment and printable sheets.
+- normal-table.mjs and normal-table.css supply the grid, heading buttons and keyboard navigation to both this lesson and the calculator. The calculator loads these files on demand from the published apps site.
+- app.mjs connects the table to the graph, the calculator, formative assessment and printable sheets.
 - Run `node test.mjs` to check the table, inverse calculations, complements and question generators.
 
 [Formulae and Tables, p. 36](https://ronandownes.github.io/ft/#page=36) · [Continuation, p. 37](https://ronandownes.github.io/ft/#page=37) · [SEC](https://www.examinations.ie/exammaterialarchive/) · [Question bank](https://ronandownes.github.io/past_papers_lc_maths_hl/?view=questions)

@@ -31,12 +31,15 @@ for (const [i, p] of [
   [152, 9357],
   [196, 9750],
   [201, 9778],
+  [205, 9798],
   [210, 9821],
   [308, 9990],
   [309, 9990],
 ]) {
   assert.equal(table[i], p);
 }
+assert.equal(left(-2.05), 202);
+assert.equal(right(2.05), 202);
 assert.equal(left(-1.52), 643);
 assert.equal(right(1.52), 643);
 assert.equal(right(-1.52), 9357);

@@ -1,3 +1,4 @@
+import { bindNormalTable, tableMarkup } from './normal-table.mjs?v=4';
 import { renderCurves } from './curves.mjs?v=3';
 import { engagement, renderTask } from './tasks.mjs?v=3';
 import {
@@ -6,7 +7,6 @@ import {
   clip,
   zText,
   pText,
-  table,
   idx,
   tableArea,
   left,
@@ -31,7 +31,7 @@ const esc = (s) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 
-let closeCurves, nextBellMark;
+let closeCurves, nextBellMark, drawTable;
 let id = 'curves',
   mode = 'concept',
   q = null,
@@ -92,12 +92,40 @@ document.addEventListener('fullscreenchange', () => {
   $('#fullscreen').textContent = document.fullscreenElement ? '⛶ Exit full screen' : '⛶ Full screen';
 });
 const keypad = $('#keypad');
-$('#calculator').onclick = () => {
-  const frame = keypad.querySelector('iframe');
-  if (!frame.hasAttribute('src')) frame.src = '/calculator/compare/#both';
+const calculatorFrame = keypad.querySelector('iframe');
+function calculatorURL() {
+  const url = new URL('/calculator/compare/?table=normal#both', location.origin);
+  const i = $('#ztable') ? tableIndex() : null;
+  if (i != null) url.searchParams.set('z', (i / 100).toFixed(2));
+  else if ($('#ztable')) url.searchParams.set('page', tablePage);
+  return url;
+}
+function showCalculatorContext() {
   $('#calc-context').textContent = ($('.prompt') || $('.equation') || $('#title')).textContent;
+}
+$('#calculator').onclick = () => {
+  const url = calculatorURL();
+  keypad.querySelector('a').href = url.href;
+  showCalculatorContext();
   keypad.showModal();
+  // Keep the calculator mounted so unfinished calculations survive a return to the lesson.
+  if (!calculatorFrame.hasAttribute('src')) calculatorFrame.src = url.href;
+  else calculatorFrame.contentWindow.postMessage({
+    type: 'normal-open', z: url.searchParams.get('z'), page: tablePage,
+  }, location.origin);
 };
+window.addEventListener('message', (event) => {
+  if (event.origin !== location.origin || event.source !== calculatorFrame.contentWindow || !keypad.open) return;
+  const { type, index } = event.data || {};
+  if (type !== 'normal-select' || !Number.isInteger(index) || index < 0 || index > 309) return;
+  if ($('#ztable') && index !== tableIndex()) {
+    selectCell(index);
+    showCalculatorContext();
+  }
+  const url = calculatorURL();
+  url.searchParams.set('z', (index / 100).toFixed(2));
+  keypad.querySelector('a').href = url.href;
+});
 function resetState() {
   state = {
     z: { bell: 0, negative: -1.2, positive: 2.1 }[id] ?? 1.52,
@@ -134,6 +162,7 @@ function bookLinks() {
   $('#booklet').textContent = (id === 'curves' ? 'Formula · p. ' : 'Tables · p. ') + page;
 }
 function renderRoute() {
+  drawTable = null;
   closeCurves?.();
   closeCurves = null;
   let [step, m] = location.hash.slice(1).split('/');
@@ -193,11 +222,11 @@ function renderRoute() {
   else if (mode === 'concept') renderConcept();
   else renderTask(content, id, mode, navigate);
   if (mode === 'fluency' && !['bell', 'complement'].includes(id)) {
-    $('#reference').innerHTML = tableMarkup(true);
+    $('#reference').innerHTML = tableMarkup();
     selection = null;
     tablePage = 36;
     bindTable();
-    paintTable(true);
+    paintTable();
   }
   bookLinks();
   window.scrollTo(0, 0);
@@ -428,108 +457,20 @@ function slider(name, label, min, max, step, value, display) {
     '</output></div>'
   );
 }
-function tableMarkup(practice = false) {
-  return (
-    '<section class="panel table-panel" aria-label="Electronic normal table"><h2>Standard normal table</h2><p class="muted">P(Z ≤ z) · area to the left for z ≥ 0</p><div class="switch" id="pages"><button data-page="36">p. 36 · 0.00–1.09</button><button data-page="37">p. 37 · 1.10–3.09</button></div>' +
-    (practice
-      ? ''
-      : '<div class="controls">' +
-        slider('row', 'Row', 0, 30, 1, 15, '1.5') +
-        slider('col', 'Column', 0, 9, 1, 2, '0.02') +
-        '</div>') +
-    '<div class="tablebox" id="tablebox"><table class="ztable" id="ztable" aria-label="Positive z cumulative normal probabilities"></table></div><div class="lookup"><span id="selection-label"></span><strong id="selection-value"></strong></div><p class="table-help">' +
-    (practice
-      ? 'Select any cell to read its value. Find the row and column yourself.'
-      : 'Slide the row or column, tap a cell or use the arrow keys.') +
-    '</p></section>'
-  );
+function tableIndex() {
+  return mode === 'concept' ? idx(currentZ()) : selection;
 }
-function paintTable(force = false) {
+function paintTable() {
   bookLinks();
-  const el = $('#ztable');
-  if (!el) return;
-  let val = mode === 'concept' ? idx(currentZ()) : selection;
+  if (!$('#ztable')) return;
   const alternatives = mode === 'concept' && id === 'inverse' ? lookup().matches : [];
-  if (force || el.dataset.page !== String(tablePage)) {
-    const start = tablePage === 36 ? 0 : 11,
-      end = tablePage === 36 ? 10 : 30;
-    el.innerHTML =
-      '<thead><tr><th scope="col">z</th>' +
-      Array.from(
-        { length: 10 },
-        (_, c) => '<th scope="col" data-c="' + c + '">' + (c / 100).toFixed(2) + '</th>',
-      ).join('') +
-      '</tr></thead><tbody>' +
-      Array.from({ length: end - start + 1 }, (_, i) => i + start)
-        .map(
-          (r) =>
-            '<tr><th scope="row" data-r="' +
-            r +
-            '">' +
-            (r / 10).toFixed(1) +
-            '</th>' +
-            Array.from(
-              { length: 10 },
-              (_, c) =>
-                '<td tabindex="0" role="button" aria-label="z ' +
-                zText((r * 10 + c) / 100) +
-                ', area ' +
-                pText(table[r * 10 + c]) +
-                '" data-i="' +
-                (r * 10 + c) +
-                '">' +
-                pText(table[r * 10 + c]) +
-                '</td>',
-            ).join('') +
-            '</tr>',
-        )
-        .join('') +
-      '</tbody>';
-    el.dataset.page = tablePage;
-  }
-  $$('#pages button').forEach((b) => {
-    b.classList.toggle('active', Number(b.dataset.page) === tablePage);
-    b.setAttribute('aria-pressed', String(Number(b.dataset.page) === tablePage));
-  });
-  $$('#ztable td').forEach((e) => {
-    const i = Number(e.dataset.i);
-    e.classList.toggle('alternative', alternatives.includes(i) && i !== val);
-    e.tabIndex = i === (val ?? (tablePage === 36 ? 0 : 110)) ? 0 : -1;
-    e.setAttribute('aria-pressed', String(i === val));
-  });
-  $$('#ztable .selected-cell, #ztable .cross').forEach((e) => e.classList.remove('selected-cell', 'cross'));
-  if (val !== null) {
-    let r = Math.floor(val / 10),
-      c = val % 10;
-    $$('#ztable td').forEach((td) => {
-      let i = Number(td.dataset.i);
-      if (Math.floor(i / 10) === r || i % 10 === c) td.classList.add('cross');
-      if (i === val) td.classList.add('selected-cell');
-    });
-    $('#ztable th[data-r="' + r + '"]')?.classList.add('cross');
-    $('#ztable th[data-c="' + c + '"]')?.classList.add('cross');
-    $('#selection-label').textContent =
-      'Row ' + (r / 10).toFixed(1) + ' + column ' + (c / 100).toFixed(2) + ' gives z = ' + zText(val / 100);
-    $('#selection-value').textContent = pText(table[val]);
-    const selected = el.querySelector('.selected-cell');
-    if (selected && drag?.type !== 'table') {
-      const box = $('#tablebox'),
-        b = box.getBoundingClientRect(),
-        c = selected.getBoundingClientRect();
-      if (c.bottom > b.bottom - 1 || c.top < b.top + el.tHead.offsetHeight)
-        box.scrollTop += c.top - b.top - (b.height - c.height) / 2;
-      if (c.right > b.right - 1 || c.left < b.left + el.rows[0].cells[0].offsetWidth)
-        box.scrollLeft += c.left - b.left - (b.width - c.width) / 2;
-    }
-  } else {
-    $('#selection-label').textContent = 'Select a table cell';
-    $('#selection-value').textContent = '';
-  }
+  drawTable(tablePage, tableIndex(), alternatives);
 }
 function signForTable() {
   return id === 'negative' || (id === 'inverse' ? state.negativeMode : currentZ() < 0) ? -1 : 1;
 }
 function selectCell(i) {
+  tablePage = pageOf(i / 100);
   if (mode === 'concept') {
     const sign = signForTable();
     setZ((sign * i) / 100);
@@ -539,11 +480,7 @@ function selectCell(i) {
   }
 }
 function bindTable() {
-  $('#pages')?.addEventListener('click', (e) => {
-    let b = e.target.closest('[data-page]');
-    if (!b) return;
-    const dest = Number(b.dataset.page);
-    if (dest === tablePage) return;
+  drawTable = bindNormalTable($('.table-panel'), selectCell, (dest, column) => {
     tablePage = dest;
     if (mode === 'concept') {
       if (id === 'between') {
@@ -554,54 +491,10 @@ function bindTable() {
           x.classList.toggle('active', x.dataset.boundary === state.boundary),
         );
       }
-      selectCell(dest === 36 ? 0 : 110);
+      selectCell((dest === 36 ? 0 : 110) + (column ?? 0));
     } else {
       selection = null;
-      paintTable(true);
-    }
-  });
-  const el = $('#ztable');
-  if (!el) return;
-  el.addEventListener('pointerdown', (e) => {
-    let cell = e.target.closest('[data-i]');
-    if (!cell || e.pointerType === 'touch') return;
-    selectCell(Number(cell.dataset.i));
-    if (e.pointerType === 'mouse') {
-      drag = { type: 'table', pointer: e.pointerId };
-      el.setPointerCapture(e.pointerId);
-      e.preventDefault();
-    }
-  });
-  el.addEventListener('click', (e) => {
-    const cell = e.target.closest('[data-i]');
-    if (cell && (!e.pointerType || e.pointerType === 'touch' || e.detail === 0))
-      selectCell(Number(cell.dataset.i));
-  });
-  el.addEventListener('pointermove', (e) => {
-    if (drag?.type !== 'table' || drag.pointer !== e.pointerId) return;
-    let cell = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-i]');
-    if (cell && !cell.classList.contains('selected-cell')) selectCell(Number(cell.dataset.i));
-  });
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    el.addEventListener(type, () => {
-      drag = null;
-    });
-  el.addEventListener('keydown', (e) => {
-    const cell = e.target.closest('[data-i]');
-    if (!cell) return;
-    let i = Number(cell.dataset.i);
-    if (['Enter', ' '].includes(e.key)) {
-      e.preventDefault();
-      selectCell(i);
-    } else if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
-      e.preventDefault();
-      i = clip(i + { ArrowRight: 1, ArrowLeft: -1, ArrowUp: -10, ArrowDown: 10 }[e.key], 0, 309);
-      if (pageOf(i / 100) !== tablePage) {
-        tablePage = pageOf(i / 100);
-        paintTable(true);
-      }
-      selectCell(i);
-      $('#ztable [data-i="' + i + '"]')?.focus();
+      paintTable();
     }
   });
 }
@@ -840,7 +733,10 @@ function renderConcept() {
     '</div><div id="result" class="math-result" aria-live="polite"></div>' +
     formulaPanel() +
     '</section>' +
-    tableMarkup() +
+    tableMarkup('<div class="controls">' +
+      slider('row', 'Row', 0, 30, 1, 15, '1.5') +
+      slider('col', 'Column', 0, 9, 1, 2, '0.02') +
+      '</div>') +
     '<section class="panel full"><h2>Check your understanding</h2><p>' +
     esc(l.goal) +
     '</p><div class="actions"><button id="start" class="primary">Practise this skill →</button><button id="ws">Six-question worksheet</button></div></section></div>';
@@ -929,7 +825,7 @@ function renderPractice() {
       .join('') +
     '</div><div id="feedback" aria-live="polite" hidden></div><div class="actions" style="margin-top:12px"><button id="new" class="primary">Next question →</button><button id="reset">Reset score</button></div></section>' +
     (q.tableHint
-      ? tableMarkup(true)
+      ? tableMarkup()
       : id === 'curves'
         ? '<aside class="panel"><h2>Sketch it first</h2><p>Mark the mean under the peak. Take equal steps to the left and right. How big is one step on this machine?</p><a href="#curves">Compare the curves</a></aside>'
       : id === 'complement'
@@ -969,14 +865,14 @@ function renderPractice() {
     renderPractice();
   };
   $('#show-table')?.addEventListener('click', () => {
-    $('#extra-table').innerHTML = tableMarkup(true);
+    $('#extra-table').innerHTML = tableMarkup();
     $('#show-table').hidden = true;
     bindTable();
-    paintTable(true);
+    paintTable();
   });
   if (q.tableHint) {
     bindTable();
-    paintTable(true);
+    paintTable();
   }
 }
 function renderSheet() {
