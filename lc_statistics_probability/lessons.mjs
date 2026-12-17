@@ -23,6 +23,36 @@ const ptext='Give your answer as a decimal or fraction.';
 const correlation=(x,y)=>mean(x.map((v,i)=>(v-mean(x))*(y[i]-mean(y))))/(sd(x)*sd(y));
 const data=()=>{let a=int(3,12),step=int(1,4);return Array.from({length:8},(_,i)=>a+i*step)};
 const contexts=['school travel times','weekly study time','sports training','household water use','library visits'];
+// Each event contains three of the six faces. On a single roll, the events
+// can be disjoint or overlap. On separate rolls they are independent.
+const dieEvents=[
+  ['even',[2,4,6],'odd',[1,3,5]],
+  ['at most 3',[1,2,3],'at least 4',[4,5,6]],
+  ['even',[2,4,6],'at least 4',[4,5,6]],
+  ['odd',[1,3,5],'at most 3',[1,2,3]]
+];
+const faces=[1,2,3,4,5,6];
+export function dieQuestion(rolls=2,variant=0){
+  const [a,A,b,B]=dieEvents[variant],twice=rolls===2;
+  const eventA=(twice?'The first roll is ':'The result is ')+a;
+  const eventB=(twice?'The second roll is ':'The result is ')+b;
+  const experiment='A fair die is rolled '+(twice?'twice.':'once.');
+  const prompt=experiment+' A occurs if '+eventA.toLowerCase()+'. B occurs if '+eventB.toLowerCase()+'. Which statement is correct?';
+  const cells=faces.flatMap(x=>(twice?faces:[x]).map(y=>({
+    label:twice?'('+x+', '+y+')':String(x),inA:A.includes(x),inB:B.includes(y)
+  })));
+  const both=cells.filter(c=>c.inA&&c.inB).length, total=cells.length;
+  const exclusive='Mutually exclusive, not independent';
+  const independent='Independent, not mutually exclusive';
+  const answer=both===0?exclusive:both*4===total?independent:'Neither';
+  const alternatives=[exclusive,independent,'Both','Neither'].filter(v=>v!==answer);
+  const explanation=both===0?'No face fits both events. They are mutually exclusive. Knowing A has happened rules out B.':
+    twice?'Each of the three possible first rolls in A pairs with three second rolls in B. The chance of B is still ½ when A happens, so the events are independent.':
+    'Two faces fit both events. The events overlap and knowing A changes the chance of B from ½ to ⅔.';
+  const work=explanation+'\nP(A ∩ B) = '+both+'/'+total+' '+(twice?'=':'≠')+' P(A) × P(B) = ½ × ½ = ¼.\nP(A ∪ B) = ½ + ½ − '+both+'/'+total+' = '+(total-both)+'/'+total+'.';
+  const concept='Mutually exclusive events cannot happen together. Knowing that one independent event happened leaves the probability of the other unchanged.';
+  return choice(concept,prompt,answer,alternatives,work,{kind:'die',rolls,variant,experiment,eventA,eventB,cells});
+}
 export function question(code){
 let n=int(5,9),r=int(2,Math.min(4,n-1)),p=int(2,7)/10,q=1-p,a=int(2,6),b=int(2,6),c=int(2,6),d=int(2,6),total=a+b+c+d, ctx=pick(contexts);
 let A=a+b,B=b+c;
@@ -39,7 +69,7 @@ case '1.21':return num('A sample space lists every possible complete outcome exa
 case '1.22':return num('The overlap belongs to both sets. For OR, count every region inside at least one circle once.', 'There are '+a+' in A only, '+b+' in both, '+c+' in B only and '+d+' in neither. Find P(A or B). '+ptext,(a+b+c)/total,'('+a+' + '+b+' + '+c+') / '+total+' = '+dec((a+b+c)/total),{kind:'venn',a,b,c,d});
 case '1.23':{let win=a*5;return num('Expected value is the long-run mean of the possible net results, weighted by their probabilities.', 'A game pays €'+win+' with probability '+p+' and €0 otherwise. Find expected payout in euro.',win*p,win+' × '+p+' + 0 × '+dec(q)+' = €'+fmt(win*p),bar(['Win','Lose'],[p,q]));}
 case '1.24':{let win=a*5;return num('A fair game has expected net gain zero: entry cost equals expected payout.', 'A prize of €'+win+' is won with probability '+p+'. No other prize is paid. What entry fee makes this game fair?',win*p,'Expected payout = '+win+' × '+p+' = €'+fmt(win*p)+'. Set the entry fee equal to that.',bar(['Prize','No prize'],[p,q]));}
-case '1.25':return choice('Mutually exclusive events have no common outcomes; independent events do not change one another’s probabilities.','A single fair die is rolled. A is an even result and B is an odd result. Which statement is correct?','Mutually exclusive, not independent',['Independent, not mutually exclusive','Both','Neither'],'A and B cannot happen together; P(A∩B)=0, but P(A)P(B)=1/4.',{kind:'grid',a:1,b:6});
+case '1.25':return dieQuestion(int(1,2),int(0,dieEvents.length-1));
 case '1.26':return num('P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Subtract the overlap counted twice.', 'Find P(A ∪ B) given P(A)='+A+'/'+total+', P(B)='+B+'/'+total+', P(A ∩ B)='+b+'/'+total+'. '+ptext,(A+B-b)/total,'('+A+' + '+B+' − '+b+')/'+total+' = '+dec((A+B-b)/total),{kind:'venn',a,b,c,d});
 case '1.27':return num('For independent events multiply the marginal probabilities; independence is not the same as disjointness.','Independent A and B have probabilities '+p+' and '+b+'/10. Find P(A ∩ B).',p*b/10,p+' × '+b+'/10 = '+dec(p*b/10),{kind:'tree',p,t:b/10});
 case '1.28':return num('The general multiplication rule uses a conditional probability on the second branch.','P(A)='+p+' and P(B | A)='+b+'/10. Find P(A ∩ B).',p*b/10,p+' × '+b+'/10 = '+dec(p*b/10),{kind:'tree',p,t:b/10});
