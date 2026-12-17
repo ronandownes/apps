@@ -414,17 +414,17 @@ const steps=[
   },
   {
     title:'One third is to the left of one half.',
-    prompt:'Two thirds is to the right. Now predict where two quarters will land.',
+    prompt:'Look to the right for two thirds. Where will two quarters land?',
     note:'Both thirds are new. The half stays exactly where it was.',
-    question:'Does two quarters need a new mark?', choices:['Yes','No'], answer:1,
-    why:'Two of four equal parts cover half of the whole. Add quarters to see the marks line up.',
+    question:'Do we need a new mark for two quarters?', choices:['Yes','No'], answer:1,
+    why:'We already have a mark at one half. Add quarters to see where two quarters land.',
     hint:'Fold a strip in half, then in half again. Which crease separates the first two parts from the last two?'
   },
   {
     title:'Two quarters land on one half.',
     prompt:'Only one quarter and three quarters need new marks. See how 2/4 lines up with 1/2.',
     note:'2/4 = 1/2. Keep the simpler name, 1/2, in the bottom row.',
-    question:'How many places are in this sequence?', choices:['4','7','8'], answer:1,
+    question:'How many fractions are in F₄?', choices:['4','7','8'], answer:1,
     why:'Seven. The five earlier values stay, and two new ones fit between them.',
     hint:'Count along the bottom row. Include both ends and count the halfway mark once.'
   },
@@ -432,7 +432,7 @@ const steps=[
     title:'Four new places for fifths.',
     prompt:'None of the four marks inside the fifths row lines up with an earlier one.',
     note:'Look at 1/5 and 1/4. The closer the marks, the smaller the difference between the fractions.',
-    question:'Which sixth will land on one third?', choices:[fmt(1,6),fmt(2,6),fmt(3,6)], answer:1,
+    question:'How many sixths make one third?', choices:[fmt(1,6),fmt(2,6),fmt(3,6)], answer:1,
     why:'Each third splits into two sixths. Add sixths and check the alignment.',
     hint:'Double the denominator of 1/3. What must you do to the numerator to keep its value?'
   },
@@ -483,7 +483,7 @@ function pickPoint(btn){
   const value=btn.dataset.value;
   const [a,b]=value.split('/').map(Number);
   const [rawA,rawB]=btn.dataset.raw.split('/').map(Number);
-  const matches=[];
+  const matches=[btn.dataset.raw];
   for(const mark of document.querySelectorAll('#array .mark')){
     const same=mark.dataset.value===value;
     mark.setAttribute('aria-pressed',String(same));
@@ -494,7 +494,7 @@ function pickPoint(btn){
   const equality=matches.map(v=>fmt(...v.split('/'))).join(' = ');
   let message;
   if(rawB!==b){
-    message='Divide top and bottom by '+gcd(rawA,rawB)+'. Keep '+value+' in the sequence.';
+    message='Divide the top and bottom of '+btn.dataset.raw+' by '+gcd(rawA,rawB)+'. Keep '+value+' in the sequence.';
   }else if(matches.length>1){
     message='These fractions line up. They share one place in the sequence.';
   }else if(b===1){
@@ -535,7 +535,7 @@ function renderBuild(n){
       const feedback=$('#checkFeedback'), correct=i===step.answer;
       feedback.hidden=false;
       feedback.className='feedback '+(correct?'good':'bad');
-      feedback.textContent=correct?'Yes. '+step.why:step.hint+' Try again.';
+      feedback.textContent=correct?'Correct. '+step.why:step.hint+' Try again.';
     });
     choices.append(button);
   });
