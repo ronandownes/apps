@@ -14,7 +14,7 @@
 <p class="kicker">Probability 51 · Counting</p>
 <h1>Factorial explorer</h1>
 <p id="intro">How quickly do the numbers grow when we arrange more objects?</p>
-<ol class="steps" aria-label="Learning sequence"><li>1. Predict</li><li>2. Plot and explore</li><li>3. Explain</li><li>4. Check</li></ol>
+<ol class="steps" aria-label="Learning sequence"><li>1. Predict</li><li>2. Plot and explore</li><li>3. Explain</li><li>4. Practise and check</li></ol>
 <section class="panel" aria-labelledby="predict-title">
 <h2 id="predict-title">Predict first</h2>
 <p id="predict">You have seven different books. What do the seven factors in 7! count? Would stopping at 4 count every position on the shelf?</p>
@@ -46,6 +46,14 @@
 <p id="seven-full" class="working"></p><p id="seven-part" class="working"></p>
 <p id="explain-seven"></p><p class="cue" id="explain-zero"></p>
 </details>
+</section>
+<section class="panel" aria-labelledby="mental-title">
+<h2 id="mental-title">Mental run · from 2! to 9!</h2>
+<p id="mental-intro">Start with 1! = 1. Use the previous factorial instead of multiplying from the beginning every time.</p>
+<form id="mental-form">
+<div class="row check-line"><label id="mental-q" for="mental-answer"></label><input id="mental-answer" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="mental-hint"><button id="mental-check">Check answer</button><button type="button" id="mental-next" disabled>Next factorial</button><button type="button" id="mental-restart">Start again</button></div>
+<p id="mental-hint" class="small"></p><p id="mental-reply" class="reply" role="status"></p>
+</form>
 </section>
 <section class="panel" aria-labelledby="check-title">
 <h2 id="check-title">Check yourself</h2>
@@ -127,6 +135,28 @@ $('window').addEventListener('change',()=>selectN(selected));$('scale').addEvent
 for(const id of ['chart','rows'])$(id).addEventListener('click',e=>{const el=e.target.closest('[data-pick]');if(el)selectN(Number(el.dataset.pick),id==='rows')});
 $('number-check').addEventListener('submit',e=>{e.preventDefault();const raw=$('answer').value.trim(),v=/^\d+$/.test(raw)?Number(raw):NaN;reply('number-reply',v===8,v===8?'Correct. 8! = 8 × 7!: the factors from 7 down to 1 are already in 7!.':'Look for the one factor in 8! that is not already in 7!. Try again.')});
 $('point-check').addEventListener('submit',e=>{e.preventDefault();const ok=$('point-answer').value==='no';reply('point-reply',ok,ok?'Correct. Only whole-number inputs are plotted here.':'2.5 lies between 2 and 3 and is not a whole number. Revisit the graph and try again.')});
+let mentalN=2,mentalSolved=false;
+function mentalRender(){
+ $('mental-q').textContent='Work out '+mentalN+'!';
+ $('mental-hint').textContent='Use '+mentalN+' × '+(mentalN-1)+'!; '+(mentalN-1)+'! = '+fmt(factorial(mentalN-1))+'.';
+ $('mental-reply').textContent='';$('mental-answer').value='';$('mental-answer').readOnly=false;
+ $('mental-check').disabled=false;$('mental-next').disabled=true;mentalSolved=false;
+}
+$('mental-form').addEventListener('submit',e=>{
+ e.preventDefault();if(mentalSolved)return;
+ const raw=$('mental-answer').value.trim(),v=/^\d+(?:[ ,]\d{3})*$/.test(raw)?Number(raw.replace(/[ ,]/g,'')):NaN;
+ const correct=v===factorial(mentalN);
+ if(!correct){
+  reply('mental-reply',false,mentalN===7&&v===840?'840 stops at 4. To finish 7!, multiply on by 3 × 2 × 1.':'Multiply the previous factorial, '+fmt(factorial(mentalN-1))+', by '+mentalN+'. Try again.');
+  return;
+ }
+ mentalSolved=true;$('mental-answer').readOnly=true;$('mental-check').disabled=true;
+ reply('mental-reply',true,'Correct. '+mentalN+'! = '+mentalN+' × '+fmt(factorial(mentalN-1))+' = '+fmt(v)+'.'+(mentalN===9?' You reached 9!.':''));
+ if(mentalN<9){$('mental-next').disabled=false;$('mental-next').focus()}else $('mental-restart').focus();
+});
+$('mental-next').addEventListener('click',()=>{if(!mentalSolved||mentalN>=9)return;mentalN++;mentalRender();$('mental-answer').focus()});
+$('mental-restart').addEventListener('click',()=>{mentalN=2;mentalRender();$('mental-answer').focus()});
+mentalRender();
 $('seven-full').textContent=expansion(7);$('seven-part').textContent='7 × 6 × 5 × 4 = '+fmt(factors(7).slice(0,4).reduce((p,d)=>p*d,1));
 renderCopy();renderGraph();
 </script>

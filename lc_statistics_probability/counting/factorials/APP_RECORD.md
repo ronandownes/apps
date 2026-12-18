@@ -9,6 +9,7 @@
 - Starting with distinct books on a shelf, pupils can explain each decreasing factor, distinguish 7! from the first four factors, and justify why the plotted graph is discrete. Use 0! = 1 (one empty arrangement), not zero.
 - Plot points for integers only, never connect them. Default window is 0–9, with windows up to 15 and a named logarithmic alternative, without changing any exact values. A slider, increment buttons and exact table duplicate the pointer action. A text readout states the selected point and its expansion.
 - Blue is working; green is a named cue or confirmation; red only corrects a response; grey and black are structural. Reading registers change wording, never mathematical conditions or task state.
+- Mental run: build 2! through 9! using the previous product. Correct entries reveal the recurrence; 840 at 7! gets a specific missing-factors hint. This practice is separate from the book’s static reading.
 - Keep the paired lesson and student route. The separate Arrange or select? app is unchanged.
 
 ## Next small change

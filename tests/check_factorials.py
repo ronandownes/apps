@@ -41,6 +41,21 @@ with sync_playwright() as pw:
     q("#point-check button").tap()
     assert "Correct" in q("#point-reply").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for n, value in [(2,"2"),(3,"6"),(4,"24"),(5,"120"),(6,"720"),(7,"5,040"),(8,"40,320"),(9,"362,880")]:
+        assert q("#mental-q").inner_text() == f"Work out {n}!"
+        if n == 7:
+            q("#mental-answer").fill("840")
+            q("#mental-answer").press("Enter")
+            assert "stops at 4" in q("#mental-reply").inner_text()
+            assert q("#mental-next").is_disabled()
+        q("#mental-answer").fill(value)
+        q("#mental-answer").press("Enter")
+        assert "Correct." in q("#mental-reply").inner_text()
+        if n < 9:
+            q("#mental-next").press("Enter")
+    assert "You reached 9!" in q("#mental-reply").inner_text()
+    q("#mental-restart").tap()
+    assert q("#mental-q").inner_text() == "Work out 2!"
     assert not errors, errors
     print("Factorial browser checks passed: mobile layout, touch selection, keyboard, chart scales, register, exact table, comparison and checks.")
     browser.close()
