@@ -1,0 +1,20 @@
+# Factorial explorer · development record
+
+## Entry points
+- Maintained route: https://ronandownes.github.io/apps/lc_statistics_probability/counting/factorials/ (Leaving Cert → Counting 6.1).
+- Book partner: [Probability 51 · Factorials](https://ronandownes.github.io/maths-book-pretext/lc-ol-counting-factorials.html). [Counting outcomes](https://ronandownes.github.io/learning-outcomes/?subject=lc-ordinary#statistics-and-probability).
+- Tests: `node tests/check_factorials.mjs`; `python3 tests/check_factorials.py` with Playwright and Chromium (set `CHROMIUM_PATH` or `FACTORIALS_URL` where needed).
+
+## Learning and design decisions
+- Starting with distinct books on a shelf, pupils can explain each decreasing factor, distinguish 7! from the first four factors, and justify why the plotted graph is discrete. Use 0! = 1 (one empty arrangement), not zero.
+- Plot points for integers only, never connect them. Default window is 0–9, with windows up to 15 and a named logarithmic alternative, without changing any exact values. A slider, increment buttons and exact table duplicate the pointer action. A text readout states the selected point and its expansion.
+- Blue is working; green is a named cue or confirmation; red only corrects a response; grey and black are structural. Reading registers change wording, never mathematical conditions or task state.
+- Keep the paired lesson and student route. The separate Arrange or select? app is unchanged.
+
+## Next small change
+- Classroom trial: ask pupils why 0! and 1! have the same height and why a line is not drawn between them. Listen for integer input vs. same output.
+
+## Check and release log
+| Date/version | Change and rationale | Evidence and gates not run | Route/status/rollback |
+| --- | --- | --- | --- |
+| 2026-12-18 / 1 | Publish dedicated discrete explorer; graph, exact table, comparison, prediction and two checks | Node model checks all 16 exact values, bounds, 7! and 840, both scales and duplicate 0!/1! height. Python browser regression supplied; live verification recorded separately. | New route and catalogue entry in a focused commit; revert the commit to roll back. |

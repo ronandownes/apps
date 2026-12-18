@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factorial explorer · Well Connected Maths</title>
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#465668;--blue:#065cb8;--green:#006554;--red:#a42626;--line:#cbd5df;--wash:#f6f9fc}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:1rem/1.53 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:16px clamp(12px,4vw,36px) 36px}header,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}header img{width:218px;max-width:100%}a{color:var(--green);text-underline-offset:.2em}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.13;margin:22px 0 0}h2{font-size:1.25rem;margin:0 0 8px}p{margin:6px 0 10px}.panel{margin:16px 0;padding:clamp(11px,3vw,20px);border:1px solid var(--line);border-radius:11px}.kicker,.steps{color:var(--green);font-weight:700}.steps{display:flex;gap:4px 14px;flex-wrap:wrap;padding:0;list-style:none}button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #8494a2;border-radius:6px;min-height:44px;padding:7px 10px;max-width:100%}button,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}input[type=range]{accent-color:var(--blue);width:min(310px,100%);padding:0;cursor:pointer}input[type=text]{width:132px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.settings{align-items:flex-end}.settings label{display:grid;min-width:0;gap:3px;font-weight:650}.controls{margin-top:8px}.controls label{font-weight:650}.choice{width:2.9rem;min-width:44px}.readout{border-left:4px solid var(--green);padding:8px 12px;margin:12px 0;background:var(--wash);overflow-wrap:anywhere}.working{color:var(--blue);font-weight:730;font-variant-numeric:tabular-nums}.main-product{font-size:clamp(1.05rem,3.8vw,1.4rem);line-height:1.55}.cue{color:var(--green);font-weight:650}.small{color:var(--muted);font-size:.91rem}figure{margin:10px 0}.plot{display:block;width:100%;height:auto;overflow:visible}.axis{stroke:#657587;stroke-width:1.25}.plot text{fill:var(--ink);font:15px system-ui}.plot .axis-title{font-weight:700}.plot .point{fill:var(--blue);pointer-events:none}.plot .halo{stroke:var(--ink);stroke-width:1.8;fill:none;pointer-events:none}.plot .tap{fill:transparent;cursor:pointer}.plot .tap:hover{fill:#065cb810}summary{cursor:pointer;color:var(--green);font-weight:700;padding:5px 0}table{border-collapse:collapse;max-width:100%;width:min(100%,470px);margin-top:8px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4px 7px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}tr.current{background:#e8f3ff}td button{min-width:44px;padding:3px 7px}.bad{color:var(--red)}.correct{color:var(--green)}.check-line{margin:9px 0;align-items:flex-start}.reply{min-height:1.6em;font-weight:650}footer{margin-top:24px}dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px}dt{font-weight:700}dd{margin:0}@media(max-width:480px){.controls input[type=range]{width:100%;order:2}.plot text{font-size:19px}.plot .minor{display:none}dl{display:block}dd{margin:0 0 8px}}@media print{header a,.settings,.controls,button,input,select,footer{display:none}main{max-width:none}.panel{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header><img src="../../../assets/maths-logo.svg" alt="Well Connected Maths by Mr Ronan Downes"><a href="../../../#6.1">Maths Apps · Counting</a></header>
+<p class="kicker">Probability 51 · Counting</p>
+<h1>Factorial explorer</h1>
+<p id="intro">How quickly do the numbers grow when we arrange more objects?</p>
+<ol class="steps" aria-label="Learning sequence"><li>1. Predict</li><li>2. Plot and explore</li><li>3. Explain</li><li>4. Check</li></ol>
+<section class="panel" aria-labelledby="predict-title">
+<h2 id="predict-title">Predict first</h2>
+<p id="predict">You have seven different books. What do the seven factors in 7! count? Would stopping at 4 count every position on the shelf?</p>
+<details><summary>Word wall</summary><dl><dt>Factor</dt><dd id="word-factor"></dd><dt>Factorial</dt><dd id="word-factorial"></dd><dt>Discrete</dt><dd id="word-discrete"></dd></dl></details>
+</section>
+<section class="panel" aria-labelledby="explore-title">
+<h2 id="explore-title">Plot and explore</h2>
+<div class="row settings">
+<label for="window">Show n from 0 to <select id="window"><option value="5">5</option><option value="7">7</option><option value="9" selected>9</option><option value="10">10</option><option value="15">15</option></select></label>
+<label for="scale">Vertical scale <select id="scale"><option value="linear" selected>Linear</option><option value="log">Logarithmic</option></select></label>
+<label for="register">Language support <select id="register"><option value="0">Short</option><option value="1">Clear</option><option value="2" selected>Standard</option><option value="3">Formal</option></select></label>
+</div>
+<div class="row controls">
+<label for="n">Select a whole number n</label><input id="n" type="range" min="0" max="9" step="1" value="4">
+<button class="choice" id="prev" type="button" aria-label="Previous integer">−</button><button class="choice" id="next" type="button" aria-label="Next integer">+</button>
+</div>
+<div class="readout" id="readout" role="status" aria-atomic="true">
+<p class="cue" id="selected"></p><p class="working main-product" id="product"></p><p id="growth"></p>
+</div>
+<figure>
+<svg id="chart" class="plot" viewBox="0 0 620 270" aria-hidden="true"></svg>
+<figcaption id="caption" class="small"></figcaption>
+</figure>
+<details><summary>Table of exact values</summary><table><thead><tr><th scope="col">Select n</th><th scope="col">Exact n!</th><th scope="col">Factor from previous</th></tr></thead><tbody id="rows"></tbody></table></details>
+</section>
+<section class="panel" aria-labelledby="explain-title">
+<h2 id="explain-title">Explain the four-factor shortcut</h2>
+<details><summary>Compare the full 7! with 7 × 6 × 5 × 4</summary>
+<p id="seven-full" class="working"></p><p id="seven-part" class="working"></p>
+<p id="explain-seven"></p><p class="cue" id="explain-zero"></p>
+</details>
+</section>
+<section class="panel" aria-labelledby="check-title">
+<h2 id="check-title">Check yourself</h2>
+<form id="number-check"><div class="row check-line"><label id="number-q" for="answer"></label><input id="answer" type="text" inputmode="numeric" required><button>Check</button></div><p id="number-reply" class="reply" role="status"></p></form>
+<form id="point-check"><div class="row check-line"><label id="point-q" for="point-answer"></label><select id="point-answer" required><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option></select><button>Check</button></div><p id="point-reply" class="reply" role="status"></p></form>
+</section>
+<footer><a href="/maths-book-pretext/lc-ol-counting-factorials.html">Book · Probability 51, Factorials</a> · <a href="/learning-outcomes/?subject=lc-ordinary#statistics-and-probability">Leaving Certificate · Counting outcomes</a> · <a href="../">Arrange or select?</a></footer>
+</main>
+<script>
+'use strict';
+const maxSupported=15;
+function factors(n){
+ if(!Number.isInteger(n)||n<0||n>maxSupported)throw new RangeError('Choose an integer from 0 to '+maxSupported);
+ return Array.from({length:n},(_,i)=>n-i);
+}
+const factorial=n=>factors(n).reduce((p,d)=>p*d,1);
+const fmt=n=>n.toLocaleString('en-IE');
+const expansion=n=>n+'! = '+(n>1?factors(n).join(' × ')+' = ':'')+fmt(factorial(n));
+function plotData(last,scale){
+ const maxValue=factorial(last);
+ if(last<2||!['linear','log'].includes(scale))throw new RangeError('Invalid graph window or scale');
+ const low=scale==='log'?1:0, top=scale==='log'?10**Math.ceil(Math.log10(maxValue)):maxValue;
+ const pos=v=>scale==='log'?Math.log10(v)/Math.log10(top):v/top;
+ return {low,top,pos,points:Array.from({length:last+1},(_,n)=>({n,value:factorial(n),x:n/last,y:pos(factorial(n))}))};
+}
+// Classroom copy only: mathematical conditions and answers are shared across registers.
+const copy=[
+ ['How fast do the answers get bigger?','Seven different books go on a shelf. What do the factors in 7! count? Can you stop at 4?','A number you multiply. In 5 × 4, both numbers are factors.','Multiply from the whole number down to 1. We also have 0! = 1.','Separate points only. There is no point at 2.5.','The first four positions give 840. Fill all seven: there are still 3, then 2, then 1 choices.','0! = 1. There is one way to arrange no books: leave the shelf empty.','What do you multiply 7! by to get 8!?','Is there a point at n = 2.5?'],
+ ['How quickly does the number of arrangements grow?','Imagine seven different books on a shelf. What does each factor in 7! count? What would you miss by stopping at 4?','A number being multiplied. Both 5 and 4 are factors in 5 × 4.','For a positive whole number, multiply that number and every whole number below it down to 1. 0! is 1.','The allowed values are separate. On this graph, n is a whole number.','The first four positions give 840 choices. For all seven positions, multiply that by 3 × 2 × 1.','There is one way to arrange zero books: leave the shelf empty. So 0! = 1.','Which number multiplies 7! to give 8!?','Does n = 2.5 have a point on this graph?'],
+ ['How quickly do the numbers grow when we arrange more objects?','You have seven different books. What do the seven factors in 7! count? Would stopping at 4 count every position on the shelf?','A number being multiplied. In 5 × 4, the factors are 5 and 4.','For each positive integer n, n! is the product n × (n − 1) × … × 1. Also, 0! = 1.','Only separate values are allowed here. The inputs are whole numbers 0, 1, 2 and so on.','840 counts ordered arrangements of just four of the seven books. A full arrangement still has 3 × 2 × 1 ways to fill the remaining positions.','0! = 1: the empty shelf is the one arrangement of zero books. It also keeps 1! = 1 × 0! true.','Which multiplier takes 7! to 8!?','Should an extra point be plotted at n = 2.5?'],
+ ['Investigate how the number of arrangements depends on the number of objects.','Consider seven distinct books. Interpret each factor of 7! as a number of available choices. What does a product ending at 4 count?','An entry in a product. In 5 × 4, each entry is a factor.','For positive integers n, n! denotes the product of the integers 1 through n. Define 0! = 1.','The domain consists of non-negative integers. There is no point between consecutive integer inputs.','7 × 6 × 5 × 4 counts ordered selections of four books. Continuing to multiply by 3 × 2 × 1 counts permutations of all seven books.','The empty arrangement is unique, so 0! = 1. This agrees with the empty product and the recurrence at n = 1.','What is the multiplicative factor from 7! to 8!?','Is n = 2.5 in the domain of this graph?']
+];
+const $=id=>document.getElementById(id);
+let selected=4;
+const state=()=>({last:Number($('window').value),scale:$('scale').value});
+const svg=(name,attrs,text)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',name);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;return e};
+function chart(data,scale){
+ const pane=$('chart'),left=92,right=602,base=225,height=185,step=(right-left)/(data.points.length-1);
+ pane.replaceChildren(svg('line',{x1:left,y1:32,x2:left,y2:base,class:'axis'}),svg('line',{x1:left,y1:base,x2:right,y2:base,class:'axis'}));
+ pane.append(svg('text',{x:14,y:24,class:'axis-title'},'n!'),svg('text',{x:608,y:263,class:'axis-title'},'n'));
+ const yTicks=scale==='log'?Array.from({length:Math.round(Math.log10(data.top))+1},(_,i)=>10**i).filter((_,i,a)=>a.length<=7||i%2===0||i===a.length-1):[0,data.top/2,data.top];
+ const tick=v=>v<1e6?fmt(v):v.toExponential(0).replace('e+','e');
+ for(const v of yTicks){const y=base-data.pos(v)*height;pane.append(svg('line',{x1:left-5,y1:y,x2:left,y2:y,class:'axis'}));pane.append(svg('text',{x:left-8,y:y+5,'text-anchor':'end',class:v===data.low||v===data.top?'':'minor'},tick(v)))}
+ for(const {n,value,x,y} of data.points){
+  const px=left+x*(right-left),py=base-y*height;
+  pane.append(svg('line',{x1:px,y1:base,x2:px,y2:base+4,class:'axis'}));
+  pane.append(svg('text',{x:px,y:248,'text-anchor':'middle',class:data.points.length>8&&n%2?'minor':''},n));
+  if(n===selected)pane.append(svg('circle',{cx:px,cy:py,r:10,class:'halo'}));
+  pane.append(svg('circle',{cx:px,cy:py,r:n===selected?6.5:5,class:'point','data-point':n}));
+  const target=svg('rect',{x:px-step/2,y:32,width:step,height:218,class:'tap','data-pick':n});
+  target.append(svg('title',{},n+'! = '+fmt(value)));pane.append(target);
+ }
+}
+function selectN(n,fromTable=false){
+ const next=Math.max(0,Math.min(state().last,n));selected=next;renderGraph();
+ if(fromTable)$('rows').querySelector('[data-pick="'+next+'"]')?.focus();
+}
+function renderGraph(){
+ const {last,scale}=state(),range=$('n');
+ range.max=last;range.value=selected;range.setAttribute('aria-valuetext',selected+'; '+selected+' factorial equals '+fmt(factorial(selected)));
+ $('prev').disabled=selected===0;$('next').disabled=selected===last;
+ $('selected').textContent='Selected point: ('+selected+', '+fmt(factorial(selected))+')';
+ $('product').textContent=expansion(selected);
+ $('growth').textContent=selected===0?'One empty arrangement; start the product at 1.':selected+'! = '+selected+' × '+(selected-1)+'!'+(selected===1?' (the value stays 1).':' (multiply the previous value by '+selected+').');
+ const data=plotData(last,scale);chart(data,scale);
+ $('caption').textContent='One dot per whole-number input, from 0 to '+last+'. No dots are joined. '+(scale==='log'?'Equal vertical steps mean equal multiplication: each step from 1 to 10 to 100 multiplies by ten.':'Equal vertical steps mean equal increases. Small factorials may sit close to zero; zoom to 0–5 or try the logarithmic scale.');
+ $('rows').replaceChildren(...data.points.map(({n,value})=>{
+  const tr=document.createElement('tr');if(n===selected)tr.classList.add('current');
+  const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.dataset.pick=n;b.textContent=n;b.setAttribute('aria-pressed',String(n===selected));b.setAttribute('aria-label','Select '+n+', '+n+' factorial is '+fmt(value));td.append(b);tr.append(td);
+  for(const item of [fmt(value),n===0?'—':'× '+n]){const cell=document.createElement('td');cell.textContent=item;tr.append(cell)}return tr;
+ }));
+}
+function renderCopy(){const c=copy[Number($('register').value)];['intro','predict','word-factor','word-factorial','word-discrete','explain-seven','explain-zero','number-q','point-q'].forEach((id,i)=>{$(id).textContent=c[i]})}
+function reply(id,correct,content){const d=$(id);d.className='reply '+(correct?'correct':'bad');d.textContent=content}
+$('n').addEventListener('input',e=>selectN(Number(e.target.value)));
+$('prev').addEventListener('click',()=>{selectN(selected-1);if($('prev').disabled)$('n').focus()});
+$('next').addEventListener('click',()=>{selectN(selected+1);if($('next').disabled)$('n').focus()});
+$('window').addEventListener('change',()=>selectN(selected));$('scale').addEventListener('change',renderGraph);$('register').addEventListener('change',renderCopy);
+for(const id of ['chart','rows'])$(id).addEventListener('click',e=>{const el=e.target.closest('[data-pick]');if(el)selectN(Number(el.dataset.pick),id==='rows')});
+$('number-check').addEventListener('submit',e=>{e.preventDefault();const raw=$('answer').value.trim(),v=/^\d+$/.test(raw)?Number(raw):NaN;reply('number-reply',v===8,v===8?'Correct. 8! = 8 × 7!: the factors from 7 down to 1 are already in 7!.':'Look for the one factor in 8! that is not already in 7!. Try again.')});
+$('point-check').addEventListener('submit',e=>{e.preventDefault();const ok=$('point-answer').value==='no';reply('point-reply',ok,ok?'Correct. Only whole-number inputs are plotted here.':'2.5 lies between 2 and 3 and is not a whole number. Revisit the graph and try again.')});
+$('seven-full').textContent=expansion(7);$('seven-part').textContent='7 × 6 × 5 × 4 = '+fmt(factors(7).slice(0,4).reduce((p,d)=>p*d,1));
+renderCopy();renderGraph();
+</script>
+</body></html>
