@@ -56,6 +56,34 @@ with sync_playwright() as pw:
     assert "You reached 9!" in q("#mental-reply").inner_text()
     q("#mental-restart").tap()
     assert q("#mental-q").inner_text() == "Work out 2!"
+    # Reusable grid: choose a count without losing any typed or checked answers.
+    drill=q("#factorial-drill")
+    assert drill.locator(".wc-drill-cell:visible").count() == 6
+    assert drill.locator(".wc-drill-feedback").all_text_contents() == [""] * 12
+    a=drill.locator("[data-drill-question='two'] input")
+    a.fill("2");a.press("Enter")
+    assert a.get_attribute("aria-invalid") is None
+    assert "Correct." in drill.locator("#factorial-drill-two-feedback").inner_text()
+    b=drill.locator("[data-drill-question='three'] input")
+    b.fill("4")
+    drill.get_by_role("button", name="Check answers").tap()
+    assert "Try again." in drill.locator("#factorial-drill-three-feedback").inner_text()
+    assert "4 not yet checked" in drill.locator(".wc-drill-overall").inner_text()
+    drill.get_by_label("Questions").select_option("9")
+    assert drill.locator(".wc-drill-cell:visible").count() == 9
+    drill.get_by_label("Questions").select_option("12")
+    assert drill.locator(".wc-drill-cell:visible").count() == 12
+    assert drill.locator(".wc-drill-grid").get_attribute("data-columns") == "2"
+    extension=drill.locator("[data-drill-question='next-ratio'] input")
+    extension.fill("7");extension.press("Enter")
+    assert "Correct." in drill.locator("#factorial-drill-next-ratio-feedback").inner_text()
+    drill.get_by_label("Questions").select_option("6")
+    assert extension.is_hidden() and a.input_value() == "2"
+    drill.get_by_label("Questions").select_option("12")
+    assert extension.input_value() == "7"
+    drill.get_by_role("button", name="Clear answers").tap()
+    assert extension.input_value() == "" and a.input_value() == ""
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
     print("Factorial browser checks passed: mobile layout, touch selection, keyboard, chart scales, register, exact table, comparison and checks.")
     browser.close()

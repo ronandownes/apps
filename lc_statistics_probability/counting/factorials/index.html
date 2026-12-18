@@ -8,6 +8,7 @@
 :root{color-scheme:light;--ink:#17212b;--muted:#465668;--blue:#065cb8;--green:#006554;--red:#a42626;--line:#cbd5df;--wash:#f6f9fc}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:1rem/1.53 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:16px clamp(12px,4vw,36px) 36px}header,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px}header img{width:218px;max-width:100%}a{color:var(--green);text-underline-offset:.2em}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.13;margin:22px 0 0}h2{font-size:1.25rem;margin:0 0 8px}p{margin:6px 0 10px}.panel{margin:16px 0;padding:clamp(11px,3vw,20px);border:1px solid var(--line);border-radius:11px}.kicker,.steps{color:var(--green);font-weight:700}.steps{display:flex;gap:4px 14px;flex-wrap:wrap;padding:0;list-style:none}button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #8494a2;border-radius:6px;min-height:44px;padding:7px 10px;max-width:100%}button,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}input[type=range]{accent-color:var(--blue);width:min(310px,100%);padding:0;cursor:pointer}input[type=text]{width:132px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.settings{align-items:flex-end}.settings label{display:grid;min-width:0;gap:3px;font-weight:650}.controls{margin-top:8px}.controls label{font-weight:650}.choice{width:2.9rem;min-width:44px}.readout{border-left:4px solid var(--green);padding:8px 12px;margin:12px 0;background:var(--wash);overflow-wrap:anywhere}.working{color:var(--blue);font-weight:730;font-variant-numeric:tabular-nums}.main-product{font-size:clamp(1.05rem,3.8vw,1.4rem);line-height:1.55}.cue{color:var(--green);font-weight:650}.small{color:var(--muted);font-size:.91rem}figure{margin:10px 0}.plot{display:block;width:100%;height:auto;overflow:visible}.axis{stroke:#657587;stroke-width:1.25}.plot text{fill:var(--ink);font:15px system-ui}.plot .axis-title{font-weight:700}.plot .point{fill:var(--blue);pointer-events:none}.plot .halo{stroke:var(--ink);stroke-width:1.8;fill:none;pointer-events:none}.plot .tap{fill:transparent;cursor:pointer}.plot .tap:hover{fill:#065cb810}summary{cursor:pointer;color:var(--green);font-weight:700;padding:5px 0}table{border-collapse:collapse;max-width:100%;width:min(100%,470px);margin-top:8px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4px 7px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}tr.current{background:#e8f3ff}td button{min-width:44px;padding:3px 7px}.bad{color:var(--red)}.correct{color:var(--green)}.check-line{margin:9px 0;align-items:flex-start}.reply{min-height:1.6em;font-weight:650}footer{margin-top:24px}dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px}dt{font-weight:700}dd{margin:0}@media(max-width:480px){.controls input[type=range]{width:100%;order:2}.plot text{font-size:19px}.plot .minor{display:none}dl{display:block}dd{margin:0 0 8px}}@media print{header a,.settings,.controls,button,input,select,footer{display:none}main{max-width:none}.panel{break-inside:avoid}}
 </style>
+<link rel="stylesheet" href="../../../assets/mental-drill.css?v=1">
 </head>
 <body><main>
 <header><img src="../../../assets/maths-logo.svg" alt="Well Connected Maths by Mr Ronan Downes"><a href="../../../#6.1">Maths Apps · Counting</a></header>
@@ -55,6 +56,12 @@
 <p id="mental-hint" class="small"></p><p id="mental-reply" class="reply" role="status"></p>
 </form>
 </section>
+<section class="panel" aria-labelledby="drill-title">
+<h2 id="drill-title">Quick Mental Drill</h2>
+<p>Choose six, nine or twelve questions. Work at your own pace. Press Enter to check one answer, or use Check answers when you’re ready.</p>
+<div id="factorial-drill"></div>
+<noscript><p>Turn on JavaScript to enter and check answers.</p></noscript>
+</section>
 <section class="panel" aria-labelledby="check-title">
 <h2 id="check-title">Check yourself</h2>
 <form id="number-check"><div class="row check-line"><label id="number-q" for="answer"></label><input id="answer" type="text" inputmode="numeric" required><button>Check</button></div><p id="number-reply" class="reply" role="status"></p></form>
@@ -62,6 +69,7 @@
 </section>
 <footer><a href="/maths-book-pretext/lc-ol-counting-factorials.html">Book · Probability 51, Factorials</a> · <a href="/learning-outcomes/?subject=lc-ordinary#statistics-and-probability">Leaving Certificate · Counting outcomes</a> · <a href="../">Arrange or select?</a></footer>
 </main>
+<script src="../../../assets/mental-drill.js?v=1"></script>
 <script>
 'use strict';
 const maxSupported=15;
@@ -157,6 +165,21 @@ $('mental-form').addEventListener('submit',e=>{
 $('mental-next').addEventListener('click',()=>{if(!mentalSolved||mentalN>=9)return;mentalN++;mentalRender();$('mental-answer').focus()});
 $('mental-restart').addEventListener('click',()=>{mentalN=2;mentalRender();$('mental-answer').focus()});
 mentalRender();
+const factorialDrill=[
+ {id:'two',prompt:'Calculate 2!.',answer:2,hint:'Multiply 2 by 1.',explain:'2! = 2 × 1.'},
+ {id:'three',prompt:'Calculate 3!.',answer:6,hint:'Use 3 × 2!.',explain:'3! = 3 × 2 = 6.'},
+ {id:'four',prompt:'Calculate 4!.',answer:24,hint:'Multiply 3! by 4.',explain:'4! = 4 × 6 = 24.'},
+ {id:'five',prompt:'Calculate 5!.',answer:120,hint:'Multiply 4! by 5.',explain:'5! = 5 × 24 = 120.'},
+ {id:'six',prompt:'Calculate 6!.',answer:720,hint:'Multiply 5! by 6.',explain:'6! = 6 × 120 = 720.'},
+ {id:'known-jump',prompt:'Work out 3! × 4.',answer:24,hint:'Work out 3! first, then multiply by 4.',explain:'3! × 4 = 6 × 4, which is 4!.'},
+ {id:'zero',prompt:'Calculate 0!.',answer:1,hint:'How many ways are there to leave a shelf empty?',explain:'There is one empty arrangement.'},
+ {id:'short-ratio',prompt:'Work out 5! ÷ 4!.',answer:5,hint:'Think about the extra factor in 5!.',explain:'5! = 5 × 4!, so the quotient is 5.'},
+ {id:'reverse',prompt:'n! = 120. Find n.',answer:5,hint:'Start with 4! = 24. What do you multiply by to reach 120?',explain:'5 × 24 = 120, so n = 5.'},
+ {id:'compare',prompt:'Which has the larger value, 4! or 4 × 3? Enter that value.',answer:24,wide:true,hint:'4! continues after 4 × 3. Include the missing whole-number factors.',explain:'4! is 24, bigger than 4 × 3 = 12.'},
+ {id:'next-ratio',prompt:'Work out 7! ÷ 6!.',answer:7,hint:'You do not need to calculate 7!: think about the extra factor.',explain:'7! = 7 × 6!, so the quotient is 7.'},
+ {id:'reverse-jump',prompt:'Work out 6! ÷ 6.',answer:120,hint:'What is left when you remove the first factor of 6!?',explain:'6! ÷ 6 = 5! = 120.'}
+];
+if(window.WellConnectedDrill)window.WellConnectedDrill.mount($('factorial-drill'),factorialDrill);
 $('seven-full').textContent=expansion(7);$('seven-part').textContent='7 × 6 × 5 × 4 = '+fmt(factors(7).slice(0,4).reduce((p,d)=>p*d,1));
 renderCopy();renderGraph();
 </script>

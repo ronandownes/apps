@@ -1,0 +1,18 @@
+/* Optional shared drill layout; scope all selectors to a mounted component. */
+[data-wc-drill="ready"]{container-type:inline-size}
+.wc-drill-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .65rem;margin:.75rem 0}
+.wc-drill-controls label,.wc-drill-cell label{font-weight:650}
+.wc-drill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;list-style:none;padding:0;margin:.6rem 0}
+.wc-drill-grid[data-columns="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wc-drill-cell[hidden]{display:none!important}
+.wc-drill-cell{display:flex;flex-direction:column;align-items:flex-start;min-width:0;border:1px solid var(--line,#cbd5df);border-radius:.5rem;padding:.65rem;background:var(--wash,#f6f9fc)}
+.wc-drill-cell label{display:block;min-width:0;overflow-wrap:anywhere;margin-bottom:.35rem}
+.wc-drill-cell input{box-sizing:border-box;width:min(100%,9rem);min-height:44px;font:inherit;color:var(--blue,#065cb8);font-weight:700}
+.wc-drill-cell input:focus-visible,.wc-drill-controls button:focus-visible,.wc-drill-controls select:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wc-drill-feedback,.wc-drill-overall{margin:.4rem 0 0;min-height:1.55em;overflow-wrap:anywhere;font-size:.92em}
+.wc-drill-overall{color:var(--green,#006554);font-weight:650}
+.wc-drill-cell[data-verdict="correct"] .wc-drill-feedback{color:var(--green,#006554)}
+.wc-drill-cell[data-verdict="retry"] .wc-drill-feedback,.wc-drill-cell[data-verdict="format"] .wc-drill-feedback{color:var(--red,#a42626)}
+@container (max-width: 650px){.wc-drill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width: 290px){.wc-drill-grid,.wc-drill-grid[data-columns="2"]{grid-template-columns:1fr}}
+@media print{.wc-drill-form{display:none}}
