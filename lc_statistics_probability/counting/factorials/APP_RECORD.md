@@ -19,3 +19,4 @@
 | Date/version | Change and rationale | Evidence and gates not run | Route/status/rollback |
 | --- | --- | --- | --- |
 | 2026-12-18 / 1 | Publish dedicated discrete explorer; graph, exact table, comparison, prediction and two checks | Node model checks all 16 exact values, bounds, 7! and 840, both scales and duplicate 0!/1! height. Python browser regression supplied; live verification recorded separately. | New route and catalogue entry in a focused commit; revert the commit to roll back. |
+| 2026-12-18 / live verification | Checked both explorer and mental run on the stable route | Desktop Chrome: default 10 points through 9!, no joining paths, resized windows, linear/log, language and selection, 0!, full and partial products, keyboard table; exact mental run 2!–9!, 840 retry and reset. No app console errors. Browser regression includes narrow and touch cases; no phone/touch tested in this run. | Live app source `5cd749f81a2cf9ace17d88b1b8f1886034b1fcec`. |
