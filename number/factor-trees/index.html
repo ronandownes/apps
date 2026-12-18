@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factor Trees · Well Connected Maths</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#526272;--blue:#065cb8;--green:#006554;--line:#dce4e9;--light:#f5f8fa;--pale:#eaf4ef}
+*{box-sizing:border-box}body{margin:0;background:#f8fafb;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1130px;margin:auto;padding:20px clamp(12px,3vw,34px) 48px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}header img{width:218px;max-width:100%}a{color:var(--green);text-underline-offset:3px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.14;letter-spacing:-.04em;margin:20px 0 6px}h2{font-size:1.1rem;margin:0 0 8px}p{margin:6px 0}button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid #aebdc8;border-radius:8px;background:#fff;padding:6px 12px}button{cursor:pointer;font-weight:650}button:hover{border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #126fc7;outline-offset:3px}button:disabled{opacity:.55;cursor:default}button.primary{color:white;background:var(--blue);border-color:var(--blue)}button[aria-pressed=true]{color:var(--blue);border:2px solid var(--blue);background:#eef6ff}input[type=number]{width:110px;max-width:100%}label{font-weight:650;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.muted{color:var(--muted);font-size:.9rem}.cue{color:var(--green);font-weight:650}.working{color:var(--blue);font-weight:750;font-size:1.2rem;font-variant-numeric:tabular-nums}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.spread{justify-content:space-between}.number-bar{margin-top:16px}.sequence{display:flex;flex-wrap:wrap;gap:5px 15px;font-weight:650;font-size:.86rem;color:var(--green);margin:14px 0 0;padding:0;list-style:none}details{margin-top:10px}summary{cursor:pointer;color:var(--green);font-weight:650}dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 12px;margin:10px 0}dt{font-weight:700}dd{margin:0}.controls{border-left:4px solid var(--green)}.divisors button{min-width:44px;padding:6px 10px}.divisors{margin:8px 0}.tree-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tree-panel{min-width:0;position:relative;display:flex;flex-direction:column}.tree-panel.active{border:2px solid var(--blue);padding:14px}.tree-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.tree-head button{font-size:.85rem;padding:5px 9px}.tree-scroller{overflow:auto;min-height:155px;flex:1;margin:7px -3px 4px;border-radius:8px;background:linear-gradient(180deg,#f8fafb,#fff);padding:4px}
+.diagram{position:relative;margin:0 auto}.edge{height:2px;background:#8595a3;position:absolute;transform-origin:0 50%;pointer-events:none}.node{position:absolute;transform:translate(-50%,-50%);min-width:48px;width:auto;height:48px;display:grid;place-items:center;padding:0 6px;font-size:1.05rem;font-weight:800;border:1px solid #aebdc8;border-radius:10px;white-space:nowrap;z-index:1;background:white}.node.branch{border:none;background:#f8fafb;color:var(--ink)}.node.prime{border:2px solid var(--green);border-radius:50%;min-width:48px;color:var(--green);background:#fff}.node.selected{outline:3px solid var(--blue);outline-offset:3px;color:var(--blue);background:#eef6ff}.leaf-note{min-height:56px;border-top:1px solid var(--line);padding-top:9px;margin:0;overflow-wrap:anywhere}.leaf-note strong{display:block;color:var(--blue);font-size:1.05rem}.feedback{min-height:3em;padding:8px 0}.feedback .working{display:block;margin:3px 0}.counter-visual{margin:8px 0;max-width:100%;overflow:auto}.counter-grid{display:grid;grid-template-columns:repeat(var(--cols),16px);gap:4px;width:max-content;padding:6px;border-radius:4px;background:#eff4f7}.counter-grid.extra{background:#fff;border:1px dashed #7b8da0;margin-bottom:5px}.dot{width:13px;height:13px;border-radius:50%;background:#1671ca;border:1px solid #0b5baf}.extra .dot{background:#fff;border:2px solid #37566e}.counter-visual small{display:block;color:var(--muted);margin:4px 0}.compare{border-top:3px solid var(--green)}.factor-line{font-size:clamp(1.05rem,3vw,1.35rem);font-weight:750;color:var(--blue);overflow-wrap:anywhere}.prime-chips{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.chip{display:inline-grid;place-items:center;min-width:36px;height:36px;border:1.5px solid var(--green);border-radius:50%;font-weight:750;color:var(--green)}.quiz{max-width:680px}footer{margin-top:18px}.legend{font-size:.83rem;color:var(--muted);margin:5px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}[hidden]{display:none!important}
+@media(max-width:720px){.tree-grid{grid-template-columns:1fr}.tree-scroller{min-height:125px}.number-bar{align-items:flex-start}header img{width:190px}main{padding-top:11px}.row{gap:6px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:5px}}
+@media print{body{background:white}button,input,select,.controls,.number-bar,.sequence,footer{display:none}.tree-grid{grid-template-columns:1fr 1fr}.tree-panel{break-inside:avoid}.panel{box-shadow:none}}
+</style>
+</head>
+<body><main>
+<header><img src="../../assets/maths-logo.svg" alt="Well Connected Maths by Mr Ronan Downes"><a href="../../#2.1">Maths apps · Number</a></header>
+<h1>Factor trees</h1>
+<p id="intro">Can you break the same number into factors in two different ways?</p>
+<div class="sequence" aria-label="Learning sequence"><span>Predict</span><span>→ Divide and build</span><span>→ Compare</span><span>→ Explain</span></div>
+<div class="panel">
+<div class="row spread number-bar">
+<form id="number-form" class="row"><label for="number">Starting number</label><input id="number" type="number" min="1" max="9999" step="1" value="360" required><button class="primary" type="submit">Start new trees</button></form>
+<label for="register">Language support <select id="register"><option value="0">14 · Short</option><option value="1">15 · Clear</option><option value="2" selected>16 · Standard</option><option value="3">17–18 · Formal</option></select></label>
+</div>
+<div class="row" aria-label="Suggested numbers"><span class="muted">Try:</span><button data-start="12">12</button><button data-start="11">11</button><button data-start="36">36</button><button data-start="84">84</button><button data-start="360">360</button><button data-start="1">1</button></div>
+<p class="cue" id="prediction">Before you divide: which number might divide 360 exactly? Predict what you will find at the ends of the two trees.</p>
+<details><summary>Word wall · Factors, divisibility and primes</summary>
+<dl>
+<dt>Factor</dt><dd id="word-factor"></dd>
+<dt>Product</dt><dd id="word-product"></dd>
+<dt>Remainder</dt><dd id="word-remainder"></dd>
+<dt>Prime</dt><dd id="word-prime"></dd>
+<dt>Composite</dt><dd id="word-composite"></dd>
+<dt>Prime factorisation</dt><dd id="word-factorisation"></dd>
+</dl></details>
+<details><summary>Worked example · Start with 12</summary><p>12 ÷ 4 = 3, so 12 = 4 × 3. Then 4 ÷ 2 = 2.</p><p class="working">12 = 4 × 3 = 2 × 2 × 3</p><p id="worked-note"></p></details>
+</div>
+<section class="panel controls" aria-label="Test a divisor">
+<div class="row spread"><h2 id="selected-title">Selected: 360 · Tree A</h2><button id="undo" type="button">Undo selected tree</button></div>
+<p id="instruction"></p>
+<div class="row divisors" id="divisors" aria-label="Test division by a whole number"></div>
+<form id="divisor-form" class="row"><label for="divisor">Another divisor</label><input id="divisor" type="number" min="1" max="9999" step="1" required placeholder="e.g. 12"><button class="primary" type="submit">Test division</button></form>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="counters" class="counter-visual" hidden></div>
+</section>
+<p class="legend">Select any end number to test it. A circle marks a prime. A blue outline marks the selected number.</p>
+<div class="tree-grid">
+<section id="panel-A" class="panel tree-panel active"><div class="tree-head"><h2>Tree A</h2><button id="reset-A">Restart A</button></div><div class="tree-scroller" id="scroll-A"><div id="tree-A" class="diagram" aria-label="Factor tree A"></div></div><div id="leaves-A" class="leaf-note"></div></section>
+<section id="panel-B" class="panel tree-panel"><div class="tree-head"><h2>Tree B</h2><button id="reset-B">Restart B</button></div><div class="tree-scroller" id="scroll-B"><div id="tree-B" class="diagram" aria-label="Factor tree B"></div></div><div id="leaves-B" class="leaf-note"></div></section>
+</div>
+<section class="panel compare" id="compare" aria-label="Compare the trees">
+<h2>What do you notice?</h2><p id="compare-prompt"></p>
+<div id="comparison-results" hidden>
+<div id="chips-A" class="row"></div><div id="chips-B" class="row"></div>
+<div id="compare-choices" class="row"><button id="same">Same prime factors, including repeats</button><button id="different">Different prime factors</button></div>
+<p id="compare-feedback" role="status"></p>
+<div id="theorem" hidden><p><strong>Fundamental Theorem of Arithmetic</strong></p><p id="theorem-text"></p><p class="factor-line" id="power-form"></p><p class="muted">Two examples provide evidence, not a proof of the theorem for every whole number.</p></div>
+</div>
+</section>
+<section class="panel quiz" aria-label="Independent practice">
+<h2>Try it independently</h2><p id="exit-prompt">A student says 84 = 2 × 3 × 7. Check the product, then enter the complete prime factorisation of 84.</p>
+<form class="row" id="exit-form"><label for="exit-answer">Prime factors of 84</label><input id="exit-answer" type="text" style="width:min(270px,100%)" placeholder="Use × or * between factors" required><button type="submit">Check</button></form><p id="exit-feedback" role="status"></p>
+</section>
+<footer class="muted"><a href="https://ronandownes.github.io/maths-book-pretext/factors-multiples-primes-practice.html">Book · Prime Factors and Common Factors</a> · <a href="https://ronandownes.github.io/jcmaths/specification/#N.1">Junior Cycle · N.1 Numbers and arithmetic</a> · <a href="../sieve-out-the-primes/">Sieve out the primes</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const words=[
+['Can you split the same number in two different ways?','Pick a number. Try a divisor. A split needs no dots left over.','Before you start: what might divide {n} with nothing left over?','A number that divides exactly. 3 is a factor of 12, but 5 is not.','The answer when you multiply. 3 × 4 gives 12.','What is left over after making equal groups. 13 ÷ 3 leaves 1.','A whole number greater than 1 with just two factors: 1 and itself. 11 is prime; 12 is not.','A whole number greater than 1 that can split into smaller whole-number factors. 12 is composite; 11 is not.','Writing a number as a product of primes. 12 = 2 × 2 × 3.','Circle the primes. They cannot split again into smaller whole-number factors.','Finish both trees. Look at the numbers at the ends.','Every whole number greater than 1 has just one list of prime factors, if you ignore their order. Repeated primes count.','84 = 2 × 3 × 7 is not right. Multiply to check. Write all the prime factors of 84.'],
+['Can you split one number into factors in two different ways?','Choose an end number and try dividing it. A split works only if the remainder is zero.','Predict a divisor of {n}. What might be the same at the ends of both trees?','A whole number that divides another number exactly. 3 is a factor of 12; 5 is not.','The result of multiplying numbers. In 3 × 4 = 12, the product is 12.','The amount left over after division into equal groups. 13 ÷ 3 leaves 1.','A whole number greater than 1 with exactly two positive factors: 1 and itself. For example, 11, not 12.','A whole number greater than 1 with more than two positive factors, such as 12, not 11.','Writing a number as a product of prime numbers, such as 12 = 2 × 2 × 3.','The ends 2, 2 and 3 are prime. Each copy of 2 matters.','Complete the two trees using different first divisions. Compare the prime factors.','Every whole number greater than 1 has a unique prime factorisation, apart from the order of its prime factors. Count each repeated prime.','A student writes 84 = 2 × 3 × 7. Check their multiplication, then write the full prime factorisation of 84.'],
+['Can you break the same number into factors in two different ways?','Select an end number and test a divisor. A new pair of branches appears only for an exact, non-trivial division.','Before you divide: predict a factor of {n}. Will the final prime factors depend on the route you choose?','A positive whole number that divides another whole number without a remainder. 3 is a factor of 12; 5 is not.','The result of multiplication. In 3 × 4 = 12, 12 is the product.','The amount left after all possible equal groups are made. 13 = 3 × 4 + 1.','A whole number greater than 1 with exactly two positive factors: 1 and itself. 11 is prime; 12 is not.','A whole number greater than 1 with more than two positive factors. 12 is composite; 11 is not.','Expressing a whole number greater than 1 as a product of prime numbers, e.g. 12 = 2 × 2 × 3.','The prime leaves cannot split into two smaller positive whole-number factors. Both copies of 2 are needed.','Complete both trees by different routes. Compare the prime factors at their ends.','Every integer greater than 1 can be written as a product of primes in exactly one way, apart from the order of those primes. Multiplicity matters.','A student says 84 = 2 × 3 × 7. Check the product, then enter the complete prime factorisation of 84.'],
+['Investigate whether distinct factor-tree decompositions of the same integer produce different prime factors.','Select a terminal node and test a non-trivial divisor. A decomposition is accepted if and only if the division has zero remainder and both factors exceed 1.','Conjecture: if you decompose {n} by two distinct routes, will the resulting multisets of prime factors agree?','A positive integer d is a factor of n when n = dq for an integer q. Thus 3 divides 12, whereas 5 does not.','The value obtained by multiplication, e.g. the product of 3 and 4 is 12.','For n = dq + r with 0 ≤ r < d, r is the remainder on division by d. For 13 ÷ 3, r = 1.','An integer greater than 1 whose only positive divisors are 1 and itself, e.g. 11 rather than 12.','An integer greater than 1 which has a non-trivial positive divisor, e.g. 12 rather than 11.','Decomposition of an integer greater than 1 into prime factors, retaining multiplicities: 12 = 2 × 2 × 3.','The terminal nodes are prime; their product reconstructs 12 and preserves each factor’s multiplicity.','Obtain two complete prime decompositions using distinct routes, then compare their multisets of prime factors.','Every integer n > 1 is uniquely expressible as a product of primes, up to permutation of the factors. Each prime’s multiplicity is invariant.','A proposed decomposition is 84 = 2 × 3 × 7. Verify the product and supply the correct prime factorisation, retaining multiplicities.']
+];
+let n=360, serial=0, trees, selection, last=null, comparisonAnswer=null;
+const reg=()=>Number($('register').value);
+const w=()=>words[reg()];
+const prime=k=>{if(k<2)return false;for(let d=2;d*d<=k;d++)if(k%d===0)return false;return true};
+const newNode=value=>({id:++serial,value,children:null});
+const leafNodes=t=>t.children?t.children.flatMap(leafNodes):[t];
+const allNodes=t=>[t,...(t.children?t.children.flatMap(allNodes):[])];
+const find=(key,id)=>allNodes(trees[key].root).find(x=>x.id===id);
+const sortedFactors=t=>leafNodes(t).map(x=>x.value).sort((a,b)=>a-b);
+const complete=t=>leafNodes(t).every(x=>prime(x.value));
+const signature=t=>t.children?'('+t.children.map(signature).sort().join(',')+')':String(t.value);
+function nextLeaf(key){return leafNodes(trees[key].root).find(x=>x.value>1&&!prime(x.value))||leafNodes(trees[key].root)[0]}
+function reset(value){n=value;$('number').value=n;trees={A:{root:newNode(n),history:[]},B:{root:newNode(n),history:[]}};selection={key:'A',id:trees.A.root.id};last=null;comparisonAnswer=null;render()}
+function select(key,id,focus=false){selection={key,id};last=null;render();if(focus)$('node-'+id)?.focus()}
+function restart(key){trees[key]={root:newNode(n),history:[]};comparisonAnswer=null;select(key,trees[key].root.id);$('node-'+trees[key].root.id)?.focus()}
+function attempt(d){
+ const {key,id}=selection, node=find(key,id),v=node.value;
+ if(!Number.isInteger(d)||d<1||d>9999){last={kind:'invalid'};renderFeedback();return}
+ const q=Math.floor(v/d),r=v%d;
+ const kind=r?'remainder':d===1||q===1?'trivial':'split';
+ last={kind,v,d,q,r,key};
+ if(kind==='split'){
+   node.children=[newNode(d),newNode(q)];trees[key].history.push(id);comparisonAnswer=null;
+   const pending=node.children.find(x=>!prime(x.value))||leafNodes(trees[key].root).find(x=>!prime(x.value));
+   if(pending)selection={key,id:pending.id};
+   else {const other=key==='A'?'B':'A';selection=complete(trees[other].root)?{key,id:node.children[1].id}:{key:other,id:nextLeaf(other).id}}
+ }
+ render();
+}
+function undo(){
+ const key=selection.key, history=trees[key].history;if(!history.length)return;
+ const id=history.pop(),node=find(key,id);node.children=null;comparisonAnswer=null;selection={key,id};last=null;render();$('node-'+id)?.focus()
+}
+function draw(key) {
+ const t=trees[key].root, box=$('tree-'+key),scroll=$('scroll-'+key), oldLeft=scroll.scrollLeft, oldWidth=box.offsetWidth;
+ const leaves=leafNodes(t), width=Math.max(scroll.clientWidth-8,leaves.length*60+18,160);
+ let positions=[],edges=[],cursor=0,maxDepth=0;
+ function place(node,depth){
+   maxDepth=Math.max(maxDepth,depth);let x, children=[];
+   if(node.children){children=node.children.map(x=>place(x,depth+1));x=(children[0].x+children[1].x)/2}
+   else x=width/2+(cursor++-(leaves.length-1)/2)*60;
+   const p={node,x,y:32+depth*78};positions.push(p);for(const child of children)edges.push([p,child]);return p;
+ }
+ place(t,0);box.replaceChildren();box.style.width=width+'px';box.style.height=(maxDepth*78+70)+'px';
+ for(const [a,b] of edges){let line=document.createElement('span');line.className='edge';line.style.left=a.x+'px';line.style.top=a.y+'px';line.style.width=Math.hypot(b.x-a.x,b.y-a.y)+'px';line.style.transform='rotate('+Math.atan2(b.y-a.y,b.x-a.x)+'rad)';box.append(line)}
+ for(const p of positions.sort((a,b)=>a.y-b.y||a.x-b.x)){const v=p.node.value, terminal=!p.node.children, active=selection.key===key&&selection.id===p.node.id;const item=document.createElement(terminal?'button':'span');item.className='node '+(!terminal?'branch':prime(v)?'prime':'')+(active?' selected':'');item.textContent=v;item.id='node-'+p.node.id;item.dataset.value=v;item.style.left=p.x+'px';item.style.top=p.y+'px';if(terminal){item.type='button';item.setAttribute('aria-pressed',String(active));item.setAttribute('aria-label',key+' tree: '+v+(prime(v)?', prime':v===1?', neither prime nor composite':', end number'));item.addEventListener('click',()=>select(key,p.node.id,true))}box.append(item)}
+ const finish=complete(t);const sorted=sortedFactors(t);$('leaves-'+key).innerHTML='<span class="muted">'+(n===1?'Neither prime nor composite':finish?'Prime factors (sorted)':'Current end factors')+'</span><strong>'+n+' = '+sorted.join(' × ')+'</strong>';
+ $('panel-'+key).classList.toggle('active',selection.key===key);
+ scroll.scrollLeft=oldWidth===width?oldLeft:Math.max(0,(width-scroll.clientWidth)/2);
+}
+function renderCopy(){
+ const a=w();$('intro').textContent=a[0];$('instruction').textContent=a[1];$('prediction').textContent=a[2].replace('{n}',n);
+ ['factor','product','remainder','prime','composite','factorisation'].forEach((word,i)=>$('word-'+word).textContent=a[i+3]);$('worked-note').textContent=a[9];$('exit-prompt').textContent=a[12];$('theorem-text').textContent=a[11]
+}
+function renderFeedback(){
+ const feedback=$('feedback'),c=$('counters');feedback.replaceChildren();c.replaceChildren();c.hidden=true;
+ if(!last){const v=find(selection.key,selection.id).value;feedback.textContent=v===1?'1 has only one positive factor. It is neither prime nor composite.':'Try a division. Predict first: will it divide exactly?';return}
+ if(last.kind==='invalid'){feedback.textContent='Enter a whole-number divisor from 1 to 9999.';return}
+ const {v,d,q,r,key,kind}=last;
+ const calc=document.createElement('span');calc.className='working';calc.textContent=kind==='remainder'?v+' = '+d+' × '+q+' + '+r:v+' ÷ '+d+' = '+q+'  ·  '+v+' = '+d+' × '+q;feedback.append(calc);
+ let msg;
+ if(kind==='remainder')msg=reg()===0?r+' left over. No split. Try another divisor.':reg()===3?'The remainder is '+r+'; '+d+' is not a divisor of '+v+'. Tree '+key+' is unchanged.':d+' does not divide '+v+' exactly. Remainder '+r+'. No branch added. Try a different divisor.';
+ else if(kind==='trivial')msg=reg()===0?'One factor is 1. No smaller pair.': 'This is a trivial factor pair: one factor is 1. It does not break '+v+' into smaller factors.';
+ else msg=reg()===0?'It fits exactly! Two branches added.':reg()===3?'Zero remainder: '+d+' and '+q+' are non-trivial factors of '+v+'. The decomposition is valid.':'Exactly divisible. Tree '+key+' now has branches '+d+' and '+q+'.';
+ if(prime(v)&&kind!=='split')msg+=' '+v+' is prime.';
+ feedback.append(document.createTextNode(msg));
+ if(v<=100&&d<=18){
+   c.hidden=false;const grid=(count,extra)=>{const g=document.createElement('div');g.className='counter-grid'+(extra?' extra':'');g.style.setProperty('--cols',d);g.setAttribute('aria-hidden','true');for(let i=0;i<count;i++){const dot=document.createElement('span');dot.className='dot';g.append(dot)}return g};
+   if(r){const label=document.createElement('small');label.textContent=r+' left over (above the complete rows)';c.append(label,grid(r,true))}
+   if(q){const label=document.createElement('small');label.textContent=q+' complete '+(q===1?'row':'rows')+' of '+d;c.append(label,grid(q*d,false))}
+ }
+}
+function renderCompare(){
+ const a=trees.A.root,b=trees.B.root,A=complete(a),B=complete(b),both=A&&B,different=signature(a)!==signature(b);
+ const visible=both&&different;
+ $('comparison-results').hidden=!visible;
+ $('compare-prompt').textContent=n===1?'1 cannot be factorised into primes. Start with a whole number greater than 1.':prime(n)?n+' is already prime: no non-trivial split is possible. Try a composite number to compare two routes.':both&&!different?'Your trees have the same decomposition. Can you restart Tree B and choose a different pair of factors? Some numbers have only one possible tree.':visible?'Do the two finished trees have exactly the same prime factors, counting repeated primes?':w()[10];
+ if(visible){for(const key of ['A','B']){const el=$('chips-'+key);el.replaceChildren();const strong=document.createElement('strong');strong.textContent='Tree '+key+':';el.append(strong);const chips=document.createElement('div');chips.className='prime-chips';for(const f of sortedFactors(trees[key].root)){const x=document.createElement('span');x.className='chip';x.textContent=f;chips.append(x)}el.append(chips)}}
+ $('compare-feedback').textContent=comparisonAnswer==='same'?'Yes. Every prime occurs the same number of times in both trees.':comparisonAnswer==='different'?'Look again: compare the sorted prime factors one at a time, including repeated numbers.':'';
+ $('theorem').hidden=!(visible&&comparisonAnswer==='same');
+ if(visible&&comparisonAnswer==='same'){const counts={};for(const f of sortedFactors(a))counts[f]=(counts[f]||0)+1;$('power-form').innerHTML=n+' = '+Object.entries(counts).map(([f,c])=>f+(c>1?'<sup>'+c+'</sup>':'')).join(' × ')}
+}
+function render(){
+ renderCopy();const v=find(selection.key,selection.id).value;$('selected-title').textContent='Selected: '+v+' · Tree '+selection.key;$('undo').disabled=!trees[selection.key].history.length;
+ draw('A');draw('B');renderFeedback();renderCompare()
+}
+for(let d=2;d<=10;d++){const b=document.createElement('button');b.type='button';b.textContent='÷ '+d;b.dataset.divisor=d;b.setAttribute('aria-label','Divide selected number by '+d);b.addEventListener('click',()=>attempt(d));$('divisors').append(b)}
+$('number-form').addEventListener('submit',e=>{e.preventDefault();const x=$('number').valueAsNumber;if(Number.isInteger(x)&&x>=1&&x<=9999)reset(x)});
+document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>reset(Number(b.dataset.start))));
+$('divisor-form').addEventListener('submit',e=>{e.preventDefault();attempt($('divisor').valueAsNumber)});
+$('register').addEventListener('change',()=>{renderCopy();renderFeedback();renderCompare()});
+$('undo').addEventListener('click',undo);
+$('reset-A').addEventListener('click',()=>restart('A'));$('reset-B').addEventListener('click',()=>restart('B'));
+$('same').addEventListener('click',()=>{comparisonAnswer='same';renderCompare()});$('different').addEventListener('click',()=>{comparisonAnswer='different';renderCompare()});
+$('exit-form').addEventListener('submit',e=>{e.preventDefault();const raw=$('exit-answer').value.trim(),tokens=raw.split(/\s*[x×*·]\s*|\s+/i);if(!tokens.every(x=>/^\d+$/.test(x))){$('exit-feedback').textContent='Enter whole-number factors separated by × or *.';return}const factors=tokens.map(Number);if(factors.length<1||factors.some(x=>!Number.isSafeInteger(x)||x<2||x>9999)){$('exit-feedback').textContent='Use whole-number factors greater than 1.';return}const product=factors.reduce((a,b)=>a*b,1);$('exit-feedback').textContent=product!==84?'Your product is '+product+', not 84. Check for a missing or extra factor and retry.':factors.some(x=>!prime(x))?'The product is 84, but at least one factor is composite. Split that factor and retry.':'Correct! 84 = 2 × 2 × 3 × 7. Every factor is prime.'});
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{draw('A');draw('B')},100)});
+reset(360);
+</script>
+</body></html>

@@ -1,0 +1,22 @@
+# Factor Trees · development record
+
+## Entry points
+- Maintained route: https://ronandownes.github.io/apps/number/factor-trees/ (Junior Cycle → Number → 2.1).
+- Book section: [Prime Factors and Common Factors](https://ronandownes.github.io/maths-book-pretext/factors-multiples-primes-practice.html), source ID `factors-multiples-primes-practice` in the Factors and Multiples chapter. [Junior Cycle N.1](https://ronandownes.github.io/jcmaths/specification/#N.1), Number and arithmetic.
+- Tests: `node tests/check_factor_trees.mjs`; `CHROMIUM_PATH=/usr/bin/chromium python3 tests/check_factor_trees.py`.
+
+## Learning and design decisions
+- Pupils can decompose a whole number using exact non-trivial division, verify that each pair multiplies to its parent, compare two distinct decompositions and explain why repeated prime factors matter.
+- Priors: multiplication, division, equal groups, remainder, prime and composite. Predictions, vocabulary, optionally expanded worked example (12), simple discovery and independent 84 task.
+- 2026-12-18: Start both trees at 360 (teacher's example); let pupils choose any divisor and any terminal node, including a prime. Failed and trivial divisions leave the tree untouched. For manageable arrays, place remainders **above** full rows. Circles identify prime leaves. Different routes may include composite divisors. Only show the named theorem after two distinct complete trees and a correct comparison. Examples are not proof.
+- Four language registers share the same state and mathematical operations; student input is local and is not stored. Start numbers 1–9999, with 1 explicitly neither prime nor composite. Two trees may be restarted independently; undo applies to the selected tree. Maintain keyboard-native controls, the logo and blue working / green cues.
+
+## Next small change
+- Release candidate: classroom trial on phone/desktop, especially following a long unbalanced tree. Review whether students prefer the test controls adjacent to each tree.
+- Acceptance: 360 → 2 × 180 → ... and 360 → 10 × 36 → ...; reject dividing 45 by 2; compare both lists as 2 × 2 × 2 × 3 × 3 × 5. Try 11 and 1.
+- Out of scope: altering the book's publishing settings or replacing existing Number Studies, sieve and Prime Factor Lab.
+
+## Check and release log
+| Date/version | Change and rationale | Evidence and gates not run | Route/status/rollback |
+| --- | --- | --- | --- |
+| 2026-12-18 / 1 | New learner-driven two-tree discovery activity | Model test passed (all 9,999 allowed integers' primality, factor products, alternative paths, failure, undo and boundaries). Catalogue links checked against existing Git tree. Browser regression script supplied; installed Chromium launcher lacks its browser binary, so local actual-browser test not yet run. Book source/outcome route inspected, live book availability unverified. | New route and catalogue entry in a focused commit; revert that commit to roll back. |
