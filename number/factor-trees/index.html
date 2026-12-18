@@ -11,6 +11,7 @@ main{max-width:1130px;margin:auto;padding:20px clamp(12px,3vw,34px) 48px}header{
 .diagram{position:relative;margin:0 auto}.edge{height:2px;background:#8595a3;position:absolute;transform-origin:0 50%;pointer-events:none}.node{position:absolute;transform:translate(-50%,-50%);min-width:48px;width:auto;height:48px;display:grid;place-items:center;padding:0 6px;font-size:1.05rem;font-weight:800;border:1px solid #aebdc8;border-radius:10px;white-space:nowrap;z-index:1;background:white}.node.branch{border:none;background:#f8fafb;color:var(--ink)}.node.prime{border:2px solid var(--green);border-radius:50%;min-width:48px;color:var(--green);background:#fff}.node.selected{outline:3px solid var(--blue);outline-offset:3px;color:var(--blue);background:#eef6ff}.leaf-note{min-height:56px;border-top:1px solid var(--line);padding-top:9px;margin:0;overflow-wrap:anywhere}.leaf-note strong{display:block;color:var(--blue);font-size:1.05rem}.feedback{min-height:3em;padding:8px 0}.feedback .working{display:block;margin:3px 0}.counter-visual{margin:8px 0;max-width:100%;overflow:auto}.counter-grid{display:grid;grid-template-columns:repeat(var(--cols),16px);gap:4px;width:max-content;padding:6px;border-radius:4px;background:#eff4f7}.counter-grid.extra{background:#fff;border:1px dashed #7b8da0;margin-bottom:5px}.dot{width:13px;height:13px;border-radius:50%;background:#1671ca;border:1px solid #0b5baf}.extra .dot{background:#fff;border:2px solid #37566e}.counter-visual small{display:block;color:var(--muted);margin:4px 0}.compare{border-top:3px solid var(--green)}.factor-line{font-size:clamp(1.05rem,3vw,1.35rem);font-weight:750;color:var(--blue);overflow-wrap:anywhere}.prime-chips{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.chip{display:inline-grid;place-items:center;min-width:36px;height:36px;border:1.5px solid var(--green);border-radius:50%;font-weight:750;color:var(--green)}.quiz{max-width:680px}footer{margin-top:18px}.legend{font-size:.83rem;color:var(--muted);margin:5px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}[hidden]{display:none!important}
 @media(max-width:720px){.tree-grid{grid-template-columns:1fr}.tree-scroller{min-height:125px}.number-bar{align-items:flex-start}header img{width:190px}main{padding-top:11px}.row{gap:6px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:5px}}
 @media print{body{background:white}button,input,select,.controls,.number-bar,.sequence,footer{display:none}.tree-grid{grid-template-columns:1fr 1fr}.tree-panel{break-inside:avoid}.panel{box-shadow:none}}
+.mode-row{margin:8px 0}.mode-row select{max-width:100%}.correction{color:#a42626}.demo-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:8px 0}.demo-paths section{padding:10px;border:1px solid var(--line);border-radius:8px}.demo-paths ol{margin:4px 0;padding-left:23px}.demo-paths .working{font-size:1rem}
 </style>
 </head>
 <body><main>
@@ -23,7 +24,7 @@ main{max-width:1130px;margin:auto;padding:20px clamp(12px,3vw,34px) 48px}header{
 <form id="number-form" class="row"><label for="number">Starting number</label><input id="number" type="number" min="1" max="9999" step="1" value="360" required><button class="primary" type="submit">Start new trees</button></form>
 <label for="register">Language support <select id="register"><option value="0">14 · Short</option><option value="1">15 · Clear</option><option value="2" selected>16 · Standard</option><option value="3">17–18 · Formal</option></select></label>
 </div>
-<div class="row" aria-label="Suggested numbers"><span class="muted">Try:</span><button data-start="12">12</button><button data-start="11">11</button><button data-start="36">36</button><button data-start="84">84</button><button data-start="360">360</button><button data-start="1">1</button></div>
+<div class="row" aria-label="Suggested numbers"><span class="muted">Try:</span><button data-start="12">12</button><button data-start="11">11</button><button data-start="36">36</button><button data-start="60">60</button><button data-start="72">72</button><button data-start="84">84</button><button data-start="360">360</button><button data-start="1">1</button></div>
 <p class="cue" id="prediction">Before you divide: which number might divide 360 exactly? Predict what you will find at the ends of the two trees.</p>
 <details><summary>Word wall · Factors, divisibility and primes</summary>
 <dl>
@@ -35,12 +36,15 @@ main{max-width:1130px;margin:auto;padding:20px clamp(12px,3vw,34px) 48px}header{
 <dt>Prime factorisation</dt><dd id="word-factorisation"></dd>
 </dl></details>
 <details><summary>Worked example · Start with 12</summary><p>12 ÷ 4 = 3, so 12 = 4 × 3. Then 4 ÷ 2 = 2.</p><p class="working">12 = 4 × 3 = 2 × 2 × 3</p><p id="worked-note"></p></details>
+<details><summary>Play an example · Two paths for 72</summary><p>Predict whether both routes will finish with the same primes. Step through the two paths without changing your trees.</p><div class="row"><button id="demo-next" type="button">Next step</button><button id="demo-reset" type="button">Reset example</button></div><div class="demo-paths"><section aria-labelledby="demo-small-title"><h3 id="demo-small-title">Smallest prime first</h3><ol id="demo-small" class="working"></ol></section><section aria-labelledby="demo-choice-title"><h3 id="demo-choice-title">Choose 8 first</h3><ol id="demo-choice" class="working"></ol></section></div><p id="demo-status" class="cue" role="status"></p></details>
 </div>
 <section class="panel controls" aria-label="Test a divisor">
 <div class="row spread"><h2 id="selected-title">Selected: 360 · Tree A</h2><button id="undo" type="button">Undo selected tree</button></div>
+<div class="row mode-row"><label for="practice-mode">Practice mode</label><select id="practice-mode" aria-describedby="instruction"><option value="guided">Guided · smallest prime first</option><option value="choice" selected>Choose a divisor</option><option value="challenge">Challenge · work it out</option></select></div>
 <p id="instruction"></p>
+<button type="button" class="primary" id="guided-divide" hidden>Use the smallest prime</button>
 <div class="row divisors" id="divisors" aria-label="Test division by a whole number"></div>
-<form id="divisor-form" class="row"><label for="divisor">Another divisor</label><input id="divisor" type="number" min="1" max="9999" step="1" required placeholder="e.g. 12"><button class="primary" type="submit">Test division</button></form>
+<form id="divisor-form" class="row"><label for="divisor" id="divisor-label">Another divisor</label><input id="divisor" type="number" min="1" max="9999" step="1" required><span id="quotient-fields" class="row" hidden><label for="quotient">Quotient</label><input id="quotient" type="number" min="1" max="9999" step="1" disabled></span><button class="primary" type="submit">Test division</button></form>
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 <div id="counters" class="counter-visual" hidden></div>
 </section>
@@ -76,7 +80,14 @@ const words=[
 let n=360, serial=0, trees, selection, last=null, comparisonAnswer=null;
 const reg=()=>Number($('register').value);
 const w=()=>words[reg()];
-const prime=k=>{if(k<2)return false;for(let d=2;d*d<=k;d++)if(k%d===0)return false;return true};
+function smallestPrimeFactor(k){if(!Number.isInteger(k)||k<2)return null;for(let d=2;d*d<=k;d++)if(k%d===0)return d;return k}
+const prime=k=>k>=2&&smallestPrimeFactor(k)===k;
+function challengeAttempt(d, proposed){
+ const {key,id}=selection,v=find(key,id).value;
+ if(!Number.isInteger(d)||d<1||d>9999||v%d||d===1||d===v){attempt(d);return false}
+ if(proposed!==v/d){last={kind:'wrong-quotient',v,d,proposed,key};renderFeedback();return false}
+ attempt(d);return true
+}
 const newNode=value=>({id:++serial,value,children:null});
 const leafNodes=t=>t.children?t.children.flatMap(leafNodes):[t];
 const allNodes=t=>[t,...(t.children?t.children.flatMap(allNodes):[])];
@@ -124,12 +135,13 @@ function draw(key) {
  scroll.scrollLeft=oldWidth===width?oldLeft:Math.max(0,(width-scroll.clientWidth)/2);
 }
 function renderCopy(){
- const a=w();$('intro').textContent=a[0];$('instruction').textContent=a[1];$('prediction').textContent=a[2].replace('{n}',n);
+ const a=w();$('intro').textContent=a[0];renderMode();$('prediction').textContent=a[2].replace('{n}',n);
  ['factor','product','remainder','prime','composite','factorisation'].forEach((word,i)=>$('word-'+word).textContent=a[i+3]);$('worked-note').textContent=a[9];$('exit-prompt').textContent=a[12];$('theorem-text').textContent=a[11]
 }
 function renderFeedback(){
- const feedback=$('feedback'),c=$('counters');feedback.replaceChildren();c.replaceChildren();c.hidden=true;
+ const feedback=$('feedback'),c=$('counters');feedback.replaceChildren();c.replaceChildren();c.hidden=true;feedback.classList.remove('correction');
  if(!last){const v=find(selection.key,selection.id).value;feedback.textContent=v===1?'1 has only one positive factor. It is neither prime nor composite.':'Try a division. Predict first: will it divide exactly?';return}
+ if(last.kind==='wrong-quotient'){feedback.classList.add('correction');feedback.textContent=last.d+' is a factor. Check your quotient: '+last.d+' × '+last.proposed+' does not give '+last.v+'. No branch added.';return}
  if(last.kind==='invalid'){feedback.textContent='Enter a whole-number divisor from 1 to 9999.';return}
  const {v,d,q,r,key,kind}=last;
  const calc=document.createElement('span');calc.className='working';calc.textContent=kind==='remainder'?v+' = '+d+' × '+q+' + '+r:v+' ÷ '+d+' = '+q+'  ·  '+v+' = '+d+' × '+q;feedback.append(calc);
@@ -137,6 +149,7 @@ function renderFeedback(){
  if(kind==='remainder')msg=reg()===0?r+' left over. No split. Try another divisor.':reg()===3?'The remainder is '+r+'; '+d+' is not a divisor of '+v+'. Tree '+key+' is unchanged.':d+' does not divide '+v+' exactly. Remainder '+r+'. No branch added. Try a different divisor.';
  else if(kind==='trivial')msg=reg()===0?'One factor is 1. No smaller pair.': 'This is a trivial factor pair: one factor is 1. It does not break '+v+' into smaller factors.';
  else msg=reg()===0?'It fits exactly! Two branches added.':reg()===3?'Zero remainder: '+d+' and '+q+' are non-trivial factors of '+v+'. The decomposition is valid.':'Exactly divisible. Tree '+key+' now has branches '+d+' and '+q+'.';
+ if(kind!=='split')feedback.classList.add('correction');
  if(prime(v)&&kind!=='split')msg+=' '+v+' is prime.';
  feedback.append(document.createTextNode(msg));
  if(v<=100&&d<=18){
@@ -155,6 +168,21 @@ function renderCompare(){
  $('theorem').hidden=!(visible&&comparisonAnswer==='same');
  if(visible&&comparisonAnswer==='same'){const counts={};for(const f of sortedFactors(a))counts[f]=(counts[f]||0)+1;$('power-form').innerHTML=n+' = '+Object.entries(counts).map(([f,c])=>f+(c>1?'<sup>'+c+'</sup>':'')).join(' × ')}
 }
+const mode=()=>$('practice-mode').value;
+const modeText={
+ guided:['Take out the smallest prime that fits. Keep going until only primes are left.','Split the selected number using its smallest prime factor. Then repeat.','Use the smallest prime divisor of the selected composite number. Keep splitting until the ends are prime.','At each composite leaf, divide by its least prime divisor. Continue until no composite leaves remain.'],
+ challenge:['Type a divisor and the answer to the division. Check your pair before you split.','Enter a divisor and its quotient. Check that they multiply to the selected number.','Work out a non-trivial divisor and its quotient without choices. Their product must equal the selected number.','Supply a non-trivial divisor and the corresponding integer quotient; verify that their product reconstructs the selected number.']
+};
+function renderMode(){
+ const m=mode(),v=find(selection.key,selection.id).value,p=smallestPrimeFactor(v);
+ const guide=$('guided-divide'),challenge=m==='challenge';
+ $('instruction').textContent=m==='choice'?w()[1]:modeText[m][reg()];
+ guide.hidden=m!=='guided';guide.disabled=p===null||p===v;
+ guide.textContent=p===null?'1 has no prime factors':p===v?v+' is prime · stop here':'Take out '+p;
+ $('divisors').hidden=m!=='choice';$('divisor-form').hidden=m==='guided';
+ $('divisor-label').textContent=challenge?'Divisor':'Another divisor';
+ $('quotient-fields').hidden=!challenge;$('quotient').disabled=!challenge;$('quotient').required=challenge;
+}
 function render(){
  renderCopy();const v=find(selection.key,selection.id).value;$('selected-title').textContent='Selected: '+v+' · Tree '+selection.key;$('undo').disabled=!trees[selection.key].history.length;
  draw('A');draw('B');renderFeedback();renderCompare()
@@ -162,7 +190,28 @@ function render(){
 for(let d=2;d<=10;d++){const b=document.createElement('button');b.type='button';b.textContent='÷ '+d;b.dataset.divisor=d;b.setAttribute('aria-label','Divide selected number by '+d);b.addEventListener('click',()=>attempt(d));$('divisors').append(b)}
 $('number-form').addEventListener('submit',e=>{e.preventDefault();const x=$('number').valueAsNumber;if(Number.isInteger(x)&&x>=1&&x<=9999)reset(x)});
 document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>reset(Number(b.dataset.start))));
-$('divisor-form').addEventListener('submit',e=>{e.preventDefault();attempt($('divisor').valueAsNumber)});
+$('divisor-form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=$('divisor').valueAsNumber;
+ if(mode()!=='challenge'){attempt(d);return}
+ if(challengeAttempt(d,$('quotient').valueAsNumber)){$('divisor').value='';$('quotient').value='';$('divisor').focus()}
+});
+$('guided-divide').addEventListener('click',()=>{
+ const v=find(selection.key,selection.id).value,p=smallestPrimeFactor(v);
+ if(p!==null&&p!==v){attempt(p);if($('guided-divide').disabled)$('node-'+selection.id)?.focus()}
+});
+$('practice-mode').addEventListener('change',()=>{last=null;renderMode();renderFeedback()});
+const demoRoutes=[['72 = 2 × 36','36 = 2 × 18','18 = 2 × 9','9 = 3 × 3'],['72 = 8 × 9','8 = 2 × 4','4 = 2 × 2','9 = 3 × 3']];
+let demoStep=0;
+function renderDemo(){
+ for(const [i,id] of ['demo-small','demo-choice'].entries()){
+   const list=$(id);list.replaceChildren(...demoRoutes[i].slice(0,demoStep).map(line=>{const li=document.createElement('li');li.textContent=line;return li}));
+ }
+ $('demo-next').disabled=demoStep===4;
+ $('demo-status').textContent=demoStep===0?'':demoStep===4?'Both paths: 72 = 2 × 2 × 2 × 3 × 3.':'Step '+demoStep+' of 4. '+demoRoutes.map(route=>route[demoStep-1]).join('. ')+'.';
+}
+$('demo-next').addEventListener('click',()=>{demoStep=Math.min(4,demoStep+1);renderDemo();if(demoStep===4)$('demo-reset').focus()});
+$('demo-reset').addEventListener('click',()=>{demoStep=0;renderDemo();$('demo-next').focus()});
 $('register').addEventListener('change',()=>{renderCopy();renderFeedback();renderCompare()});
 $('undo').addEventListener('click',undo);
 $('reset-A').addEventListener('click',()=>restart('A'));$('reset-B').addEventListener('click',()=>restart('B'));

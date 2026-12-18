@@ -8,7 +8,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-APP=(ROOT/'number/factor-trees/index.html').as_uri()
+APP=os.getenv('FACTOR_TREES_URL') or (ROOT/'number/factor-trees/index.html').as_uri()
 
 def test(page):
     errors=[]
@@ -91,6 +91,46 @@ def test(page):
     assert 'composite' in page.locator('#exit-feedback').inner_text()
     page.locator('#exit-answer').fill('7 * 2 * 3 * 2');page.locator('#exit-form button').click()
     assert 'Correct!' in page.locator('#exit-feedback').inner_text()
+    # New modes share both trees and preserve the original choice route.
+    page.locator('[data-start="72"]').tap()
+    page.locator('#practice-mode').select_option('guided')
+    assert page.locator('#divisors').is_hidden()
+    assert page.locator('#divisor-form').is_hidden()
+    for d, v, k in [(2,36,'A'),(2,18,'A'),(2,9,'A'),(3,72,'B')]:
+        assert page.locator('#guided-divide').inner_text()==f'Take out {d}'
+        page.locator('#guided-divide').press('Enter')
+        selected(v,k)
+    target='72 = 2 × 2 × 2 × 3 × 3'
+    assert page.locator('#leaves-A strong').inner_text()==target
+    page.locator('#practice-mode').select_option('choice')
+    for d in (8,2,2,3):
+        page.locator(f'[data-divisor="{d}"]').tap()
+    assert page.locator('#leaves-B strong').inner_text()==target
+    assert page.locator('#comparison-results').is_visible()
+    page.locator('[data-start="60"]').tap()
+    page.locator('#practice-mode').select_option('challenge')
+    assert page.locator('#divisors').is_hidden()
+    assert page.locator('#guided-divide').is_hidden()
+    for d,q,msg in [(7,8,'Remainder 4'),(5,11,'Check your quotient'),(5,12,'branches 5 and 12')]:
+        page.locator('#divisor').fill(str(d))
+        page.locator('#quotient').fill(str(q))
+        page.locator('#quotient').press('Enter')
+        assert msg in page.locator('#feedback').inner_text()
+        assert leaf_count('A')==(2 if q==12 else 1)
+    page.locator('[data-start="11"]').tap()
+    page.locator('#practice-mode').select_option('guided')
+    assert page.locator('#guided-divide').is_disabled()
+    assert '11 is prime' in page.locator('#guided-divide').inner_text()
+    page.locator('[data-start="1"]').tap()
+    assert page.locator('#guided-divide').is_disabled()
+    start(6.5)
+    assert 'neither prime nor composite' in page.locator('#leaves-A').inner_text().lower()
+    page.get_by_text('Play an example · Two paths for 72',exact=True).tap()
+    for _ in range(4):
+        page.locator('#demo-next').press('Enter')
+    assert target in page.locator('#demo-status').inner_text()
+    assert 'neither prime nor composite' in page.locator('#leaves-A').inner_text().lower()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors,errors
     print('Factor tree browser checks passed: 360 alternate routes, rejection, undo, 4 registers, mobile, touch, keyboard, 1, 11, 9999, and exit check.')
 

@@ -45,4 +45,15 @@ for(const n of [4,8,12,16,30,36,49,60,84,100,180,360,625,1024,4096,9999]){
  eq('sortedFactors(trees.A.root).join(",")',trial(n).join(','));
  eq('sortedFactors(trees.B.root).join(",")',trial(n).join(','));
 }
-console.log('Model checks passed: all 9,999 primality checks; alternate routes, products, rejection, boundaries and undo.');
+
+run('reset(72); for(let i=0;i<5&&selection.key==="A";i++){const p=smallestPrimeFactor(node("A").value);attempt(p)}');
+eq('sortedFactors(trees.A.root).join(",")','2,2,2,3,3');
+run('attempt(8);attempt(2);attempt(2);attempt(3)');
+eq('sortedFactors(trees.B.root).join(",")','2,2,2,3,3');
+eq('signature(trees.A.root)===signature(trees.B.root)',false);
+run('reset(60);challengeAttempt(7,8)');
+eq('last.r',4);eq('leafNodes(trees.A.root).length',1);
+run('challengeAttempt(5,11)');eq('last.kind','wrong-quotient');eq('leafNodes(trees.A.root).length',1);
+eq('challengeAttempt(5,12)',true);eq('leafNodes(trees.A.root).length',2);
+for(let n=2;n<=9999;n++)eq('smallestPrimeFactor('+n+')',trial(n)[0]);
+console.log('Factor-tree model checks passed: 1–9,999, alternate paths, guided order, challenge validation, undo and boundaries.');
