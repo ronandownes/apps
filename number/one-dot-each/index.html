@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One dot each · Well Connected Maths</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--ink:#17212b;--green:#006554;--blue:#065cb8;--grey:#526272;--line:#c8d3dd;--paper:#f5f8fa}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(54rem,100%);margin:auto;padding:1rem clamp(.8rem,3vw,2rem) 2rem}header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.6rem}header a{display:inline-flex;align-items:center;gap:.5rem}header img{width:1.55rem;height:1.55rem}
+a{color:var(--green);text-underline-offset:.2em}h1{font-size:clamp(2rem,7vw,3rem);line-height:1.15;margin:1.2rem 0 .4rem}h2{font-size:1.25rem;margin:.5rem 0 .3rem}h3{font-size:1rem;margin:0 0 .4rem}p{margin:.45rem 0}
+nav,.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}nav button[aria-current="step"],button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue);background:#eff7ff}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #9aabba;border-radius:.5rem;padding:.45rem .7rem;min-height:44px;min-width:44px}button{cursor:pointer;font-weight:650}button[aria-disabled=true]{cursor:default;border-style:dashed}button:hover:not([aria-disabled=true]){border-color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:.9rem;padding:clamp(.65rem,3vw,1.3rem)}.cue,.feedback{color:var(--green);font-weight:650}.feedback{min-height:3em;border-left:3px solid var(--green);padding-left:.6rem}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3rem;max-width:29rem}
+.slot{display:grid;place-items:center;min-height:46px;padding:0;background:#fafcfd;border-color:var(--line)}.dot{display:block;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--blue)}.empty{display:block;width:.68rem;height:.68rem;border-radius:50%;border:1px dashed #7b8b98}.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;max-width:18rem}.faces button{min-height:60px;padding:.18rem;display:grid;place-items:center;gap:0}.faces small{line-height:1.15;font-size:.73rem}.faces svg{width:2.5rem;height:2.5rem;display:block}.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.paired>div{min-width:0}.place{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:.35rem;max-width:9rem}.faces button .badge{font-size:.77rem;line-height:1.1;font-weight:650;color:var(--green)}.note{color:var(--grey)}.undo{margin-top:.7rem}footer{margin-top:1rem}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}details{margin:.8rem 0}summary{cursor:pointer;color:var(--green);font-weight:650}
+@media(max-width:440px){.paired{gap:.65rem}.faces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body><main>
+<header><a href="../../"><img src="../../assets/favicon.svg" alt="">Well Connected Maths</a><label>Wording <select id="lang"><option value="plain">Plain</option><option value="compact">Compact</option></select></label></header>
+<h1>One dot each</h1>
+<p id="lead"></p>
+<nav aria-label="Activity steps">
+<button type="button" data-tab="match" aria-controls="match" aria-current="step">Match</button>
+<button type="button" data-tab="make" aria-controls="make">Make</button>
+<button type="button" data-tab="move" aria-controls="move">Move</button>
+</nav>
+<section id="match" class="card" aria-labelledby="match-title">
+<h2 id="match-title" tabindex="-1">Match each puppy</h2><p class="cue" id="match-cue"></p>
+<div class="paired"><div><h3 id="puppy-label">Puppies</h3><div id="puppies" class="faces" role="group" aria-labelledby="puppy-label"></div></div><div><h3 id="dot-label">Dots</h3><div id="dots" class="faces" role="group" aria-labelledby="dot-label"></div></div></div>
+<p class="feedback" id="match-feedback" role="status"></p><button id="match-reset">Clear the pairs</button>
+</section>
+<section id="make" class="card" aria-labelledby="make-title" hidden>
+<h2 id="make-title" tabindex="-1">Make a collection</h2><p class="cue" id="make-cue"></p>
+<div class="row" role="group" aria-label="Choose a collection"><button id="goal-four" aria-pressed="false">Four dots</button><button id="goal-six" aria-pressed="true">Six dots</button></div>
+<div class="grid" id="sketch" role="group" aria-label="Dot drawing board"></div><p class="feedback" id="make-feedback" role="status"></p>
+<div class="row"><button id="make-check">Check my dots</button><button id="make-reset">Clear the board</button></div>
+</section>
+<section id="move" class="card" aria-labelledby="move-title" hidden>
+<h2 id="move-title" tabindex="-1">Move the dots</h2><p class="cue" id="move-cue"></p>
+<div id="pile" class="grid" role="group" aria-label="Dots to move"></div>
+<div class="paired"><div><h3>Square</h3><div class="place" id="square" role="group" aria-label="Square group"></div></div><div><h3>Pair</h3><div class="place" id="pair" role="group" aria-label="Pair group"></div></div></div>
+<p class="feedback" id="move-feedback" role="status"></p><button id="move-reset">Put the dots back</button>
+</section>
+<details><summary>Think about it</summary><p id="look"></p></details>
+<footer><a href="https://ronandownes.github.io/maths-book-pretext/jc-looking-at-numbers.html#looking-one-dot-each">Back to the book</a> · <a href="https://www.curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">Junior Cycle maths learning outcomes</a></footer>
+<noscript><p>To do this on paper, draw six different puppies. Put one dot beside each. Rearrange the six dots as four and two. Explain why there are still six.</p></noscript>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const words=['first','second','third','fourth','fifth','sixth'];
+const marks=['★','◆','■','▲','♥','✿'];
+const amounts=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const copy={
+plain:{lead:'One puppy, one dot. What is the same about the two collections?',match:'Pick a puppy. Then pick a dot for that puppy. Leave no puppy or dot on its own.',make:'Choose four or six. Tap empty spaces to draw dots. Tap a dot to rub it out.',move:'Will moving the dots change how many there are? Pick a dot, then an empty place. Make a square of four and a pair of two.',look:'Draw a different collection of six things. How could you use the same six dots to show how many there are? What changes if you draw the dots further apart?'},
+compact:{lead:'Match each puppy with exactly one dot. What do the collections share?',match:'Pair each puppy with an unused dot. Use each puppy and each dot exactly once.',make:'Choose a target. Select a space to add or remove a dot.',move:'Predict whether rearrangement changes the total. Move the dots to form a square of four and a pair of two.',look:'Represent a new collection of six with the same dots. Explain why spacing does not change the count.'}
+};
+const state={matched:new Map(),puppy:null,sketch:Array(12).fill(false),goal:6,pile:[0,1,2,3,4,5],dest:Array(6).fill(null),selected:null,last:{match:'',make:'',move:''}};
+const board={puppies:[],dots:[],sketch:[],pile:[],dest:[]};
+const dot='<span class="dot" aria-hidden="true"></span>';
+const empty='<span class="empty" aria-hidden="true"></span>';
+const coats=['#f0c183','#d49357','#eee0ce','#a97458','#f4e3ba','#d8b49a'];
+function face(i){
+ const ears=i%2?'M17 16L7 6Q1 13 8 34L19 31ZM47 16L58 5Q64 16 55 35L46 31Z':'M17 16Q2 12 4 35Q6 48 16 40L23 22ZM47 16Q64 13 60 36Q58 47 49 40L41 22Z';
+ const patch=i%3===0?'<path d="M17 35Q14 18 29 15Q37 26 23 38Z" fill="#946449"/>':i%3===1?'<path d="M34 15Q53 14 53 33Q45 40 36 33Z" fill="#f3dcc3"/>':'<path d="M32 14L37 29L32 36L28 29Z" fill="#fff5e7"/>';
+ return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="'+ears+'" fill="'+coats[(i+2)%6]+'" stroke="#473123" stroke-width="2.8"/><path d="M12 32Q12 13 32 13Q52 13 52 32L52 39Q50 54 32 55Q13 53 12 39Z" fill="'+coats[i]+'" stroke="#473123" stroke-width="2.6"/>'+patch+'<ellipse cx="22" cy="31" rx="2.4" ry="3" fill="#34271c"/><ellipse cx="42" cy="31" rx="2.4" ry="3" fill="#34271c"/><ellipse cx="32" cy="41" rx="10" ry="8" fill="#fff0db"/><path d="M28 38Q32 35 36 38Q35 42 32 43Q29 42 28 38Z" fill="#473123"/><path d="M28 46Q32 49 36 46" fill="none" stroke="#473123" stroke-linecap="round" stroke-width="1.6"/></svg>';
+}
+function button(container, fn, cls=''){
+ const e=document.createElement('button');e.type='button';e.className=cls;e.onclick=fn;by(container).append(e);return e;
+}
+function say(step,text){
+ state.last[step]=text;by(step+'-feedback').textContent=text;
+}
+function setLabel(node,text){node.setAttribute('aria-label',text);}
+function pressed(node,value){node.setAttribute('aria-pressed',String(value));}
+function refreshMatch(){
+ for(let i=0;i<6;i++){
+  const puppy=board.puppies[i], d=board.dots[i], m=state.matched.get(i), owner=[...state.matched.entries()].find(([,id])=>id===i)?.[0];
+  puppy.querySelector('small').textContent=m===undefined?'':marks[i]+' Paired';
+  d.querySelector('small').textContent=owner===undefined?'':marks[owner]+' Paired';
+  setLabel(puppy,words[i]+' puppy'+(m===undefined?'':', paired with the '+words[m]+' dot'));pressed(puppy,state.puppy===i);
+  setLabel(d,words[i]+' dot'+(owner===undefined?'':', paired with the '+words[owner]+' puppy'));
+ }
+}
+function selectPuppy(i){
+ if(state.matched.has(i)){say('match','That puppy already has a dot. To try new pairs, clear the pairs below.');return;}
+ state.puppy=state.puppy===i?null:i;refreshMatch();say('match',state.puppy===null?'Choose a puppy to match.':'Now choose an unused dot for that puppy.');
+}
+function selectDot(i){
+ if(state.puppy===null){say('match','Pick an unpaired puppy first.');return;}
+ if([...state.matched.values()].includes(i)){say('match','That dot already has a puppy. Pick an unused dot.');return;}
+ state.matched.set(state.puppy,i);state.puppy=null;refreshMatch();
+ say('match',state.matched.size===6?'Every puppy has one dot, with none left over. Both collections have six.':'A pair! Pick another puppy.');
+}
+for(let i=0;i<6;i++){
+ const a=button('puppies',()=>selectPuppy(i));a.innerHTML=face(i)+'<small class="badge"></small>';board.puppies.push(a);
+ const b=button('dots',()=>selectDot(i));b.innerHTML=dot+'<small class="badge"></small>';board.dots.push(b);
+}
+function refreshMake(){
+ for(const [i,tile] of board.sketch.entries()){
+  const drawn=state.sketch[i];tile.innerHTML=drawn?dot:empty;
+  setLabel(tile,(drawn?'Remove dot':'Draw dot')+' in '+(i<6?'top':'bottom')+' row, '+words[i%6]+' space');pressed(tile,drawn);
+ }
+ pressed(by('goal-four'),state.goal===4);pressed(by('goal-six'),state.goal===6);
+}
+for(let i=0;i<12;i++){
+ board.sketch.push(button('sketch',()=>{state.sketch[i]=!state.sketch[i];say('make','');refreshMake();},'slot'));
+}
+for(const [id,value] of [['goal-four',4],['goal-six',6]])by(id).onclick=()=>{state.goal=value;refreshMake();say('make','Target: '+amounts[value]+' dots.');};
+by('make-check').onclick=()=>{
+ const n=state.sketch.filter(Boolean).length;
+ say('make',n===state.goal?'You drew '+amounts[n]+' dots. Can you draw the same number in a different pattern?':'You drew '+amounts[n]+'. '+(n<state.goal?'Add more dots and check again.':'Rub out some dots and check again.'));
+};
+by('make-reset').onclick=()=>{state.sketch.fill(false);refreshMake();say('make','The board is clear.');};
+function sourceLabel(i){return i<6?words[i]+' space in the tray':words[(i-6)%4]+' space in the '+(i<10?'square':'pair');}
+const itemAt=i=>i<6?state.pile[i]:state.dest[i-6];
+const put=(i,v)=>{if(i<6)state.pile[i]=v;else state.dest[i-6]=v;};
+function refreshMove(){
+ for(const [i,tile] of [...board.pile,...board.dest].entries()){
+  const filled=itemAt(i)!==null;tile.innerHTML=filled?dot:empty;
+  setLabel(tile,sourceLabel(i)+', '+(filled?'dot':'empty'));pressed(tile,state.selected===i);
+ }
+}
+function move(i){
+ if(state.selected===i){state.selected=null;refreshMove();say('move','Choice cleared.');return;}
+ if(itemAt(i)!==null){state.selected=i;refreshMove();say('move','Choose an empty place for that dot.');return;}
+ if(state.selected===null){say('move','Pick the dot you want to move first.');return;}
+ put(i,itemAt(state.selected));put(state.selected,null);state.selected=null;refreshMove();
+ say('move',state.dest.every(x=>x!==null)?'Four in the square, two in the pair. The layout changed; there are still six dots.':'One dot moved. None were added or taken away.');
+}
+for(let i=0;i<6;i++)board.pile.push(button('pile',()=>move(i),'slot'));
+for(let i=6;i<12;i++)board.dest.push(button(i<10?'square':'pair',()=>move(i),'slot'));
+by('move-reset').onclick=()=>{state.pile=[0,1,2,3,4,5];state.dest.fill(null);state.selected=null;refreshMove();say('move','All the dots are back in the tray.');};
+by('match-reset').onclick=()=>{state.matched.clear();state.puppy=null;refreshMatch();say('match','Pairs cleared. Choose a puppy to start again.');};
+function wording(){
+ const c=copy[by('lang').value];by('lead').textContent=c.lead;by('look').textContent=c.look;
+ for(const step of ['match','make','move'])by(step+'-cue').textContent=c[step];
+}
+by('lang').onchange=wording;
+for(const control of document.querySelectorAll('[data-tab]'))control.onclick=()=>{
+ const active=control.dataset.tab;
+ for(const key of document.querySelectorAll('[data-tab]')){
+  const on=key===control; if(on)key.setAttribute('aria-current','step');else key.removeAttribute('aria-current');
+  by(key.dataset.tab).hidden=!on;
+ }
+ by(active+'-title').focus();
+};
+refreshMatch();refreshMake();refreshMove();wording();
+</script>
+</body></html>
