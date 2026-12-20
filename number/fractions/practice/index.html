@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-IE"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractions · Well Connected</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#192838;font:17px/1.5 system-ui,sans-serif}
+main,header{max-width:980px;margin:auto;padding:16px 24px}header,.row,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+a{color:#16579a}header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:750}svg{width:34px}header{border-bottom:1px solid #d6dfe7} .push{margin-left:auto}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.05em}h2{font-size:clamp(23px,3vw,30px);color:#12171c;line-height:1.45;letter-spacing:-.025em;margin:16px 0}
+button,select,input{font:inherit;font-weight:600;background:white;color:#1b3653;border:1px solid #becdda;border-radius:10px;padding:9px 14px;min-height:44px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:#1758bc;background:#edf5ff}button:disabled{opacity:.5;cursor:default}
+.primary,.primary:hover{color:white;background:#155cc1;border-color:#155cc1}.primary:hover{background:#104997}
+:focus-visible{outline:3px solid #bc5b00;outline-offset:3px}
+nav{margin:12px 0;gap:6px}nav button{flex:auto;font-size:15px;padding:8px}nav [aria-pressed=true]{background:#193751;color:white}
+article{background:white;border:1px solid #dae2eb;border-radius:20px;padding:clamp(16px,4vw,36px);box-shadow:0 6px 20px #17345108}
+small,footer,summary,header{font-size:15px}small,footer{color:#465f74}summary{cursor:pointer;font-weight:650}details{margin:14px 0}details p{margin-top:8px}
+#progress button{min-width:36px;min-height:36px;padding:4px;border-radius:50%;font-size:14px}
+.done{background:#d7f4e3;color:#075635}.here{box-shadow:0 0 0 2px #195fb9}
+#hint,#work,#example{padding:16px;border-radius:12px;margin:12px 0;background:#edf8f3;color:#116143}
+#work,#example{background:#eff6ff;color:#0759c6}#work p{margin-bottom:12px}.box{display:inline-block;border:2px solid;padding:5px 14px;border-radius:8px}
+.f{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.18;margin:3px .12em;font-variant-numeric:tabular-nums}.f span:first-child{border-bottom:2px solid;padding:0 4px}
+#answer{width:9em;cursor:text;font-size:21px;padding:9px}form{margin-top:18px;padding-top:16px;border-top:1px solid #dfe6ed}
+#feedback{font-weight:600;color:#915012;margin:10px 0}#feedback.good{color:#097143}
+.grid{display:grid;gap:4px;max-width:510px;margin:14px auto}.grid button,.tile{min-width:0;padding:0;text-align:center;line-height:42px;border-radius:6px;background:white;border:1px solid #7392ab;color:#24415d;font-size:clamp(12px,3vw,16px)}.grid .on,.tile.on{background:#175ec2;color:white;border-color:#154c94;box-shadow:inset 0 -4px #0e438d}
+.strip{display:flex;gap:2px;max-width:520px;margin:10px auto}.tile{flex:1;height:34px;line-height:30px}
+.line{display:flex;margin:38px 12px 22px;border-top:2px solid #314963;justify-content:space-between}.line span{position:relative;text-align:center;width:0}.line b{position:absolute;top:-35px;color:#175ec2;left:-9px}.line span:before{content:'';display:block;height:14px;border-left:2px solid;margin-top:-8px}
+footer{margin:18px 0;gap:20px}#tools{margin-top:16px}#tools button:first-child{color:#086345;background:#edf8f3}#topic{flex:1;min-width:0}#hint small{color:inherit}
+@media(max-width:600px){main,header{padding:10px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button:last-child{grid-column:1/-1}nav button,button,select{font-size:14px;padding:8px}#progress{width:100%;justify-content:space-between;gap:4px}#answer{flex:1;min-width:0}header a{font-size:14px}#tools{gap:6px}#hint{padding:10px}.grid{gap:2px}footer{gap:12px}}
+@media print{header,nav,footer,#tools,button,#progress,details{display:none!important}article{box-shadow:none;border:0}.grid button{display:block!important}*{print-color-adjust:exact}}</style>
+<header><a href="../../../"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 7V37M37 7V37M7 7L37 37M7 37L37 7" stroke="#969696" stroke-width="2" fill="none"/><circle cx="7" cy="7" r="6" fill="#db352c"/><circle cx="37" cy="7" r="6" fill="#359844"/><circle cx="7" cy="37" r="6" fill="#2779c9"/><circle cx="37" cy="37" r="6" fill="#1d1d1f"/><circle cx="22" cy="22" r="6" fill="#898989"/></svg> Well Connected</a><select class="push" id="reading" aria-label="Question wording"><option>Standard</option><option>Short wording</option></select></header>
+<main><div class="row"><h1>Fractions</h1><a class="push" href="../../../">All apps ↗</a></div>
+<nav aria-label="Chapter sections"></nav>
+<article><div class="row"><select id="topic" aria-label="Activity"></select><div id="progress" class="row"></div></div>
+<details><summary>Are you ready? · Words &amp; example</summary><p>What is the whole? What do you need to find? Sketch equal parts or use counters before you calculate.</p>
+<p><strong>Notation</strong> · In 3/5 (three fifths), the denominator 5 counts equal parts in one whole. The numerator 3 counts parts taken. Three unequal pieces need not be thirds.</p>
+<p>Equivalent fractions name the same number. In simplest form the top and bottom have no common factor greater than 1. A rational number can be written as a fraction of integers with a non-zero denominator.</p>
+<p id="example"></p></details>
+<small id="goal"></small><h2 id="question" tabindex="-1"></h2><div id="picture"></div>
+<div class="row" id="tools"><button id="help">Show hint</button><button id="more" hidden>Another hint</button><button id="read">Read aloud</button></div>
+<div id="hint" hidden></div>
+<form><label for="answer" id="label"></label><div class="row" style="margin-top:6px"><input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary">Check</button><button type="button" id="next">Next →</button></div>
+<div id="keys" class="row" style="margin-top:8px"></div></form>
+<div role="status" id="feedback"></div><div id="work" hidden></div><div class="row"><button id="show" hidden>Show working</button><button id="hide" hidden>Hide working</button></div>
+</article><footer><a href="../../fraction-strips/">Fraction strips</a><a href="/maths-book-pretext/jc-learning-paths.html">Maths book</a><a href="/jcmaths/specification/#N.2">JC Number · N.2</a><button class="push" onclick="window.print()">Print question</button></footer></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a)
+const F=(a,b)=>'<span class="f" aria-label="'+a+' over '+b+'"><span>'+a+'</span><span>'+b+'</span></span>'
+function simple(a,b){let g=gcd(a,b);return b===g?String(a/g):a/g+'/'+b/g}
+const fmt=s=>String(s).replace(/(\d+)\/(\d+)/g,(_,a,b)=>F(a,b))
+const bar=(n,k)=>'<div class="strip" role="img" aria-label="'+k+' of '+n+' shaded">'+seq(n).map(i=>'<div class="tile '+(i<k?'on':'')+'"></div>').join('')+'</div>'
+const sections=['Recognise','Types & amounts','Add & subtract','Multiply','Divide','Problems','Review']
+let groups=sections.map(()=>[])
+function activity(s,title,example,make){groups[s].push({title,example,items:seq(6).map(make)})}
+function q(prompt,short,a,b,h,h2,steps,options={}){return {prompt,short,a,b,h,h2,steps,kind:b===1?'number':'simple',...options}}
+const days='Mon Tue Wed Thu Fri Sat Sun'.split(' '),months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+activity(0,'Time in words','Two days in a week → 2 days out of 7 → 2/7.',i=>{
+ let [k,n,unit,whole]=[[1,7,'day','week'],[3,12,'months','year'],[9,12,'months','year'],[20,60,'minutes','hour'],[5,7,'days','week'],[8,12,'months','year']][i]
+ let grid=n===7?days:n===12?months:seq(12).map(j=>String(5*j)+'–'+(5*j+5))
+ return q('What fraction of a '+whole+' is '+k+' '+unit+'?',k+' '+unit+' out of one '+whole+'. What fraction?',k,n,'Tap the boxes to mark '+k+' '+unit+'. '+(n===60?'Each box covers five minutes.':'Each box is one '+(n===7?'day.':'month.')),'Count all '+n+' '+(n===7?'days':unit)+' for the denominator. Put the '+k+' you chose on top. Can you group equal parts?', ['One '+whole+' = '+n+' '+(n===7?'days':unit),k+' out of '+n+' gives '+F(k,n)],{grid,target:k,scale:n===60?5:1,kind:'fraction'})
+})
+activity(0,'Shaded & unshaded','If 2 of 6 equal parts are shaded, 4 are clear. The clear fraction is 4/6 = 2/3.',i=>{
+ let n=[6,8,12,10,9,12][i],k=[2,3,9,4,6,5][i],a=i%2?n-k:k,t=i%2?'unshaded':'shaded'
+ return q('What fraction of the rectangle is '+t+'?','Find the '+t+' fraction.',a,n,'Count every equal box, including the clear ones.',i%2?'Subtract the blue boxes from the total.':'Count only the blue boxes for the top number.',[n+' equal boxes, '+a+' '+t+'.',F(a,n)],{kind:'fraction',picture:'<div class="grid" style="grid-template-columns:repeat('+(n===9?3:n===10?5:n===6?3:4)+',1fr)">'+seq(n).map(j=>'<span aria-label="'+(j<k?'shaded':'clear')+'" class="tile '+(j<k?'on':'')+'"></span>').join('')+'</div>'})
+})
+activity(0,'Equivalent fractions','Multiply both numbers by 3. So 2/5 = 6/15.',i=>{
+ let a=[1,2,3,3,5,7][i],b=[2,3,4,5,6,8][i],m=[3,4,2,3,4,3][i]
+ return q('Find the missing number in '+F(a,b)+' = '+F(i%2?a*m:'?',i%2?'?':b*m),'Fill the gap. '+F(a,b)+' = '+F(i%2?a*m:'?',i%2?'?':b*m),(i%2?b:a)*m,1,'Compare the matching numbers. What did you multiply by?'+bar(b,a)+bar(b*m,a*m),'Multiply top and bottom by '+m+'.',[F(a,b)+' = '+F(a+' × '+m,b+' × '+m)+' = '+F(a*m,b*m)])
+})
+activity(0,'Lowest terms','Divide both numbers in 8/12 by 4 to get 2/3.',i=>{
+ let a=[4,6,12,18,24,42][i],b=[6,15,16,30,36,49][i],g=gcd(a,b)
+ return q('Express '+F(a,b)+' in its lowest terms.','Simplify '+F(a,b)+'.',a,b,'Find a number that divides both numbers exactly.','The highest common factor is '+g+'.',[F(a+' ÷ '+g,b+' ÷ '+g)])})
+activity(0,'Number line','Five equal jumps from 0 to 1 make fifths. Two jumps from 0 reach 2/5.',i=>{
+ let b=[4,5,3,4,6,5][i],a=[3,2,4,7,9,13][i],n=Math.ceil(a/b)*b
+ return q('Which fraction does the arrow point to?','Name the marked number.',a,b,'Count the gaps from 0 to 1, then the jumps from 0 to the arrow.','One jump is '+F(1,b)+'. Count beyond 1 if needed.',[a+' × '+F(1,b)+' = '+F(a,b)],{kind:'fraction',picture:'<div class="line">'+seq(n+1).map(j=>'<span aria-label="tick '+j+'">'+(j===a?'<b>↓</b>':'')+(j%b?'':j/b)+'</span>').join('')+'</div>'})
+})
+activity(0,'Compare · fraction wall','The sign < means “less than”. Since 1/2 = 3/6 and 2/3 = 4/6, write 1/2 < 2/3.',i=>{
+ let [a,b,c,d]=[[1,3,1,2],[3,4,2,3],[2,5,4,10],[3,8,2,5],[5,6,7,9],[7,12,5,8]][i],n=b*d/gcd(b,d),p=F(a,b)+' □ '+F(c,d)
+ return q('Choose the correct sign. '+p,p,0,1,'Compare the two blue lengths. Both strips show the same whole.'+bar(b,a)+bar(d,c),'Rewrite both fractions with denominator '+n+'.',[F(a,b)+' = '+F(a*n/b,n)+' and '+F(c,d)+' = '+F(c*n/d,n)],{kind:'choice',choices:['<','=','>'],value:a*d===b*c?'=':a*d>b*c?'>':'<'})})
+const pairs=[[1,2],[2,3],[3,4],[2,5],[5,6],[3,8]]
+activity(1,'Proper or improper?','A proper fraction is less than one for positive numbers. An improper fraction has a numerator at least as large as its denominator. A mixed number combines a whole number and a proper fraction.',i=>{
+ let p=['2/5','7/4','1 2/3','5/5','7/9','3 1/8'][i],v=[0,1,2,1,0,2][i]
+ return q('Classify '+fmt(p)+'.','Which type? '+fmt(p),0,1,'Is a whole number written beside a fraction?','Otherwise compare the top number with the bottom number.',[['The numerator is smaller.','The numerator is at least as large as the denominator.','There is a whole part and a fractional part.'][v]],{kind:'choice',choices:['Proper','Improper','Mixed'],value:['Proper','Improper','Mixed'][v]})})
+for(let reverse of [false,true])activity(1,reverse?'Mixed to improper':'Improper to mixed','Each whole contains four quarters. So 2 1/4 = 9/4.',i=>{
+ let [a,b]=pairs[i],w=1+i%3,k=w*b+a,p=reverse?w+' '+F(a,b):F(k,b)
+ return q('Write '+p+' as '+(reverse?'an improper fraction.':'a mixed number.'),'Convert '+p+'.',k,b,'Each full strip is one whole.'+bar(b,b).repeat(w)+bar(b,a),reverse?'Multiply the whole number by '+b+', then add '+a+'.':'Divide '+k+' by '+b+'. Put the remainder over '+b+'.',[reverse?w+' × '+b+' + '+a+' = '+k:k+' ÷ '+b+' = '+w+' remainder '+a],{kind:reverse?'improper':'mixed'})})
+for(let reverse of [false,true])activity(1,reverse?'Find the whole':'Fraction of an amount','To find 3/5 of 20, share 20 into 5 groups of 4. Take 3 groups to get 12. To go back, divide 12 by 3 and multiply by 5.',i=>{
+ let [a,b]=pairs[i],k=[6,8,7,9,12,15][i],p=F(a,b)+' of '+(reverse?'□ = '+a*k:b*k+' km')
+ return q(reverse?'Find the missing amount. '+p:'Calculate '+p+'.',p,reverse?b*k:a*k,1,'There are '+b+' equal groups. '+(reverse?'The blue groups together contain '+a*k+'.':'The whole strip represents '+b*k+' km.')+bar(b,a),'Find one group first. Divide by '+(reverse?a:b)+'.',[(reverse?a*k:b*k)+' ÷ '+(reverse?a:b)+' = '+k,k+' × '+(reverse?b:a)],{unit:reverse?'':'km'})})
+const calculations=[[1,4,2,4],[2,3,1,6],[3,4,2,5],[5,6,3,8],[7,4,2,3],[8,3,5,4]]
+for(let [op,s,t,ex] of [['+',2,'Addition','1/2 + 1/3 = 3/6 + 2/6 = 5/6'],['−',2,'Subtraction','3/4 − 1/2 = 3/4 − 2/4 = 1/4'],['×',3,'Products & cancelling','2/3 × 3/4 = 6/12 = 1/2. The factors 3 and 3 cancel because 3/3 = 1.'],['÷',4,'Division','3/4 ÷ 1/2 = 3/4 × 2/1 = 3/2. How many halves fit?']]){
+ activity(s,t,ex,i=>{
+ let [a,b,c,d]=calculations[i];if(op==='−'&&a*d<b*c)[a,b,c,d]=[c,d,a,b]
+ let n=b*d/gcd(b,d),x=a*n/b,y=c*n/d,add=op==='+',div=op==='÷',u=div?d:c,v=div?c:d
+ let p=(i>=4?Math.floor(a/b)+' '+F(a%b,b):F(a,b))+' '+op+' '+F(c,d),start=i>=4?[Math.floor(a/b)+' '+F(a%b,b)+' = '+F(a,b)]:[]
+ let h=i>=4?'Change the mixed number to an improper fraction first. ':'' 
+ return s===2?q('Work out '+p+'.',p,x+(add?y:-y),n,h+'Use equal-sized pieces. Find a multiple of both denominators.','Use '+n+' as the common denominator. Keep it when you '+(add?'add.':'subtract.'),[...start,F(x,n)+' '+op+' '+F(y,n),F(x+(add?y:-y),n)]):
+ q('Work out '+p+'.',p,a*u,b*v,h+(div?'Multiply by the reciprocal of the second fraction.':'Look for a common factor above and below the fraction bar.'),'Multiply the numerators together and the denominators together.',[...start,...(div?[F(a,b)+' × '+F(u,v)]:[]),F(a+' × '+u,b+' × '+v)+' = '+F(a*u,b*v)])
+ }) }
+activity(4,'Reciprocals','Reciprocals multiply to 1. The reciprocal of 2/3 is 3/2. Zero has no reciprocal.',i=>{
+ let [a,b]=[[2,3],[5,1],[1,8],[9,4],[7,3],[11,5]][i],p=i>=4?Math.floor(a/b)+' '+F(a%b,b):fmt(simple(a,b))
+ return q('Find the reciprocal of '+p+'.','Reciprocal of '+p+'?',b,a,'Which number multiplies this one to give 1?','Write it as one fraction, then swap top and bottom.',[p+' × □ = 1',F(a,b)+' × '+F(b,a)+' = '+F(a*b,a*b)+' = 1'],{kind:'fraction'})})
+groups[4].reverse()
+activity(4,'Brackets first','(1/2 + 1/4) ÷ 3 = 3/4 × 1/3 = 1/4.',i=>{
+ let [a,b]=pairs[i],c=i+2,p='('+F(a,b)+' + '+F(1,2*b)+') ÷ '+c
+ return q('Simplify '+p+'.',p,2*a+1,2*b*c,'Do the addition inside the brackets first.','Use denominator '+2*b+', then multiply by '+F(1,c)+'.',['('+F(2*a,2*b)+' + '+F(1,2*b)+') ÷ '+c,F(2*a+1,2*b)+' × '+F(1,c)])})
+function story([p,t,a,b,h,h2,steps,unit='']){return q(p,t,a,b,h,h2,steps,{unit})}
+activity(5,'Compare quantities','25 cm out of 1 m gives 25/100 = 1/4. Use the same units.',i=>{
+ let [a,u,c,v,k]=[[18,'minutes',1,'hour',60],[75,'cm',1,'m',100],[250,'g',2,'kg',1000],[45,'cent',3,'euro',100],[400,'ml',2,'litres',1000],[90,'minutes',2,'hours',60]][i]
+ return q('Express '+a+' '+u+' as a fraction of '+c+' '+v+'.',a+' '+u+' out of '+c+' '+v+'. What fraction?',a,c*k,'Use the same unit for both quantities.','Convert '+c+' '+v+' into '+u+'.',[c+' '+v+' = '+c*k+' '+u,F(a,c*k)])})
+activity(5,'Sharing & groups','Eight slices shared in pairs make 8 ÷ 2 = 4 servings.',i=>{
+ let [a,b]=pairs[i],k=i+2
+ if(i%2===0)return q('A cake has '+b*2+' equal slices. Each person gets '+a+' slices. How many full servings can you make?',b*2+' slices. '+a+' per serving. How many full servings?',Math.floor(2*b/a),1,'Mark one serving at a time.'+bar(b*2,a),'Divide the slices by the serving size. Count only complete groups.',[2*b+' ÷ '+a+' = '+Math.floor(2*b/a)+' remainder '+2*b%a])
+ return q(k+' friends share '+F(a,b)+' of a loaf equally. What fraction of the whole loaf does each get?',F(a,b)+' of a loaf. '+k+' equal shares. What fraction of a loaf each?',a,b*k,'Start with the blue part.'+bar(b,a),'Divide that part by '+k+'.',[F(a,b)+' ÷ '+k+' = '+F(a,b)+' × '+F(1,k),F(a,b*k)])})
+activity(5,'Multi-step problems','If 1/4 of a group walks and 1/2 cycles, then 1 − 1/4 − 2/4 = 1/4 travels another way.',i=>story([
+['Of 30 pupils, 1/3 walk and 2/5 cycle. The others take the bus. How many take the bus?','30 pupils. 1/3 walk. 2/5 cycle. How many are left?',8,1,'Find each group separately.','Subtract both groups from 30.',['30 ÷ 3 = 10 walk. 30 ÷ 5 × 2 = 12 cycle.','30 − 10 − 12']],
+['A runner has covered 3/8 of a route and has 15 km left. How long is the route?','3/8 done. 15 km left. Total km?',24,1,'What fraction is left?','Five eighths represent 15 km.'+bar(8,5),['8/8 − 3/8 = 5/8','15 ÷ 5 = 3 km per eighth.','3 × 8'],'km'],
+['A tank holds 48 litres when full. It is 3/4 full. You use 1/3 of the water in it. How many litres remain?','48 L tank. 3/4 full. Use 1/3 of that water. Litres left?',24,1,'Find how much water is there first.','Keep two thirds of the water.',['48 ÷ 4 × 3 = 36 L','36 ÷ 3 × 2'],'L'],
+['A ferry takes 1 1/2 hours per crossing. How many crossings fit into 10 hours with no breaks?','10 hours. 1 1/2 hours each. How many full crossings?',6,1,'Count in half-hours.','Use only complete crossings.',['10 hours = 20 half-hours. Each trip takes 3 half-hours.','20 ÷ 3 = 6 remainder 2. One hour remains.']],
+['Each bounce reaches 1/3 of the previous height. The second bounce reaches 9 cm. What was the starting height?','Two bounces. Each reaches 1/3 of the last height. End at 9 cm. Start height in cm?',81,1,'Work backwards one bounce at a time.','Undo division by 3 twice.',['9 × 3 = 27 cm after one bounce.','27 × 3'],'cm'],
+['A club spends 1/4 of its budget, then 2/3 of what remains. It has €18 left. Find its original budget.','Spend 1/4. Spend 2/3 of the rest. €18 left. How many euro at first?',72,1,'What fraction of the remaining money is kept?','€18 is one third of the money after the first spend.',['18 × 3 = €54 after the first spend.','€54 is 3/4 of the original budget.','54 ÷ 3 × 4'],'euro']
+][i]))
+activity(1,'Missing fraction','If 3/□ of 20 is 12, one part is 12 ÷ 3 = 4. There are 20 ÷ 4 = 5 parts.',i=>{
+ let [a,b]=pairs[i],k=i+4,p=F(i%2?a:'□',i%2?'□':b)+' of '+b*k+' = '+a*k
+ return q('Find the missing number. '+p,p,i%2?b:a,1,'Work out how much one equal part is worth.',i%2?'Divide the whole by the size of one part.':'Count how many parts give the stated amount.',[(i%2?a*k:b*k)+' ÷ '+(i%2?a:b)+' = '+k,(i%2?b*k:a*k)+' ÷ '+k])})
+activity(2,'Three mixed numbers','2 1/2 + 1 1/4 − 1 3/4 = 10/4 + 5/4 − 7/4 = 2.',i=>{
+ let [a,b]=pairs[i],p='2 '+F(a,b)+' + 1 '+F(1,2)+' − 1 '+F(1,2*b),n=2*b,x=4*b+2*a,y=3*b,z=2*b+1
+ return q('Simplify '+p+'.',p,x+y-z,n,'Change all three mixed numbers into improper fractions.','Use '+n+' as the common denominator.',[F(2*b+a,b)+' + '+F(3,2)+' − '+F(z,n),F(x,n)+' + '+F(y,n)+' − '+F(z,n),F(x+y-z,n)])})
+activity(6,'Exit ticket','Explain your choice of method. Check your answer against the original whole.',i=>[groups[0][4].items[3],groups[1][4].items[3],groups[2][1].items[4],groups[3][0].items[2],groups[4][2].items[3],story(['A garden has 1/3 of its area under trees. Flowers cover 3/4 of the rest. What fraction of the garden is left for paths?','1/3 trees. Flowers take 3/4 of the rest. What fraction is left?',1,6,'Find the fraction without trees.','Keep one quarter of that part.',['1 − 1/3 = 2/3','2/3 × 1/4 = 2/12']])][i])
+let s=0,t=0,i=0,item,state,states={}
+function select(s1,t1=0,i1=0){
+ s=s1;t=t1;i=i1;let group=groups[s][t];item=group.items[i]
+ state=states[[s,t,i]]??={answer:'',marked:new Set(),hint:0,lines:0}
+ document.querySelector('nav').innerHTML=sections.map((name,j)=>'<button aria-pressed="'+(s===j)+'" onclick="select('+j+')">'+name+'</button>').join('')
+ $('topic').innerHTML=groups[s].map((g,j)=>'<option '+(j===t?'selected':'')+'>'+g.title+'</option>').join('')
+ $('example').innerHTML=fmt(group.example)
+ $('answer').value=state.answer
+ $('keys').replaceChildren()
+ for(let key of item.choices||(['number'].includes(item.kind)?[]:['/','Space'])){
+ let btn=document.createElement('button');btn.type='button';btn.textContent=key
+ btn.onclick=()=>{let input=$('answer');if(item.choices)input.value=key;else input.setRangeText(key==='Space'?' ':key,input.selectionStart,input.selectionEnd,'end');input.oninput();input.focus()}
+ $('keys').append(btn)}
+ $('answer').inputMode=['number'].includes(item.kind)?'numeric':'text'
+ $('picture').innerHTML=item.picture||''
+ $('next').textContent=i===5?(s===6?'Summary':'Next set →'):'Next →'
+ draw();if(window.started)$('question').focus({preventScroll:true});window.started=true
+}
+function draw(){
+ let short=$('reading').selectedIndex,kind=item.kind
+ $('progress').innerHTML=seq(6).map(j=>{let ok=states[[s,t,j]]?.ok;return '<button aria-label="Question '+(j+1)+(ok?', correct':'')+'" class="'+(j===i?'here ':'')+(ok?'done':'')+'" onclick="select('+s+','+t+','+j+')">'+(ok?'✓':j+1)+'</button>'}).join('')
+ $('goal').textContent=(s===6?'Exit ticket':'Over to you')+' · '+(i+1)+' of 6'
+ $('question').innerHTML=fmt(short?item.short:item.prompt)
+ $('label').textContent=({fraction:'Your fraction · e.g. 2/6 or 1/3',simple:'Simplest form · e.g. 2/3 or a whole number',mixed:'Mixed number · e.g. 2 1/3',improper:'Improper fraction · e.g. 7/3',number:'Your number'+(item.unit?' in '+item.unit:''),choice:'Choose or type your answer'})[kind]
+ $('help').textContent=state.hint?'Hide hint':short?'Hint':'Show hint'
+ $('more').hidden=state.hint!==1;$('hint').hidden=!state.hint
+ $('hint').innerHTML=state.hint?'<p>'+fmt(item.h)+'</p>'+(item.grid?'<div class="grid" style="grid-template-columns:repeat('+(item.grid.length===7?7:4)+',1fr)">'+item.grid.map((name,j)=>'<button type="button" aria-pressed="'+state.marked.has(j)+'" class="'+(state.marked.has(j)?'on':'')+'" onclick="mark('+j+')">'+name+'</button>').join('')+'</div><small role="status">'+state.marked.size*item.scale+' of '+item.grid.length*item.scale+' marked · '+(state.marked.size*item.scale===item.target?'Now write the fraction.':state.marked.size*item.scale>item.target?'Tap again to remove a box.':'Mark '+item.target+' altogether.')+'</small>':'')+(state.hint===2?'<p>'+fmt(item.h2)+'</p>':''):''
+ $('feedback').textContent=state.msg||'';$('feedback').className=state.ok?'good':''
+ let ans=item.value??(kind==='mixed'?Math.floor(item.a/item.b)+' '+item.a%item.b+'/'+item.b:simple(item.a,item.b))
+ let reduction=gcd(item.a,item.b)
+ let extra=reduction>1&&['simple','fraction'].includes(kind)?[F(item.a,item.b)+' = '+F(item.a+' ÷ '+reduction,item.b+' ÷ '+reduction)]:[]
+ let lines=[...item.steps,...extra,'<strong class="box">'+(ans==='<'?'&lt;':fmt(ans))+' '+(item.unit||'')+'</strong>']
+ $('work').hidden=!state.lines;$('work').innerHTML=lines.slice(0,state.lines).map(l=>'<p>'+fmt(l)+'</p>').join('')
+ $('show').hidden=!state.tried||state.lines>=lines.length;$('show').textContent=state.lines?'Next line':'Show working';$('hide').hidden=!state.lines
+}
+function mark(j){let set=state.marked;set.has(j)?set.delete(j):set.add(j);draw();$('hint').querySelectorAll('button')[j].focus({preventScroll:true})}
+function check(){
+ let r=state.answer.trim().replace(/\s*\/\s*/g,'/'),{a,b,kind,value}=item
+ let m=r.match(/^(?:(\d+) )?(\d+)(?:\/(\d+))?$/)
+ if(item.choices?!item.choices.some(c=>c.toLowerCase()===r.toLowerCase()):!m||m[1]&&!m[3]||m.slice(1).some(x=>x?.length>8))return 'Use the answer format shown above.'
+ if(m&&m[3]&&+m[3]===0)return 'A denominator cannot be zero.'
+ state.tried=true
+ if(item.choices?value.toLowerCase()!==r.toLowerCase():(+(m[1]||0)*+(m[3]||1)+ +m[2])*b!==a*+(m[3]||1)){
+ if(m&&m[3]&&+m[2]*a===b*+m[3]&&kind==='fraction'&&item.grid)return 'Check the order. The whole goes on the bottom.'
+ let cue=document.createElement('div')
+ cue.innerHTML=(state.hint?item.h2:item.h).split('<div')[0].replace(/Tap the boxes.*/,'Open the hint to mark the parts.')
+ cue.querySelectorAll('.f').forEach(f=>f.replaceWith(f.getAttribute('aria-label')))
+ return 'Try again. '+cue.textContent}
+ if(kind==='simple'&&(m[3]&&(gcd(+m[2],+m[3])!==1||+m[3]===1||m[1]&&+m[2]>=+m[3])))return 'Right value. Reduce the fraction to simplest form.'
+ if(kind==='mixed'&&(!m[1]||+m[2]>=+m[3]))return 'Right value. Write a whole number followed by a proper fraction.'
+ if(kind==='improper'&&(!m[3]||m[1]))return 'Right value. Write one improper fraction.'
+ if(kind==='number'&&m[3])return 'Right value. Give just the whole number.'
+ state.ok=true
+ return '✓ Correct. '+(kind==='fraction'&&r!==simple(a,b)?'In lowest terms this is '+simple(a,b)+'.':'Can you explain why?')
+}
+$('topic').onchange=e=>select(s,e.target.selectedIndex)
+$('reading').onchange=draw
+$('answer').oninput=e=>{state.answer=e.target.value;state.msg='';state.ok=false;state.lines=0;draw()}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();state.msg=check();draw()}
+$('help').onclick=()=>{state.hint=state.hint?0:1;draw()}
+$('more').onclick=()=>{state.hint=2;draw();$('help').focus({preventScroll:true})}
+$('show').onclick=()=>{state.lines++;draw();if($('show').hidden)$('hide').focus()}
+$('hide').onclick=()=>{state.lines=0;draw();$('show').focus()}
+$('next').onclick=()=>{
+ if(i<5)select(s,t,i+1)
+ else if(t+1<groups[s].length)select(s,t+1)
+ else if(s<6)select(s+1)
+ else {let n=seq(6).filter(j=>states[[6,0,j]]?.ok).length;$('feedback').textContent=n+' of 6 correct. '+(n===6?'Explain the last problem using a sketch.':'Choose an unfinished question above to try again.')}}
+$('read').hidden=!('speechSynthesis' in window)
+$('read').onclick=()=>{
+ let el=$('question').cloneNode(true);el.querySelectorAll('.f').forEach(f=>f.replaceWith(' '+f.getAttribute('aria-label')+' '))
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(el.textContent.replaceAll('□',' blank ').replaceAll('÷',' divided by ').replaceAll('×',' times ').replaceAll('−',' minus '));u.lang='en-IE';u.rate=.88;speechSynthesis.speak(u)}
+select(0)
+</script></html>
