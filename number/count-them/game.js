@@ -2,6 +2,8 @@
 
 const words = ['Nought', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven'];
 const languages={en:['en-IE',words],fr:['fr-FR',['Zéro','Un','Deux','Trois','Quatre','Cinq','Six','Sept','Huit','Neuf','Dix','Onze']],es:['es-ES',['Cero','Uno','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho','Nueve','Diez','Once']],pl:['pl-PL',['Zero','Jeden','Dwa','Trzy','Cztery','Pięć','Sześć','Siedem','Osiem','Dziewięć','Dziesięć','Jedenaście']]};
+// Standalone counting forms, as in Yorùbá Yé Mi, chapter 4.
+languages.yo=['yo-NG',['Òdo','Oókan','Eéjì','Ẹẹ́ta','Ẹẹ́rin','Aárùn-ún','Ẹẹ́fà','Eéje','Ẹẹ́jọ','Ẹẹ́sàn-án','Ẹẹ́wàá','Oókànlá']];
 languages.ga=['ga-IE',['A náid','A haon','A dó','A trí','A ceathair','A cúig','A sé','A seacht','A hocht','A naoi','A deich','A haon déag']];
 Object.assign(languages, {"de":["de-DE",["Null","Eins","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun","Zehn","Elf"]],"it":["it-IT",["Zero","Uno","Due","Tre","Quattro","Cinque","Sei","Sette","Otto","Nove","Dieci","Undici"]],"lt":["lt-LT",["Nulis","Vienas","Du","Trys","Keturi","Penki","Šeši","Septyni","Aštuoni","Devyni","Dešimt","Vienuolika"]],"pt":["pt-PT",["Zero","Um","Dois","Três","Quatro","Cinco","Seis","Sete","Oito","Nove","Dez","Onze"]],"ja":["ja-JP",["れい","いち","に","さん","よん","ご","ろく","なな","はち","きゅう","じゅう","じゅういち"]],"zh":["zh-CN",["líng","yī","èr","sān","sì","wǔ","liù","qī","bā","jiǔ","shí","shíyī"]],"ru":["ru-RU",["Ноль","Один","Два","Три","Четыре","Пять","Шесть","Семь","Восемь","Девять","Десять","Одиннадцать"]],"ar":["ar",["صفر","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة","أحد عشر"]],"nrf":["nrf",["Zéro","Ieune","Deux","Trais","Quat’","Chîn","Six","Sé","Hui","Neu","Dgix","Onze"]]});
 let language='en';
@@ -195,10 +197,20 @@ function switchMode(next, firstItem = null) {
   shareView(true);
 }
 
+const yorubaVoice = () => speech.getVoices().find(v => /^yo(?:[-_]|$)/i.test(v.lang));
+function updateSpeechOption() {
+  $('speak-label').hidden = !canSpeak || language === 'nrf' || (language === 'yo' && !yorubaVoice());
+}
+if (canSpeak) speech.addEventListener?.('voiceschanged', updateSpeechOption);
 function speakCount() {
   if (!canSpeak || !$('speak').checked || language === 'nrf') return;
   speech.cancel();
   const word = new window.SpeechSynthesisUtterance(countWord(currentCount()));
+  if (language === 'yo') {
+    const voice = yorubaVoice();
+    if (!voice) return;
+    word.voice = voice;
+  }
   word.lang = languages[language][0];
   speech.speak(word);
 }
@@ -357,7 +369,7 @@ function render() {
   $('play').textContent = paused ? (irish ? 'Seinn' : 'Play') : (irish ? 'Sos' : 'Pause');
   document.querySelector('.actions').lang = irish ? 'ga-IE' : 'en-IE';
   $('pace-label').hidden = !automatic;
-  $('speak-label').hidden = !canSpeak || language === 'nrf';
+  updateSpeechOption();
   $('sound-label').hidden = mode !== 'look';
   $('mix-label').hidden = fixedSetting() || back || dots;
   $('dots').setAttribute('aria-pressed', String(dots));
