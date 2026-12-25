@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping track · First Steps</title>
+<meta name="description" content="Which picture has a different number of dots? Explore counting, tallies and quantities in five First Steps activities.">
+<style>
+body{margin:0;background:#f6faf9}
+
+
+#fs-keeping-track *{box-sizing:border-box}
+#fs-keeping-track{color-scheme:light;--ink:#132f43;--deep:#102f47;--green:#006654;--line:#cbd9d9;--muted:#4b6269;--lime:#d8f88d;--mint:#d2f3e7;--gold:#ffda8b}
+#fs-keeping-track [hidden]{display:none!important}
+#fs-keeping-track{margin:0;background:#f6faf9;color:var(--ink);font:1.04rem/1.5 "Aptos","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#fs-keeping-track button,#fs-keeping-track input,#fs-keeping-track select{font:inherit;color:inherit}
+#fs-keeping-track button,#fs-keeping-track select{cursor:pointer;touch-action:manipulation}
+#fs-keeping-track button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:12px;padding:12px 21px;min-height:48px;font-weight:650;line-height:1.25;transition:background .12s,transform .12s}
+#fs-keeping-track button:active:not(:disabled){transform:translateY(1px)}
+#fs-keeping-track button:disabled,#fs-keeping-track select:disabled{opacity:.52;cursor:default}
+#fs-keeping-track button:focus-visible,#fs-keeping-track select:focus-visible,#fs-keeping-track input:focus-visible,#fs-keeping-track summary:focus-visible{outline:3px solid #148fc6;outline-offset:4px}
+#fs-keeping-track main,#fs-keeping-track .top,#fs-keeping-track footer{width:min(920px,92%);margin:auto}
+#fs-keeping-track header{background:#fff;border-bottom:1px solid #dfe9e8}
+#fs-keeping-track .top,#fs-keeping-track footer,#fs-keeping-track .between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fs-keeping-track .top{min-height:64px}
+#fs-keeping-track .wordmark{display:flex;align-items:center;gap:10px;font:700 1.53rem/1 Georgia,serif;letter-spacing:-.04em}
+#fs-keeping-track .wordmark svg{width:37px;height:36px}
+#fs-keeping-track .pick{display:inline-flex;align-items:center;gap:.7rem;font-size:.94rem;font-weight:650}
+#fs-keeping-track .picker{position:relative;display:inline-flex;align-items:center}
+#fs-keeping-track .picker:after{content:"";position:absolute;right:17px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+#fs-keeping-track select{appearance:none;-webkit-appearance:none;min-height:44px;background:white;border:1px solid #b9cdcf;border-radius:10px;font-size:1rem;font-weight:600;max-width:100%;padding:8px 36px 8px 13px}
+#fs-keeping-track main{padding:14px 0 16px}
+#fs-keeping-track .between{margin-bottom:13px;min-height:44px}
+#fs-keeping-track .topic{font-size:.76rem;letter-spacing:.15em;font-weight:750;color:var(--green);text-transform:uppercase}
+#fs-keeping-track h1,#fs-keeping-track h2,#fs-keeping-track p{margin:0}
+#fs-keeping-track h1{font:700 clamp(1.7rem,4vw,2.4rem)/1.16 Georgia,serif;letter-spacing:-.035em;margin-top:3px}
+#fs-keeping-track h2{font:600 clamp(1.8rem,4.3vw,2.8rem)/1.13 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+#fs-keeping-track .stage{display:grid;isolation:isolate;position:relative;overflow:hidden;border-radius:24px;color:white;background:var(--deep);min-height:328px;align-items:center;text-align:center;padding:32px 24px;box-shadow:0 12px 30px -22px #1436498c}
+#fs-keeping-track .stage>section{position:relative;z-index:1;min-width:0;width:100%}
+#fs-keeping-track .stage p{max-width:510px;margin:17px auto 0;color:#e3eff4;font-size:clamp(1.03rem,2.6vw,1.19rem);line-height:1.48;text-wrap:pretty}
+#fs-keeping-track .stage .tag{display:block;color:var(--mint);font-size:.83rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:13px}
+#fs-keeping-track .stage button:focus-visible,#fs-keeping-track .stage input:focus-visible{outline-color:var(--gold)}
+#fs-keeping-track .arc{position:absolute;width:380px;height:380px;transform:rotate(-25deg);color:#4b8592;opacity:.5;pointer-events:none;z-index:0}
+#fs-keeping-track .arc.one{top:-164px;left:-196px}
+#fs-keeping-track .arc.two{right:-195px;bottom:-185px;transform:rotate(155deg)}
+#fs-keeping-track .stage:not([data-view="intro"]) .arc{display:none}
+#fs-keeping-track .go{background:var(--lime);color:#123d34;padding:15px 32px;min-width:148px;font-size:1.12rem;border-radius:14px}
+#fs-keeping-track .go:hover{background:#e5ffab}
+#fs-keeping-track .primary{background:var(--green);color:white}
+#fs-keeping-track .primary:hover{background:#004e41}
+#fs-keeping-track .outline{border:1px solid #b6cccd;background:#fff}
+#fs-keeping-track .outline:hover{background:#edf5f2}
+#fs-keeping-track .plain{padding-inline:7px;color:var(--green)}
+#fs-keeping-track .plain:hover{text-decoration:underline}
+#fs-keeping-track .muted{color:var(--muted)}
+#fs-keeping-track .startRow{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+#fs-keeping-track #flight{position:absolute;inset:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#fs-keeping-track #pulse{position:absolute;transform:translate(-50%,-50%);width:clamp(53px,10vw,80px);aspect-ratio:1;border-radius:50%;background:#ffe47d}
+#fs-keeping-track #signal{position:absolute;inset:0;display:grid;place-items:center;font:600 1.8rem/1.3 Georgia,serif}
+#fs-keeping-track #markArea{padding:18px 0 0}
+#fs-keeping-track #markArea .between{margin:0 0 9px;min-height:0;font:650 1.03rem/1.4 Arial,sans-serif}
+#fs-keeping-track .record{background:#fff;min-height:86px;padding:13px 10px;border:1px solid var(--line);border-radius:14px}
+#fs-keeping-track .record:empty:after{content:"Your marks will appear here.";font-size:1rem;color:#546969}
+#fs-keeping-track .marks,#fs-keeping-track .dots,#fs-keeping-track .actions,#fs-keeping-track .score,#fs-keeping-track .pickrows{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+#fs-keeping-track .marks{gap:14px 18px;line-height:0}
+#fs-keeping-track .marks svg{width:clamp(37px,7vw,53px);height:auto;overflow:visible}
+#fs-keeping-track #bigMarks{gap:clamp(17px,3vw,32px);max-width:670px;margin:30px auto;color:var(--gold)}
+#fs-keeping-track #bigMarks svg{width:clamp(46px,10vw,77px)}
+#fs-keeping-track #myMarks{color:#154d7b}
+#fs-keeping-track #markBtns{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:12px}
+#fs-keeping-track #mark{user-select:none;-webkit-user-select:none;min-height:60px;font-size:1.15rem;touch-action:manipulation}
+#fs-keeping-track #mark:active{background:#134a43}
+#fs-keeping-track #correction{margin:10px auto 0;color:#154d7b;text-align:center}
+#fs-keeping-track #check{display:flex;width:100%;margin-top:11px}
+#fs-keeping-track .pickrows{flex-direction:column;gap:12px;margin-top:25px}
+#fs-keeping-track .dots{--d:clamp(10px,2.2vw,17px);gap:clamp(5px,1vw,10px);flex-wrap:nowrap}
+#fs-keeping-track .pickrows button{width:min(100%,478px);min-height:57px;background:#1a435c;border:1px solid #7292a3;padding:10px 6px}
+#fs-keeping-track .pickrows button:hover{background:#275675}
+#fs-keeping-track .dots i{flex:none;background:var(--gold);width:var(--d);height:var(--d);border-radius:50%}
+#fs-keeping-track .answerrow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+#fs-keeping-track .answerrow input{border:2px solid transparent;border-radius:12px;font-size:1.45rem;font-weight:700;width:112px;height:54px;color:var(--ink);text-align:center;background:white}
+#fs-keeping-track #reverse .answerrow button{min-width:105px;height:54px;padding-inline:22px}
+#fs-keeping-track #error{color:var(--gold);font-size:1rem}
+#fs-keeping-track #result h2{color:#fff}
+#fs-keeping-track #result #remark{font-weight:550;color:var(--mint);font-size:1.08rem}
+#fs-keeping-track #result #proof{font-size:1.2rem;color:#fff}
+#fs-keeping-track #sample{margin:24px auto 0;max-width:590px}
+#fs-keeping-track .actions{gap:10px;justify-content:center;margin-top:18px}
+#fs-keeping-track .actions:empty{margin:0}
+#fs-keeping-track .score{gap:8px 13px;color:var(--green);margin:18px auto 0;font-weight:650;line-height:1.4}
+#fs-keeping-track #stars{display:inline-flex;max-width:70%;color:#0a715d;font-size:1.23rem;letter-spacing:1px;line-height:1.3;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+#fs-keeping-track #stars b{padding:0 2px}
+#fs-keeping-track #stars b+ b{margin-left:7px}
+#fs-keeping-track #scoreLabel{font-size:.98rem}
+#fs-keeping-track .stage[data-view="marking"],#fs-keeping-track .stage[data-view="inspect"]{min-height:220px}
+#fs-keeping-track .stage[data-view="inspect"]{padding:10px}
+#fs-keeping-track .stage[data-view="inspect"] h2{font-size:1.8rem}
+#fs-keeping-track #leafPanel{background:#fff;border-radius:22px;border:1px solid #d8e6e2;padding:25px 22px 18px}
+#fs-keeping-track #leafPanel h2{font-size:clamp(1.45rem,3.8vw,2.1rem);text-align:center}
+#fs-keeping-track #tree{width:100%;height:auto;display:block;margin:auto;max-width:545px}
+#fs-keeping-track #leafPanel .actions{margin-top:0;gap:8px}
+#fs-keeping-track #leafPanel .actions button{padding-inline:15px}
+#fs-keeping-track details{border-top:1px solid var(--line);margin-top:20px;padding:15px 2px 0}
+#fs-keeping-track summary{font-weight:650;cursor:pointer;color:var(--green)}
+#fs-keeping-track blockquote{font:italic 1.28rem/1.45 Georgia,serif;margin:14px 0;color:#154d7b}
+#fs-keeping-track cite{display:block;font:normal .98rem/1.45 "Segoe UI",sans-serif}
+#fs-keeping-track details p{margin:13px 0 3px}
+#fs-keeping-track footer{padding:15px 0 18px;color:var(--muted);font-size:.875rem;flex-wrap:wrap;border-top:1px solid #dce5e4;margin-top:13px}
+#fs-keeping-track footer button{font-size:.9rem;min-height:42px}
+#fs-keeping-track footer a{text-decoration:none;color:#365b61}
+#fs-keeping-track footer a:hover{text-decoration:underline}
+#fs-keeping-track .off{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+#fs-keeping-track[data-playing] footer,#fs-keeping-track[data-playing] .topic,#fs-keeping-track[data-playing] #paceBox{visibility:hidden}
+
+@media(max-width:550px){
+#fs-keeping-track  .top{min-height:60px;gap:7px}#fs-keeping-track .wordmark{font-size:1.2rem;gap:6px}#fs-keeping-track .wordmark svg{width:27px}
+#fs-keeping-track  .top .pick>span:first-child{display:none}#fs-keeping-track .top select{font-size:.925rem;padding-left:9px;padding-right:28px}#fs-keeping-track .picker:after{right:12px}
+#fs-keeping-track  .stage{padding:29px 14px;border-radius:17px;min-height:300px}#fs-keeping-track .arc{width:267px;height:267px}
+#fs-keeping-track  .arc.one{left:-160px;top:-147px}#fs-keeping-track .arc.two{right:-153px;bottom:-137px}
+#fs-keeping-track  .topic{font-size:.68rem;letter-spacing:.11em}
+#fs-keeping-track  #paceBox{flex-direction:column;align-items:flex-start;gap:1px;font-size:.8rem}#fs-keeping-track #paceBox select{font-size:.95rem;min-height:40px;padding-left:9px;padding-right:32px}
+#fs-keeping-track  .between{margin-bottom:11px}#fs-keeping-track h1{font-size:1.55rem}
+#fs-keeping-track  .stage p{font-size:1.03rem;max-width:24em}
+#fs-keeping-track  .actions{gap:6px 12px}
+#fs-keeping-track  .score{margin-top:15px}#fs-keeping-track .startRow{margin-top:24px}#fs-keeping-track .go{padding:13px 25px}
+#fs-keeping-track  .stage[data-view="marking"],#fs-keeping-track .stage[data-view="inspect"]{min-height:180px}
+#fs-keeping-track  #markArea{padding-top:12px}#fs-keeping-track .record{min-height:65px}#fs-keeping-track .marks{gap:13px 11px}#fs-keeping-track .marks svg{width:32px}
+#fs-keeping-track  #bigMarks{gap:23px 15px}
+#fs-keeping-track  #leafPanel{padding:22px 10px 14px}
+#fs-keeping-track  #leafPanel .actions button{font-size:.98rem;padding-inline:12px}
+#fs-keeping-track  footer{margin-top:7px;gap:4px;font-size:.78rem}#fs-keeping-track footer button{font-size:.82rem}
+#fs-keeping-track  .pickrows button{min-height:52px}
+}
+@media(max-width:360px){#fs-keeping-track .top .wordmark svg{display:none}#fs-keeping-track .top .wordmark{font-size:1.12rem}#fs-keeping-track .stage{padding-inline:11px}#fs-keeping-track .dots{--d:9px;gap:4.5px}#fs-keeping-track h1{font-size:1.35rem}#fs-keeping-track .record{padding-inline:6px}#fs-keeping-track #bigMarks svg{width:42px}}
+#fs-keeping-track{color-scheme:light;isolation:isolate;border-radius:16px;overflow:hidden;padding-bottom:4px}
+#fs-keeping-track h1,#fs-keeping-track h2,#fs-keeping-track p{color:inherit}
+#fs-keeping-track .stage p{color:#e3eff4}
+#fs-keeping-track button{height:auto;box-shadow:none}
+#fs-keeping-track .dots i{display:block}
+#fs-keeping-track .off{position:absolute!important}
+#fs-keeping-track #level{max-width:100%}
+#fs-keeping-track .top{padding-right:0}
+#fs-keeping-track select{width:auto}
+#fs-keeping-track #stars{flex-wrap:wrap;overflow:visible}
+#fs-keeping-track #stars b{font-size:15px;letter-spacing:0}
+#fs-keeping-track #stars b+b{margin-left:0}
+#fs-keeping-track .wordmark svg{width:26px;height:26px}
+#fs-keeping-track h1{font-size:1.75rem}
+#fs-keeping-track .stage h2{font-size:clamp(1.5rem,4vw,2rem)}
+#fs-keeping-track .stage button{color:inherit}
+#fs-keeping-track .stage button.go{color:#123d34}
+@media(max-width:500px){#fs-keeping-track .top{padding-right:0}#fs-keeping-track .stage p{font-size:1rem}#fs-keeping-track .wordmark{font-size:1.12rem}#fs-keeping-track h1{font-size:1.38rem}#fs-keeping-track #stars b{font-size:13px}}
+@media(max-width:365px){#fs-keeping-track .wordmark svg{display:none}#fs-keeping-track .top{gap:4px}#fs-keeping-track #level{font-size:.875rem}}
+#fs-keeping-track #oddPrompt{font-size:1.04rem;line-height:1.4;margin:0 0 15px;color:#213d50}
+#fs-keeping-track #oddGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#fs-keeping-track .tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 30px;gap:0;align-items:center;justify-content:stretch;min-width:0;background:#fff;border:1.5px solid #bdced4;border-radius:16px;height:clamp(160px,30vw,217px);padding:30px 12px 5px;color:#174e7a}
+#fs-keeping-track .tile .letter{position:absolute;top:10px;left:13px;font-size:1rem;font-weight:700;color:#455f72}
+#fs-keeping-track .tile svg{width:100%;height:100%;display:block;min-width:0;min-height:0;overflow:visible}
+#fs-keeping-track .tile .calc{display:block;color:#154e84;font:600 1.01rem/1.3 "Aptos","Segoe UI",sans-serif;white-space:nowrap;letter-spacing:0}
+#fs-keeping-track .tile:disabled{opacity:1}
+#fs-keeping-track .tile.correct{background:#e8f7ef;border-color:#0a715d;box-shadow:inset 0 0 0 1px #0a715d}
+#fs-keeping-track .tile.correct .letter{color:#00604a}
+#fs-keeping-track .tile.wrong{border-color:#b16631;background:#fff8f1}
+#fs-keeping-track .tile.wrong .letter{color:#994116}
+#fs-keeping-track #oddMessage{color:var(--ink);font-weight:600;text-align:center;margin:14px auto 0}
+#fs-keeping-track #oddRound:not([hidden])~.score{margin-top:7px}
+@media(hover:hover){#fs-keeping-track .tile:hover:enabled{border-color:#0d715b;background:#f1faf6}}
+@media(max-width:550px){
+#fs-keeping-track #oddGrid{gap:8px}
+#fs-keeping-track .tile{height:clamp(154px,43vw,201px);padding:22px 6px 1px;border-radius:12px;grid-template-rows:minmax(0,1fr) 28px}
+#fs-keeping-track .tile .letter{top:5px;left:9px;font-size:.92rem}
+#fs-keeping-track .tile .calc{font-size:clamp(.76rem,3.8vw,.94rem)}
+#fs-keeping-track #oddPrompt{font-size:1rem;margin-bottom:12px}}
+
+#fs-keeping-track a.wordmark{color:inherit;text-decoration:none}
+#fs-keeping-track footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
+#fs-keeping-track footer .pick{font-size:.875rem}
+#fs-keeping-track footer select{font-size:.875rem;min-height:44px}
+#fs-keeping-track a:focus-visible{outline:3px solid #148fc6;outline-offset:3px}
+@media (max-width:520px){#fs-keeping-track footer .pick{width:100%;justify-content:center}#fs-keeping-track footer a{width:48%;justify-content:center}}
+</style>
+</head>
+<body>
+<div id="fs-keeping-track">
+<header>
+<div class="top">
+<a class="wordmark" href="https://ronandownes.github.io/apps/#2.1" aria-label="First Steps · All number apps"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 7V37M37 7V37M7 7L37 37M7 37L37 7" stroke="#969696" stroke-width="2" fill="none"/><circle cx="7" cy="7" r="6" fill="#db352c"/><circle cx="37" cy="7" r="6" fill="#359844"/><circle cx="7" cy="37" r="6" fill="#2779c9"/><circle cx="37" cy="37" r="6" fill="#1d1d1f"/><circle cx="22" cy="22" r="6" fill="#898989"/></svg>First Steps</a>
+<label class="pick"><span>Level</span><span class="picker"><select id="level" aria-label="Choose level">
+<option value="watch">Keep track</option><option value="mark">Make a tally</option><option value="read">Read a tally</option><option value="odd" selected>Odd one out</option><option value="tree">The tree</option>
+</select></span></label>
+</div>
+</header>
+<main>
+<div class="between"><div><div class="topic">Natural numbers</div><h1 id="heading">Keeping track</h1></div>
+<label id="paceBox" class="pick"><span>Pace</span><span class="picker"><select id="pace" aria-label="Pace"><option value="slow">Slow</option><option value="steady" selected>Steady</option><option value="quick">Quick</option></select></span></label>
+</div>
+<div class="stage" id="stage" data-view="intro">
+<svg class="arc one" aria-hidden="true" viewBox="0 0 400 400"><g id="lines" fill="none" stroke="currentColor" stroke-width="1.3"><ellipse cx="198" cy="199" rx="162" ry="192"/><ellipse cx="198" cy="199" rx="149" ry="176"/><ellipse cx="198" cy="199" rx="136" ry="160"/><ellipse cx="198" cy="199" rx="123" ry="144"/><ellipse cx="198" cy="199" rx="110" ry="128"/><ellipse cx="198" cy="199" rx="97" ry="112"/><ellipse cx="198" cy="199" rx="84" ry="96"/></g></svg>
+<svg class="arc two" aria-hidden="true" viewBox="0 0 400 400"><use href="#lines"/></svg>
+<section id="intro">
+<h2 id="question">How will you keep track?</h2>
+<p id="lead">How many times does the dot appear? Keep a record on paper without using numerals.</p>
+<div class="startRow"><button class="go" id="start"><span aria-hidden="true">▶</span>Start</button></div>
+</section>
+<section id="flight" hidden><div id="signal">Get ready</div><div id="pulse" hidden></div></section>
+<section id="selectRow" hidden><h2>Which row matches your record?</h2><div id="rows" class="pickrows"></div></section>
+<section id="inspect" hidden><h2>Does your tally look right?</h2></section>
+<section id="reverse" hidden>
+<h2 id="readPrompt">How many?</h2><div id="bigMarks" class="marks"></div>
+<form id="answerForm" novalidate><div class="answerrow"><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3" aria-label="Number shown by the tally" id="total" placeholder="?"><button class="go">Check</button></div><p id="error" role="alert" hidden>Enter a whole number.</p></form>
+</section>
+<section id="result" hidden><span class="tag" id="statusLine"></span><h2 id="outcome"></h2><div class="marks" id="sample"></div><p id="proof"></p><p id="remark"></p></section>
+<section id="paused" hidden><h2>Ready to watch again?</h2><p>The sequence stopped when you left the page.</p><div class="startRow"><button id="restart" class="go">Start over</button></div></section>
+</div>
+<div id="markArea" hidden>
+<div class="between"><span>Your tally</span><small class="muted">Tap or press Space</small></div>
+<div id="myMarks" class="record marks"></div>
+<div id="markBtns"><button class="primary" id="mark">Make a mark</button><button id="undo" class="outline" disabled>Undo</button></div>
+<button class="primary" id="check" hidden>Check my tally</button>
+</div>
+<section id="oddRound" hidden>
+  <p id="oddPrompt">Which picture has a different number of dots?</p>
+  <div id="oddGrid" role="group" aria-labelledby="oddPrompt"></div>
+  <div id="oddMessage" role="status" aria-live="polite" hidden></div>
+</section>
+<div class="score" id="score" hidden><span id="scoreLabel">Points at this level</span><span id="stars"></span></div>
+<div id="tools" class="actions"></div>
+<section id="leafPanel" hidden>
+<h2 id="treePrompt">Can the tree grow taller and have fewer leaves?</h2>
+<svg id="tree" viewBox="0 0 540 330" role="img" aria-label="A tree with individual leaves and a line showing its starting height"></svg>
+<div class="actions"><button id="grow" class="primary">Grow taller</button><button id="add" class="outline">Add a leaf</button><button id="drop" class="outline">Lose a leaf</button><button id="resetTree" class="plain">Reset</button></div>
+<details id="thought"><summary>Euler’s words</summary>
+<blockquote>“Whatever is capable of increase or diminution, is called magnitude, or quantity.”</blockquote>
+<cite>Leonhard Euler, <i>Elements of Algebra</i>, opening paragraph, English edition of 1828.</cite>
+<p>What increased? What diminished? Which change could you count, and which would you measure?</p>
+</details>
+</section>
+<span id="live" class="off" role="status" aria-live="polite"></span>
+</main>
+<footer>
+<label class="pick">Wording <span class="picker"><select id="wording"><option value="standard">Standard</option><option value="short">Short</option></select></span></label>
+<a href="https://ronandownes.github.io/apps/#2.1">All number apps</a>
+<a href="https://ronandownes.github.io/maths-book-pretext/jc-looking-at-numbers.html">Book lesson</a>
+<a href="https://www.curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">Learning outcomes</a>
+<a href="index.html" download="Keeping-track.html" id="download">Save offline copy</a>
+</footer>
+
+</div>
+
+<script>
+'use strict';
+(()=>{
+const root=document.getElementById('fs-keeping-track');const $=id=>root.querySelector('#'+id);
+
+const titles={watch:'Keeping track',mark:'Make a tally',read:'Read a tally',odd:'Odd one out',tree:'The tree'};
+const panels=['intro','flight','selectRow','inspect','reverse','result','paused'];
+const saveKey='first-steps.keep-track.v1';
+let scores={watch:0,mark:0,read:0,odd:0}, tried={watch:0,mark:0,read:0,odd:0};
+try {
+ const saved=JSON.parse(sessionStorage.getItem(saveKey));
+ for(const k of Object.keys(scores))if(Number.isSafeInteger(saved?.[k])&&saved[k]>=0)scores[k]=saved[k];
+} catch {}
+function saveScores(){try {sessionStorage.setItem(saveKey,JSON.stringify(scores))} catch {}}
+let mode='watch',phase='intro',counter=0,steps=[],position=0,ready=false;
+let timeout=0,serial=0,options=[];
+const prior={watch:0,mark:0,read:0};
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function fresh(a,b){
+ let n=rand(a,b);
+ if(n===prior[mode])n=a+(n-a+rand(1,b-a))%(b-a+1);
+ prior[mode]=n;return n;
+}
+function say(s){$('live').textContent=s}
+function cancel(){clearTimeout(timeout);serial++;ready=false;$('pulse').hidden=true;$('signal').hidden=true}
+function wait(fn,ms){const stamp=serial;clearTimeout(timeout);timeout=setTimeout(()=>{if(serial===stamp)fn()},ms)}
+function action(label,fn,style='outline'){
+ const b=document.createElement('button');b.textContent=label;b.className=style;
+ b.addEventListener('click',fn);$('tools').appendChild(b);return b;
+}
+function setView(view){
+ phase=view;
+ panels.forEach(id=>$(id).hidden=view!==id);
+ $('stage').hidden=view==='tree'||view==='odd';$('leafPanel').hidden=view!=='tree';$('oddRound').hidden=view!=='odd';
+ $('stage').dataset.view=mode==='mark'&&view==='flight'?'marking':view;
+ $('tools').replaceChildren();$('score').hidden=true;
+ $('markArea').hidden=mode!=='mark'||!['flight','inspect'].includes(view);
+ $('check').hidden=view!=='inspect';
+ $('paceBox').hidden=['tree','read','odd'].includes(mode);
+ $('pace').disabled=view==='flight';
+ root.toggleAttribute('data-playing',view==='flight');
+}
+function points(){
+ const score=scores[mode],stars=$('stars');
+ $('score').hidden=false;
+ $('scoreLabel').textContent='Points at this level';
+ stars.replaceChildren();
+ if(mode==='read'||mode==='odd'){stars.textContent=String(score)}
+ else if(!score){stars.textContent='None yet'}
+ else {
+   for(let n=0;n<score;n+=10){
+    const block=document.createElement('b');
+    block.textContent='★'.repeat(Math.min(10,score-n));stars.appendChild(block);
+   }
+   stars.scrollLeft=stars.scrollWidth;
+ }
+}
+function drawMarks(el,count,describe=true){
+ el.replaceChildren();
+ if(count===0){el.removeAttribute('aria-label');el.removeAttribute('role');return}
+ el.setAttribute('role','img');
+ const parts=[];
+ for(let left=count;left>0;left-=5){
+   const n=Math.min(5,left);
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('viewBox','0 0 56 60');svg.setAttribute('aria-hidden','true');
+   const lines=['M10 7L8 53','M22 6L20 52','M34 8L32 54','M46 6L44 52','M3 47L53 12'];
+   for(let i=0;i<n;i++){
+     const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',lines[i]);
+     line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-width',i===4?'4.4':'4');
+     svg.appendChild(line);
+   }
+   el.appendChild(svg);parts.push(n===5?'four strokes crossed by a diagonal':Array(n).fill('stroke').join(', '));
+ }
+ el.setAttribute('aria-label',describe?parts.join('. '):'Your tally');
+}
+function dotRow(n){
+ const row=document.createElement('span');row.className='dots';
+ for(let i=0;i<n;i++)row.appendChild(document.createElement('i'));
+ row.setAttribute('aria-label',Array(n).fill('dot').join(', '));row.setAttribute('role','img');return row;
+}
+function intro(){
+ setView('intro');wording();
+}
+function wording(){
+ const short=$('wording').value==='short';
+ $('oddPrompt').textContent=short?'Which has a different total?':'Which picture has a different number of dots?';
+ $('readPrompt').textContent=short?'How many?':'What number does the tally show?';
+ $('treePrompt').textContent=short?'Taller tree, fewer leaves?':'Can the tree grow taller and have fewer leaves?';
+ if(short){
+  $('question').textContent=mode==='watch'?'How many dots?':'Record each dot.';
+  $('lead').textContent=mode==='watch'?'Use paper. No numerals.':'Tap or press Space for each dot.';
+  return;
+ }
+ $('question').textContent=mode==='watch'?'How will you keep track?':'Can you record every dot?';
+ $('lead').textContent=mode==='watch'?'How many times does the dot appear? Keep a record on paper without using numerals.':'Make a mark each time a dot appears. Tap the button or press the space bar.';
+}
+function change(m){
+ cancel();mode=m;$('level').value=m;$('heading').textContent=titles[m];say(titles[m]);
+ if(m==='read')return readRound();
+ if(m==='odd')return oddRound();
+ if(m==='tree'){setView('tree');treeReset();return}
+ intro();
+}
+function newSequence(){
+ const count=mode==='watch'?fresh(5,tried.watch?12:9):fresh(6,tried.mark?22:14);
+ const [on,off]={slow:[820,620],steady:[550,390],quick:[350,235]}[$('pace').value];
+ steps=[];options=[];
+ for(let i=0;i<count;i++){
+  let x=rand(21,79),y=rand(32,68);
+  if(i && Math.abs(steps[i-1].x-x)<18)x=steps[i-1].x>50?26:74;
+  steps.push({x,y,on:on+rand(-30,60),off:off+rand(-40,120)});
+ }
+ runSequence();
+}
+function updateRecord(){
+ drawMarks($('myMarks'),counter,false);
+ $('undo').disabled=!counter||!ready;$('mark').disabled=!ready;
+}
+function runSequence(){
+ cancel();position=0;counter=0;setView('flight');updateRecord();
+ $('signal').hidden=false;$('signal').textContent='Get ready';say('Get ready');
+ wait(()=>{$('signal').hidden=true;wait(()=>{ready=true;updateRecord();showDot()},245)},820);
+}
+function showDot(){
+ if(phase!=='flight')return;
+ const event=steps[position++],p=$('pulse');p.style.left=event.x+'%';p.style.top=event.y+'%';p.hidden=false;say('Dot');
+ wait(()=>{
+  p.hidden=true;say('');
+  wait(position===steps.length?finishSequence:showDot,event.off+(position===steps.length?290:0));
+ },event.on);
+}
+function finishSequence(){
+ if(mode==='mark'){
+   setView('inspect');updateRecord();say('Finished. Check your tally when ready.');
+   action('Replay dots',runSequence,'plain');
+   return;
+ }
+ setView('selectRow');say('Finished. Which row matches your record?');$('rows').replaceChildren();
+ const n=steps.length;
+ if(!options.length){
+   const start=n-rand(0,2);options=[start,start+1,start+2];
+   for(let i=2;i>=1;i--){const j=rand(0,i);[options[i],options[j]]=[options[j],options[i]]}
+ }
+ for(const option of options){
+   const b=document.createElement('button');b.appendChild(dotRow(option));b.onclick=()=>score(option,n);$('rows').appendChild(b);
+ }
+ action('Replay dots',runSequence,'plain');
+}
+function addMark(diff){
+ if(mode!=='mark'||!ready||!['flight','inspect'].includes(phase))return;
+ counter=Math.min(100,Math.max(0,counter+diff));updateRecord();
+}
+function readRound(){
+ setView('reverse');$('total').value='';$('error').hidden=true;
+ const n=tried.read?fresh(3,34):17;prior.read=n;
+ drawMarks($('bigMarks'),n);say('Read the tally and enter the number.');
+}
+function score(value,answer){
+ const from={watch:'selectRow',mark:'inspect',read:'reverse'};
+ if(phase!==from[mode])return;
+ cancel();const ok=value===answer;
+ tried[mode]++;if(ok)scores[mode]++;saveScores();
+ setView('result');points();
+ $('statusLine').textContent=ok?'Point earned':'Have another go';
+ $('outcome').textContent=ok?'That’s right.':value<answer?'A little low.':'A little high.';
+ const sample=$('sample');sample.replaceChildren();sample.removeAttribute('role');sample.removeAttribute('aria-label');
+ if(mode==='watch'){
+   sample.appendChild(dotRow(answer));
+   $('proof').textContent=ok?'Your row matched the dots.':'This row matches the dots.';
+   $('remark').textContent='Could a friend read your record?';
+ }else if(mode==='mark'){
+   drawMarks(sample,answer);
+   $('proof').textContent=ok?'Your tally matched every appearance.':'This is the tally for the dots that appeared.';
+   $('remark').textContent=ok?'How could you read it quickly?':'Your tally had '+(value>answer?'too many marks.':'too few marks.');
+ }else{
+   drawMarks(sample,answer);
+   let f=Math.floor(answer/5),s=answer%5;
+   $('proof').textContent=(f<1?String(answer):Array(f).fill('5').concat(s?[String(s)]:[]).join(' + ')+(f===1&&!s?'':' = '+answer));
+   $('remark').textContent=ok?'How did you see it?':'You entered '+value+'. The tally shows '+answer+'.';
+ }
+ say($('outcome').textContent+' '+$('proof').textContent);
+ action('Another round',mode==='read'?readRound:newSequence,'primary');
+ const next={watch:'mark',mark:'read',read:'odd'}[mode];
+ action(next==='tree'?'Explore the tree':titles[next],()=>change(next),'outline');
+}
+$('level').onchange=e=>change(e.target.value);
+$('start').onclick=newSequence;$('restart').onclick=runSequence;
+$('mark').onclick=()=>addMark(1);$('undo').onclick=()=>addMark(-1);
+$('check').onclick=()=>score(counter,steps.length);
+$('answerForm').onsubmit=e=>{
+ e.preventDefault();const raw=$('total').value.trim();
+ if(!/^[0-9]+$/.test(raw)){$('error').hidden=false;$('total').focus();return}
+ score(Number(raw),prior.read);
+};
+$('total').oninput=()=>{$('error').hidden=true};
+document.addEventListener('keydown',e=>{
+ if(e.code!=='Space'||mode!=='mark'||!['flight','inspect'].includes(phase)||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+ if(phase==='inspect'&&e.target.tagName==='BUTTON'&&e.target.id!=='mark')return;
+ e.preventDefault();if(!e.repeat)addMark(1);
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&phase==='flight'){cancel();setView('paused');say('Round paused. Start over when ready.')}
+});
+let leaves=11,height=0;
+const buds=[[270,100,0],[198,141,-30],[342,141,32],[172,188,-65],[364,184,68],[226,201,-8],[311,202,12],[215,102,-52],[320,101,50],[152,147,-72],[389,144,74],[236,155,-14],[298,148,13],[205,232,-72],[335,229,76],[259,159,-38],[282,192,50]];
+function paintTree(){
+ const canopy=height*18;
+ const crown=buds.slice(0,leaves).map(([x,y,a],i)=>{
+   const green=['#087c5d','#3a8956','#188562','#629838'][i%4];
+   return '<g transform="translate('+x+' '+y+') rotate('+a+')"><path d="M0 0Q-25 -14 0 -41Q24 -15 0 0Z" fill="'+green+'"/><path d="M0 0L0 -29" stroke="#cfebbb" fill="none" stroke-width="1.5"/></g>';
+ }).join('');
+ const svg=$('tree');
+ svg.innerHTML='<ellipse cx="270" cy="312" rx="131" ry="8" fill="#e1efe8"/><path d="M83 59H458" stroke="#829a96" stroke-width="1.4" stroke-dasharray="6 6"/><path d="M250 313Q265 285 262 '+(222-canopy)+'L276 '+(222-canopy)+'Q275 292 289 313Z" fill="#805436"/><g transform="translate(0 '+(-canopy)+')"><g fill="none" stroke="#805436" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="13" d="M269 236Q271 190 270 143"/><path stroke-width="6" d="M270 151L270 100M270 225Q207 192 198 141M271 222Q334 184 342 141M268 252Q213 250 172 188M272 252Q329 242 364 184"/><path stroke-width="4" d="M268 172L216 102M270 158L320 101M204 158L152 147M335 162L389 144M221 233L226 201M320 231L311 202M237 202L236 155M300 202L298 148M237 244L205 232M309 239L335 229M270 175L259 159M271 203L282 192"/></g>'+crown+'</g>';
+ $('grow').disabled=height===3;$('add').disabled=leaves===buds.length;$('drop').disabled=leaves===1;
+}
+function treeReset(){leaves=11;height=0;$('thought').open=false;paintTree()}
+$('grow').onclick=()=>{if(height<3)height++;paintTree();say('The tree grew taller.')};
+$('add').onclick=()=>{if(leaves<buds.length)leaves++;paintTree();say('A leaf grew.')};
+$('drop').onclick=()=>{if(leaves>1)leaves--;paintTree();say('A leaf fell.')};
+$('resetTree').onclick=treeReset;
+let current=[],different=-1,common=0;
+const letters='ABCD';
+function dotPicture(kind,n,first){
+ const pts=[];
+ let formula='';
+ if(kind==='five'||kind==='four'){
+   const size=kind==='five'?5:4,full=Math.floor(n/size),rest=n%size;
+   const groups=full+(rest>0?1:0),cols=groups<=4?2:groups<=6?3:groups<=8?4:3;
+   const pips=[[],[[0,0]],[[-.74,-.74],[.74,.74]],[[-.74,-.74],[0,0],[.74,.74]],[[-.74,-.74],[.74,-.74],[-.74,.74],[.74,.74]]];
+   pips.push(pips[4].concat([[0,0]]));
+   const gap=size===4?3.7:3.4;
+   for(let g=0;g<groups;g++){
+     const row=Math.floor(g/cols),len=Math.min(cols,groups-row*cols);
+     const cx=(g%cols-(len-1)/2)*gap,cy=row*gap;
+     for(const [x,y] of pips[g<full?size:rest])pts.push([cx+x,cy+y]);
+   }
+   formula=full+' × '+size+(rest?' + '+rest:'');
+ }else{
+   const more=kind==='extra',sign=more?1:-1,choices=[];
+   for(let r=3;r<=6;r++)for(let c=3;c<=8;c++){
+     const change=(n-r*c)*sign;
+     if(change>=1&&change<=Math.min(4,more?c-1:(r-2)*(c-2))&&c>=r-1)choices.push([r,c,change]);
+   }
+   const [r,c,change]=first?(more?[4,4,n-16]:[4,5,20-n]):choices[rand(0,choices.length-1)];
+   const interior=[];
+   for(let y=1;y<r-1;y++)for(let x=1;x<c-1;x++)interior.push(y*c+x);
+   const omitted=new Set();
+   if(!more)while(omitted.size<change)omitted.add(interior.splice(rand(0,interior.length-1),1)[0]);
+   for(let y=0;y<r;y++)for(let x=0;x<c;x++)if(!omitted.has(y*c+x))pts.push([x,y]);
+   if(more)for(let x=0;x<change;x++)pts.push([x,r+.24]);
+   formula=r+' × '+c+(more?' + ':' − ')+change;
+ }
+ return {pts,formula:formula+' = '+n,n,kind};
+}
+function redrawOdd(){
+ if(mode!=='odd')return;
+ for(const item of current){
+   const s=item.svg,{width:w,height:h}=s.getBoundingClientRect();
+   if(!w||!h)continue;
+   const xx=item.pts.map(p=>p[0]),yy=item.pts.map(p=>p[1]);
+   const x0=Math.min(...xx),x1=Math.max(...xx),y0=Math.min(...yy),y1=Math.max(...yy);
+   const k=Math.min(30,(w-10)/(x1-x0+1.3),(h-5)/(y1-y0+1.1));
+   const rad=Math.min(7.4,k*(item.kind==='four' ? .37 : .30));
+   s.setAttribute('viewBox','0 0 '+w+' '+h);s.replaceChildren();
+   for(const [x,y] of item.pts){
+     const dot=document.createElementNS(s.namespaceURI,'circle');
+     dot.setAttribute('cx',w/2+k*(x-(x0+x1)/2));dot.setAttribute('cy',h/2+k*(y-(y0+y1)/2));dot.setAttribute('r',rad);
+     dot.setAttribute('fill','currentColor');s.appendChild(dot);
+   }
+ }
+}
+function oddRound(){
+ setView('odd');$('oddMessage').hidden=true;$('oddGrid').replaceChildren();
+ const first=!tried.odd;
+ common=first?17:fresh(15,31);prior.odd=common;
+ different=rand(0,3);
+ const offset=first?1:[-2,-1,1,2][rand(0,3)];
+ const styles=['five','extra','gap','four'];
+ for(let i=3;i>0;i--){const j=rand(0,i);[styles[j],styles[i]]=[styles[i],styles[j]]}
+ current=styles.map((kind,i)=>{
+   const d=dotPicture(kind,common+(different===i?offset:0),first);
+   const b=document.createElement('button');b.type='button';b.className='tile';
+   const a=document.createElement('span');a.className='letter';a.textContent=letters[i];b.appendChild(a);
+   const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   s.setAttribute('role','img');s.setAttribute('aria-label','Picture '+letters[i]+'. '+Array(d.n).fill('dot').join(', '));
+   b.appendChild(s);const calc=document.createElement('span');calc.className='calc';b.appendChild(calc);
+   b.onclick=()=>checkOdd(i);$('oddGrid').appendChild(b);
+   return {...d,button:b,svg:s,calc,label:a};
+ });
+ redrawOdd();say($('oddPrompt').textContent);
+ if(tried.odd)points();
+}
+function checkOdd(choice){
+ if(phase!=='odd'||mode!=='odd')return;
+ phase='answered';tried.odd++;
+ const right=choice===different;
+ if(right)scores.odd++;
+ saveScores();
+ current.forEach((v,i)=>{
+   v.button.disabled=true;v.calc.textContent=v.formula;
+   if(i===different){v.button.classList.add('correct');v.label.textContent+=' ✓'}
+   else if(i===choice){v.button.classList.add('wrong');v.label.textContent+=' ×'}
+ });
+ const message=$('oddMessage');
+ message.textContent=(right?'Correct. ':'')+letters[different]+' has '+current[different].n+' dots. The other three each have '+common+'.';
+ message.hidden=false;points();
+ action('Another round',oddRound,'primary');
+ action('Explore the tree',()=>change('tree'),'outline');
+}
+new ResizeObserver(redrawOdd).observe($('oddGrid'));
+$('wording').onchange=wording;
+wording();
+function route(){
+ const key=location.hash.slice(1);
+ change(Object.prototype.hasOwnProperty.call(titles,key)?key:'odd');
+}
+if(location.protocol==='file:')$('download').hidden=true;
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+
+</body>
+</html>
