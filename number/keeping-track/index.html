@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keeping track · First Steps</title>
-<meta name="description" content="Which picture has a different number of dots? Explore counting, tallies and quantities in five First Steps activities.">
+<meta name="description" content="Which picture has a different number of dots? Explore counting, tallies, quantities and the fundamental principle of counting in six First Steps activities.">
 <style>
 body{margin:0;background:#f6faf9}
 
@@ -178,6 +178,64 @@ body{margin:0;background:#f6faf9}
 #fs-keeping-track footer select{font-size:.875rem;min-height:44px}
 #fs-keeping-track a:focus-visible{outline:3px solid #148fc6;outline-offset:3px}
 @media (max-width:520px){#fs-keeping-track footer .pick{width:100%;justify-content:center}#fs-keeping-track footer a{width:48%;justify-content:center}}
+
+/* Count choices */
+#fs-keeping-track #toPairs{display:block;color:var(--green);font-weight:650;margin:15px auto 0;padding:11px 0;text-align:center;border-top:1px solid var(--line);text-underline-offset:4px}
+#fs-keeping-track #pairPanel{background:white;border:1px solid #d5e3df;border-radius:20px;padding:clamp(12px,3vw,26px);font-size:1.04rem}
+#fs-keeping-track .pairTop h2{color:#102d40;font-size:clamp(1.48rem,4vw,2rem);text-wrap:pretty;outline-offset:3px}
+#fs-keeping-track .pairTop p{max-width:65ch;color:#182f3c;margin-top:8px;line-height:1.45}
+#fs-keeping-track #pairStudio{display:grid;grid-template-columns:1fr 1.08fr;gap:22px;margin-top:18px}
+#fs-keeping-track .pairKit{font-weight:650;align-self:center}
+#fs-keeping-track .pairKit [role=group]{display:flex;gap:9px;margin-top:6px}
+#fs-keeping-track #pairShirts{margin-bottom:13px}
+#fs-keeping-track .pairKit button{flex:1;flex-direction:column;min-width:0;background:#fff;border:1.5px solid #b9cdcf;border-radius:13px;padding:8px 2px;gap:4px;font-size:.95rem}
+#fs-keeping-track .pairKit button:hover{background:#f1faf6;border-color:var(--green)}
+#fs-keeping-track .pairKit button[aria-pressed=true]{border-color:var(--green);background:#e8f7ef;box-shadow:inset 0 0 0 1px var(--green)}
+#fs-keeping-track .pairKit button[aria-pressed=true] span:before{content:'✓ '}
+#fs-keeping-track .pairKit svg{width:75px;height:65px;display:block}
+#fs-keeping-track #pairShorts svg{height:50px}
+#fs-keeping-track .pairBook{display:flex;flex-direction:column;background:#f1f7f6;border:1px solid #dce9e5;border-radius:16px;padding:2px 16px 14px}
+#fs-keeping-track .pairLine,#fs-keeping-track .pairNav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#fs-keeping-track #pairRail{flex:1;display:grid;align-content:center;gap:7px}
+#fs-keeping-track #pairRail>div{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#fs-keeping-track #pairRail figure{margin:0;background:white;display:grid;justify-items:center;border:1px solid #d8e6e2;padding:6px;border-radius:10px}
+#fs-keeping-track #pairRail svg{display:block;width:52px;max-width:100%}
+#fs-keeping-track #pairRail #railEmpty{display:block;width:126px;margin:auto}
+#fs-keeping-track #pairRail figcaption{font-size:.77rem;line-height:1.2;font-weight:650;margin-top:4px}
+#fs-keeping-track #pairHint,#fs-keeping-track #pairFeedback{color:var(--green);font-weight:600;margin-top:10px;font-size:1rem}
+#fs-keeping-track #pairHint{text-align:center}
+#fs-keeping-track #pairForm{justify-content:center;padding-top:18px;margin-top:18px;border-top:1px solid #d7e5e3;font-weight:650}
+#fs-keeping-track #pairAnswer{width:4em;border:1.5px solid #a1b9be;background:white;text-align:center;font-size:1.15rem;border-radius:10px;height:48px}
+#fs-keeping-track #pairFeedback:empty,#fs-keeping-track .pairNav[hidden]{display:none}
+#fs-keeping-track #pairToggle{padding:9px 0;text-decoration:underline;text-underline-offset:4px}
+#fs-keeping-track .pairMath{font-size:1.28rem;font-weight:650;color:#075bb9}
+#fs-keeping-track .pairMath strong{display:inline-block;padding:0 6px;border:2px solid currentColor;border-radius:5px}
+#fs-keeping-track #pairWorking p{margin:6px 0}
+#fs-keeping-track #pairRule{border-left:4px solid var(--green);padding:10px 16px;margin-top:16px;background:#f1faf7}
+#fs-keeping-track #pairRule h3{margin:0 0 6px;font:700 1.33rem/1.2 Georgia,serif}
+#fs-keeping-track .pairNav{margin-top:16px;justify-content:center}
+#fs-keeping-track #pairProgress{font-size:.93rem;color:var(--muted)}
+#fs-keeping-track #pairFurther{color:var(--green);font-weight:650;display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:650px){
+#fs-keeping-track #pairPanel{font-size:1rem;border-radius:15px}
+#fs-keeping-track #pairStudio{grid-template-columns:1fr;gap:12px;margin-top:13px}
+#fs-keeping-track .pairKit [role=group]{gap:6px;margin-top:4px}
+#fs-keeping-track .pairKit button{padding:6px 2px;gap:2px;font-size:.86rem}
+#fs-keeping-track .pairKit svg{height:49px}
+#fs-keeping-track #pairShorts svg{height:37px}
+#fs-keeping-track #pairShirts{margin-bottom:8px}
+#fs-keeping-track .pairBook{padding:0 10px 10px}
+#fs-keeping-track #pairRail #railEmpty{display:none}
+#fs-keeping-track #pairRail figure{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px}
+#fs-keeping-track #pairRail svg{width:32px}
+#fs-keeping-track #pairRail figcaption{margin:0;font-size:.7rem}
+#fs-keeping-track #pairHint{margin-top:3px;font-size:.92rem}
+#fs-keeping-track #pairForm{gap:7px;padding-top:12px;margin-top:12px}
+#fs-keeping-track #pairForm button,#fs-keeping-track .pairNav button{padding:10px 12px}
+#fs-keeping-track #pairForm label{font-size:.94rem}
+#fs-keeping-track #pairAnswer{width:3.2em}
+#fs-keeping-track .pairNav{gap:7px}
+}
 </style>
 </head>
 <body>
@@ -186,7 +244,7 @@ body{margin:0;background:#f6faf9}
 <div class="top">
 <a class="wordmark" href="https://ronandownes.github.io/apps/#2.1" aria-label="First Steps · All number apps"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 7V37M37 7V37M7 7L37 37M7 37L37 7" stroke="#969696" stroke-width="2" fill="none"/><circle cx="7" cy="7" r="6" fill="#db352c"/><circle cx="37" cy="7" r="6" fill="#359844"/><circle cx="7" cy="37" r="6" fill="#2779c9"/><circle cx="37" cy="37" r="6" fill="#1d1d1f"/><circle cx="22" cy="22" r="6" fill="#898989"/></svg>First Steps</a>
 <label class="pick"><span>Level</span><span class="picker"><select id="level" aria-label="Choose level">
-<option value="watch">Keep track</option><option value="mark">Make a tally</option><option value="read">Read a tally</option><option value="odd" selected>Odd one out</option><option value="tree">The tree</option>
+<option value="watch">Keep track</option><option value="mark">Make a tally</option><option value="read">Read a tally</option><option value="odd" selected>Odd one out</option><option value="tree">The tree</option><option value="choices">Count choices</option>
 </select></span></label>
 </div>
 </header>
@@ -234,7 +292,52 @@ body{margin:0;background:#f6faf9}
 <cite>Leonhard Euler, <i>Elements of Algebra</i>, opening paragraph, English edition of 1828.</cite>
 <p>What increased? What diminished? Which change could you count, and which would you measure?</p>
 </details>
+<a id="toPairs" href="#choices">Next · How many outfits can you make? →</a>
 </section>
+<section id="pairPanel" aria-labelledby="pairQuestion" hidden>
+  <div class="pairTop">
+    <h2 id="pairQuestion" tabindex="-1">How many different outfits can you make?</h2>
+    <p id="pairStory"></p>
+  </div>
+  <div id="pairStudio">
+    <div class="pairKit">
+      <div id="pairShirtLabel">1 · Choose a shirt</div>
+      <div id="pairShirts" role="group" aria-labelledby="pairShirtLabel"></div>
+      <div id="pairShortsLabel">2 · Pick shorts to record an outfit</div>
+      <div id="pairShorts" role="group" aria-labelledby="pairShortsLabel"></div>
+    </div>
+    <div class="pairBook">
+      <div class="pairLine"><strong id="pairCount">Your outfits</strong><button class="plain" id="pairReset">Reset</button></div>
+      <div id="pairRail"></div>
+      <p role="status" id="pairHint"></p>
+    </div>
+  </div>
+  <form class="pairLine" id="pairForm" novalidate>
+    <label for="pairAnswer">How many in all?</label>
+    <input id="pairAnswer" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="?" type="text">
+    <button class="primary">Check</button>
+  </form>
+  <p id="pairFeedback" role="status"></p>
+  <button class="plain" id="pairToggle" hidden aria-controls="pairWorking" aria-expanded="false">Show working</button>
+  <div id="pairWorking" hidden>
+    <div class="pairMath" id="pairSum"></div>
+    <p id="pairExplain"></p>
+    <div id="pairRule">
+      <h3>The fundamental principle of counting</h3>
+      <p id="pairLaw"></p>
+      <p><strong>Notation</strong> · <i>M</i> and <i>N</i> stand for numbers of choices. Read <i>MN</i> as “<i>M</i> times <i>N</i>”.</p>
+      <div class="pairMath"><i>M</i> × <i>N</i> = <i>MN</i></div>
+      <p id="pairApply">Here <i>M</i> = 2 and <i>N</i> = 3. What does each number count?</p>
+    </div>
+  </div>
+  <div class="pairNav" id="pairNav">
+    <button class="outline" id="pairPrev" hidden>Back</button>
+    <span id="pairProgress"></span>
+    <button class="primary" id="pairNext" hidden>Try examples →</button>
+    <a id="pairFurther" href="https://ronandownes.github.io/apps/statistics-probability/#spaces" hidden>Tree diagrams and tables →</a>
+  </div>
+</section>
+
 <span id="live" class="off" role="status" aria-live="polite"></span>
 </main>
 <footer>
@@ -252,7 +355,7 @@ body{margin:0;background:#f6faf9}
 (()=>{
 const root=document.getElementById('fs-keeping-track');const $=id=>root.querySelector('#'+id);
 
-const titles={watch:'Keeping track',mark:'Make a tally',read:'Read a tally',odd:'Odd one out',tree:'The tree'};
+const titles={watch:'Keeping track',mark:'Make a tally',read:'Read a tally',odd:'Odd one out',tree:'The tree',choices:'Count choices'};
 const panels=['intro','flight','selectRow','inspect','reverse','result','paused'];
 const saveKey='first-steps.keep-track.v1';
 let scores={watch:0,mark:0,read:0,odd:0}, tried={watch:0,mark:0,read:0,odd:0};
@@ -280,12 +383,12 @@ function action(label,fn,style='outline'){
 function setView(view){
  phase=view;
  panels.forEach(id=>$(id).hidden=view!==id);
- $('stage').hidden=view==='tree'||view==='odd';$('leafPanel').hidden=view!=='tree';$('oddRound').hidden=view!=='odd';
+ $('stage').hidden=['tree','odd','choices'].includes(view);$('pairPanel').hidden=view!=='choices';$('leafPanel').hidden=view!=='tree';$('oddRound').hidden=view!=='odd';
  $('stage').dataset.view=mode==='mark'&&view==='flight'?'marking':view;
  $('tools').replaceChildren();$('score').hidden=true;
  $('markArea').hidden=mode!=='mark'||!['flight','inspect'].includes(view);
  $('check').hidden=view!=='inspect';
- $('paceBox').hidden=['tree','read','odd'].includes(mode);
+ $('paceBox').hidden=['tree','read','odd','choices'].includes(mode);
  $('pace').disabled=view==='flight';
  root.toggleAttribute('data-playing',view==='flight');
 }
@@ -332,6 +435,7 @@ function intro(){
  setView('intro');wording();
 }
 function wording(){
+ if(mode==='choices')pairRender();
  const short=$('wording').value==='short';
  $('oddPrompt').textContent=short?'Which has a different total?':'Which picture has a different number of dots?';
  $('readPrompt').textContent=short?'How many?':'What number does the tally show?';
@@ -346,6 +450,7 @@ function wording(){
 }
 function change(m){
  cancel();mode=m;$('level').value=m;$('heading').textContent=titles[m];say(titles[m]);
+ if(m==='choices'){setView('choices');initPairs();pairRender();return}
  if(m==='read')return readRound();
  if(m==='odd')return oddRound();
  if(m==='tree'){setView('tree');treeReset();return}
@@ -434,6 +539,12 @@ function score(value,answer){
  action(next==='tree'?'Explore the tree':titles[next],()=>change(next),'outline');
 }
 $('level').onchange=e=>change(e.target.value);
+$('toPairs').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ if(location.hash==='#choices'){change('choices');window.scrollTo(0,0)}
+ else location.hash='choices';
+};
 $('start').onclick=newSequence;$('restart').onclick=runSequence;
 $('mark').onclick=()=>addMark(1);$('undo').onclick=()=>addMark(-1);
 $('check').onclick=()=>score(counter,steps.length);
@@ -557,6 +668,164 @@ function checkOdd(choice){
  action('Another round',oddRound,'primary');
  action('Explore the tree',()=>change('tree'),'outline');
 }
+// Count complete outcomes. Each row represents one first choice.
+const pairTasks=[
+ {name:'How many different outfits can you make?',
+  story:'You have two shirts and three pairs of shorts. An outfit is one shirt with one pair of shorts. Any shirt can go with any shorts.',
+  brief:'Two shirts. Three pairs of shorts. Wear one of each. All pairs work.',
+  rows:[3,3], unit:'outfits',hint:'Keep one shirt. Try all the shorts. Then change the shirt.',
+  why:'Each shirt gives a row of three outfits. The two rows have no outfit in common.'},
+ {name:'At the garden centre',
+  story:'Choose one young tree from oak, birch and ash. Each can go in a round pot or a square pot. How many different tree and pot pairs are there?',
+  brief:'Pick oak, birch or ash. Each fits a round or a square pot. How many pairs?',
+  rows:[2,2,2],unit:'pairs',hint:'Which pots can go with the oak? Try the same for each other tree.',
+  why:'Each of the three trees can go in either of two pots.'},
+ {name:'Over the bridge',
+  story:'Three paths lead from home to a bridge. From the bridge, four paths lead to school. You can follow any first path with any second path. How many routes are there via the bridge?',
+  brief:'Take one of three paths to the bridge. Then take any of four paths to school. How many routes?',
+  rows:[4,4,4],unit:'routes',hint:'Draw the first path. How many ways can you finish that route?',
+  why:'Each of the three ways to reach the bridge has four possible finishes.'},
+ {name:'Toss and spin',
+  story:'Toss a coin, then spin a pointer that lands on 1, 2 or 3. Record the side showing and the number. How many different results could you record?',
+  brief:'Toss a coin. Spin a 1, 2 or 3. How many different results can you get?',
+  rows:[3,3],unit:'results',hint:'List the results starting with heads. Which ones start with tails?',
+  why:'Heads goes with 1, 2 or 3. Tails goes with the same three numbers.'},
+ {name:'What’s for lunch?',
+  story:'Choose a roll or a wrap. Each comes with one filling of your choice. You can have egg, cheese or chicken. How many different lunches can you order?',
+  brief:'Roll or wrap? Pick one filling. Egg, cheese and chicken are available for both. How many lunches?',
+  rows:[3,3],unit:'lunches',hint:'List every roll first. What else can you order?',
+  why:'There are three rolls and three wraps. Each lunch appears just once.'},
+ {name:'One lunch sells out',
+  story:'A roll can have egg, cheese or chicken. A wrap can have egg or cheese. The chicken wrap has sold out. How many different lunches are still available?',
+  brief:'Rolls come with egg, cheese or chicken. Wraps come with egg or cheese only. How many lunches now?',
+  rows:[3,2],unit:'lunches',hint:'Count rolls and wraps separately. Do both have the same number of fillings?',
+  why:'There are three rolls and only two wraps. Multiplying two by three would count a chicken wrap you cannot order.'},
+ {name:'Can the choices change?',
+  story:'Make a two-letter code from the letters A, B, C and D. The two letters must be different. AB and BA count as different codes. How many codes are possible?',
+  brief:'Use A, B, C or D. Pick two different letters in order. AB and BA are different. How many codes?',
+  rows:[3,3,3,3],unit:'codes',hint:'After A you can use B, C or D. What can follow B? Count the options each time.',
+  why:'The letters available change, but there are always three left. Each of the four first letters starts three codes.'}
+];
+const pairStates=pairTasks.map(()=>({entry:'',checked:null,show:false}));
+let pairIndex=0,shirtIndex=-1,pairReady=false,railMessage='';
+const savedOutfits=new Set();
+const shirts=['Striped','Star'],shorts=['Navy','Green','Red'];
+function kitArt(i,j){
+ const shirt=i<0?'':`<path d="M25 4 14 8 2 24 13 32 19 24V52H53V24L59 32 70 24 58 8 47 4Q36 17 25 4Z" fill="${i?'#f3b63f':'#4878c5'}" stroke="#173750" stroke-width="1.7" stroke-linejoin="round"/>
+ <path d="M25 4Q36 22 47 4M19 48H53" fill="none" stroke="#fff" stroke-width="2"/>
+ ${i?'<path d="m36 17 3.6 7.5 8.4 1.2-6 5.9 1.5 8.3-7.5-4-7.5 4 1.5-8.3-6-5.9 8.4-1.2Z" fill="#573e24"/>':'<path d="M20 24H52M20 37H52" stroke="white" stroke-width="6"/>'}`;
+ const bottom=j<0?'':`<path d="M18 56H54L60 86 41 90 36 73 31 90 12 86Z" fill="${['#203962','#138269','#bc3f37'][j]}" stroke="#173750" stroke-width="1.6" stroke-linejoin="round"/>
+ <path d="M18 61H54M36 61l-3 6m3-6 3 6" fill="none" stroke="white" stroke-width="1.6"/>${Array.from({length:j+1},(_,k)=>'<path d="M'+(50-k*3)+' 65l3 17" stroke="white" stroke-width="1.8"/>').join('')}`;
+ return `<svg viewBox="${i<0?'7 53 58 40':j<0?'0 0 72 56':'0 0 72 94'}" aria-hidden="true">${shirt}${bottom}</svg>`;
+}
+function drawRail(){
+ const showAll=pairStates[0].show;
+ $('pairCount').textContent=showAll?'All outfits':savedOutfits.size?'Outfits made · '+savedOutfits.size:'Your outfits';
+ $('pairReset').disabled=!savedOutfits.size&&shirtIndex<0&&!pairStates[0].entry;
+ const rail=$('pairRail');
+ rail.replaceChildren();
+ shirts.forEach((s,i)=>{
+   const row=document.createElement('div');
+   shorts.forEach((t,j)=>{
+     if(!showAll&&!savedOutfits.has(i+'-'+j))return;
+     const figure=document.createElement('figure');
+     figure.innerHTML=kitArt(i,j)+'<figcaption>'+s+'<br>'+t+'</figcaption>';
+     row.appendChild(figure);
+   });
+   if(row.children.length)rail.appendChild(row);
+ });
+ if(!rail.children.length)rail.innerHTML='<svg id="railEmpty" viewBox="0 0 140 94" aria-hidden="true"><path d="M58 19a12 12 0 1 1 12 12v8L13 69q-8 7 3 8h108q11-1 3-8L70 39" stroke="#6b948b" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg>';
+ $('pairHint').textContent=showAll?'Why is each outfit shown exactly once?':railMessage||(shirtIndex<0?'Pick a shirt to start.':'Try different shorts with this shirt.');
+}
+function selectShirt(i){
+ shirtIndex=i;
+ Array.from($('pairShirts').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ railMessage='';pairStates[0].show=false;pairRender();
+}
+function putOutfit(j){
+ const key=shirtIndex+'-'+j;
+ if(shirtIndex<0){$('pairHint').textContent='Choose a shirt first, then pick shorts.';return}
+ const duplicate=savedOutfits.has(key);
+ savedOutfits.add(key);
+ railMessage=duplicate?'Already recorded. Change one item.':shirts[shirtIndex]+' shirt with '+shorts[j].toLowerCase()+' shorts recorded.';
+ pairStates[0].show=false;pairRender();
+}
+function initPairs(){
+ if(pairReady)return;
+ pairReady=true;
+ for(const [items,target,select] of [[shirts,'pairShirts',selectShirt],[shorts,'pairShorts',putOutfit]]){
+   items.forEach((label,i)=>{
+     const b=document.createElement('button'),shirt=items===shirts;
+     b.innerHTML=(shirt?kitArt(i,-1):kitArt(-1,i))+'<span>'+label+'</span>';
+     b.setAttribute('aria-label',label+(shirt?' shirt':' shorts'));
+     if(shirt)b.setAttribute('aria-pressed','false');
+     b.onclick=()=>select(i);$(target).appendChild(b);
+   });
+ }
+ $('pairReset').onclick=()=>{
+    savedOutfits.clear();pairStates[0]={entry:'',checked:null,show:false};
+    selectShirt(-1);$('pairShirts').firstElementChild.focus();
+ };
+ $('pairAnswer').oninput=()=>{
+   const state=pairStates[pairIndex];
+   state.entry=$('pairAnswer').value;state.checked=null;state.show=false;pairRender();
+ };
+ $('pairForm').onsubmit=e=>{
+   e.preventDefault();
+   const state=pairStates[pairIndex],raw=state.entry.trim();
+   if(!/^[0-9]+$/.test(raw)){
+     $('pairFeedback').textContent='Enter a whole number to try it.';$('pairAnswer').focus();return;
+   }
+   state.checked=Number(raw);
+   state.show=state.checked===pairTotal(pairTasks[pairIndex]);
+   pairRender();
+   if(!state.show)$('pairAnswer').select();
+ };
+ $('pairToggle').onclick=()=>{
+   const state=pairStates[pairIndex];state.show=!state.show;pairRender();
+ };
+ $('pairNext').onclick=()=>pairGo(1);
+ $('pairPrev').onclick=()=>pairGo(-1);
+}
+function pairGo(delta){
+ pairIndex+=delta;pairRender();$('pairQuestion').focus({preventScroll:true});window.scrollTo(0,0);
+}
+function pairTotal(task){return task.rows.reduce((a,b)=>a+b,0)}
+function pairRender(){
+ const task=pairTasks[pairIndex],state=pairStates[pairIndex],short=$('wording').value==='short';
+ const total=pairTotal(task),m=task.rows.length,n=task.rows[0],uniform=task.rows.every(r=>r===n);
+ const attempted=state.checked!==null,first=pairIndex===0,last=pairIndex===pairTasks.length-1;
+ $('pairQuestion').textContent=task.name;
+ $('pairStory').textContent=short?task.brief:task.story;
+ $('pairStudio').hidden=!first;
+ if(first)drawRail();
+ if($('pairAnswer').value!==state.entry)$('pairAnswer').value=state.entry;
+ let feedback='';
+ if(attempted){
+   if(state.checked===total)feedback='Correct. How can you be sure you counted each possibility once?';
+   else if(uniform&&state.checked===m+n&&first)feedback='You counted the five items of clothing. Count complete outfits instead. Try again.';
+   else if(!uniform&&state.checked===m*n)feedback='Which lunch did you count that you can no longer order? Try again.';
+   else feedback=task.hint+' Try again.';
+ }
+ $('pairFeedback').textContent=feedback;
+ $('pairToggle').hidden=!attempted;
+ $('pairToggle').textContent=state.show?'Hide working':'Show working';
+ $('pairToggle').setAttribute('aria-expanded',String(state.show));
+ $('pairWorking').hidden=!state.show;
+ $('pairSum').innerHTML=task.rows.join(' + ')+(uniform?' = '+m+' × '+n:'')+' = <strong>'+total+' '+task.unit+'</strong>';
+ $('pairExplain').textContent=task.why;
+ $('pairRule').hidden=!first;
+ $('pairLaw').innerHTML=short?
+ 'There are <i>M</i> first choices. <strong>For each</strong> one, there are <i>N</i> second choices. Multiply to count the different pairs.':
+ 'If there are <i>M</i> ways to make the first choice and <i>N</i> ways to make the second <strong>for each</strong> first choice, there are <i>MN</i> different pairs.';
+ $('pairNav').hidden=first&&!attempted;
+ $('pairPrev').hidden=first;
+ $('pairProgress').textContent=first?'':pairIndex+' of '+(pairTasks.length-1);
+ $('pairNext').hidden=!attempted||last;
+ $('pairNext').textContent=first?'Try examples →':'Next →';
+ $('pairFurther').hidden=!last||!attempted;
+}
+
 new ResizeObserver(redrawOdd).observe($('oddGrid'));
 $('wording').onchange=wording;
 wording();
@@ -565,7 +834,10 @@ function route(){
  change(Object.prototype.hasOwnProperty.call(titles,key)?key:'odd');
 }
 if(location.protocol==='file:')$('download').hidden=true;
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{
+ route();
+ if(mode==='choices'){$('pairQuestion').focus({preventScroll:true});window.scrollTo(0,0)}
+});
 route();
 })();
 </script>
