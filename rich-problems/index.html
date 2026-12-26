@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving dots · First Steps</title>
+<meta name="description" content="Six connected maths problems for first years, from following moving dots to counting what you cannot see.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#131f2e;--muted:#415b68;--edge:#cfdbda;--green:#006654;--blue:#1257ad;--paper:#f5f9f8}
+body{margin:0;color:var(--ink);background:var(--paper);font:1.04rem/1.46 'Aptos','Segoe UI',system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.2em}
+header{background:white;border-bottom:1px solid var(--edge)}
+nav,main,footer{width:min(94%,820px);margin:auto}
+nav,footer,.row,.controls,.brand,.box,.actions{display:flex;align-items:center;gap:12px}
+nav,footer,.row{justify-content:space-between}
+nav{padding:10px 0}
+.brand{text-decoration:none;letter-spacing:-.04em;font:700 1.4rem Georgia,serif;gap:8px;white-space:nowrap}
+.brand svg{height:30px;width:30px}
+button,input,select{font:inherit;color:inherit;background:white;min-height:46px;border:1.4px solid #aebfbe;border-radius:10px;padding:8px 14px;touch-action:manipulation}
+button,select{cursor:pointer;font-weight:600}
+select{max-width:49vw;padding:6px 8px;font-size:.95rem}
+button:enabled:hover,select:hover{border-color:var(--green);background:#eef9f4}
+button:disabled{cursor:default}
+button.primary{color:white;background:var(--green);border-color:var(--green)}
+button.primary:hover:enabled{background:#004e41}
+button:active:enabled{transform:translateY(1px)}
+:focus-visible{outline:3px solid #0782bc;outline-offset:3px}
+main{padding:24px 0 12px}
+.kicker{margin:0;color:var(--green);font-weight:750;font-size:.77rem;letter-spacing:.13em;text-transform:uppercase}
+h1{font:700 clamp(1.7rem,5vw,2.4rem)/1.14 Georgia,serif;letter-spacing:-.025em;margin:.2em 0 .45em}
+#prompt{margin:0 0 16px;font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:68ch}
+#field{border:1.5px solid var(--edge);background:#fff;border-radius:18px;overflow:hidden}
+#field svg{display:block;width:100%;height:clamp(195px,38vh,330px);margin:auto}
+#field svg.scene{height:clamp(213px,39vh,332px)}
+#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+#choices button{min-width:0;display:flex;align-items:center;justify-content:center;gap:clamp(3px,.6vw,7px);padding:8px 2px;min-height:58px}
+#choices i{display:block;width:clamp(7px,1.55vw,13px);aspect-ratio:1;border-radius:50%;background:#204f76}
+#choices button[aria-pressed=true]{border:2px solid var(--green);background:#ddf6e8}
+#choices button[aria-pressed=true] i{background:var(--green)}
+#compare,#response{padding-top:12px}
+#explain{color:var(--green);font-weight:600;margin:0 0 10px}
+.controls,.actions,.box,footer{flex-wrap:wrap}
+.controls{justify-content:center;gap:9px}
+.box{justify-content:center;margin-top:16px}
+.box label{font-weight:600}
+input{width:5.5em;text-align:center;border-color:#587282}
+#reply{color:var(--green);font-weight:650;margin:0 0 10px}
+#working{padding:14px 18px;border-left:4px solid var(--blue);background:#edf5ff;border-radius:0 10px 10px 0;color:var(--blue);margin-top:14px}
+#working p{margin:0 0 8px}
+#answer{display:inline-block;font-weight:700;border:1px solid;padding:4px 11px;border-radius:6px}
+#stretch{font-weight:600;color:var(--green);margin:14px 0}
+#connections{margin:16px 0 4px;display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap}
+#connections a{color:var(--green);font-weight:650}
+footer{margin-top:16px;border-top:1px solid var(--edge);padding:12px 0 20px;color:var(--muted);font-size:.87rem;gap:8px 16px}
+footer a{display:flex;align-items:center;min-height:44px}
+footer select{font-size:.875rem;min-height:44px}
+footer label{display:flex;align-items:center;gap:6px}
+#speed{font-size:.875rem;padding:6px 10px;display:inline-flex;align-items:center;gap:7px;min-height:44px}
+#speed::before{content:'';border:1.5px solid currentColor;width:12px;height:12px;border-radius:3px}
+#speed[aria-pressed=true]::before{background:var(--green);box-shadow:inset 0 0 0 2px white}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:550px){
+ nav{gap:4px}.brand{font-size:1.11rem;gap:5px}.brand svg{width:24px}
+ nav select{font-size:.89rem}main{padding:15px 0 4px}
+ #field svg{height:clamp(216px,36vh,285px)}#field svg.scene{height:clamp(192px,59vw,255px)}
+ #choices{gap:6px}#choices button{min-height:52px}
+ .controls,.box,.actions{gap:8px}
+ .controls button,.actions button{padding:8px 10px;font-size:.94rem}
+ footer{gap:6px 12px;font-size:.83rem}footer select,#speed{font-size:.8rem}
+ .box label{flex:0 0 100%;text-align:center}
+}
+@media(max-height:550px) and (orientation:landscape){#field svg,#field svg.scene{height:158px}main{padding-top:8px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Choose a problem">
+<a href="../#2.1" class="brand" aria-label="First Steps · Number apps"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 7V37M37 7V37M7 7L37 37M7 37L37 7" stroke="#969696" stroke-width="2" fill="none"/><circle cx="7" cy="7" r="6" fill="#db352c"/><circle cx="37" cy="7" r="6" fill="#359844"/><circle cx="7" cy="37" r="6" fill="#2779c9"/><circle cx="37" cy="37" r="6" fill="#1d1d1f"/><circle cx="22" cy="22" r="6" fill="#898989"/></svg> First Steps</a>
+<select aria-label="Choose a problem" id="menu">
+<option value="move">Moving dots</option>
+<option value="strips">Light strips</option>
+<option value="border">The frame</option>
+<option value="grid">Missing corner</option>
+<option value="cube">Hidden cubes</option>
+<option value="signal">The signal</option>
+</select>
+</nav></header>
+<main>
+<p class="kicker" id="topic">Counting</p>
+<h1 id="title">How many dots?</h1>
+<p id="prompt" hidden></p>
+<div id="field"><svg id="stage" role="img"></svg></div>
+<div id="choices" role="group" aria-label="Choose a matching row of dots"></div>
+<div id="compare" hidden>
+<p id="explain" aria-live="polite"></p>
+<div class="controls"><button id="colour">One colour</button><button id="check" class="primary">Check my choice</button></div>
+</div>
+<form id="trial" hidden>
+<div class="box"><label for="entry" id="unit">Your answer</label><input id="entry" inputmode="numeric" autocomplete="off" maxlength="5" required pattern="[0-9]+" title="Use a whole number"><button class="primary">Check</button></div>
+</form>
+<div id="response" hidden>
+<p id="reply" role="status"></p>
+<div class="actions">
+<button id="retry">Try again</button>
+<button id="reveal" aria-controls="working" aria-expanded="false">Show reasoning</button>
+<button class="primary" id="again">Another round</button>
+</div>
+<div id="working" hidden><p id="method"></p><strong id="answer"></strong></div>
+<p id="stretch"></p>
+<div id="connections"></div>
+</div>
+<noscript>Switch on JavaScript to run the activities.</noscript>
+</main>
+<footer>
+<button id="speed" type="button" aria-pressed="false">Slow motion</button>
+<label>Wording<select id="words"><option value="standard">Standard</option><option value="short">Short</option></select></label>
+<a href="https://ronandownes.github.io/maths-book-pretext/jc-looking-at-numbers.html#looking-one-dot-each">Book lesson</a>
+<a href="https://www.curriculumonline.ie/junior-cycle/junior-cycle-subjects/mathematics/expectations-for-students/">Learning outcomes</a>
+</footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const show=(id,on)=>by(id).hidden=!on;
+const say=(id,s)=>by(id).textContent=s;
+const blue='#205882', green='#006654', amber='#ab4a00', red='#a02c64';
+const item={
+ move:{
+  topic:'Counting', title:'How many dots?', next:['../number/keeping-track/#watch','#strips'],
+  follow:['What helped you recognise a dot you had already counted?','How did you recognise the same dot?']
+ },
+ strips:{
+  topic:'Grouping',title:'Light strips',answer:2,unit:'Number of ways',next:['#border','../number/keeping-track/#odd'],
+  prompt:['A sign uses exactly 59 lights. Each strip holds either 5 or 7 lights and must be full. How many different combinations of strips work? Changing their order counts as the same combination.',
+  'Use all 59 lights. Fill strips of 5 or 7. How many combinations work? Ignore the order of the strips.'],
+  alt:'A strip of five lights and a strip of seven lights, shown as samples.',
+  feedback:['Can the lights left after choosing the sevens all go into fives?','After the sevens, do the rest fit in fives?'],
+  method:['Two strips of 7 leave 45 lights, enough for nine strips of 5. Swap seven fives for five sevens to get another combination. From 0 to 8 strips of 7, only 2 and 7 leave a multiple of 5.',
+  'Try 0 to 8 strips of 7. Only 2 and 7 leave a multiple of 5. Check both totals.'],
+  result:'9 × 5 + 2 × 7 = 59     and     2 × 5 + 7 × 7 = 59',
+  follow:['If the sign loses one light, how many combinations will still work?','What changes with 58 lights?']
+ },
+ border:{
+  topic:'Counting once',title:'The frame',answer:24,unit:'Lights that work',next:['#cube','#grid'],
+  prompt:['A display has 7 rows of 8 lights. Only the outside edge is switched on. Two opposite corner lights have failed. How many lights shine?',
+  'There are 7 rows of 8 lights. Switch on the outside edge only. Two opposite corners are broken. How many shine?'],
+  alt:'Seven rows of eight unlit lamps. The top left and bottom right lamps are crossed out.',
+  feedback:['Where do the top and bottom rows meet the sides? Check what happened to those lights.','Check the corner lights. Did you count any twice?'],
+  method:['The top and bottom rows each have 7 working lights. Between these rows, each side has 5. These four groups have no lights in common.',
+  'Top and bottom give 7 each. Each side gives 5 more between those rows.'],
+  result:'7 + 7 + 5 + 5 = 24 lights',
+  follow:['The same 56 lights are rearranged in 4 rows of 14. With two opposite corners still out, would more lights shine?','Try 4 rows of 14. Two opposite corners still fail. Do more shine?']
+ },
+ grid:{
+  topic:'Later · Place value',title:'Missing corner',answer:68,unit:'Missing number',next:['#border','#cube'],
+  prompt:['A piece of a hundred square has torn away. The original rows read from left to right, 1 to 10, then 11 to 20, and so on. Which number belongs in the opposite corner?',
+  'The whole chart has 10 numbers per row. It starts at 1 and runs left to right. Here is a piece. What number goes in the far corner?'],
+  alt:'A cut-out with four rows and five columns. The top left square holds 34. The bottom right is unknown.',
+  feedback:['Trace the spaces between the cells. How many times does your finger move?','Count your moves. Start with your finger on 34.'],
+  method:['From 34, four moves to the right take you to 38. Three rows down add 30. Going down first takes you to 64 and then four steps right give the same answer.',
+  'Move right 4 spaces to 38. Move down 3 rows. Each row adds 10. Or move down to 64 first, then right 4.'],
+  result:'34 + 4 + 30 = 68',
+  follow:['Keep the same piece and starting number. What would change if the whole chart had eight columns?','What if the full chart had 8 columns and the piece still began at 34?']
+ },
+ cube:{
+  topic:'Counting out of sight',title:'Behind the front face',answer:18,unit:'Most cubes hidden',next:['#border','#signal'],
+  prompt:['This is the front of a solid rectangular block of small cubes. It is at most three cubes deep. What is the greatest number of small cubes hidden from this view?',
+  'A solid block is made of small cubes. You see the front. It is 1, 2 or 3 cubes deep. At most, how many cubes are hidden?'],
+  alt:'Front view of the block. Three rows of three square faces. Its depth is hidden.',
+  feedback:['Which layer is already in view? The question asks only for cubes behind it.','Leave out the front layer. Count only the hidden cubes.'],
+  method:['The front layer contains 9 cubes. At most two more layers can lie behind it. Both can be full, so the greatest hidden number is attainable.',
+   'There are 9 cubes in front. At most 2 more layers can be hidden. Each has 9 cubes.'],
+  result:'2 × 9 = 18 hidden cubes',
+  follow:['List every possible total number of cubes. What one extra view would tell you the exact total?','Which totals are possible? What other view would settle it?']
+ },
+ signal:{
+  topic:'Extra challenge · Certainty',title:'The signal',answer:10,unit:'Number of flashes',next:['#move','#strips'],
+  prompt:['A beacon flashes blue, green or orange in any order. An alarm sounds as soon as one colour has appeared four times, even if other colours came between. How many flashes guarantee the alarm has sounded?',
+  'Each flash is blue, green or orange. Any order is possible. The fourth flash of any one colour sets off an alarm. The flashes need not be consecutive. By which flash must the alarm have sounded?'],
+  alt:'A key showing the three possible signals, marked B for blue, G for green and O for orange.',
+  feedback:['Can you arrange the flashes so that the alarm stays silent for as long as possible?','How long can you avoid four of one colour?'],
+  method:['Three flashes of each colour give nine without an alarm. This shows nine can fail. The next flash has to be a fourth of one of those colours. Any other arrangement that reaches four earlier has already set off the alarm.',
+  'Three of each colour make 9 flashes without an alarm. One more flash must give 4 of a colour. Other orders may set it off earlier.'],
+  result:'3 + 3 + 3 + 1 = 10 flashes',
+  follow:['Can the alarm first sound on every flash from the fourth to the tenth? Convince a partner.','Can the first alarm happen at 4, 5, 6, 7, 8, 9 and 10? Show how.']
+ }
+};
+const text=(x)=>x[by('words').value==='short'?1:0];
+const svg=by('stage');
+let key='move', choice=0, feedback=null, many=false, dots=[], frame=0, previous=0;
+let slow=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const circle=(x,y,r,fill,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+const label=(x,y,s,size=22)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central" font-weight="650" fill="#152f45">'+s+'</text>';
+function diagram(){
+ let html='';
+ svg.setAttribute('viewBox','0 0 440 270');
+ svg.setAttribute('aria-label',item[key].alt);
+ if(key==='strips'){
+  for(const [n,y] of [[5,86],[7,182]]){
+   const start=220-(n-1)*24;
+   html+='<rect x="'+(start-25)+'" y="'+(y-28)+'" width="'+(n*48+2)+'" height="56" rx="15" fill="#eff5f5" stroke="#90aeb7"/>';
+   for(let j=0;j<n;j++)html+=circle(start+48*j,y,14,blue);
+  }
+ }
+ if(key==='border'){
+  for(let y=0;y<7;y++)for(let x=0;x<8;x++){
+   const a=101+34*x,b=33+34*y;
+   html+=circle(a,b,10,'#f3f8fa','#49748b');
+   if(x+y===0||x+y===13)html+='<path d="M-9 -9L9 9M-9 9L9 -9" transform="translate('+a+' '+b+')" stroke="#792645" stroke-width="3.5"/>';
+  }
+ }
+ if(key==='grid'||key==='cube'){
+  const grid=key==='grid',cols=grid?5:3,rows=grid?4:3,s=grid?54:69;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const x=220+(i-cols/2)*s,y=135+(j-rows/2)*s;
+   const symbol=!grid?'':i+j===0?'34':i+j===7?'?':'';
+   html+='<rect x="'+x+'" y="'+y+'" width="'+s+'" height="'+s+'" fill="'+(grid?(symbol?'#d8f3ec':'#f9fcff'):'#d5e8f7')+'" stroke="#43637d" stroke-width="2"/>';
+   if(symbol)html+=label(x+s/2,y+s/2,symbol,26);
+  }
+ }
+ if(key==='signal'){
+  [blue,green,amber].forEach((colour,i)=>{
+   const x=106+114*i;
+   html+=circle(x,125,37,colour)+label(x,201,['B','G','O'][i],24);
+  });
+ }
+ svg.innerHTML=html;
+}
+const colours=[blue,green,amber,red];
+const marks=['M-6 0H6','M0 -6V6','M-5 5L5 -5','M-4 -4L4 4 M-4 4L4 -4'];
+const field={w:560,h:310,r:16};
+function resize(){
+ if(key!=='move')return;
+ const bounds=svg.getBoundingClientRect();
+ const newWidth=Math.max(270,Math.round(310*bounds.width/Math.max(1,bounds.height)));
+ for(const p of dots)p.x=field.r+(p.x-field.r)*(newWidth-2*field.r)/(field.w-2*field.r);
+ field.w=newWidth;
+ svg.setAttribute('viewBox','0 0 '+field.w+' 310');
+}
+function advance(particles,box,dt){
+ const r=box.r;
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt}
+ for(let step=0;step<3;step++){
+  for(let i=0;i<particles.length;i++){
+   const a=particles[i];
+   for(let j=0;j<i;j++){
+    const b=particles[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+    if(d>=2*r)continue;
+    const nx=d?dx/d:1,ny=d?dy/d:0,gap=(2*r-d)/2;
+    a.x-=nx*gap;a.y-=ny*gap;b.x+=nx*gap;b.y+=ny*gap;
+    const rel=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+    if(rel<0){a.vx+=rel*nx;a.vy+=rel*ny;b.vx-=rel*nx;b.vy-=rel*ny}
+   }
+  }
+  for(const p of particles){
+   if(p.x<r){p.x=r;p.vx=Math.abs(p.vx)}
+   if(p.y<r){p.y=r;p.vy=Math.abs(p.vy)}
+   if(p.x>box.w-r){p.x=box.w-r;p.vx=-Math.abs(p.vx)}
+   if(p.y>box.h-r){p.y=box.h-r;p.vy=-Math.abs(p.vy)}
+  }
+ }
+}
+function draw(){
+ for(const p of dots)p.node.setAttribute('transform','translate('+p.x+' '+p.y+')');
+}
+function paint(){
+ dots.forEach((p,i)=>{
+  p.node.innerHTML=circle(0,0,field.r,many?colours[i]:blue)+(many?'<path d="'+marks[i]+'" stroke="white" fill="none" stroke-width="3.3" stroke-linecap="round"/>':'');
+ });
+ const alt=many?['blue dot with a dash','green dot with a vertical line','orange dot with a diagonal','purple dot with a cross'].slice(0,dots.length):dots.map(()=>'blue dot');
+ svg.setAttribute('aria-label','In motion. '+alt.join(', ')+'.');
+ say('colour',many?'One colour':'Different colours');
+}
+function animate(now){
+ const elapsed=previous?Math.min(.045,(now-previous)/1000):0;
+ previous=now;
+ for(let i=0;i<3;i++)advance(dots,field,elapsed*(slow ? .32 : 1)/3);
+ draw();frame=requestAnimationFrame(animate);
+}
+function moving(){
+ dots=[];resize();svg.replaceChildren();
+ const count=3+Math.floor(Math.random()*2);
+ for(let i=0;i<count;i++){
+  const node=document.createElementNS(svg.namespaceURI,'g');
+  const angle=(Math.random()*.61+.18)*Math.PI/2;
+  const speed=128+38*Math.random();
+  const x=(i%2 ? .69 : .20)+Math.random()*.1,y=(i>1 ? .66 : .18)+Math.random()*.12;
+  svg.appendChild(node);
+  dots.push({x:x*field.w,y:y*field.h,vx:speed*Math.cos(angle)*(i%2?-1:1),vy:speed*Math.sin(angle)*(i>1?-1:1),node});
+ }
+ previous=0;paint();draw();frame=requestAnimationFrame(animate);
+}
+function pick(n){
+ if(!choice){many=true;paint()}
+ choice=n;
+ for(const b of by('choices').children)b.setAttribute('aria-pressed',String(+b.value===n));
+ show('compare',true);copy();
+}
+for(let n=2;n<=5;n++){
+ const b=document.createElement('button');b.value=String(n);
+ b.setAttribute('aria-label',Array(n).fill('dot').join(', '));
+ b.innerHTML='<i></i>'.repeat(n);b.onclick=()=>pick(n);by('choices').append(b);
+}
+function copy(){
+ const m=item[key],short=by('words').value==='short';
+ say('topic',m.topic);say('title',m.title);
+ if(m.prompt)say('prompt',text(m.prompt));
+ if(!m.prompt&&choice)say('explain',short?'Same dots. Change your choice if you like.':'The same dots are still moving. Would you keep your first choice?');
+ if(m.unit)say('unit',m.unit);
+ say('check',short?'Check':'Check my choice');
+ say('reveal',by('working').hidden?(short?'Show why':'Show reasoning'):'Hide reasoning');
+ if(feedback===null)return;
+ say('reply',feedback?(short?'Correct.':'That’s right. Can you explain why?'):(key==='move'?'Look again. Your row has '+(choice>dots.length?'too many dots.':'too few dots.'):text(m.feedback)));
+ say('method',key==='move'?(short?'Follow each mark once.':'Match each moving dot to one place in the row. The same dot stays in the count when it changes direction.'):text(m.method));
+ say('answer',key==='move'?dots.length+' moving dots':m.result);
+ say('stretch',text(m.follow));
+}
+function check(value){
+ if(feedback!==null)return;
+ const movingNow=key==='move';
+ feedback=value===(movingNow?dots.length:item[key].answer);
+ if(movingNow){
+  for(const b of by('choices').children)b.disabled=true;
+  many=true;paint();
+ }else by('entry').readOnly=true;
+ show('compare',false);show('response',true);
+ by('trial').querySelector('button').disabled=true;
+ show('retry',!feedback);show('again',movingNow);
+ show('stretch',feedback);show('connections',feedback);copy();
+ by(feedback?'reveal':'retry').focus({preventScroll:true});
+}
+function retry(){
+ feedback=null;
+ show('response',false);show('working',false);by('reveal').setAttribute('aria-expanded','false');
+ if(key==='move'){
+  for(const b of by('choices').children)b.disabled=false;
+  show('compare',true);by('choices').children[choice-2].focus();
+ }else{
+  by('entry').readOnly=false;by('trial').querySelector('button').disabled=false;
+  by('entry').focus();by('entry').select();
+ }
+}
+function openProblem(){
+ cancelAnimationFrame(frame);
+ const part=location.hash.slice(1);
+ key=Object.hasOwn(item,part)?part:'move';
+ const m=item[key],isMove=key==='move';
+ by('menu').value=key;document.title=m.title+' · First Steps';
+ feedback=null;choice=0;many=false;
+ for(const b of by('choices').children){b.disabled=false;b.setAttribute('aria-pressed','false')}
+ by('entry').value='';by('entry').readOnly=false;by('trial').querySelector('button').disabled=false;
+ show('trial',!isMove);show('prompt',!isMove);show('choices',isMove);show('speed',isMove);
+ for(const id of ['compare','working','response'])show(id,false);
+ by('reveal').setAttribute('aria-expanded','false');
+ by('speed').setAttribute('aria-pressed',String(slow));
+ svg.setAttribute('class',isMove?'':'scene');
+ if(isMove)moving();else diagram();
+ by('connections').replaceChildren();
+ for(const path of m.next){
+  const link=document.createElement('a');link.href=path;
+  const topic=path.startsWith('#')?item[path.slice(1)].title:path.endsWith('#watch')?'Disappearing dots':'Odd one out';
+  link.textContent=topic+' →';by('connections').append(link);
+ }
+ copy();window.scrollTo(0,0);
+}
+by('check').onclick=()=>{if(choice)check(choice)};
+by('words').onchange=copy;
+by('colour').onclick=()=>{many=!many;paint()};
+by('speed').onclick=()=>{slow=!slow;by('speed').setAttribute('aria-pressed',String(slow))};
+by('trial').onsubmit=e=>{e.preventDefault();if(by('entry').value!=='')check(Number(by('entry').value))};
+by('retry').onclick=retry;
+by('again').onclick=()=>{openProblem();by('choices').children[0].focus({preventScroll:true})};
+by('reveal').onclick=()=>{
+ const open=by('working').hidden;
+ show('working',open);by('reveal').setAttribute('aria-expanded',String(open));
+ show('stretch',open||feedback);show('connections',open||feedback);copy();
+};
+by('menu').onchange=e=>{location.hash=e.target.value};
+window.addEventListener('hashchange',openProblem);
+new ResizeObserver(resize).observe(svg);
+openProblem();
+</script>
+</body>
+</html>
