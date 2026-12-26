@@ -1,6 +1,6 @@
 # Moving dots · Rich problems
 
-[First Steps](https://ronandownes.github.io/maths-book-pretext/jc-looking-at-numbers.html#looking-one-dot-each) • [Junior Cycle Number](https://ronandownes.github.io/apps/#2.1) • [Student activity](https://ronandownes.github.io/apps/rich-problems/)
+[First Steps](https://ronandownes.github.io/maths-book-pretext/looking-counting.html) • [Junior Cycle Number](https://ronandownes.github.io/apps/#2.1) • [Student activity](https://ronandownes.github.io/apps/rich-problems/)
 
 ## Classroom sequence
 
