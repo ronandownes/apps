@@ -20,7 +20,7 @@ input{width:7em}#zoom{background:white;border-radius:18px;margin-top:16px;text-a
 <nav><a href="../../">‹ Maths apps</a><a href="../dot-match/">Dot match →</a></nav>
 <header><h1>Place value</h1><div id="examples"><button data-mode="0">Build</button><button data-mode="1">10</button><button data-mode="2">100</button><button data-mode="3">1,000</button></div></header>
 <main id="build">
-<p>Use + and − to change one place at a time.</p>
+<p>A unit, a row of ten, a square of one hundred and a cube of one thousand. Change one place at a time.</p>
 <form class="controls"><div><input id="entry" aria-label="Whole number from zero to 9999" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" required> <button class="primary">Show</button></div><div><button type="button" id="flip">14 ⇄ 41</button> <button type="button" id="clear">Clear</button></div></form>
 <div id="mat"></div><div id="sum" role="status"></div>
 </main>
@@ -28,7 +28,7 @@ input{width:7em}#zoom{background:white;border-radius:18px;margin-top:16px;text-a
 <p id="prompt"></p><div id="zoom"><b id="label" role="status"></b><div id="picture"></div><button class="primary" id="swap"></button></div>
 </main>
 <script>
-const $=id=>document.getElementById(id),names=['Units','Tens','Hundreds','Thousands'],inks=['#915216','#087466','#235db0','#7043aa'],fills=['#ffc15e','#58d6b7','#80b8ff','#b598ed'];
+const $=id=>document.getElementById(id),names=['Units','Tens','Hundreds','Thousands'],inks=['#202020','#b4232a','#23783a','#175cb4'],fills=['#dedede','#f5b5b5','#b2dfb6','#a5ccf7'];
 const fmt=x=>x.toLocaleString('en-IE');
 function block(k){
  let w=k?10:1,h=k>=2?10:1,z=k===3?10:1;
@@ -55,7 +55,7 @@ function draw(k,n,large=false){
  }
  return s+'</svg>'
 }
-let value=1234,mode=0,split=false;
+const requested=new URLSearchParams(location.search).get('value');let value=requested!==null&&/^\d{1,4}$/.test(requested)?Number(requested):2345,mode=0,split=false;
 for(let k=3;k>=0;k--){
  let el=document.createElement('section');el.style.color=inks[k];
  el.innerHTML='<b>'+names[k]+'</b><strong></strong><div></div>';
