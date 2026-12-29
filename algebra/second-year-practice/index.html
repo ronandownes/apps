@@ -75,7 +75,11 @@ const groups=[
 {q:'€500 earns 3.2% each year. What is it worth after two years? Round to cent.',label:'Amount in euro',a:532.51,s:['3.2% is 0.032, so the multiplier is 1.032.','Apply the same multiplier for each year: 500 × 1.032².','The exact amount is €532.512; rounded to cent, it is €532.51.']}
 ]}];
 const $=id=>document.getElementById(id);
-const state={group:0,item:0,shown:0};
+// Section links select the existing stage and question without changing the full sequence.
+const starts=new Map([['ratio',[3,0]],['circle',[4,0]],['triangle',[4,2]],
+  ['garden',[4,3]],['discount',[5,0]],['markup',[5,1]],['interest',[6,0]]]);
+const [group,item]=starts.get(new URLSearchParams(location.search).get('start'))||[0,0];
+const state={group,item,shown:0};
 const stageEls=groups.map((g,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+g.title; b.addEventListener('click',()=>{state.group=i;state.item=0;render(true)});li.append(b);$('stages').append(li);return b});
 function current(){return groups[state.group].items[state.item]}
 function render(focus=false){

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apps · Well Connected</title>
-<meta name="description" content="Find a maths app by learning outcome. Start with Junior Cycle steps 1–5 or Leaving Cert steps 6–10, then explore Transition Year, classroom tools and science.">
+<meta name="description" content="Browse Junior Cycle maths by section or learning outcome. Find activities, book lessons and past paper questions, or open Leaving Cert, Transition Year and science apps.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3dots">
 <style>
 :root{color-scheme:light;--green:#006554;--ink:#1d211f;--sub:#55615d;--rule:#dfe5e2;--wash:#eef6f2}
@@ -150,6 +150,55 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
  .bar h1{display:none}
  .toolbar{gap:4px}
 }
+.jumpbar,.trail,.references,.course-row,.switcher,.overview{display:flex;align-items:center;gap:12px}
+.jumpbar,.trail,.course-row,.overview{justify-content:space-between}
+.jumpbar{margin:16px 0 0;flex-wrap:wrap}
+.jumpbar select{height:42px;width:min(100%,360px);padding:0 10px;border:1px solid #bec9c3;border-radius:6px;max-width:100%;font-size:15px;text-overflow:ellipsis}
+.switcher{background:#edf2ef;padding:3px;gap:3px;border-radius:7px;line-height:1.3}
+.switcher a{font-size:14px;padding:8px 13px;border-radius:5px;font-weight:595}
+.switcher a[aria-current]{background:white;box-shadow:0 1px 3px #102f221c;color:var(--ink)}
+.overview{padding:9px 8px;line-height:1.3}
+.overview span+span{font-size:12px;color:var(--sub)}
+.outline{font-size:14px;background:#f6f9f7;border-radius:5px;margin-bottom:6px}
+.outline[aria-current]{box-shadow:inset 3px 0 var(--green)}
+.section-block{margin:25px 0}
+.section-block .outcome{margin:0 0 6px;align-items:baseline;flex-wrap:wrap;gap:5px 15px}
+.section-block .outcome h3{flex:1 1 270px;line-height:1.27}
+.section-block h3 a{display:flex;align-items:baseline;gap:11px;font:inherit;white-space:normal;color:inherit;text-decoration:none}
+.section-block h3 a:hover{text-decoration:underline}
+.section-block .code{font-weight:680;min-width:2.6em;font-size:15px;line-height:1.55}
+.references{flex-wrap:wrap;gap:4px 12px}
+.references a{color:var(--green);font-size:14px;text-decoration:underline;white-space:nowrap;line-height:1.8}
+.think{font-size:16px;margin:9px 0 12px;max-width:70ch;line-height:1.5}
+.also{font:500 12px/1.3 system-ui;color:var(--sub);margin-left:8px;white-space:nowrap}
+.think strong{display:block;color:var(--green);font-size:14px;margin-bottom:3px}
+.section-block .links{border-top:1px solid var(--rule)}
+.section-block .activity{padding-left:6px}
+.section-block .activity:nth-child(odd):last-child{grid-column:1/-1}
+.section-block .activity:only-child{padding-block:11px}
+.trail{flex-wrap:wrap;font-size:15px;line-height:1.7;border-top:1px solid var(--rule);padding:15px 0}
+.trail a,.course-row{min-height:40px;display:flex;align-items:center}
+.course-row{border-bottom:1px solid var(--rule);padding:12px 4px;line-height:1.35;justify-content:flex-start}
+.course-row .code{width:3.3em;flex:none;color:var(--green);font-weight:650}
+.course-row .amount{white-space:nowrap;font-size:13px;color:var(--sub);margin-left:auto}
+.course-row:hover{background:#f5f9f7}
+.outline-note{font-size:14px;color:var(--sub);margin:13px 0 5px}
+@media(max-width:1060px) and (min-width:851px){.jumpbar select{width:100%;flex:1 1 200px}}
+@media(max-width:610px){
+ .section-block{margin:21px 0}
+ .section-block h3 a{gap:4px}
+ .section-block .outcome h3{flex-basis:100%}
+ .section-block .references{gap:0 16px}
+ .section-block h3+.references{margin-left:43px}
+ .references a{min-height:37px;display:inline-flex;align-items:center}
+ .jumpbar{gap:10px}
+ .jumpbar select{width:100%;height:44px;font-size:16px}
+ .switcher a{padding:10px 13px}
+ .section-block .code{font-size:14px;min-width:2.8em}
+ .course-row{font-size:15px;gap:6px}
+ .course-row .amount{font-size:12px}
+ .trail{gap:8px}
+}
 </style>
 </head>
 <body id="top">
@@ -163,7 +212,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
 <div class="filters" role="search" hidden>
 <label class="search-box">
 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="m13 13 5 5"/></svg>
-<input type="search" id="search" placeholder="Search apps" aria-label="Search apps, steps and learning outcomes" autocomplete="off" enterkeyhint="search">
+<input type="search" id="search" placeholder="Search apps" aria-label="Search apps, sections, steps and learning outcomes" autocomplete="off" enterkeyhint="search">
 </label>
 <select id="topic" aria-label="Filter by topic">
 <option value="">All topics</option><option>Maths</option><option>Science</option>
@@ -201,149 +250,170 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
 <a href="statistics-probability/#summary"><span>Statistics and Probability 3</span>Summaries and claims</a>
 </div></details>
 <section class="group number" id="junior-cycle-number" data-step="2.1" data-topics="Number"><h3>Number</h3>
-  <a class="activity" href="number/stick-tally/?stage=quantity" data-step="2.1 1.1 1.4" data-path="Number 1 · Counting and operations" data-tags="counting tallying concrete representational abstract CRA sticks undercounting overcounting number numeral decomposition cardinality quantity dots subitising pairing parity odd even remainder"><strong>Quantities</strong><small>Increase and decrease by one, tally sticks, organise dots, and stack groups of two and three.</small></a>
-  <a class="activity" href="rich-problems/" data-step="2.1 1.4 1.7 1.8" data-path="Number 1 · Counting and operations" data-tags="rich problems moving dots colour color grouping arrays 59 strips hundred square hidden cubes certainty reasoning first year"><strong>Moving dots · Rich problems</strong><small>Count the moving dots. See whether a change of colour changes your mind.</small></a>
-  <a class="activity" href="number/keeping-track/" data-step="2.1 1.4" data-path="Number 1 · Counting and operations" data-tags="odd one out odd-one-out disappearing dots tally tallying tallies subitising subitizing rectangles arrays remainders tree Euler First Year"><strong>Keeping track · Odd one out</strong><small>Find the picture with a different total. Record disappearing dots, read tallies and explore a growing tree.</small></a>
+  <a class="activity" data-section="n1" href="number/stick-tally/?stage=quantity" data-step="2.1 1.1 1.4" data-path="Number 1 · Counting and operations" data-tags="counting tallying concrete representational abstract CRA sticks undercounting overcounting number numeral decomposition cardinality quantity dots subitising pairing parity odd even remainder"><strong>Quantities</strong><small>Increase and decrease by one, tally sticks, organise dots, and stack groups of two and three.</small></a>
+  <a class="activity" data-section="n2" href="number/stick-tally/" data-step="2.1 5.3" data-topics="Statistics" data-tags="tally counting"><strong>Sticks and tallies</strong><small>Move sticks into tallies. Can you see groups of five?</small></a>
+  <a class="activity" data-section="n2" href="number/stick-tally/?stage=dots" data-tags="subitise subitising"><strong>Organise dots</strong><small>Move scattered dots into patterns you can recognise.</small></a>
+  <a class="activity" data-section="n3" href="number/stick-tally/?stage=pairs" data-tags="parity even odd"><strong>Make pairs</strong><small>Arrange dots in pairs. Predict when one dot will be left over.</small></a>
+  <a class="activity" data-section="n3" href="number/stick-tally/?stage=three" data-tags="remainders grouping"><strong>Groups of three</strong><small>Build rows of three. What remainders can you get?</small></a>
+  <a class="activity" data-section="n2" href="rich-problems/" data-step="2.1 1.4 1.7 1.8" data-path="Number 1 · Counting and operations" data-tags="rich problems moving dots colour color grouping arrays 59 strips hundred square hidden cubes certainty reasoning first year"><strong>Moving dots · Rich problems</strong><small>Count the moving dots. See whether a change of colour changes your mind.</small></a>
+  <a class="activity" data-section="n2" href="number/keeping-track/" data-step="2.1 1.4" data-path="Number 1 · Counting and operations" data-tags="odd one out odd-one-out disappearing dots tally tallying tallies subitising subitizing rectangles arrays remainders tree Euler First Year"><strong>Keeping track · Odd one out</strong><small>Find the picture with a different total. Record disappearing dots, read tallies and explore a growing tree.</small></a>
 <div class="grid">
-  <a class="activity" href="number/months/" data-step="2.1" data-path="Number 1 · Counting and operations" data-topics="L1LP &amp; L2LP" data-tags="literacy counting ordinal numbers calendar seasons January months of the year"><strong>Months of the year</strong><small>Count aloud from January to December. Match each month to its number and each number to its month.</small></a>
-  <a class="activity" href="number/count-them/?start=question" data-step="2.1 1.1" data-tags="counting natural numbers whole numbers zero nought units words English Gaeilge multilingual first year"><strong>Count them</strong><small>How many are there? Count them, then take one away at a time until you reach zero.</small></a>
-  <a class="activity" href="number/dot-studies/" data-step="2.1 1.4" data-path="Number 1 · Counting and operations" data-topics="L1LP &amp; L2LP" data-tags="dot studies U.4 representation partitions addition subitise subitising symmetry dice multiplication repeated addition remainders factors arrays groups packets counting prime composite first year"><strong>Dot studies</strong><small>See four as three and one, or two and two. Make equal groups and find out which numbers are prime.</small></a>
-  <a class="activity" id="skip-counting" href="number/skip-counting/" data-step="2.1 2.4" data-path="Number 1 · Counting and operations" data-tags="multiples equal groups times tables first year"><strong>Skip counting</strong><small>Hover over a number or tap it. Count along as each group of dots appears.</small></a>
-  <a class="activity" href="number/first-digits/" data-step="2.1 1.4 5.3" data-path="Number 1 · Counting and operations" data-topics="Statistics" data-tags="Benford leading digit extension doubling counting powers of two frequency bar chart"><strong>First digits · Benford’s law</strong><small>Count in ones, then try doubling. Which first digits appear most often?</small></a>
-  <a class="activity" href="number/dot-match/" data-step="2.1 1.4 3.2 1.5 8.2" data-tags="dyscalculia subitising subitizing factors arrays rectangular patterns matching dots squares cubes cuboids primes semiprimes triprimes powers indices prime squares sixth powers one to fifty" data-topics="L1LP &amp; L2LP|Indices, Surds &amp; Logarithms|Geometry"><strong>Dot match</strong><small>Match numbers to dot arrangements. Choose a number range, prime factors, squares, cubes or powers inside the app.</small></a>
-  <a class="activity" href="number/place-value/" data-tags="dyscalculia numeracy base ten tens exchange" data-topics="L1LP &amp; L2LP"><strong>Place value</strong><small>Build numbers with units, rows, squares and cubes. Trade one thousand for ten hundreds.</small></a>
-  <a class="activity" href="/jcmaths/?activity=potatoes#successor" data-tags="potatoes counting units natural numbers successor predecessor film"><strong>Unit potato clicker</strong><small>Add a potato at a time, then take one away. Try the counting quiz.</small></a>
-  <a class="activity" href="/jcmaths/#tallying" data-step="2.1 5.3" data-tags="count tallying data" data-topics="Statistics"><strong>Tally marks</strong><small>Add one mark at a time and see how groups of five make counting easier.</small></a>
-  <a class="activity" href="/jcmaths/#writing-numbers" data-tags="place value numeral figures"><strong>Group ten ones</strong><small>Trade ten units for one ten and connect the groups to written digits.</small></a>
-  <a class="activity" href="/jcmaths/#multiples-and-factors" data-tags="skip counting odd even"><strong>Multiples and factors</strong><small>Use groups of three to connect multiplication with division, then check your understanding.</small></a>
-  <a class="activity" href="number/predecessor-successor/" data-tags="unit natural numbers integers number line true false"><strong>Predecessor &amp; successor</strong><small>Move one step each way. Why does 1 have no predecessor when we start counting at 1?</small></a>
-  <a class="activity" href="apps/number/number-investigations/" data-path="Number 1 · Counting and operations" data-step="2.1 1.11" data-tags="counting subitising subitizing operations multiples numeracy"><strong>Number investigations</strong><small>Try patterns of dots, place value, remainders and mental arithmetic. Explain how you know.</small></a>
-  <a class="activity" id="recognising-multiples" href="apps/number/skip-counting-lcm/groups.html" data-step="2.1 1.4" data-tags="N21.1 N20.1 N.1a N.1d U.4 equal groups counters factor product multiple remainder vocabulary quiz"><strong>Recognising Multiples</strong><small>Make four groups of three. Add one counter. Is the new total still a multiple of three?</small></a>
-  <a class="activity" href="apps/number/skip-counting-lcm/" data-step="2.1 2.4" data-tags="lowest least common multiple factors"><strong>Skip counting and LCM</strong><small>Count in steps to find the first positive multiple two numbers share.</small></a>
-  <a class="activity" href="number/factor-trees/" data-path="Number 2 · Factors and fractions" data-step="2.1 1.2 1.11" data-tags="prime factor tree trees prime factorisation fundamental theorem of arithmetic divisibility composite factors repeated primes N.1d"><strong>Factor trees · Discover prime factorisation</strong><small>Start with the smallest prime, choose a divisor or work out both factors. Compare two finished trees.</small></a>
-  <a class="activity" href="number/sieve-out-the-primes/" data-step="2.1 1.2" data-tags="prime composite eratosthenes factors sieve divisibility skip counting"><strong>Sieve out the primes</strong><small>Cross out multiples and explore factor pairs with dots. Why do 2 and 5 clear whole columns?</small></a>
-  <a class="activity" href="number/number-studies/" data-path="Number 3 · Powers and proportion" data-step="2.1 8.2" data-tags="number study powers divisibility rectangular cubes" data-topics="Indices, Surds &amp; Logarithms"><strong>Number Studies</strong><small>Explore products, prime factors, dot arrays, semiprimes, squares and powers.</small></a>
-  <a class="activity" href="/maths-book-pretext/interactives/prime-factor-lab.html" data-step="2.1 1.2" data-tags="factorisation highest common factor lowest common multiple"><strong>Prime factor lab</strong><small>Break numbers into primes and use the factors to find the HCF and LCM.</small></a>
-  <a class="activity" href="apps/number/hcf-lcm/" data-step="2.1 8.2" data-tags="highest common factor lowest common multiple indices" data-topics="Indices, Surds &amp; Logarithms"><strong>HCF and LCM</strong><small>Compare two or three values using prime factors and powers. Add letters when ready.</small></a>
-  <a class="activity" href="number/fractions/practice/" data-path="Number 2 · Factors and fractions" data-step="2.2 1.4" data-tags="fraction words week months time equivalent simplify mixed numbers adding subtracting multiplying dividing reciprocal word problems"><strong>Fractions</strong><small>Mark days and months, compare fractions, practise operations and solve problems with hints.</small></a>
-  <a class="activity" href="number/fraction-strips/" data-path="Number 2 · Factors and fractions" data-step="2.2 1.4" data-tags="adding fractions equivalent halves thirds fifths common denominator"><strong>Fraction strips</strong><small>Compare equal wholes and add fractions with different denominators.</small></a>
-  <a class="activity" href="apps/farey-sequences/" data-step="2.2 2.4" data-tags="fractions extension enrichment" data-topics="Sequences &amp; Series"><strong>Farey sequences</strong><small>Order fractions between zero and one and investigate neighbouring fractions.</small></a>
-  <a class="activity" href="number/paying-for-a-snack/" data-step="2.2 1.6" data-tags="level 2 numeracy money shopping cash euro cents price purse till giving change chapter 49" data-topics="L1LP &amp; L2LP|Financial Maths"><strong>Paying for a snack</strong><small>Pay exactly with coins, or pay with a €5 or €10 note and check your change.</small></a>
+  <a class="activity" data-section="n2" href="number/months/" data-step="2.1" data-path="Number 1 · Counting and operations" data-topics="L1LP &amp; L2LP" data-tags="literacy counting ordinal numbers calendar seasons January months of the year"><strong>Months of the year</strong><small>Count aloud from January to December. Match each month to its number and each number to its month.</small></a>
+  <a class="activity" data-section="n2" href="number/count-them/?start=question" data-step="2.1 1.1" data-tags="counting natural numbers whole numbers zero nought units words English Gaeilge multilingual first year"><strong>Count them</strong><small>How many are there? Count them, then take one away at a time until you reach zero.</small></a>
+  <a class="activity" data-section="n6" href="number/dot-studies/" data-step="2.1 1.4" data-path="Number 1 · Counting and operations" data-topics="L1LP &amp; L2LP" data-tags="dot studies U.4 representation partitions addition subitise subitising symmetry dice multiplication repeated addition remainders factors arrays groups packets counting prime composite first year"><strong>Dot studies</strong><small>See four as three and one, or two and two. Make equal groups and find out which numbers are prime.</small></a>
+  <a class="activity" data-section="n7" href="number/count-them/" data-tags="subtraction counting backwards"><strong>Count back to zero</strong><small>Take the objects away one by one. How many are left?</small></a>
+  <a class="activity" data-section="n8" href="number/dot-studies/?n=12&amp;size=4" data-tags="multiply multiplication"><strong>Equal rows</strong><small>Can you see three groups of four? Swap the factors and compare.</small></a>
+  <a class="activity" data-section="n9" href="number/dot-studies/?n=13&amp;size=3" data-tags="divide division remainder"><strong>Groups and leftovers</strong><small>Put 13 dots into groups of three. Which dots are left over?</small></a>
+  <a class="activity" data-section="n10" href="apps/number/number-investigations/?mode=operations" data-tags="distributive law multiplication"><strong>Split a product</strong><small>Explain why the two smaller arrays make the same total as the whole array.</small></a>
+  <a class="activity" data-section="n8" id="skip-counting" href="number/skip-counting/" data-step="2.1 2.4" data-path="Number 1 · Counting and operations" data-tags="multiples equal groups times tables first year"><strong>Skip counting</strong><small>Hover over a number or tap it. Count along as each group of dots appears.</small></a>
+  <a class="activity" data-section="n4" href="number/first-digits/" data-step="2.1 1.4 5.3" data-path="Number 1 · Counting and operations" data-topics="Statistics" data-tags="Benford leading digit extension doubling counting powers of two frequency bar chart"><strong>First digits · Benford’s law</strong><small>Count in ones, then try doubling. Which first digits appear most often?</small></a>
+  <a class="activity" data-section="n2" href="number/dot-match/" data-step="2.1 1.4 3.2 1.5 8.2" data-tags="dyscalculia subitising subitizing factors arrays rectangular patterns matching dots squares cubes cuboids primes semiprimes triprimes powers indices prime squares sixth powers one to fifty 1–50 3³ 3d scoubes fifth sphenic subitise 35" data-topics="L1LP &amp; L2LP|Indices, Surds &amp; Logarithms|Geometry"><strong>Dot match</strong><small>Match numbers to dot arrangements. Choose a number range, prime factors, squares, cubes or powers inside the app.</small></a>
+  <a class="activity" data-section="n4" href="number/place-value/" data-tags="dyscalculia numeracy base ten tens exchange" data-topics="L1LP &amp; L2LP"><strong>Place value</strong><small>Build numbers with units, rows, squares and cubes. Trade one thousand for ten hundreds.</small></a>
+  <a class="activity" data-section="n1" href="number/one-dot-each/" data-tags="one to one pairing cardinality"><strong>One dot each</strong><small>Match each puppy to a dot. Move the dots and check that the total stays the same.</small></a>
+  <a class="activity" data-section="n4" href="number/place-value/?value=10" data-tags="place value numeral figures"><strong>Group ten ones</strong><small>Trade ten units for one ten and connect the groups to written digits.</small></a>
+  <a class="activity" data-section="n13" href="number/number-studies/?rectangles=30" data-step="2.1 1.4 1.7 1.11 1.12 3.2" data-tags="existence uniqueness enumeration counting solutions completeness array rotations factor pairs 3 5 6 30 36"><strong>How many rectangles?</strong><small>Try 30 counters. Does a rectangle exist? Find every different one and explain how you know.</small></a>
+  <a class="activity" data-section="n13" href="number/dot-studies/?n=12&amp;size=3" data-tags="equal groups remainder"><strong>Multiples and factors</strong><small>Make groups of three with 12 dots. What changes if you add one dot?</small></a>
+  <a class="activity" data-section="n5" href="number/predecessor-successor/" data-tags="unit natural numbers integers number line true false"><strong>Predecessor &amp; successor</strong><small>Move one step each way. Why does 1 have no predecessor when we start counting at 1?</small></a>
+  <a class="activity" data-section="n2" href="apps/number/number-investigations/" data-path="Number 1 · Counting and operations" data-step="2.1 1.11" data-tags="counting subitising subitizing operations multiples numeracy"><strong>Number investigations</strong><small>Try patterns of dots, place value, remainders and mental arithmetic. Explain how you know.</small></a>
+  <a class="activity" data-section="n13" id="recognising-multiples" href="apps/number/skip-counting-lcm/groups.html" data-step="2.1 1.4" data-tags="N21.1 N20.1 N.1a N.1d U.4 equal groups counters factor product multiple remainder vocabulary quiz"><strong>Recognising Multiples</strong><small>Make four groups of three. Add one counter. Is the new total still a multiple of three?</small></a>
+  <a class="activity" data-section="n15" href="apps/number/skip-counting-lcm/" data-step="2.1 2.4" data-tags="lowest least common multiple factors"><strong>Skip counting and LCM</strong><small>Count in steps to find the first positive multiple two numbers share.</small></a>
+  <a class="activity" data-section="n14" href="number/factor-trees/" data-path="Number 2 · Factors and fractions" data-step="2.1 1.2 1.11" data-tags="prime factor tree trees prime factorisation fundamental theorem of arithmetic divisibility composite factors repeated primes N.1d"><strong>Factor trees · Discover prime factorisation</strong><small>Start with the smallest prime, choose a divisor or work out both factors. Compare two finished trees.</small></a>
+  <a class="activity" data-section="n14" href="number/sieve-out-the-primes/" data-step="2.1 1.2" data-tags="prime composite eratosthenes factors sieve divisibility skip counting"><strong>Sieve out the primes</strong><small>Cross out multiples and explore factor pairs with dots. Why do 2 and 5 clear whole columns?</small></a>
+  <a class="activity" data-section="n14" href="number/number-studies/" data-path="Number 3 · Powers and proportion" data-step="2.1 8.2" data-tags="number study powers divisibility rectangular cubes" data-topics="Indices, Surds &amp; Logarithms"><strong>Number Studies</strong><small>Explore products, prime factors, dot arrays, semiprimes, squares and powers.</small></a>
+  <a class="activity" data-section="n16" href="number/dot-match/?set=powers" data-tags="square cube powers roots"><strong>Squares and cubes</strong><small>Match each power to its dot pattern.</small></a>
+  <a class="activity" data-section="n14" href="/maths-book-pretext/interactives/prime-factor-lab.html" data-step="2.1 1.2" data-tags="factorisation highest common factor lowest common multiple"><strong>Prime factor lab</strong><small>Break numbers into primes and use the factors to find the HCF and LCM.</small></a>
+  <a class="activity" data-section="n15" href="apps/number/hcf-lcm/" data-step="2.1 8.2" data-tags="highest common factor lowest common multiple indices" data-topics="Indices, Surds &amp; Logarithms"><strong>HCF and LCM</strong><small>Compare two or three values using prime factors and powers. Add letters when ready.</small></a>
+  <a class="activity" data-section="n31" href="number/fractions/practice/" data-path="Number 2 · Factors and fractions" data-step="2.2 1.4" data-tags="fraction words week months time equivalent simplify mixed numbers adding subtracting multiplying dividing reciprocal word problems"><strong>Fractions</strong><small>Mark days and months, compare fractions, practise operations and solve problems with hints.</small></a>
+  <a class="activity" data-section="n31" href="number/fractions/practice/?start=equivalent" data-step="2.2" data-tags="equivalence"><strong>Equivalent fractions</strong><small>Find the missing numerator or denominator.</small></a>
+  <a class="activity" data-section="n32" href="number/fractions/practice/?start=compare" data-step="2.2" data-tags="fractions order"><strong>Compare fractions</strong><small>Check which fraction is greater using the same whole.</small></a>
+  <a class="activity" data-section="n32" href="number/fractions/practice/?start=add" data-step="2.2" data-tags="addition subtraction"><strong>Add and subtract fractions</strong><small>Make the parts the same size before you combine them.</small></a>
+  <a class="activity" data-section="n33" href="number/fractions/practice/?start=multiply" data-step="2.2" data-tags="fraction multiplication"><strong>Multiply fractions</strong><small>Multiply two fractions and give your answer in lowest terms.</small></a>
+  <a class="activity" data-section="n33" href="number/fractions/practice/?start=divide" data-step="2.2" data-tags="fraction division"><strong>Divide fractions</strong><small>How many of one fraction fit into another?</small></a>
+  <a class="activity" data-section="n32" href="number/fraction-strips/" data-path="Number 2 · Factors and fractions" data-step="2.2 1.4" data-tags="adding fractions equivalent halves thirds fifths common denominator"><strong>Fraction strips</strong><small>Compare equal wholes and add fractions with different denominators.</small></a>
+  <a class="activity" data-section="n32" href="apps/farey-sequences/" data-step="2.2 2.4" data-tags="fractions extension enrichment" data-topics="Sequences &amp; Series"><strong>Farey sequences</strong><small>Order fractions between zero and one and investigate neighbouring fractions.</small></a>
+  <a class="activity" data-section="n40" href="number/paying-for-a-snack/" data-step="2.2 1.6" data-tags="level 2 numeracy money shopping cash euro cents price purse till giving change chapter 49" data-topics="L1LP &amp; L2LP|Financial Maths"><strong>Paying for a snack</strong><small>Pay exactly with coins, or pay with a €5 or €10 note and check your change.</small></a>
+  <a class="activity" data-section="n38" href="algebra/second-year-practice/?start=ratio" data-step="2.3" data-tags="proportion equivalent ratios"><strong>Ratios in four positions</strong><small>Find the missing number in two equivalent ratios.</small></a>
+  <a class="activity" data-section="n36" href="algebra/second-year-practice/?start=discount" data-step="2.2" data-tags="discount"><strong>Sale prices</strong><small>Find a reduced price after a percentage discount.</small></a>
+  <a class="activity" data-section="n41" href="algebra/second-year-practice/?start=markup" data-step="2.2" data-tags="money profits"><strong>Percentage markup</strong><small>Work from the cost price and selling price to find the markup.</small></a>
+  <a class="activity" data-section="n43" href="algebra/second-year-practice/?start=interest" data-step="2.2" data-tags="percentage growth"><strong>Compound interest</strong><small>Follow the changing balance over two years.</small></a>
 </div></section>
 <section class="group number" id="junior-cycle-sets" data-step="2.5" data-topics="Sets"><h3>Sets</h3>
 <div class="grid">
-  <a class="activity" href="apps/sets/list-and-notation.html" data-tags="set list roster notation"><strong>Listing a set</strong><small>Describe collections of distinct elements using braces and membership symbols.</small></a>
-  <a class="activity" href="apps/sets/rule-builder.html" data-tags="set builder notation"><strong>Build a set from a rule</strong><small>Choose a rule and test which elements belong to the set.</small></a>
-  <a class="activity" href="apps/sets/number-sets.html" data-step="2.5 8.1" data-tags="irrational classification" data-topics="Number"><strong>Four number sets</strong><small>Decide which numbers are natural, integer, rational or real.</small></a>
-  <a class="activity" href="apps/sets/number-venn.html" data-step="2.5 8.1" data-tags="divisibility" data-topics="Number"><strong>Number Venn laboratory</strong><small>Place multiples in the correct regions of a Venn diagram.</small></a>
-  <a class="activity" href="number/sets/explorer.html" data-tags="venn diagram"><strong>Explore two sets</strong><small>Change the sets and compare their union, intersection, subsets and complements.</small></a>
-  <a class="activity" href="apps/sets/universal-complement.html" data-tags="venn diagram"><strong>Universal set and complement</strong><small>Identify everything inside the universal set that lies outside a given set.</small></a>
-  <a class="activity" href="apps/sets/venn-problem-solving.html" data-step="2.5 1.7" data-tags="cardinality intersection union problem solving"><strong>Venn diagram problems</strong><small>Use the regions of two overlapping sets to solve problems.</small></a>
-  <a class="activity" href="number/sets/#sets-check" data-tags="self assessment quiz"><strong>Sets concept check</strong><small>Test your understanding of sets, then reveal the reason for each answer.</small></a>
-  <a class="activity" href="number/sets/homework-classroom.html" data-tags="first year exercise 1.7 classroom"><strong>Venn diagrams in class</strong><small>Read the four regions and choose an operation before revealing the next step.</small></a>
-  <a class="activity" href="number/sets/homework-reveal.html" data-tags="first year corrections exercise 1.7"><strong>Venn diagram homework</strong><small>Work through the odd-numbered questions one reveal at a time.</small></a>
-  <a class="activity" href="number/sets/revision-sets.html" data-tags="revision exercises"><strong>Sets revision</strong><small>Work through examples and practise solving set problems independently.</small></a>
+  <a class="activity" data-section="n21" href="apps/sets/list-and-notation.html" data-tags="set list roster notation"><strong>Listing a set</strong><small>Describe collections of distinct elements using braces and membership symbols.</small></a>
+  <a class="activity" data-section="n21" href="apps/sets/rule-builder.html" data-tags="set builder notation"><strong>Build a set from a rule</strong><small>Choose a rule and test which elements belong to the set.</small></a>
+  <a class="activity" data-section="n46" href="apps/sets/number-sets.html" data-step="2.5 8.1" data-tags="irrational classification" data-topics="Number"><strong>Four number sets</strong><small>Decide which numbers are natural, integer, rational or real.</small></a>
+  <a class="activity" data-section="n22" href="apps/sets/number-venn.html" data-step="2.5 8.1" data-tags="divisibility" data-topics="Number"><strong>Number Venn laboratory</strong><small>Place multiples in the correct regions of a Venn diagram.</small></a>
+  <a class="activity" data-section="n22" href="number/sets/explorer.html" data-tags="venn diagram"><strong>Explore two sets</strong><small>Change the sets and compare their union, intersection, subsets and complements.</small></a>
+  <a class="activity" data-section="n22" href="apps/sets/universal-complement.html" data-tags="venn diagram"><strong>Universal set and complement</strong><small>Identify everything inside the universal set that lies outside a given set.</small></a>
+  <a class="activity" data-section="n22" href="apps/sets/venn-problem-solving.html" data-step="2.5 1.7" data-tags="cardinality intersection union problem solving"><strong>Venn diagram problems</strong><small>Use the regions of two overlapping sets to solve problems.</small></a>
+  <a class="activity" data-section="n21" href="number/sets/#sets-check" data-tags="self assessment quiz"><strong>Sets concept check</strong><small>Test your understanding of sets, then reveal the reason for each answer.</small></a>
+  <a class="activity" data-section="n22" href="number/sets/homework-classroom.html" data-tags="first year exercise 1.7 classroom"><strong>Venn diagrams in class</strong><small>Read the four regions and choose an operation before revealing the next step.</small></a>
+  <a class="activity" data-section="n22" href="number/sets/homework-reveal.html" data-tags="first year corrections exercise 1.7"><strong>Venn diagram homework</strong><small>Work through the odd-numbered questions one reveal at a time.</small></a>
+  <a class="activity" data-section="n22" href="number/sets/revision-sets.html" data-tags="revision exercises"><strong>Sets revision</strong><small>Work through examples and practise solving set problems independently.</small></a>
 </div></section>
 <section class="group algebra" id="junior-cycle-algebra" data-step="4.4" data-topics="Algebra"><h3>Algebra</h3>
 <div class="grid">
-  <a class="activity" href="algebra/equation-gestures/" data-path="Algebra 2 · Equations and brackets" data-step="4.4 1.3 4.6" data-tags="rearrange formula swipey swiping number line negative balloons generalise generalize first principles refined drag drop touchscreen ipad laptop keyboard click solve equation gestures inverse operations balance concept builder literacy linear algebra formative assessment for learning transpose terms transposition explain the maths words language show your understanding verify our solution six tasks equivalent equations"><strong>Linear equations · Swipe or tap</strong><small>Solve, verify and generalise. Explore a number line and balance, then choose the words that explain each step.</small></a>
-  <a class="activity" href="algebra/equation-reasoning/" data-step="4.4 1.3 1.10" data-tags="linear equations worksheets reasoning LHS RHS literacy"><strong>Solving equations · Practice and print</strong><small>Choose the inverse operation, explain why equality holds and check by substitution. Print a practice set.</small></a>
-  <a class="activity" href="/maths-book-pretext/interactives/linear-equations-one-step.html" data-step="4.4 1.2" data-tags="linear equations presenter"><strong>One-step equations</strong><small>Reveal the working and check each solution to an addition or subtraction equation.</small></a>
-  <a class="activity" href="algebra/equation-gestures/worksheets/additive-reasoning/" data-step="4.4 1.3" data-tags="additive reasoning linear equations print"><strong>One-step equations · Worksheet</strong><small>Use addition or subtraction, then reveal the worked solutions.</small></a>
-  <a class="activity" href="algebra/equation-gestures/worksheets/unknowns-both-sides/" data-step="4.4" data-tags="linear equations printable worksheet"><strong>Unknowns on both sides · Worksheet</strong><small>Solve equations with an unknown on both sides and check the answers.</small></a>
-  <a class="activity" href="algebra/mathematical-literacy/" data-step="4.2 4.4 1.6 1.7" data-tags="numeracy burgers chips concert canteen elimination substitution linear equations vocabulary" data-topics="Number|Functions &amp; Graphs"><strong>Mathematical literacy</strong><small>Turn familiar stories into simultaneous equations and explain the reasoning.</small></a>
-  <a class="activity" href="algebra/solving-quadratic-equations/" data-step="4.4 4.5 4.7" data-tags="roots second year negative signs parabola factors sketch" data-topics="Functions &amp; Graphs"><strong>Solving quadratic equations</strong><small>Factorise, apply the zero-product rule and sketch the graph from its intercepts.</small></a>
-  <a class="activity" href="apps/quadratics-classroom/" data-step="4.3 4.7 4.5" data-tags="quadratic expansion brackets factorisation hcf roots" data-topics="Functions &amp; Graphs"><strong>Quadratics classroom</strong><small>Expand and factorise on six question boards. See how each change affects the graph.</small></a>
+  <a class="activity" data-section="af29" href="algebra/equation-gestures/" data-path="Algebra 2 · Equations and brackets" data-step="4.4 1.3 4.6" data-tags="rearrange formula swipey swiping number line negative balloons generalise generalize first principles refined drag drop touchscreen ipad laptop keyboard click solve equation gestures inverse operations balance concept builder literacy linear algebra formative assessment for learning transpose terms transposition explain the maths words language show your understanding verify our solution six tasks equivalent equations"><strong>Linear equations · Swipe or tap</strong><small>Solve, verify and generalise. Explore a number line and balance, then choose the words that explain each step.</small></a>
+  <a class="activity" data-section="af29" href="algebra/equation-reasoning/" data-step="4.4 1.3 1.10" data-tags="linear equations worksheets reasoning LHS RHS literacy"><strong>Solving equations · Practice and print</strong><small>Choose the inverse operation, explain why equality holds and check by substitution. Print a practice set.</small></a>
+  <a class="activity" data-section="af29" href="/maths-book-pretext/interactives/linear-equations-one-step.html" data-step="4.4 1.2" data-tags="linear equations presenter"><strong>One-step equations</strong><small>Reveal the working and check each solution to an addition or subtraction equation.</small></a>
+  <a class="activity" data-section="af29" href="algebra/equation-gestures/worksheets/additive-reasoning/" data-step="4.4 1.3" data-tags="additive reasoning linear equations print"><strong>One-step equations · Worksheet</strong><small>Use addition or subtraction, then reveal the worked solutions.</small></a>
+  <a class="activity" data-section="af29" href="algebra/equation-gestures/worksheets/unknowns-both-sides/" data-step="4.4" data-tags="linear equations printable worksheet"><strong>Unknowns on both sides · Worksheet</strong><small>Solve equations with an unknown on both sides and check the answers.</small></a>
+  <a class="activity" data-section="af27" href="algebra/mathematical-literacy/" data-step="4.2 4.4 1.6 1.7" data-tags="numeracy burgers chips concert canteen elimination substitution linear equations vocabulary" data-topics="Number|Functions &amp; Graphs"><strong>Mathematical literacy</strong><small>Turn familiar stories into simultaneous equations and explain the reasoning.</small></a>
+  <a class="activity" data-section="af79" href="algebra/solving-quadratic-equations/" data-step="4.4 4.5 4.7" data-tags="roots second year negative signs parabola factors sketch" data-topics="Functions &amp; Graphs"><strong>Solving quadratic equations</strong><small>Factorise, apply the zero-product rule and sketch the graph from its intercepts.</small></a>
+  <a class="activity" data-section="af80" href="apps/quadratics-classroom/" data-step="4.3 4.7 4.5" data-tags="quadratic expansion brackets factorisation hcf roots" data-topics="Functions &amp; Graphs"><strong>Quadratics classroom</strong><small>Expand and factorise on six question boards. See how each change affects the graph.</small></a>
 </div></section>
 <section class="group algebra" id="junior-cycle-expansion" data-step="4.3" data-topics="Algebra"><h3>Expanding brackets</h3>
 <div class="grid">
-  <a class="activity" href="apps/polynomial-place-value/" data-step="4.3 1.5" data-tags="distributive law multiplication expansion"><strong>Distribution and place value</strong><small>Multiply polynomials using place value and compare different layouts.</small></a>
-  <a class="activity" href="apps/split-brackets/" data-tags="expansion distribution worksheets"><strong>Split the brackets</strong><small>Expand and factorise polynomials. Choose the factors and generate practice sheets.</small></a>
-  <a class="activity" href="apps/split-brackets/polynomials.html" data-tags="split the brackets original distributive law foil"><strong>Four partial products</strong><small>Split two binomials and track the four products before collecting like terms.</small></a>
-  <a class="activity" href="apps/foil/" data-tags="foil distribution"><strong>Unlike factors</strong><small>Expand two unlike factors, group the products and practise with a fresh example.</small></a>
-  <a class="activity" href="apps/vertical-foil/" data-tags="expansion partial products"><strong>Vertical FOIL</strong><small>Compare four routes through a product of two binomials.</small></a>
-  <a class="activity" href="apps/inline-rainbow/" data-tags="distribution expansion"><strong>Inline rainbow</strong><small>Follow the arcs between factors and group the partial products.</small></a>
-  <a class="activity" href="apps/falling-fan/" data-tags="falling fan expansion"><strong>Verticals and wings</strong><small>Show or hide the arrows that connect terms in two unlike factors.</small></a>
-  <a class="activity" href="apps/linear-right-margin/" data-tags="linear right margin expansion"><strong>Two linear factors</strong><small>Use the right margin to organise the products before collecting like terms.</small></a>
-  <a class="activity" href="apps/margin-chicane/" data-tags="margin chicane expansion"><strong>Collecting like terms</strong><small>Reveal the margin steps that combine the middle terms of a product.</small></a>
-  <a class="activity" href="apps/square-identities/" data-step="4.3 9.1" data-tags="difference of two squares factorising square binomial product brackets surds reading procedural fluency looking back problem solving"><strong>Square identities · Squaring a binomial</strong><small>Write a square as a product, explain the middle term and check your answer. Explore conjugate pairs too.</small></a>
+  <a class="activity" data-section="af63" href="apps/polynomial-place-value/" data-step="4.3 1.5" data-tags="distributive law multiplication expansion"><strong>Distribution and place value</strong><small>Multiply polynomials using place value and compare different layouts.</small></a>
+  <a class="activity" data-section="af62" href="apps/split-brackets/" data-tags="expansion distribution worksheets"><strong>Split the brackets</strong><small>Expand and factorise polynomials. Choose the factors and generate practice sheets.</small></a>
+  <a class="activity" data-section="af62" href="apps/split-brackets/polynomials.html" data-tags="split the brackets original distributive law foil"><strong>Four partial products</strong><small>Split two binomials and track the four products before collecting like terms.</small></a>
+  <a class="activity" data-section="af62" href="apps/foil/" data-tags="foil distribution"><strong>Unlike factors</strong><small>Expand two unlike factors, group the products and practise with a fresh example.</small></a>
+  <a class="activity" data-section="af63" href="apps/vertical-foil/" data-tags="expansion partial products"><strong>Vertical FOIL</strong><small>Compare four routes through a product of two binomials.</small></a>
+  <a class="activity" data-section="af62" href="apps/inline-rainbow/" data-tags="distribution expansion"><strong>Inline rainbow</strong><small>Follow the arcs between factors and group the partial products.</small></a>
+  <a class="activity" data-section="af63" href="apps/falling-fan/" data-tags="falling fan expansion"><strong>Verticals and wings</strong><small>Show or hide the arrows that connect terms in two unlike factors.</small></a>
+  <a class="activity" data-section="af62" href="apps/linear-right-margin/" data-tags="linear right margin expansion"><strong>Two linear factors</strong><small>Use the right margin to organise the products before collecting like terms.</small></a>
+  <a class="activity" data-section="af61" href="apps/margin-chicane/" data-tags="margin chicane expansion"><strong>Collecting like terms</strong><small>Reveal the margin steps that combine the middle terms of a product.</small></a>
+  <a class="activity" data-section="af62" href="apps/square-identities/" data-step="4.3 9.1" data-tags="difference of two squares factorising square binomial product brackets surds reading procedural fluency looking back problem solving"><strong>Square identities · Squaring a binomial</strong><small>Write a square as a product, explain the middle term and check your answer. Explore conjugate pairs too.</small></a>
 </div></section>
 <section class="group algebra" id="junior-cycle-factorising" data-step="4.3" data-topics="Algebra"><h3>Factorising</h3>
 <div class="grid">
-  <a class="activity" href="algebra/factorising/#factor-lab" data-path="Algebra 3 · Factors and formulae" data-step="4.3 9.1" data-tags="grouping lowest powers quotient" data-topics="Number"><strong>HCF and factorising lab</strong><small>Find common factors and compare expansion with factorisation.</small></a>
-  <a class="activity" href="apps/algebra/af3-01-unit-factor/" data-step="4.3" data-tags="AF3-01 factorise"><strong>Positive factors and a unit factor</strong><small>Predict the product, compare arcs with an area model and reverse the expansion.</small></a>
-  <a class="activity" href="apps/algebra/af3-yardsticks/" data-tags="AF3 sum product plus one"><strong>Two yardsticks</strong><small>Rearrange the factors and compare the middle coefficients of two quadratics.</small></a>
-  <a class="activity" href="apps/factorisation/" data-tags="quadratics roots" data-topics="Functions &amp; Graphs"><strong>Factorisation and signs</strong><small>Use the constant term to predict signs, then connect the factors to the graph.</small></a>
-  <a class="activity" href="apps/factorising-frame/" data-tags="factorising quadratics"><strong>Four-corner frame</strong><small>Arrange the factors of a quadratic and check the cross products.</small></a>
+  <a class="activity" data-section="af64" href="algebra/factorising/#factor-lab" data-path="Algebra 3 · Factors and formulae" data-step="4.3 9.1" data-tags="grouping lowest powers quotient" data-topics="Number"><strong>HCF and factorising lab</strong><small>Find common factors and compare expansion with factorisation.</small></a>
+  <a class="activity" data-section="af65" href="apps/algebra/af3-01-unit-factor/" data-step="4.3" data-tags="AF3-01 factorise"><strong>Positive factors and a unit factor</strong><small>Predict the product, compare arcs with an area model and reverse the expansion.</small></a>
+  <a class="activity" data-section="af64" href="apps/algebra/af3-yardsticks/" data-tags="AF3 sum product plus one"><strong>Two yardsticks</strong><small>Rearrange the factors and compare the middle coefficients of two quadratics.</small></a>
+  <a class="activity" data-section="af65" href="apps/factorisation/" data-tags="quadratics roots" data-topics="Functions &amp; Graphs"><strong>Factorisation and signs</strong><small>Use the constant term to predict signs, then connect the factors to the graph.</small></a>
+  <a class="activity" data-section="af66" href="apps/factorising-frame/" data-tags="factorising quadratics"><strong>Four-corner frame</strong><small>Arrange the factors of a quadratic and check the cross products.</small></a>
 </div></section>
 <section class="group algebra" id="junior-cycle-worksheets" data-step="4.3" data-topics="Algebra"><h3>Expansion worksheets</h3>
 <div class="grid">
-  <a class="activity" href="apps/expansion-worksheets/" data-tags="expanding brackets print pdf"><strong>Worksheet generator</strong><small>Choose a layout, generate binomial products and project the solutions.</small></a>
-  <a class="activity" href="apps/expansion-worksheets/alternative.html" data-tags="alternative expansion investigations"><strong>Three across</strong><small>Compare three expansions in each row. Pause to predict the pattern.</small></a>
-  <a class="activity" href="apps/expansion-worksheets/class-01.html" data-tags="expansion signs"><strong>Class 01 · Project and print</strong><small>Use the same binomial questions on the screen and on paper.</small></a>
-  <a class="activity" href="apps/expansion-worksheets/corrections.html" data-tags="slides coefficients"><strong>Class 01 · Corrections</strong><small>Reveal the working for the matching expansion homework.</small></a>
+  <a class="activity" data-section="af62" href="apps/expansion-worksheets/" data-tags="expanding brackets print pdf"><strong>Worksheet generator</strong><small>Choose a layout, generate binomial products and project the solutions.</small></a>
+  <a class="activity" data-section="af62" href="apps/expansion-worksheets/alternative.html" data-tags="alternative expansion investigations"><strong>Three across</strong><small>Compare three expansions in each row. Pause to predict the pattern.</small></a>
+  <a class="activity" data-section="af62" href="apps/expansion-worksheets/class-01.html" data-tags="expansion signs"><strong>Class 01 · Project and print</strong><small>Use the same binomial questions on the screen and on paper.</small></a>
+  <a class="activity" data-section="af62" href="apps/expansion-worksheets/corrections.html" data-tags="slides coefficients"><strong>Class 01 · Corrections</strong><small>Reveal the working for the matching expansion homework.</small></a>
 </div></section>
 <section class="group algebra" id="junior-cycle-patterns" data-step="4.1" data-topics="Functions &amp; Graphs|Algebra"><h3>Functions and sequences</h3>
 <div class="grid">
-  <a class="activity" href="apps/functions/square-a-number/" data-step="4.7 10.1" data-tags="inputs x squared"><strong>Square function machine</strong><small>Feed in a number and predict the output of the squaring function.</small></a>
-  <a class="activity" href="apps/sequence-challenges/" data-path="Algebra 1 · Patterns and expressions" data-step="4.1 2.4 1.11" data-tags="perimeter patterns generalise" data-topics="Sequences &amp; Series|Geometry"><strong>Sequence challenges</strong><small>Count unit lines and squares as a pattern grows. Can you predict the next frame?</small></a>
-  <a class="activity" href="apps/linear-sequences/graph.html" data-step="4.1 2.4 3.5" data-tags="arithmetic sequences" data-topics="Sequences &amp; Series"><strong>Graph a linear sequence</strong><small>Change the first term and common difference. Watch the points move.</small></a>
-  <a class="activity" href="apps/linear-sequences/term-zero.html" data-step="4.1 3.5" data-tags="sequence graph" data-topics="Sequences &amp; Series|Coordinate Geometry"><strong>Term zero and straight lines</strong><small>Compare term zero with the intercept and the common difference with the slope.</small></a>
-  <a class="activity" href="apps/quadratic-sequences/" data-step="4.1 2.4" data-tags="patterns term zero" data-topics="Sequences &amp; Series"><strong>Quadratic sequences</strong><small>Use second differences to find the coefficients of the general term.</small></a>
+  <a class="activity" data-section="af28 af75" href="apps/functions/square-a-number/" data-step="4.7 10.1" data-tags="inputs x squared"><strong>Square function machine</strong><small>Feed in a number and predict the output of the squaring function.</small></a>
+  <a class="activity" data-section="af30" href="apps/sequence-challenges/" data-path="Algebra 1 · Patterns and expressions" data-step="4.1 2.4 1.11" data-tags="perimeter patterns generalise" data-topics="Sequences &amp; Series|Geometry"><strong>Sequence challenges</strong><small>Count unit lines and squares as a pattern grows. Can you predict the next frame?</small></a>
+  <a class="activity" data-section="af76" href="apps/linear-sequences/graph.html" data-step="4.1 2.4 3.5" data-tags="arithmetic sequences" data-topics="Sequences &amp; Series"><strong>Graph a linear sequence</strong><small>Change the first term and common difference. Watch the points move.</small></a>
+  <a class="activity" data-section="gt74" href="apps/linear-sequences/term-zero.html" data-step="4.1 3.5" data-tags="sequence graph" data-topics="Sequences &amp; Series|Coordinate Geometry"><strong>Term zero and straight lines</strong><small>Compare term zero with the intercept and the common difference with the slope.</small></a>
+  <a class="activity" data-section="af78" href="apps/quadratic-sequences/" data-step="4.1 2.4" data-tags="patterns term zero" data-topics="Sequences &amp; Series"><strong>Quadratic sequences</strong><small>Use second differences to find the coefficients of the general term.</small></a>
 </div></section>
 <section class="group geometry" id="junior-cycle-geometry" data-step="3.3" data-topics="Geometry"><h3>Geometry and measurement</h3>
 <div class="grid">
-  <a class="activity" href="apps/geometry/" data-tags="classroom"><strong>Geometry player</strong><small>Move through the interactive geometry lessons in sequence.</small></a>
-  <a class="activity" href="apps/geometry/terms/" data-step="3.3 1.13" data-tags="definitions axioms theorem notation"><strong>Geometry terms</strong><small>Look up the vocabulary used in Appendix B.</small></a>
-  <a class="activity" href="apps/geometry/points-lines/" data-tags="undefined terms"><strong>Points and lines</strong><small>Explore points and lines in a plane and practise their notation.</small></a>
-  <a class="activity" href="apps/geometry/two-points/" data-step="3.3 7.1" data-tags="axiom 1"><strong>Two points, one line</strong><small>Drag either point and watch the unique line through both points.</small></a>
-  <a class="activity" href="apps/geometry/parts-of-an-angle/" data-tags="angles"><strong>Parts of an angle</strong><small>Build an angle and identify the vertex, arms and notation.</small></a>
-  <a class="activity" href="apps/geometry/exploring-angles/" data-path="Geometry 1 · Points, lines and angles" data-step="3.3 3.1" data-tags="angles reflex"><strong>Exploring angles</strong><small>Compare angle types and test whether an angle is convex.</small></a>
-  <a class="activity" href="apps/geometry/vertically-opposite/" data-step="3.3 1.12 7.1" data-tags="theorem 1"><strong>Vertically opposite angles</strong><small>Move one line and compare the opposite angles at the intersection.</small></a>
-  <a class="activity" href="geometry/rectangle-variables/app.html" data-step="3.2 3.1 4.2 8.4" data-tags="measurement variables" data-topics="Algebra|Area, Volume &amp; Measurement"><strong>Rectangle explorer</strong><small>Resize a rectangle and link its dimensions to expressions for perimeter and area.</small></a>
-  <a class="activity" href="coordinate-geometry/slope/" data-step="3.5 7.2" data-tags="gradient rise run straight line coordinates positive negative horizontal" data-topics="Coordinate Geometry|Algebra|Functions &amp; Graphs|Trigonometry"><strong>Slope</strong><small>Move the two points to construct a line with a given slope.</small></a>
+  <a class="activity" data-section="gt18" href="apps/geometry/" data-tags="classroom"><strong>Geometry player</strong><small>Move through the interactive geometry lessons in sequence.</small></a>
+  <a class="activity" data-section="gt18" href="apps/geometry/terms/" data-step="3.3 1.13" data-tags="definitions axioms theorem notation"><strong>Geometry terms</strong><small>Look up the vocabulary used in Appendix B.</small></a>
+  <a class="activity" data-section="gt20" href="apps/geometry/points-lines/" data-tags="undefined terms"><strong>Points and lines</strong><small>Explore points and lines in a plane and practise their notation.</small></a>
+  <a class="activity" data-section="gt74" href="apps/geometry/two-points/" data-step="3.3 7.1" data-tags="axiom 1"><strong>Two points, one line</strong><small>Drag either point and watch the unique line through both points.</small></a>
+  <a class="activity" data-section="gt54" href="apps/geometry/parts-of-an-angle/" data-tags="angles"><strong>Parts of an angle</strong><small>Build an angle and identify the vertex, arms and notation.</small></a>
+  <a class="activity" data-section="gt54" href="apps/geometry/exploring-angles/" data-path="Geometry 1 · Points, lines and angles" data-step="3.3 3.1" data-tags="angles reflex"><strong>Exploring angles</strong><small>Compare angle types and test whether an angle is convex.</small></a>
+  <a class="activity" data-section="gt54" href="apps/geometry/vertically-opposite/" data-step="3.3 1.12 7.1" data-tags="theorem 1"><strong>Vertically opposite angles</strong><small>Move one line and compare the opposite angles at the intersection.</small></a>
+  <a class="activity" data-section="gt18 gt48" href="geometry/rectangle-variables/app.html" data-step="3.2 3.1 4.2 8.4" data-tags="measurement variables" data-topics="Algebra|Area, Volume &amp; Measurement"><strong>Rectangle explorer</strong><small>Resize a rectangle and link its dimensions to expressions for perimeter and area.</small></a>
+  <a class="activity" data-section="gt48" href="algebra/second-year-practice/?start=triangle" data-step="3.2" data-tags="area"><strong>Area of a triangle</strong><small>Pick the perpendicular height from the diagram.</small></a>
+  <a class="activity" data-section="gt49" href="algebra/second-year-practice/?start=circle" data-step="3.2" data-tags="circle"><strong>Area of a circle</strong><small>Use the diameter to find the area in terms of π.</small></a>
+  <a class="activity" data-section="gt50" href="algebra/second-year-practice/?start=garden" data-step="3.2" data-tags="composite area"><strong>How much grass?</strong><small>Work out the area of grass in a garden with a patio, a dog house and flowers.</small></a>
+  <a class="activity" data-section="gt73" href="coordinate-geometry/slope/" data-step="3.5 7.2" data-tags="gradient rise run straight line coordinates positive negative horizontal" data-topics="Coordinate Geometry|Algebra|Functions &amp; Graphs|Trigonometry"><strong>Slope</strong><small>Move the two points to construct a line with a given slope.</small></a>
 </div></section>
 <section class="group geometry" id="junior-cycle-trigonometry" data-step="3.4" data-topics="Trigonometry"><h3>Trigonometry</h3>
 <div class="grid">
-  <a class="activity" href="apps/pythagoras/" data-path="Geometry 2 · Triangles and Pythagoras" data-step="3.3 3.4 7.1" data-tags="hypotenuse" data-topics="Geometry"><strong>Pythagoras</strong><small>Find a missing side of a right-angled triangle.</small></a>
-  <a class="activity" href="/maths-book-pretext/interactives/similar-triangles.html" data-step="3.3 2.3 7.4" data-tags="sine cosine tangent" data-topics="Geometry"><strong>Similar triangles</strong><small>Change the size or angle of a triangle and compare the three ratios.</small></a>
-  <a class="activity" href="apps/trigonometry/sine/" data-tags="sin ratio sohcahtoa"><strong>Sine</strong><small>Use the opposite side and hypotenuse to find a side or angle.</small></a>
-  <a class="activity" href="apps/trigonometry/cosine/" data-tags="cos ratio sohcahtoa"><strong>Cosine</strong><small>Use the adjacent side and hypotenuse to find a side or angle.</small></a>
-  <a class="activity" href="apps/trigonometry/tangent/" data-tags="tan ratio sohcahtoa"><strong>Tangent</strong><small>Use the opposite and adjacent sides to find a side or angle.</small></a>
-  <a class="activity" href="apps/trigonometry/ratio-match/" data-path="Geometry 3 · Trigonometric ratios" data-tags="sine cosine tangent"><strong>SOHCAHTOA ratio match</strong><small>Read the triangle and choose the exact fraction for the given ratio.</small></a>
-  <a class="activity" href="apps/right-angle-ratios/" data-step="3.4 7.3" data-tags="sohcahtoa sine cosine tangent mixed"><strong>Right-angled triangles</strong><small>Choose the ratio and solve for a missing side or angle.</small></a>
+  <a class="activity" data-section="gt59" href="apps/pythagoras/" data-path="Geometry 2 · Triangles and Pythagoras" data-step="3.3 3.4 7.1" data-tags="hypotenuse" data-topics="Geometry"><strong>Pythagoras</strong><small>Find a missing side of a right-angled triangle.</small></a>
+  <a class="activity" data-section="gt57 n38" href="/maths-book-pretext/interactives/similar-triangles.html" data-step="3.3 2.3 7.4" data-tags="sine cosine tangent" data-topics="Geometry"><strong>Similar triangles</strong><small>Change the size or angle of a triangle and compare the three ratios.</small></a>
+  <a class="activity" data-section="gt60" href="apps/trigonometry/sine/" data-tags="sin ratio sohcahtoa"><strong>Sine</strong><small>Use the opposite side and hypotenuse to find a side or angle.</small></a>
+  <a class="activity" data-section="gt60" href="apps/trigonometry/cosine/" data-tags="cos ratio sohcahtoa"><strong>Cosine</strong><small>Use the adjacent side and hypotenuse to find a side or angle.</small></a>
+  <a class="activity" data-section="gt60" href="apps/trigonometry/tangent/" data-tags="tan ratio sohcahtoa"><strong>Tangent</strong><small>Use the opposite and adjacent sides to find a side or angle.</small></a>
+  <a class="activity" data-section="gt60" href="apps/trigonometry/ratio-match/" data-path="Geometry 3 · Trigonometric ratios" data-tags="sine cosine tangent"><strong>SOHCAHTOA ratio match</strong><small>Read the triangle and choose the exact fraction for the given ratio.</small></a>
+  <a class="activity" data-section="gt60" href="apps/right-angle-ratios/" data-step="3.4 7.3" data-tags="sohcahtoa sine cosine tangent mixed"><strong>Right-angled triangles</strong><small>Choose the ratio and solve for a missing side or angle.</small></a>
 </div></section>
 <section class="group data" id="junior-cycle-statistics-probability" data-step="5.3" data-topics="Statistics and Probability"><h3>Statistics and Probability</h3>
 <div class="sp-stages">
 <div class="sp-stage"><h4>1 · Outcomes and chance</h4>
-  <a class="activity" href="statistics-probability/#spaces" data-path="Statistics and Probability 1 · Outcomes and chance" data-topics="Probability &amp; Counting" data-step="5.1 1.4" data-tags="SP.1a–b SP.1a SP.1b sample spaces fundamental principle counting independent"><b>SP.1a–b</b><strong>List the outcomes</strong><small>Trace each coin and spinner result on a tree and a two-way table. Count all the possible lunches.</small></a>
-  <a class="activity" href="statistics-probability/#chance" data-topics="Probability &amp; Counting" data-step="5.2 1.11" data-tags="SP.2a–c SP.2a SP.2b SP.2c 0–1 scale likelihood relative frequency experiment trials"><b>SP.2a–c</b><strong>Measure chance</strong><small>Which is more likely, “heads and a 3” or “heads or a 3”? Test both games.</small></a>
+  <a class="activity" data-section="sp23" href="statistics-probability/#spaces" data-path="Statistics and Probability 1 · Outcomes and chance" data-topics="Probability &amp; Counting" data-step="5.1 1.4" data-tags="SP.1a–b SP.1a SP.1b sample spaces fundamental principle counting independent"><b>SP.1a–b</b><strong>List the outcomes</strong><small>Trace each coin and spinner result on a tree and a two-way table. Count all the possible lunches.</small></a>
+  <a class="activity" data-section="sp25" href="statistics-probability/#chance" data-topics="Probability &amp; Counting" data-step="5.2 1.11" data-tags="SP.2a–c SP.2a SP.2b SP.2c 0–1 scale likelihood relative frequency experiment trials"><b>SP.2a–c</b><strong>Measure chance</strong><small>Which is more likely, “heads and a 3” or “heads or a 3”? Test both games.</small></a>
 </div>
 <div class="sp-stage"><h4>2 · Collecting and displaying data</h4>
-  <a class="activity" href="statistics-probability/#survey" data-path="Statistics and Probability 2 · Collecting and displaying data" data-topics="Statistics" data-step="5.3 1.7" data-tags="SP.3a–c SP.3a SP.3b SP.3c representative bias categorical numerical survey CBA"><b>SP.3a–c</b><strong>Plan an investigation</strong><small>Choose a question, draw a sample and complete a frequency table for journeys to school.</small></a>
-  <a class="activity" href="statistics-probability/#displays" data-topics="Statistics" data-step="5.3 1.4" data-tags="SP.3d SP.3f bar chart pie chart line plot histogram stem leaf back to back HL"><b>SP.3d, f</b><strong>Choose a display</strong><small>Build six displays from the same journeys. Which one lets you recover the exact times?</small></a>
+  <a class="activity" data-section="sp84" href="statistics-probability/#survey" data-path="Statistics and Probability 2 · Collecting and displaying data" data-topics="Statistics" data-step="5.3 1.7" data-tags="SP.3a–c SP.3a SP.3b SP.3c representative bias categorical numerical survey CBA"><b>SP.3a–c</b><strong>Plan an investigation</strong><small>Choose a question, draw a sample and complete a frequency table for journeys to school.</small></a>
+  <a class="activity" data-section="sp85 sp86" href="statistics-probability/#displays" data-topics="Statistics" data-step="5.3 1.4" data-tags="SP.3d SP.3f bar chart pie chart line plot histogram stem leaf back to back HL"><b>SP.3d, f</b><strong>Choose a display</strong><small>Build six displays from the same journeys. Which one lets you recover the exact times?</small></a>
 </div>
 <div class="sp-stage"><h4>3 · Summaries and claims</h4>
-  <a class="activity" href="statistics-probability/#summary" data-path="Statistics and Probability 3 · Summaries and claims" data-topics="Statistics" data-step="5.3 1.9" data-tags="SP.3e mean median mode range grouped frequency distribution HL"><b>SP.3e</b><strong>Summarise the data</strong><small>Change one journey from 28 to 52 minutes. Which measures of centre and spread move?</small></a>
-  <a class="activity" href="statistics-probability/#claims" data-topics="Statistics" data-step="5.3 1.10 1.13" data-tags="SP.3g–h SP.3g SP.3h interpretation limitations misuse conclusions bias critical thinking"><b>SP.3g–h</b><strong>Question a claim</strong><small>Change a misleading scale and write a headline the data can support.</small></a>
+  <a class="activity" data-section="sp88" href="statistics-probability/#summary" data-path="Statistics and Probability 3 · Summaries and claims" data-topics="Statistics" data-step="5.3 1.9" data-tags="SP.3e mean median mode range grouped frequency distribution HL"><b>SP.3e</b><strong>Summarise the data</strong><small>Change one journey from 28 to 52 minutes. Which measures of centre and spread move?</small></a>
+  <a class="activity" data-section="sp90" href="statistics-probability/#claims" data-topics="Statistics" data-step="5.3 1.10 1.13" data-tags="SP.3g–h SP.3g SP.3h interpretation limitations misuse conclusions bias critical thinking"><b>SP.3g–h</b><strong>Question a claim</strong><small>Change a misleading scale and write a headline the data can support.</small></a>
 </div>
 </div></section>
 <section class="group data" id="junior-cycle-statistics" data-step="5.3" data-topics="Statistics"><h3>Statistics</h3>
 <div class="grid">
-  <a class="activity" href="apps/statistics/central-tendency/" data-tags="central tendency distribution average"><strong>Mean, median and mode</strong><small>Move data points and see how each measure of centre changes.</small></a>
-  <a class="activity" href="apps/statistics/stem-and-leaf/" data-tags="stem leaf data"><strong>Stem-and-leaf plots</strong><small>Build one-sided and back-to-back plots and compare centre and spread.</small></a>
-  <a class="activity" href="statistics/local-rainfall/" data-step="5.3 1.6" data-tags="climate Met Éireann county weather station bar chart monthly totals mean data statistical investigation CBA"><strong>Local rainfall</strong><small>Choose an Irish station and compare monthly rainfall over the dates you select.</small></a>
-  <a class="activity" href="statistics/sports-lab/" data-step="5.3 1.9" data-tags="sports statistics"><strong>Sports Stats Lab</strong><small>Make a prediction, record results and compare the data.</small></a>
+  <a class="activity" data-section="sp88" href="apps/statistics/central-tendency/" data-tags="central tendency distribution average"><strong>Mean, median and mode</strong><small>Move data points and see how each measure of centre changes.</small></a>
+  <a class="activity" data-section="sp87" href="apps/statistics/stem-and-leaf/" data-tags="stem leaf data"><strong>Stem-and-leaf plots</strong><small>Build one-sided and back-to-back plots and compare centre and spread.</small></a>
+  <a class="activity" data-section="sp19" href="statistics/local-rainfall/" data-step="5.3 1.6" data-tags="climate Met Éireann county weather station bar chart monthly totals mean data statistical investigation CBA"><strong>Local rainfall</strong><small>Choose an Irish station and compare monthly rainfall over the dates you select.</small></a>
+  <a class="activity" data-section="sp90" href="statistics/sports-lab/" data-step="5.3 1.9" data-tags="sports statistics"><strong>Sports Stats Lab</strong><small>Make a prediction, record results and compare the data.</small></a>
 </div></section>
 <section class="group data" id="junior-cycle-probability" data-step="5.2" data-topics="Probability &amp; Counting"><h3>Probability</h3>
 <div class="grid">
-  <a class="activity" href="probability/one-random-pick/" data-step="5.1 5.2" data-tags="first year outcomes events sample space halloween Australia kangaroos" data-topics="Sets"><strong>One random pick</strong><small>Count the objects, express the probability as a fraction and run one trial.</small></a>
-  <a class="activity" href="probability/first-year/" data-step="5.2" data-tags="first year experiment sample space replacement red blue green relative frequency" data-topics="Statistics"><strong>One more draw</strong><small>Predict the colour, draw a counter and compare the results on a bar chart.</small></a>
-  <a class="activity" href="apps/probability/roll-a-die/" data-step="5.1 5.2" data-tags="dice random"><strong>Roll a die</strong><small>Record successive rolls and look for runs of the same number.</small></a>
-  <a class="activity" href="apps/probability/card-from-two-numbers/" data-step="5.1" data-tags="sample space"><strong>Make a playing card</strong><small>Use two random numbers to pick a value and a suit.</small></a>
-  <a class="activity" href="apps/probability/marble-bag/" data-step="5.2" data-tags="probability"><strong>Marble bag</strong><small>Choose the colours and numbers of marbles and calculate the chance of each draw.</small></a>
-  <a class="activity" href="probability/theoretical-experimental/#known-tray" data-step="5.2 1.10" data-tags="relative frequency"><strong>Theoretical and experimental probability</strong><small>Draw and sort counters. Estimate the contents of a hidden bag from repeated samples.</small></a>
-  <a class="activity" href="apps/probability/tree-diagrams/" data-step="5.1 5.2 6.2" data-tags="coins dice with without replacement"><strong>Tree diagrams and sample spaces</strong><small>Build a tree and compare its possible outcomes with a table.</small></a>
+  <a class="activity" data-section="sp23" href="probability/one-random-pick/" data-step="5.1 5.2" data-tags="first year outcomes events sample space halloween Australia kangaroos" data-topics="Sets"><strong>One random pick</strong><small>Count the objects, express the probability as a fraction and run one trial.</small></a>
+  <a class="activity" data-section="sp25" href="probability/first-year/" data-step="5.2" data-tags="first year experiment sample space replacement red blue green relative frequency" data-topics="Statistics"><strong>One more draw</strong><small>Predict the colour, draw a counter and compare the results on a bar chart.</small></a>
+  <a class="activity" data-section="sp26" href="apps/probability/roll-a-die/" data-step="5.1 5.2" data-tags="dice random"><strong>Roll a die</strong><small>Record successive rolls and look for runs of the same number.</small></a>
+  <a class="activity" data-section="sp24" href="apps/probability/card-from-two-numbers/" data-step="5.1" data-tags="sample space"><strong>Make a playing card</strong><small>Use two random numbers to pick a value and a suit.</small></a>
+  <a class="activity" data-section="sp25" href="apps/probability/marble-bag/" data-step="5.2" data-tags="probability"><strong>Marble bag</strong><small>Choose the colours and numbers of marbles and calculate the chance of each draw.</small></a>
+  <a class="activity" data-section="sp26" href="probability/theoretical-experimental/#known-tray" data-step="5.2 1.10" data-tags="relative frequency"><strong>Theoretical and experimental probability</strong><small>Draw and sort counters. Estimate the contents of a hidden bag from repeated samples.</small></a>
+  <a class="activity" data-section="sp23" href="apps/probability/tree-diagrams/" data-step="5.1 5.2 6.2" data-tags="coins dice with without replacement"><strong>Tree diagrams and sample spaces</strong><small>Build a tree and compare its possible outcomes with a table.</small></a>
 </div></section>
 <section class="group algebra" id="junior-cycle-practice" data-step="1.8" data-topics="Revision"><h3>Practice and revision</h3>
 <div class="grid">
@@ -371,7 +441,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
 <section class="group algebra" id="leaving-cert-sequences" data-step="8.1b" data-topics="Sequences &amp; Series"><h3>Sequences and series</h3>
 <div class="grid">
   <a class="activity" href="apps/linear-sequences/" data-tags="lc 2026 paper 1 q5 arithmetic progression" data-topics="Algebra"><strong>Linear sequences and arithmetic series</strong><small>Find the general term, work out missing terms and investigate sums.</small></a>
-  <a class="activity" href="apps/geometric-sequences/" data-step="8.1b 8.3" data-tags="geometric progression" data-topics="Financial Maths|Algebra"><strong>Geometric sequences</strong><small>Use the common ratio to find a general term and model depreciation.</small></a>
+  <a class="activity" data-section="af81" href="apps/geometric-sequences/" data-step="8.1b 8.3" data-tags="geometric progression" data-topics="Financial Maths|Algebra"><strong>Geometric sequences</strong><small>Use the common ratio to find a general term and model depreciation.</small></a>
   <a class="activity" href="apps/linear-sequences/worksheet-ss4.html" data-tags="SS4 revision"><strong>Classify a sequence</strong><small>Predict the sequence type and justify it with a calculation.</small></a>
   <a class="activity" href="apps/linear-sequences/worksheet-ss6.html" data-tags="SS6 revision"><strong>Term zero and the general term</strong><small>Work out the common difference, term zero and the nth term.</small></a>
   <a class="activity" href="apps/linear-sequences/worksheet-ss7.html" data-tags="SS7 revision" data-topics="Algebra"><strong>Find the position of a term</strong><small>Set the term rule equal to the given value and solve for its position.</small></a>
@@ -396,7 +466,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
   <a class="activity" href="lc_statistics_probability/inference/" data-topics="Statistics and Probability" data-step="6.7" data-tags="LC HL higher level inferential statistics TT5 Text and Tests 5 devices short long past papers exam questions worked solutions confidence intervals population mean proportion p-value z-test central limit theorem"><strong>Inferential statistics (HL) · Worked solutions</strong><small>Choose a device, a TT5 exercise or a short or long exam question. Reveal the solution one step at a time.</small></a>
 <div class="grid">
   <a class="activity" href="statistics-probability/#sampling" data-topics="Statistics and Probability" data-step="6.5 6.7" data-tags="1.4 1.5 1.7 sampling variability proportions population simple random sample stratified cluster quota"><strong>How much can samples vary?</strong><small>Draw samples of 12 and 30 and compare them with a census of all 60 pupils.</small></a>
-  <a class="activity" href="apps/statistics/grouped-frequency/" data-tags="class intervals frequency table"><strong>Grouped frequency distributions</strong><small>Choose class widths and frequencies, then use midpoints to estimate the mean.</small></a>
+  <a class="activity" data-section="sp89" href="apps/statistics/grouped-frequency/" data-tags="class intervals frequency table"><strong>Grouped frequency distributions</strong><small>Choose class widths and frequencies, then use midpoints to estimate the mean.</small></a>
   <a class="activity" href="/maths-book-pretext/interactives/fertility-literacy.html" data-tags="bivariate statistics line of best fit"><strong>Correlation and regression</strong><small>Explore a scatter plot of World Bank fertility and literacy data. Compare countries and interpret the trend.</small></a>
 </div></section>
 <section class="group data" id="leaving-cert-probability" data-step="6.2" data-topics="Probability &amp; Counting"><h3>Probability</h3>
@@ -407,29 +477,29 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
   <a class="activity" href="lc_statistics_probability/#1.31" data-topics="Statistics and Probability" data-step="6.3" data-tags="LC OL HL normal distribution z-score binomial Bernoulli kth success"><strong>Random processes</strong><small>Bernoulli trials, binomial probabilities, normal tables and simulations.</small></a>
   <a class="activity" href="lc_statistics_probability/normal_distribution/" data-topics="Statistics and Probability" data-step="6.3 6.7" data-tags="LC HL normal distribution bell curve z-score z table standardisation normalisation spread standard deviation mean filling machines inverse lookup p-value literacy one minus complement procedural fluency symmetry log tables"> <strong>Normal distribution · interactive tables</strong><small>Compare three curves, mark the means and standardise. Then explore the z-table, symmetry and tails.</small></a>
 <div class="grid">
-  <a class="activity" href="apps/probability/two-way-tables/" data-tags="two way frequency table sample space" data-topics="Statistics"><strong>Two-way tables</strong><small>Compare frequencies, proportions and conditional probabilities for the same experiment.</small></a>
+  <a class="activity" data-section="sp25" href="apps/probability/two-way-tables/" data-tags="two way frequency table sample space" data-topics="Statistics"><strong>Two-way tables</strong><small>Compare frequencies, proportions and conditional probabilities for the same experiment.</small></a>
   <a class="activity" href="probability/two-kicks/" data-tags="probability tree diagrams exactly one kick mutually exclusive AND OR"><strong>Two kicks, exactly one score</strong><small>Pick the two paths with one score. Multiply along each path and add the probabilities.</small></a>
 </div></section>
 <section class="group" id="leaving-cert-coordinate" data-step="7.2" data-topics="Coordinate Geometry"><h3>Co-ordinate geometry</h3>
 <div class="grid">
-  <a class="activity" href="maths-revision-foundations/#line" data-step="7.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions line"><strong>Equation of a straight line</strong><small>Find the slope and use a point to write the equation.</small></a>
-  <a class="activity" href="maths-revision-foundations/#midpoint" data-step="7.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions midpoint"><strong>Midpoint of a line segment</strong><small>Average the coordinates of two points.</small></a>
-  <a class="activity" href="maths-revision-foundations/#parallel" data-step="7.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions parallel"><strong>Parallel and perpendicular lines</strong><small>Rewrite the equations and compare slopes.</small></a>
+  <a class="activity" data-section="gt74" href="maths-revision-foundations/#line" data-step="7.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions line"><strong>Equation of a straight line</strong><small>Find the slope and use a point to write the equation.</small></a>
+  <a class="activity" data-section="gt72" href="maths-revision-foundations/#midpoint" data-step="7.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions midpoint"><strong>Midpoint of a line segment</strong><small>Average the coordinates of two points.</small></a>
+  <a class="activity" data-section="gt73" href="maths-revision-foundations/#parallel" data-step="7.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions parallel"><strong>Parallel and perpendicular lines</strong><small>Rewrite the equations and compare slopes.</small></a>
   <a class="activity" href="maths-revision-foundations/#triangle-any" data-step="7.2 8.4" data-tags="fifth year ordinary level ol practice worksheet worked solutions triangle-any"><strong>Area from three vertices</strong><small>Move a vertex to the origin and use the coordinates to find the area.</small></a>
 </div></section>
 <section class="group" id="leaving-cert-indices" data-step="8.2" data-topics="Number|Indices, Surds &amp; Logarithms"><h3>Indices</h3>
 <div class="grid">
-  <a class="activity" href="maths-revision-foundations/#indices" data-step="8.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions indices"><strong>Indices and common bases</strong><small>Express both numbers as powers of the same base.</small></a>
+  <a class="activity" data-section="n44" href="maths-revision-foundations/#indices" data-step="8.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions indices"><strong>Indices and common bases</strong><small>Express both numbers as powers of the same base.</small></a>
   <a class="activity" href="maths-revision-foundations/#exp" data-step="8.2 9.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions exp"><strong>Exponential equations</strong><small>Compare exponents to form a linear equation.</small></a>
 </div></section>
 <section class="group" id="leaving-cert-algebra" data-step="9.2" data-topics="Algebra"><h3>Algebra</h3>
 <div class="grid">
   <a class="activity" href="maths-revision-foundations/#expand-square" data-step="9.1" data-tags="fifth year ordinary level ol practice worksheet worked solutions expand-square"><strong>Expanding a squared bracket</strong><small>Multiply a bracket by itself and collect terms.</small></a>
-  <a class="activity" href="maths-revision-foundations/#fractions" data-step="9.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions fractions"><strong>Equations with fractions</strong><small>Multiply each term by a common denominator.</small></a>
-  <a class="activity" href="maths-revision-foundations/#sim-scale" data-step="9.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions sim-scale"><strong>Simultaneous equations</strong><small>Scale one equation and eliminate a variable.</small></a>
-  <a class="activity" href="maths-revision-foundations/#quadratic-formula" data-step="9.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions quadratic-formula"><strong>The quadratic formula</strong><small>Identify the coefficients and calculate both roots.</small></a>
-  <a class="activity" href="maths-revision-foundations/#sim-quadratic" data-step="9.2 10.1" data-tags="fifth year ordinary level ol practice worksheet worked solutions sim-quadratic"><strong>A line and a quadratic</strong><small>Use substitution to find where the graphs meet.</small></a>
-  <a class="activity" href="maths-revision-foundations/#inequality" data-step="9.3 4.4" data-tags="fifth year ordinary level ol practice worksheet worked solutions inequality"><strong>Inequalities and solution sets</strong><small>Solve an inequality and interpret the solution in the given number set.</small></a>
+  <a class="activity" data-section="af69" href="maths-revision-foundations/#fractions" data-step="9.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions fractions"><strong>Equations with fractions</strong><small>Multiply each term by a common denominator.</small></a>
+  <a class="activity" data-section="af77" href="maths-revision-foundations/#sim-scale" data-step="9.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions sim-scale"><strong>Simultaneous equations</strong><small>Scale one equation and eliminate a variable.</small></a>
+  <a class="activity" data-section="af79" href="maths-revision-foundations/#quadratic-formula" data-step="9.2" data-tags="fifth year ordinary level ol practice worksheet worked solutions quadratic-formula"><strong>The quadratic formula</strong><small>Identify the coefficients and calculate both roots.</small></a>
+  <a class="activity" data-section="af82" href="maths-revision-foundations/#sim-quadratic" data-step="9.2 10.1" data-tags="fifth year ordinary level ol practice worksheet worked solutions sim-quadratic"><strong>A line and a quadratic</strong><small>Use substitution to find where the graphs meet.</small></a>
+  <a class="activity" data-section="af70" href="maths-revision-foundations/#inequality" data-step="9.3 4.4" data-tags="fifth year ordinary level ol practice worksheet worked solutions inequality"><strong>Inequalities and solution sets</strong><small>Solve an inequality and interpret the solution in the given number set.</small></a>
 </div></section>
 <section class="group" id="leaving-cert-functions" data-step="10.1" data-topics="Functions &amp; Graphs"><h3>Functions</h3>
 <div class="grid">
@@ -441,7 +511,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
 <div class="stage-head"><h2 id="transition-year-title">Transition Year</h2><a href="#top">Back to top ↑</a></div>
 <section class="group number" id="transition-year-financial" data-topics="Financial Maths"><h3>Financial maths</h3>
 <div class="grid">
-  <a class="activity" href="ty/financial-maths/" data-tags="depreciation"><strong>Financial Maths Lab</strong><small>Predict how changing one value affects compound interest and the value of a car over time.</small></a>
+  <a class="activity" data-section="n43" href="ty/financial-maths/" data-tags="depreciation"><strong>Financial Maths Lab</strong><small>Predict how changing one value affects compound interest and the value of a car over time.</small></a>
 </div></section>
 </section>
 
@@ -535,6 +605,118 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
   const topics = new Map(steps.flatMap(s=>s.topics.map(t=>[t.key,{...t,step:s}])));
   const normalise = text => text.toLowerCase().normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'').replace(/[-–—]/g,' ').replace(/\s+/g,' ').trim();
+  // Working JC course order, separate from the specification and the book's chapter labels.
+  // Stable key, title, current book location, selected 2025 paper page:question, starter.
+  const courseRows = [
+    ["n1","Quantities and units","looking-one-thing","","A bag holds six potatoes. If you have four bags, what could you count as one?"],
+    ["n2","Counting, tallying and subitising","looking-organising-quantities","","How could you count a moving group without counting any dot twice?"],
+    ["n3","Grouping, parity and remainders","looking-even-odd-sequences","O10:8(a)(i) H5:2(b)","If one counter is left when you make pairs, what happens when you add three more?"],
+    ["n4","Number, numerals, digits and place value","looking-place-value","H8:4(a)","How much does the value of the 4 change when 402 becomes 240?"],
+    ["n5","Ordering numbers and finding midpoints","looking-sequences","O8:6(b)","Which number is halfway between 17 and 33? How can you check?"],
+    ["n6","Addition and column addition","jc-working-with-numbers","O3:1(b)(i)","When you add 398 and 47, what does each carried 1 stand for?"],
+    ["n7","Subtraction and column subtraction","jc-working-with-numbers","O3:1(a)(i)","How could you check 502 − 178 using addition?"],
+    ["n8","Multiplication and column multiplication","jc-working-with-numbers","H6:3(a)","How does splitting 23 into 20 and 3 help you work out 23 × 14?"],
+    ["n9","Division and remainders","looking-remainders","H5:2(b)","How many complete groups of six can you make from 41? How many are left?"],
+    ["n10","Properties of arithmetic operations","chapter-arithmetic","","Which operations let you swap the numbers without changing the answer?"],
+    ["n11","Priority of operations","chapter-order-operations","O3:1(a)(iii)","Where could you put brackets in 2 + 3 × 4 to change its value?"],
+    ["n12","Integers and directed quantities","chapter-number-introduction-start","","A lift starts at floor −2 and goes up five floors. Where does it stop?"],
+    ["n13","Factors, multiples and divisibility","looking-factors","O10:8(b)","Can you arrange 30 counters in a rectangle with at least two rows and two columns? How many different rectangles are possible? Count a turn only once. Convince a partner you found them all."],
+    ["n14","Prime numbers and prime factorisation","looking-primes","","Why can 29 counters make only a single row or column, while 30 can make several rectangles?"],
+    ["n15","HCF and LCM","looking-common","O10:8(a)(ii)","Two bells ring together. One rings every 12 minutes and the other every 15. When will they next ring together?"],
+    ["n16","Squares, cubes, powers and roots","first-year-square-roots","O3:1(a)(iii) O10:8(b)","Why does 36 have an odd number of positive factors?"],
+    ["gt17","Measurement, units and time","first-year-measure","O16:12(a)","How many minutes pass between 23:45 and 00:20?"],
+    ["gt18","Length, perimeter and basic shapes","first-year-measure","O14:11(a)(ii)","How many rectangles with whole-number sides in centimetres have a perimeter of 24 cm?"],
+    ["sp19","Collecting, organising and counting data","first-year-presenting","O5:3(b)","How could you check that everyone in a class was counted exactly once?"],
+    ["gt20","Position, coordinates and scale on axes","first-year-coordinates","H10:5(a)","What changes when the scales on the two axes are different?"],
+    ["n21","Sets, elements and cardinality","sets-representations","O7:5(c) H20:10(a)(ii)","How many elements are in the set of digits used to write 2025?"],
+    ["n22","Set operations and Venn diagrams","sets-two-sets","O7:5(a) H20:10(b)","How do you count everyone in at least one group without counting anyone twice?"],
+    ["sp23","Experiments, outcomes and sample spaces","sample-spaces-definition","","List every possible outcome of tossing a coin and rolling a die. How do you know the list is complete?"],
+    ["sp24","The fundamental principle of counting","sample-spaces-trees","O8:6(a) H3:1(a)","How many outfits can you make with three shirts and two pairs of trousers?"],
+    ["sp25","Theoretical probability","jc-sp-chance","O7:5(d)","Which total is more likely when you roll two fair dice, 6 or 7?"],
+    ["sp26","Experimental probability and relative frequency","jc-sp-chance","","Would you expect exactly 50 heads in 100 fair coin tosses? Why?"],
+    ["af27","Variables, constants, terms and coefficients","algebra-words","H20:10(a)(i)","A taxi costs €4 plus €2 per kilometre. What varies and what stays fixed?"],
+    ["af28","Substitution and evaluation","algebra-language-practice","O13:10(a)","What does 3x + 2 equal when x is 4? What value of x gives 20?"],
+    ["af29","Equality, inverse operations and equations","algebra-first-equations","O9:7(a) O13:10(c)","Two numbers add to 45. One is four times the other. How can one letter represent both numbers?"],
+    ["af30","Linear patterns and generalisation","algebra-patterns-graphs-from-start","O11:8(c) H4:2(a)(i)","A row of joined squares uses 4, 7, 10, … sticks. How many sticks will 100 squares need?"],
+    ["n31","Fractions and equivalence","first-year-fractions-first","O7:5(d)","How can one half and three sixths describe the same amount?"],
+    ["n32","Comparing, adding and subtracting fractions","add-with-fraction-strips","","How much greater is three quarters than two thirds? Show it with strips."],
+    ["n33","Multiplying and dividing fractions","chapter-fractions","H15:7(c)","How many quarters fit into one and a half? How could you draw it?"],
+    ["n34","Decimals and decimal arithmetic","first-year-decimals","O3:1(a)(ii) H6:3(a)","Which is greater, 0.8 or 0.75? How could you show it?"],
+    ["n35","Fractions, decimals and percentages","first-year-percentages","H7:3(b)","Write 3 out of 8 as a fraction, a decimal and a percentage."],
+    ["n36","Percentage increase and decrease","first-year-percentages","H3:1(b) O12:9(c)","If a price rises by 20% and then falls by 20%, do you get back to the original price?"],
+    ["n37","Estimation, rounding and significant figures","first-year-estimate","O6:4(b) H15:7(b)","Estimate 19.8 × 5.1. Is your estimate above or below the exact answer?"],
+    ["n38","Ratio and proportion","ratio-proportion-applications","O4:2(b) H15:7(c)","Which drink is stronger, 2 parts juice to 5 parts water or 3 parts juice to 8 parts water?"],
+    ["n39","Rates, currency conversion, speed, distance and time","","O17:12(c) O18:13(a)","A car covers 90 km in 75 minutes. How far would it travel in an hour at the same speed?"],
+    ["n40","Bills, VAT, discounts and value for money","","H7:3(b) O4:2(a)","Which costs less per kilogram, 600 g for €3 or 1 kg for €4.80?"],
+    ["n41","Profit, loss, markup and margin","","","A shop buys an item for €60 and sells it for €80. Which amount would you use to calculate the percentage markup?"],
+    ["n42","Wages, taxation and net pay","","","Someone earns €480 and has €75 in deductions. What reaches their bank account?"],
+    ["n43","Interest and compound growth","","O12:9(b)","Why does the second year earn more interest when €500 grows by 4% each year?"],
+    ["n44","Laws of indices","index-laws-product","","How could you explain 2³ × 2⁴ using repeated multiplication?"],
+    ["n45","Scientific notation","scientific-notation-converting","","How would you write 0.00072 using a number between 1 and 10 multiplied by a power of ten?"],
+    ["n46","Rational numbers, irrational numbers and surds","sets-first-look#sets-number-families","","Which of √9, √10 and √16 can you write as fractions of whole numbers?"],
+    ["gt47","Scale drawings","","O14:11(a)(i)","On a plan, 1 cm represents 2 m. How long is a wall drawn as 4.5 cm?"],
+    ["gt48","Area of rectangles and triangles","first-year-measure-start","O6:4(a)","How does cutting a rectangle along its diagonal explain the triangle area formula?"],
+    ["gt49","Circles and π","","O6:4(b)","If you double a circle’s radius, what happens to its area?"],
+    ["gt50","Composite plane figures","","H14:7(a)(ii)","Can you find the area of an L-shape in two different ways?"],
+    ["gt51","Three-dimensional solids and nets","first-year-measure-start","","Can six squares joined edge to edge always fold into a cube?"],
+    ["gt52","Volume","first-year-measure","O16:12(b)(i) H16:7(d)","How many unit cubes fill a box measuring 3 by 4 by 5 units?"],
+    ["gt53","Surface area","first-year-measure","O16:12(b)(ii)","How much card do you need for a closed cube with edges of 5 cm, ignoring tabs?"],
+    ["gt54","Angles and parallel lines","","H12:6(b)(i)","When a line crosses two parallel lines, which angles must match?"],
+    ["gt55","Triangles, quadrilaterals and polygons","first-year-triangles","H11:5(c)","Can a triangle have two right angles? Explain your answer."],
+    ["gt56","Congruence and geometrical reasoning","","H13:6(b)(ii)","Do three matching angles guarantee two triangles are congruent?"],
+    ["gt57","Similarity and proportional lengths","trig-proportion-and-limits","H13:6(c)","If one side doubles in a similar triangle, what happens to its area?"],
+    ["gt58","Geometrical constructions","","H12:6(a)","How could you construct the midpoint of a segment without measuring its length?"],
+    ["gt59","Pythagoras and its converse","trig-intro","","Do sides of length 6, 8 and 10 make a right-angled triangle?"],
+    ["gt60","Right-angled trigonometry","trig-intro","O21:14(b) H17:8(b)","Which ratio connects the angle of elevation to a height and a horizontal distance?"],
+    ["af61","Like terms and column addition and subtraction","algebra-words#algebra-vocabulary-definitions","H21:11(a)","Why can you combine 3x and 2x, but not 3x and 2x²?"],
+    ["af62","Multiplying expressions and expanding brackets","expanding-two-brackets","O13:10(b) H24:13(b)","Which four products appear when you expand (x + 3)(x + 5)?"],
+    ["af63","Column multiplication of algebraic expressions","expanding-place-value","","How does multiplying 23 by 14 help you multiply (2x + 3) by (x + 4)?"],
+    ["af64","Common factors and factorisation by grouping","algebra-grouping-friendly-pairs","","How can you group ax + ay + bx + by to reveal two factors?"],
+    ["af65","Difference of two squares and monic quadratics","algebra-special-cases-overview","O13:10(d)","Which two numbers add to 7 and multiply to 12? How does that help you factorise x² + 7x + 12?"],
+    ["af66","Factorising non-monic quadratics","algebra-factorisation-practice","","Which two linear factors multiply to give 2x² + 7x + 3?"],
+    ["af67","Algebraic fractions","chapter-algebra-division-fractions","","When does (x² − 1) ÷ (x − 1) have no value?"],
+    ["af68","Polynomial division","chapter-algebra-division-fractions","H21:11(b)","How could multiplication check the result of a polynomial division?"],
+    ["af69","Linear equations with fractions and brackets","algebra-linear-two-step-mixed","","What first move would you make to solve 3(x + 2) = 24? Can you start another way?"],
+    ["af70","Inequalities and solution sets","algebra-linear-inequalities","","What happens to the order of two different numbers when you multiply both by −1?"],
+    ["af71","Changing the subject of a formula","chapter-algebra-changing-subject","","If the perimeter of a rectangle is P = 2l + 2w, how do you express w in terms of P and l?"],
+    ["gt72","Distance and midpoint in the coordinate plane","rise-run-and-distance","H11:5(d) O20:14(a)(ii)","How could you check that a point is halfway along a line segment?"],
+    ["gt73","Slope, parallel and perpendicular lines","rise-run-and-distance","","How can you tell from the slopes whether two non-vertical lines are parallel?"],
+    ["gt74","Equations of straight lines","functions-jsx-linear","","What does each number in y = 2x + 3 tell you about the line?"],
+    ["af75","Functions, domain and range","functions-intro","","For inputs 1, 2 and 3 only, what outputs can the rule x² produce?"],
+    ["af76","Linear functions and rates of change","functions-jsx-linear","H18:9(c)","What does a horizontal section of a distance–time graph tell you?"],
+    ["af77","Simultaneous equations","simultaneous-equations-chipper","O9:7(b) H23:12(b)","Two numbers add to 18 and differ by 4. How can you find both?"],
+    ["af78","Quadratic patterns and sequences","functions-jsx-quadratic","H4:2(a)(iii)","How do the gaps between consecutive square numbers change?"],
+    ["af79","Quadratic equations and roots","chapter-algebra-factorisation","H25:13(c)","How many different real numbers satisfy x² = 9? What about x² = 0?"],
+    ["af80","Quadratic functions and turning points","functions-jsx-quadratic","","What is the lowest possible value of (x − 3)² + 2? When does it occur?"],
+    ["af81","Doubling, tripling and exponential patterns","index-laws-product","H4:2(a)(ii)","If a quantity doubles every hour, how many times larger is it after five hours?"],
+    ["af82","Intersections and graphical solutions","same-leading-coefficient-intersections","","How many times can a straight line meet a parabola? Sketch every possibility."],
+    ["af83","Mathematical modelling with functions","functions-intro","H18:9(a) H19:9(d)","What might a rising line, a flat line and a falling line represent in a temperature graph?"],
+    ["sp84","Statistical investigations, sampling and bias","jc-sp-survey","","Who might be missed if you survey only the pupils who cycle to school?"],
+    ["sp85","Classification and frequency distributions","jc-sp-displays","O5:3(b)","How would you check whether your frequency table accounts for every observation?"],
+    ["sp86","Bar charts, pie charts and line plots","jc-sp-displays","","Which display would you choose to show how temperature changes during a day?"],
+    ["sp87","Stem-and-leaf and back-to-back diagrams","jc-sp-displays","H8:4(a)","What does the key of a stem-and-leaf diagram tell you?"],
+    ["sp88","Mean, median, mode and range","jc-sp-summary","O3:1(b)(ii) H9:4(e)","Can two lists of five numbers have the same mean but different medians?"],
+    ["sp89","Histograms and grouped-data estimates","jc-sp-displays","O5:3(a)","What information about individual values is lost when data are grouped?"],
+    ["sp90","Comparing distributions and evaluating statistical claims","jc-sp-claims","H8:4(b)","How could two groups have the same median but very different spreads?"],
+  ];
+  const sectionSteps={n:'2',gt:'3',af:'4',sp:'5'};
+  const sections=new Map(courseRows.map(([key,name,book,papers,question],i)=>{
+    const prefix=key.match(/^[a-z]+/)[0],step=steps.find(s=>s.key===sectionSteps[prefix]);
+    const number=String(i+1), code=prefix+number;
+    return [key,{key,name,book,papers,question,number,code,step}];
+  }));
+  const sequence=[...sections.values()];
+  for(const s of steps) s.sections=sequence.filter(t=>t.step===s);
+  function sectionFromQuery(q){
+    const typed=q.replace(/^section\s*/,'').replace(/^(n|af|gt|sp)\s+(\d+)$/,'$1$2');
+    if(typed===q && (/^([1-9]|10)$/.test(q)||dotShortcuts.has(q))) return;
+    return sequence.find(t=>t.code===typed || t.number===typed);
+  }
+  // Keep the maintained Dot match entry once, opening the requested set on a direct search.
+  const dotShortcuts = new Map([
+    ['3³','3d'],['1 50','50'],['35','semiprimes'],['subitise','primes'],
+    ['sphenic','triprimes'],['scoubes','scoubes'],['fifth','climb']
+  ]);
   const labels = node => (node.dataset.topics || '').split('|').filter(Boolean);
   const source = $('#catalogue');
   const filters = new Set(), groups = new Map(), stages = new Map();
@@ -548,6 +730,11 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     const keys = (link.dataset.step || group.dataset.step || '').split(' ').filter(Boolean);
     const path = link.dataset.path || link.closest('.sp-stage')?.querySelector('[data-path]')?.dataset.path || '';
     const words = [section,stage.dataset.tags,groupName,...tags,link.dataset.tags,path,link.textContent];
+    const sectionKeys=(link.dataset.section||'').split(' ').filter(Boolean);
+    for(const k of sectionKeys){
+      const t=sections.get(k);
+      if(t) words.push(t.code,t.name,t.step.title);
+    }
     for(const key of keys){
       const topic = topics.get(key);
       if(topic) words.push(topic.step.title,topic.step.course,topic.ref,topic.name);
@@ -557,9 +744,10 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     const inner = el('span');
     inner.append(...link.childNodes);
     link.append(inner);
-    return {link,keys,tags,stage:stage.id,group:group.id,path:normalise(path),
+    return {link,keys,tags,sectionKeys,stage:stage.id,group:group.id,path:normalise(path),
       title:normalise(title),text:normalise(words.join(' '))};
   });
+  for(const t of sequence) t.items=apps.filter(a=>a.sectionKeys.includes(t.key));
   for (const tag of [...filters].sort()) select.add(new Option(tag,tag));
   const paths = $('.paths');
   const extras = new Map([
@@ -579,6 +767,11 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
   }
   for(const s of steps){
     if(s.key==='1'||s.key==='6') nav.append(el('h2','',s.course));
+    if(s.key==='1'){
+      const all=menuLink('overview outline','jc-sections','All sections');
+      all.append(el('span','',sequence.length+' · working order'));
+      nav.append(all);
+    }
     const row=el('div','row'), button=el('button','expand'), list=el('div','children');
     list.id='topics-'+s.key;
     button.type='button';
@@ -586,6 +779,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     button.setAttribute('aria-controls',list.id);
     button.addEventListener('click',()=>expand(button,list.hidden));
     row.append(menuLink('chapter',s.key,s.title,true),button);
+    if(s.sections.length) list.append(el('div','menu-title','By learning outcome'));
     for(const t of s.topics) list.append(menuLink('child',t.key,t.name,true));
     nav.append(row,list);
     expand(button,false);
@@ -633,12 +827,118 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     }
     results.append(section);
   }
+  function courseTools(step,chosen,view){
+    const bar=el('div','jumpbar');
+    if(step){
+      const views=el('div','switcher');
+      for(const [label,key] of [['Sections',step.key],['Outcomes','outcomes-'+step.key]]){
+        const option=menuLink('',key,label);
+        if(label===view) option.setAttribute('aria-current','page');
+        views.append(option);
+      }
+      bar.append(views);
+    }
+    const picker=el('select');
+    picker.setAttribute('aria-label','Jump to a Junior Cycle section');
+    picker.add(new Option('Jump to section…',''));
+    for(const t of step ? step.sections : sequence){
+      picker.add(new Option(t.code+' · '+t.name,t.key));
+    }
+    if(chosen) picker.value=chosen.key;
+    picker.addEventListener('change',()=>{if(picker.value) jump(picker.value)});
+    bar.append(picker);
+    results.append(bar);
+  }
+  function sectionLink(t){
+    const row=menuLink('course-row',t.key,t.name);
+    row.prepend(el('span','code',t.code));
+    row.append(el('span','amount',t.items.length ? t.items.length+(t.items.length===1?' app':' apps'):'Question'));
+    return row;
+  }
+  function courseIndex(){
+    $('#context').textContent=jc+' · Working order';
+    heading.textContent='All sections';
+    courseTools();
+    results.append(el('p','outline-note','n = Number   ·   gt = Geometry and Trigonometry   ·   af = Algebra and Functions   ·   sp = Statistics and Probability'));
+    for(const t of sequence) results.append(sectionLink(t));
+  }
+  function resources(t){
+    const refs=el('div','references');
+    if(t.book){
+      const [id,part]=t.book.split('#'), a=el('a','','Book ↗︎');
+      a.href='/maths-book-pretext/'+id+'.html'+(part?'#'+part:'');
+      a.setAttribute('aria-label','Book lesson for '+t.name);
+      refs.append(a);
+    }
+    for(const record of t.papers.split(' ').filter(Boolean)){
+      const [source,question]=record.split(':'), level=source[0],page=source.slice(1);
+      const label='2025 '+level+'L Q'+question;
+      const a=el('a','',label+' ↗︎');
+      a.href='https://archive.maths.nuim.ie/staff/dmalone/StateExamPapers/Maths-JC-'+level+'-2025.pdf#page='+page;
+      a.setAttribute('aria-label',label+', Junior Cycle exam paper, PDF page '+page);
+      refs.append(a);
+    }
+    return refs;
+  }
+  function showSections(step,chosen){
+    $('#context').textContent=jc+' · '+(chosen ? step.title+' · '+chosen.code : step.sections.length+' sections · Working order');
+    heading.textContent=chosen ? chosen.name : step.title;
+    reader.href=step.url;
+    reader.hidden=false;
+    courseTools(step,chosen,'Sections');
+    for(const t of chosen ? [chosen] : step.sections){
+      const group=el('section','section-block'), row=el('div','outcome');
+      group.dataset.section=t.key;
+      if(!chosen){
+        const h=el('h3'), link=menuLink('',t.key,t.name);
+        link.prepend(el('span','code',t.code));
+        h.append(link);
+        row.append(h);
+      }else{
+        row.append(menuLink('',step.key,'All '+step.title+' sections'));
+      }
+      const refs=resources(t);
+      if(refs.childElementCount) row.append(refs);
+      group.append(row);
+      if(chosen || !t.items.length){
+        const p=el('p','think');
+        p.append(el('strong','','Think about it'),document.createTextNode(t.question));
+        group.append(p);
+      }
+      if(t.items.length){
+        const list=el('div','links');
+        for(const entry of t.items){
+          const a=entry.link.cloneNode(true);
+          // The same app may be relevant to more than one section.
+          a.removeAttribute('id');
+          if(entry.stage!=='junior-cycle'){
+            const label=el('span','also',stages.get(entry.stage));
+            a.querySelector('strong').append(label);
+          }
+          list.append(a);
+        }
+        group.append(list);
+      }
+      results.append(group);
+    }
+    if(chosen){
+      const pos=step.sections.indexOf(chosen);
+      const trail=el('div','trail'),prev=step.sections[pos-1],next=step.sections[pos+1];
+      if(prev) trail.append(menuLink('',prev.key,'← '+prev.code));
+      trail.append(menuLink('','jc-sections','All JC sections'));
+      if(next) trail.append(menuLink('',next.key,next.code+' →'));
+      results.append(trail);
+    }else{
+      results.append(paths);
+    }
+  }
   function showStep(step,key){
     const single=topics.has(key);
     $('#context').textContent=step.course+' · Step '+step.key;
     heading.textContent=step.title;
     reader.href=step.url;
     reader.hidden=false;
+    if(step.sections.length) courseTools(step,null,'Outcomes');
     for(const t of step.topics){
       if(single && t.key!==key) continue;
       const items=apps.filter(a=>a.keys.includes(t.key));
@@ -648,12 +948,17 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     }
     if(!single && step.course===jc) results.append(paths);
     if(single){
-      const back=menuLink('extra',step.key,'All of step '+step.key+' · '+step.title);
+      const back=menuLink('extra',step.sections.length?'outcomes-'+step.key:step.key,'All of step '+step.key+' · '+step.title);
       back.classList.add('paths');
       results.append(back);
     }
   }
   function showMatches(key,filter,query){
+    const direct=sectionFromQuery(query);
+    if(direct && (!filter || filter===direct.step.title)){
+      showSections(direct.step,direct);
+      return;
+    }
     const stepNumber=query.match(/^(?:step )?([1-9]|10)$/)?.[1];
     const topicCode=query.replace(/^step /,'');
     const match=query.match(/^(algebra|geometry|number|statistics(?: and probability)?|probability) (1|2|3|one|two|three)$/);
@@ -666,6 +971,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
       if(stages.has(key) && a.stage!==key) return false;
       if(filter==='Maths' && a.stage==='science') return false;
       if(filter && filter!=='Maths' && !a.tags.includes(filter)) return false;
+      if(direct && filter) return a.sectionKeys.includes(direct.key);
       if(path) return a.path.startsWith(path+' ');
       if(stepNumber) return a.keys.some(code=>topics.get(code)?.step.key===stepNumber);
       if(topics.has(topicCode)) return a.keys.includes(topicCode);
@@ -674,7 +980,15 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     const label=extras.get(key)||groups.get(key)||stages.get(key)||filter||'All apps';
     heading.textContent=query?'Search results':label;
     $('#context').textContent=found.length+(found.length===1?' app':' apps')+(query&&filter?' · '+filter:'');
-    if(!found.length && topics.has(topicCode) && !filter){
+    if(filter==='Number' && !query) results.append(menuLink('course-row','2','Junior Cycle · Number by section →'));
+    const matchingSections=!filter && query.length>2 ? sequence.filter(t=>normalise(t.name).includes(query)).slice(0,5) : [];
+    if(!filter && dotShortcuts.has(query) && /^\d+$/.test(query) && sequence[Number(query)-1]){
+      matchingSections.push(sequence[Number(query)-1]);
+    }
+    for(const t of matchingSections) results.append(sectionLink(t));
+    if(!found.length && matchingSections.length){
+      $('#context').textContent=jc+' · Sections';
+    }else if(!found.length && topics.has(topicCode) && !filter){
       const t=topics.get(topicCode);
       showStep(t.step,t.key);
     }else if(!found.length){
@@ -684,7 +998,13 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     }else if(query || groups.has(key) || key==='support'){
       if(query) found.sort((a,b)=>Number(b.title.includes(query))-Number(a.title.includes(query)));
       const list=el('div','links');
-      for(const entry of found) list.append(entry.link.cloneNode(true));
+      for(const entry of found){
+        const copy=entry.link.cloneNode(true);
+        if(copy.getAttribute('href')==='number/dot-match/' && dotShortcuts.has(query)){
+          copy.setAttribute('href','number/dot-match/?set='+dotShortcuts.get(query));
+        }
+        list.append(copy);
+      }
       results.append(list);
     }else{
       for(const [id,name] of groups){
@@ -704,12 +1024,17 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     if(query || (filter && filter!=='Maths')) key=filter==='Science'?'science':'';
     else if(!key||key==='top') key='2';
     if(!query && filter==='Science' && groups.has(hash) && hash.startsWith('science-')) key=hash;
-    const step=steps.find(s=>s.key===key)||topics.get(key)?.step;
+    const chosen=sections.get(key.toLowerCase())||(/^section-\d+$/.test(key) ? sequence[Number(key.slice(8))-1] : null);
+    const outcomeStep=key.match(/^outcomes-([2-5])$/)?.[1];
+    const step=chosen?.step||steps.find(s=>s.key===(outcomeStep||key))||topics.get(key)?.step;
     results.replaceChildren();
     reader.hidden=true;
-    if(step) showStep(step,key);
+    $('.show').hidden=key==='jc-sections';
+    if(key==='jc-sections') courseIndex();
+    else if(step?.sections.length && !outcomeStep && !topics.has(key)) showSections(step,chosen);
+    else if(step) showStep(step,outcomeStep||key);
     else showMatches(key,filter,query);
-    setMenu(key);
+    setMenu(chosen?.step.key||outcomeStep||(!filter && sectionFromQuery(query)?.step.key)||key);
     document.title=heading.textContent+' · Apps · Well Connected';
   }
   function toggleMenu(open){
@@ -777,7 +1102,7 @@ h2#heading{font:700 clamp(32px,3vw,42px)/1.14 Georgia,"Times New Roman",serif;le
     try{sessionStorage.setItem('wc-app-descriptions',descriptions.checked?'on':'off')}catch{}
   };
   function resize(){
-    search.placeholder=narrow.matches?'Search apps':'Search apps, topics or steps';
+    search.placeholder=narrow.matches?'Search apps':'Search apps, sections or steps';
     if(!mobile.matches) toggleMenu(false);
   }
   narrow.addEventListener('change',resize);

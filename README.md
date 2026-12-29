@@ -2,6 +2,12 @@
 
 [Open the app index](https://ronandownes.github.io/apps/) · [Junior Cycle algebra](https://ronandownes.github.io/apps/#4) · [Leaving Cert](https://ronandownes.github.io/apps/#6)
 
+## Junior Cycle sections
+
+[Number](https://ronandownes.github.io/apps/#2) · [All sections in teaching order](https://ronandownes.github.io/apps/#jc-sections) · [Factors and divisibility](https://ronandownes.github.io/apps/#n13)
+
+The working sequence lives in `courseRows` in the root index. Give each relevant link a `data-section` attribute in addition to its original outcome mapping. Separate multiple section keys with spaces. See [the catalogue record](APP_RECORD.md) for links, checks and review status. The section list can grow as we examine more papers. A paper reference such as `O10:8(b)` identifies the 2025 Ordinary Level PDF, page 10, question 8(b). H identifies Higher Level.
+
 ## Teaching with the book
 
 Use the [shared lesson guide](https://github.com/ronandownes/maths-book-pretext/blob/main/docs/LESSON_WRITING.md) when writing or revising activities. Match the objects, terms, diagrams and starting values in the book. Introduce the words before asking pupils to use them. Let pupils predict, change the model and explain what they see. Use a short quiz to find out what needs another look. Give a hint that fits the error, let pupils correct it and check with a fresh example.

@@ -198,5 +198,7 @@ $('read').hidden=!('speechSynthesis' in window)
 $('read').onclick=()=>{
  let el=$('question').cloneNode(true);el.querySelectorAll('.f').forEach(f=>f.replaceWith(' '+f.getAttribute('aria-label')+' '))
  speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(el.textContent.replaceAll('□',' blank ').replaceAll('÷',' divided by ').replaceAll('×',' times ').replaceAll('−',' minus '));u.lang='en-IE';u.rate=.88;speechSynthesis.speak(u)}
-select(0)
+// Optional direct entry from a Junior Cycle section. Keep the existing default.
+const starts=new Map([['equivalent',[0,2]],['compare',[0,5]],['add',[2,0]],['multiply',[3,0]],['divide',[4,1]]])
+select(...(starts.get(new URLSearchParams(location.search).get('start')) || [0]))
 </script></html>

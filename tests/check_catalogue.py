@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTES = {"apps/calculator/index.html", "apps/sets/index.html",
           "algebra/expansions/index.html", "tools/assessment/index.html"}
 NON_APP = {"blog", "content", "reference", "past-papers", "abelo-fleet"}
+# Its APP_RECORD explicitly designates this as a preview. It must stay out of the store.
+PREVIEWS = {"lc_statistics_probability/inference/atomic-preview/index.html"}
 
 
 class Catalogue(HTMLParser):
@@ -47,12 +49,13 @@ def check():
         assert ".." not in Path(path).parts and (ROOT / path).is_file(), href
         assert stage != "science", f"Check subject for {href}"
         listed.add(path)
+    assert not listed & PREVIEWS, f"Preview listed as live: {listed & PREVIEWS}"
     missing = []
     for page in ROOT.rglob("*.html"):
         rel = page.relative_to(ROOT)
         if rel.parts[0] in NON_APP or "versions" in rel.parts or rel.parts[0].startswith("."):
             continue
-        if rel.as_posix() in listed | ROUTES | {"index.html"}:
+        if rel.as_posix() in listed | ROUTES | PREVIEWS | {"index.html"}:
             continue
         html = page.read_text(encoding="utf-8")
         if "assets/site.js" in html and not any(marker in html for marker in

@@ -57,6 +57,30 @@ header{font-size:.76rem}
 #study-range{font-size:.85rem;color:#35414f;white-space:nowrap}
 #study-range select{font:inherit;border:1px solid #dfe4ea;border-radius:6px;background:#fff;padding:6px;margin-left:4px}
 #step-dialog{max-height:calc(100dvh - 24px);overflow:auto}
+#rectangles{max-width:730px;padding:14px clamp(14px,4vw,30px)}
+#rectangles a{color:#006554;text-underline-offset:3px}
+#rectangles nav,#rectangles .line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#rectangles nav{font-size:.92rem;margin:10px 0}
+#rectangles h1{font:700 clamp(1.7rem,5.5vw,2.25rem)/1.16 Georgia,serif;letter-spacing:-.025em}
+#rectangles p{margin:7px 0}
+#rectangles :is(input,select,button){font:inherit;background:white;color:#1d2b28;border:1px solid #9cafa9;min-height:44px;min-width:44px;padding:5px 9px;border-radius:7px}
+#rectangles :is(select,button,summary){cursor:pointer}
+#rectangles :focus-visible{outline:3px solid #1761c5;outline-offset:2px}
+#rectangles button.primary{background:#006554;color:white;border:1px solid #006554;font-weight:650;padding-inline:14px}
+#rectangles .model{background:#f1f6fc;border:1px solid #dae4f1;border-radius:12px;padding:12px;margin:12px 0;text-align:center}
+#rectangles .model .line{justify-content:center}
+#rectangles .cue,#rectangles summary{color:#006554;font-weight:600}
+#rectangles #array{display:grid;place-items:center;height:clamp(128px,25vh,208px);margin:8px auto}
+#array svg,#loose svg{width:100%;height:100%;min-height:0;fill:#095bbd;display:block}
+#loose{height:clamp(120px,21vh,175px)}
+#array .leftover{fill:white;stroke:#714608;stroke-width:1.6}
+#rectangles #row-count{font-weight:700;color:#084ca4;font-variant-numeric:tabular-nums}
+#rectangles #record{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#record span{padding:5px 10px;background:#edf5ff;border-radius:5px;color:#0850a7;font-weight:650}
+#rectangles details{margin:12px 0}
+#proof{color:#0757bc}
+#rectangles footer{border-top:1px solid #dae5e0;margin-top:18px}
+@media(max-width:480px){#rectangles .model{padding:9px}#rectangles .line{gap:5px}#rectangles #save{width:100%}#rectangles #array{height:150px}#rectangles .model .line{justify-content:center}#rectangles h1{margin-top:0}#rectangles #record{gap:4px}#record span{padding:4px;font-size:.88rem}#rectangles #prediction:has(input[readonly]) input{min-height:0;padding:0;width:3em!important;border:0;font-weight:700}}
 </style>
 <main><header><svg width="20" height="20" viewBox="0 0 42 42" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#c73a4f"/><circle cx="33" cy="9" r="7" fill="#308650"/><circle cx="21" cy="21" r="7" fill="#a2a7ad"/><circle cx="9" cy="33" r="7" fill="#376fb4"/><circle cx="33" cy="33" r="7" fill="#242a31"/></svg>Well Connected Maths</header><div class="titleline"><h1>Number Studies</h1><p class="credit">V1 · Independent exploration</p></div>
 <div class="app-links"><a href="https://ronandownes.github.io/apps/number/sieve-out-the-primes/versions/">Version history</a><a href="https://ronandownes.github.io/apps/number/sieve-out-the-primes/">Sieve Out the Primes</a><a href="https://ronandownes.github.io/apps/">All apps</a></div><div class="bar sieve-controls" id="sieve-controls"><span class="bar-label">Sieve passes</span><div id="steps" aria-label="Sieve pass controls"></div><button id="columns" type="button" disabled>Hide crossed columns</button><button id="why" type="button" aria-label="Open explanation without changing the sieve">Why?</button><button id="reset" type="button">Reset</button></div>
@@ -285,5 +309,145 @@ if(STUDY){
  $('#sieve-controls').hidden=true;$('#study-options').hidden=false;$('#prod-view').hidden=false;$('#prime-view').hidden=false;$('#cross-view').textContent='Numbers';
  $('#range').value='100';
 }
-reset();
+// The optional investigation shares Number Studies' factor pairs and dot renderer.
+const requestedCount=Number(new URLSearchParams(location.search).get('rectangles'));
+if([3,5,6,30,36].includes(requestedCount)) openRectangles(requestedCount);
+else reset();
+
+function openRectangles(n){
+ const main=$('main'), header=$('header');
+ main.id='rectangles';
+ main.replaceChildren(header);
+ document.title='How many rectangles? · Number Studies';
+ main.insertAdjacentHTML('beforeend',`
+  <nav><a href="../../#n13">← Factors and divisibility</a>
+   <label><span class="sr-only">Wording</span><select id="wording"><option>Plain</option><option>Compact</option></select></label>
+  </nav>
+  <div class="line"><h1>How many rectangles?</h1>
+   <label>Counters <select id="count"><option>3</option><option>5</option><option>6</option><option>30</option><option>36</option></select></label>
+  </div>
+  <p id="rules"></p>
+  <div id="loose" class="model"></div>
+  <p class="cue">Can I make one? How many? How do I know I have them all?</p>
+  <form id="prediction" class="line">
+   <label>My prediction <input id="guess" type="number" step="1" inputmode="numeric" min="0" required placeholder="?" style="width:5em"></label>
+   <button class="primary">Try it</button>
+  </form>
+  <section id="work" hidden>
+   <div class="model">
+    <div class="line">
+     <label for="width">Per row</label>
+     <button id="minus" aria-label="One fewer per row">−</button>
+     <select id="width"></select>
+     <button id="plus" aria-label="One more per row">+</button>
+     <button id="save" class="primary">Save rectangle</button>
+    </div>
+    <div id="array"></div>
+    <div aria-live="polite" aria-atomic="true"><div id="row-count"></div><div id="message"></div></div>
+   </div>
+   <div class="line"><div id="record"></div><button id="undo">Undo</button></div>
+   <p>Tell a partner how you checked for missing rectangles.</p>
+   <div class="line"><button class="primary" id="check">Check my list</button><button id="again">Start again</button></div>
+   <p role="status" id="feedback" class="cue"></p>
+   <details hidden id="reason"><summary>Why can I stop here?</summary><p id="proof"></p><p id="transfer"></p></details>
+  </section>
+  <details><summary>What is a factor pair?</summary>
+   <p>Two whole numbers that multiply to give the total. For 12 counters, 3 × 4 means three rows of four. Turning it gives four rows of three. Count that rectangle once.</p>
+   <p>Two rows of five leave two counters unused. So 2 and 5 are not a factor pair of 12.</p>
+  </details>
+  <footer><nav><a href="./">Number Studies</a><a href="/maths-book-pretext/looking-factors.html">Book lesson</a><a href="/jcmaths/specification/#N.1">Learning outcome N.1</a></nav></footer>`);
+ const width=$('#width'), count=$('#count'), saved=new Set(), guess=$('#guess');
+ let key='';
+ function instructions(){
+  $('#rules').textContent=$('#wording').selectedIndex
+    ? 'Arrange all '+n+' counters in complete rectangles. Each side must be at least two counters long. Include squares and count rotations only once.'
+    : 'Use all '+n+' counters. Make at least two equal rows with at least two in each row. Squares count. Turning a rectangle gives the same rectangle.';
+ }
+ function draw(){
+  $('#feedback').textContent='';
+  const cols=Number(width.value), rows=Math.floor(n/cols), left=n%cols;
+  const caption=rows+(rows===1?' full row':' full rows')+' of '+cols+' and '+left+' left over.';
+  const svg=patternSVG({cols,rows:Math.ceil(n/cols),caption,
+   points:Array.from({length:n},(_,i)=>[i%cols,Math.floor(i/cols)])});
+  for(let i=n-left;i<n;i++)svg.children[i].classList.add('leftover');
+  $('#array').replaceChildren(svg);
+  $('#row-count').textContent=caption;
+  $('#minus').disabled=cols===1;
+  $('#plus').disabled=cols===n;
+  key=left||rows<2||cols<2?'':pairText([Math.min(rows,cols),Math.max(rows,cols)]);
+  $('#message').textContent=left?'The outlined counters form an incomplete row.'
+   :!key?'Each side needs at least two counters.'
+   :saved.has(key)?'Already saved as '+key+'. Turning it gives the same rectangle.'
+   :rows===cols?'A square counts too.':'Every counter fits.';
+ }
+ function record(){
+  const list=$('#record');
+  list.textContent='Saved ('+saved.size+')';
+  for(const item of saved){const chip=document.createElement('span');chip.textContent=item;list.append(chip)}
+  $('#undo').disabled=!saved.size;
+  $('#feedback').textContent='';
+  $('#reason').hidden=true;
+  $('#reason').open=false;
+ }
+ function start(){
+  count.value=n;
+  instructions();
+  const across=Math.ceil(Math.sqrt(2*n));
+  const points=Array.from({length:n},(_,i)=>[i%across+0.17*Math.sin(i*3), Math.floor(i/across)+0.17*Math.cos(i*5)]);
+  $('#loose').replaceChildren(patternSVG({cols:across,rows:Math.ceil(n/across),points,caption:n+' counters'}));
+  $('#loose').hidden=false;
+  saved.clear();record();
+  guess.value='';guess.readOnly=false;
+  $('#prediction button').hidden=false;
+  $('#work').hidden=true;
+  width.replaceChildren();
+  for(let i=1;i<=n;i++)width.add(new Option(i,i));
+  width.value=Math.min(n,n===36?5:4);
+ }
+ $('#wording').onchange=instructions;
+ count.onchange=()=>{
+  n=Number(count.value);
+  const url=new URL(location.href);
+  url.searchParams.set('rectangles',n);
+  if(location.protocol!=='file:')history.replaceState(null,'',url);
+  start();
+ };
+ $('#again').onclick=()=>{start();guess.focus()};
+ $('#prediction').onsubmit=e=>{
+  e.preventDefault();guess.readOnly=true;
+  $('#prediction button').hidden=true;
+  $('#loose').hidden=true;
+  $('#work').hidden=false;draw();width.focus();
+ };
+ width.onchange=draw;
+ $('#minus').onclick=()=>{width.selectedIndex--;draw()};
+ $('#plus').onclick=()=>{width.selectedIndex++;draw()};
+ $('#save').onclick=()=>{
+  if(!key||saved.has(key)){
+   $('#feedback').textContent=key?'This rectangle is already on your list. Try a different width.':'Try another number per row. Use all the counters in at least two rows and two columns.';
+   return;
+  }
+  const added=key;
+  saved.add(key);record();draw();
+  $('#feedback').textContent='Saved '+added+'. Can you find another?';
+ };
+ $('#undo').onclick=()=>{saved.delete([...saved].pop());record();draw()};
+ $('#check').onclick=()=>{
+  const solutions=pairs(n);
+  if(saved.size<solutions.length){
+   $('#feedback').textContent='There is another rectangle. Start at 2 per row and increase by one each time. Which widths leave no counters over?';
+   return;
+  }
+  $('#feedback').textContent=(saved.size===Number(guess.value)?'Your prediction was right. ':'You predicted '+guess.value+'. ')+
+    (saved.size?'You found '+saved.size+(saved.size===1?' rectangle.':' different rectangles.'):'No rectangle meets the rules.');
+  const bound=Math.floor(Math.sqrt(n)), limit=bound+1;
+  $('#proof').textContent='If both sides were at least '+limit+', we would need at least '+limit+' × '+limit+' = '+limit*limit+' counters. We have '+n+'. '+
+   (bound<2?'Even the smallest allowed rectangle is too big.':'So the shorter side is at most '+bound+'. '+
+   (bound===2?'Check 2 only.':'Check each width from 2 to '+bound+'. ')+
+   (solutions.length?'The complete list is '+solutions.reverse().map(pairText).join(', ').replaceAll(' × ',' × ')+'.':'No width divides '+n+' exactly.'));
+  $('#transfer').textContent=n===30?'Try 36. What happens when both sides are equal?':'Pick another total. How far will you need to check?';
+  $('#reason').hidden=false;
+ };
+ start();
+}
 </script></html>
