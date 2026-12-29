@@ -42,7 +42,7 @@ const modelFirst = query.get('start') === 'one';
 let phase, celebrationTimer, celebrationAudio;
 let items = [], extras = [], countOrder = [];
 let mixed = query.get('mix') === '1';
-let roundSeed, dots = false, grouped = false, paused = false;
+let roundSeed, dots = false, grouped = false, partitioned = false, paused = false;
 const clock = { timer: null, end: 0, left: 0 };
 const speech = window.speechSynthesis;
 const canSpeak = Boolean(speech && window.SpeechSynthesisUtterance);
@@ -125,8 +125,16 @@ function placeObjects() {
   const w = area.clientWidth, h = area.clientHeight;
   if (!w || !h || !items.length) return;
   const all = items.concat(extras);
-  const places = layoutCollection(all, w, h, scene, roundSeed);
-  if (grouped && countOrder.length && !fixedSetting()) {
+  const stack = partitioned ? countingPartition(w, h, items.length) : null;
+  const divider = stack?.divider ?? 0;
+  $('board').style.setProperty('--divider', divider + 'px');
+  // Keep the original slots even after a tap, so no other target shifts.
+  const places = layoutCollection(all, w - divider, h, scene, roundSeed);
+  paintSetting($('setting'), scene.art, w - divider, h, items, places, partitioned);
+  if (stack) {
+    for (const p of places) p.x += divider;
+    countOrder.forEach((item, index) => { places[all.indexOf(item)] = stack.slot(index); });
+  } else if (grouped && countOrder.length && !fixedSetting()) {
     // Reuse non-overlapping slots, filling the lower-left first with counted units.
     const slots = [...places].sort((a, b) => {
       const row = p => Math.floor(p.y / Math.max(38, p.size * .73));
@@ -139,21 +147,43 @@ function placeObjects() {
     const p = places[i];
     Object.assign(item.element.style, { left: p.x + 'px', top: p.y + 'px', width: p.size + 'px', height: p.size + 'px' });
   });
-  paintSetting($('setting'), scene.art, w, h, items, places);
+}
+function setPartition(active) {
+  if (partitioned && !active) {
+    for (const animation of $('play-area').getAnimations({ subtree: true })) animation.cancel();
+  }
+  partitioned = active;
+  $('board').classList.toggle('partitioned', active);
+}
+function moveIntoStack(element, from) {
+  placeObjects();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = element.getBoundingClientRect();
+  if (!from.width || !to.width) return;
+  const dx = from.left - to.left + (from.width - to.width) / 2;
+  const dy = from.top - to.top + (from.height - to.height) / 2;
+  const scale = from.width / to.width;
+  element.animate([
+    { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(${scale})` },
+    { transform: 'translate(-50%, -50%)' }
+  ], { duration: 440, easing: 'cubic-bezier(.28,.65,.25,1)' });
 }
 function resetInteraction(firstItem = null) {
+  // In Look and count the tapped button is about to be rebuilt in tap mode.
+  const origin = firstItem?.element.getBoundingClientRect();
   stopClock();
   if (canSpeak && $('speak').checked) speech.cancel();
   phase = 'forward';
   countOrder = [];
   grouped = paused = false;
+  setPartition(mode === 'tap');
   $('answer-input').value = '';
   clearAnswerFeedback();
   for (const item of items) { item.counted = false; item.gone = false; }
   $('play-area').hidden = false;
   buildFigures();
   if (mode === 'warm' || (mode === 'tap' && (modelFirst || firstItem))) {
-    step(firstItem || items[0]);
+    step(firstItem || items[0], origin);
   } else {
     render();
   }
@@ -225,13 +255,17 @@ function startBackwards() {
   phase = 'backward';
   if (currentCount() !== items.length) countOrder = items.slice();
   for (const item of items) item.counted = true;
+  if (partitioned) {
+    setPartition(false);
+    placeObjects();
+  }
   render();
   speakCount();
   if (mode === 'warm') resetClock(stepTime());
   (mode === 'warm' ? $('play') : $('count-step')).focus({preventScroll:true});
 }
 
-function step(item = null) {
+function step(item = null, origin) {
   if (finished() || item?.gone) return;
   if (reversing()) {
     item ??= countOrder.at(-1);
@@ -244,6 +278,7 @@ function step(item = null) {
     // A second tap on an already counted object never counts a different one.
     if (item?.counted) return;
     item ??= items.find(other => !other.counted);
+    if (partitioned) origin ??= item.element.getBoundingClientRect();
     item.counted = true;
     countOrder.push(item);
     if (currentCount() === items.length) phase = 'total';
@@ -251,6 +286,7 @@ function step(item = null) {
   const moveFocus = item.element === document.activeElement || $('count-step') === document.activeElement ||
     $('play') === document.activeElement;
   render();
+  if (partitioned) moveIntoStack(item.element, origin);
   speakCount();
   if (moveFocus && (finished() || item.gone)) {
     $(finished() ? 'restart' : 'count-step').focus({preventScroll:true});
@@ -260,7 +296,9 @@ function step(item = null) {
 function rearrange() {
   if (phase === 'zero') return;
   roundSeed = freshSeed();
-  grouped = phase === 'forward' && currentCount() > 0;
+  // After counting, pupils can scatter the entire collection to check the total.
+  if (phase === 'total') setPartition(false);
+  grouped = !partitioned && phase === 'forward' && currentCount() > 0;
   placeObjects();
   $('announce').textContent = 'Same objects, new positions.';
 }

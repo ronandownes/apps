@@ -51,7 +51,22 @@ h1.count-word, #notation-output { font: italic 520 clamp(3.2rem, min(8.5vw, 11sv
 #notation-output svg { display: block; width: clamp(2.9rem, min(12vw, 11svh), 6.6rem); height: auto; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 .board { position: relative; width: 100%; height: clamp(225px, min(49svh, 100svh - 23rem), 560px); user-select: none; -webkit-user-select: none; }
 #setting, .play-area { position: absolute; inset: 0; width: 100%; height: 100%; }
-#setting { pointer-events: none; overflow: visible; }
+#setting { pointer-events: none; overflow: visible; left: var(--divider, 0px); width: calc(100% - var(--divider, 0px)); }
+.board.partitioned::before {
+  content: '';
+  position: absolute;
+  inset: 4% auto 3% var(--divider);
+  border-left: 2px solid #79948a;
+  pointer-events: none;
+}
+.partitioned .object[data-counted=true] { min-height: 0; pointer-events: none; z-index: 1; }
+.partitioned .object[data-counted=true]::after { content: none; }
+.partitioned .object[data-counted=true] .glyph { transform: rotate(var(--upright, 0deg)) scaleX(var(--face, 1)); }
+/* The present is drawn with a 13 degree tilt in the symbol sheet. */
+.board[data-unit=present] { --upright: -13deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .partitioned .object[data-counted=true] .glyph { transition: transform .44s ease-out; }
+}
 .object { position: absolute; display: grid; place-items: center; transform: translate(-50%, -50%); padding: 0; margin: 0; background: transparent; border: 0; border-radius: 5px; }
 .object .glyph { width: 100%; height: 100%; display: block; transform: rotate(var(--angle, 0deg)) scaleX(var(--face, 1)); pointer-events: none; }
 .object:focus-visible { outline-offset: -2px; }
@@ -127,6 +142,12 @@ h1.count-word, #notation-output { font: italic 520 clamp(3.2rem, min(8.5vw, 11sv
 @media (max-width: 405px) {
   .app-name { display: none; }
   .activity-controls { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+@media (max-width: 500px) {
+  .board.partitioned:has(.object:nth-child(10)) { min-height: 280px; }
+}
+@media (max-width: 660px) {
+  .board.partitioned[data-unit=apple]:has(.target:nth-child(7)) { min-height: 315px; }
 }
 @media (max-height: 600px) and (min-width: 661px) {
   .rail { min-height: 2.6rem; }

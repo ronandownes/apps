@@ -52,6 +52,23 @@ function scatter(sizes, width, height, seed) {
   return positions;
 }
 
+// Reserve the whole stack from the start. Only the unit being counted moves.
+function countingPartition(width, height, count) {
+  const rows = 5;
+  const columns = Math.ceil(count / rows);
+  const pad = Math.min(20, width * .025);
+  const size = Math.floor(Math.min((height - 2 * pad) / rows, (width * .36 - 2 * pad) / columns));
+  const divider = Math.round(columns * size + 2 * pad);
+  function slot(index) {
+    return {
+      x: pad + (Math.floor(index / rows) + .5) * size,
+      y: height - pad - (index % rows + .5) * size,
+      size
+    };
+  }
+  return { divider, slot };
+}
+
 const svgNS = 'http://www.w3.org/2000/svg';
 const symbolSheet = 'assets/symbols.svg?v=easter-count25';
 function svgNode(tag, attributes = {}) {
@@ -62,10 +79,13 @@ function svgNode(tag, attributes = {}) {
 function symbolUse(art, attributes = {}) {
   return svgNode('use', { href: `${symbolSheet}#shape-${art}`, ...attributes });
 }
-function bucketBounds(width, height) {
+function bucketBounds(width, height, count) {
   const rx = Math.min(width * .449, height * 1.10);
-  const ry = Math.min(height * .435, rx * .81);
-  return { x: width / 2, y: height * .54, rx, ry };
+  // On a narrow board make the bucket taller to retain 44px tap targets.
+  const innerWidth = rx * 1.66;
+  const rows = Math.ceil(count / Math.max(1, Math.floor(innerWidth / 46)));
+  const ry = Math.min(height * .435, Math.max(rx * .81, Math.ceil(rows * 46 / 1.36)));
+  return { x: width / 2, y: height * .54, rx, ry, innerWidth };
 }
 function layoutCollection(items, width, height, scene, seed) {
   if (scene.art === 'mackerel') {
@@ -87,13 +107,13 @@ function layoutCollection(items, width, height, scene, seed) {
   let top = Math.max(31, height * .075);
   let bottom = height * .95;
   if (scene.art === 'apple') {
-    const b = bucketBounds(width, height);
-    left = b.x - b.rx * .78; top = b.y - b.ry * .68; bottom = b.y + b.ry * .68;
+    const b = bucketBounds(width, height, items.length);
+    left = b.x - b.innerWidth / 2; top = b.y - b.ry * .68; bottom = b.y + b.ry * .68;
   }
   return scatter(items.map(item => item.scale), width - 2 * left, bottom - top, seed)
     .map(p => ({ x: left + p.x, y: top + p.y, size: p.size }));
 }
-function paintSetting(svg, art, width, height, items, places) {
+function paintSetting(svg, art, width, height, items, places, partitioned) {
   const hasSetting = art === 'apple' || art === 'mackerel';
   svg.toggleAttribute('hidden', !hasSetting);
   if (!hasSetting) { svg.replaceChildren(); return; }
@@ -102,7 +122,7 @@ function paintSetting(svg, art, width, height, items, places) {
   const lines = svgNode('g', { fill: 'none', stroke: ink, 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
   const path = (d, attrs = {}) => lines.append(svgNode('path', { d, ...attrs }));
   if (art === 'apple') {
-    const {x,y,rx,ry} = bucketBounds(width, height);
+    const {x,y,rx,ry} = bucketBounds(width, height, items.length);
     path(`M${x-rx*.97} ${y-ry*.12} A${rx*.97} ${ry*1.04} 0 0 1 ${x+rx*.97} ${y-ry*.12}`);
     lines.append(svgNode('ellipse', { cx: x, cy:y, rx, ry, fill:'#fafaf8', stroke:'#363832', 'stroke-width':2 }));
     lines.append(svgNode('ellipse', { cx:x, cy:y, rx:rx-5, ry:ry-4, stroke:'#aaa' }));
@@ -111,7 +131,7 @@ function paintSetting(svg, art, width, height, items, places) {
     const lineY = x => height * (.13 + .36 * (x / width) * (1 - x / width));
     path(`M0 ${height*.13}Q${width/2} ${height*.31} ${width} ${height*.13}`);
     items.forEach((item, i) => {
-      if (item.gone) return;
+      if (item.gone || (partitioned && item.counted)) return;
       const p = places[i], angle = item.angle * Math.PI / 180;
       const x = p.x - p.size * .351 * Math.cos(angle), y = p.y - p.size * .351 * Math.sin(angle);
       path(`M${x-2} ${lineY(x-2)}L${x} ${y}`, { 'stroke-width':1 });
