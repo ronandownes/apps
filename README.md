@@ -8,6 +8,8 @@
 
 The working sequence lives in `courseRows` in the root index. Give each relevant link a `data-section` attribute in addition to its original outcome mapping. Separate multiple section keys with spaces. See [the catalogue record](APP_RECORD.md) for links, checks and review status. The section list can grow as we examine more papers. A paper reference such as `O10:8(b)` identifies the 2025 Ordinary Level PDF, page 10, question 8(b). H identifies Higher Level.
 
+[Focused activities](https://ronandownes.github.io/apps/#focused) and [open-ended investigations](https://ronandownes.github.io/apps/#explore) follow the same section order. Use the activity’s `small` text for a focused question or supply `data-focus` to keep a different catalogue description. Use `data-focus-<section key>` when the same app serves different purposes. For an investigation, add `data-explore` with its section key and a matching entry in `investigations` for the question, initial support, extension and optional starting query. For example, compare [n13](https://ronandownes.github.io/apps/#n13) with [open n13](https://ronandownes.github.io/apps/#explore-n13).
+
 ## Teaching with the book
 
 Use the [shared lesson guide](https://github.com/ronandownes/maths-book-pretext/blob/main/docs/LESSON_WRITING.md) when writing or revising activities. Match the objects, terms, diagrams and starting values in the book. Introduce the words before asking pupils to use them. Let pupils predict, change the model and explain what they see. Use a short quiz to find out what needs another look. Give a hint that fits the error, let pupils correct it and check with a fresh example.

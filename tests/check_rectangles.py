@@ -5,6 +5,62 @@ from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
 url = 'https://example.test/apps/number/number-studies/'
+
+
+def check_exploration(page):
+    page.goto(url+'?rectangles=12&explore=1')
+    assert page.get_by_role('link', name='← Factors and divisibility').get_attribute('href')=='../../#explore-n13'
+    assert page.input_value('#count')=='12'
+    assert page.locator('#count option').all_inner_texts()==list(map(str, range(3,101)))
+    assert not page.is_visible('#comparison')
+    for label in ('A way in','Take it further'):
+        summary=page.get_by_text(label,exact=True)
+        summary.press('Enter')
+        assert summary.evaluate('s=>s.parentElement.open')
+        summary.tap()
+    # Build lists independently, checking every allowed orientation in Python.
+    completed={}
+    for n in (12,3,6,36,60,97,100,12):
+        page.select_option('#count',str(n))
+        assert 'explore=1' in page.url and 'rectangles='+str(n) in page.url
+        assert page.locator('#loose circle').count()==n
+        page.fill('#guess','1')
+        page.press('#guess','Enter')
+        assert not page.is_visible('#reason')
+        cases=sorted({tuple(sorted((k,n//k))) for k in range(2,n) if n%k==0})
+        if cases:
+            page.tap('#check')
+            assert not page.is_visible('#reason')
+            assert page.locator('#comparison tbody tr').count()==len(completed)
+        for width,_ in cases:
+            page.select_option('#width',str(width))
+            page.press('#save','Enter')
+        page.tap('#check')
+        assert page.is_visible('#reason')
+        completed[n]=len(cases)
+        rows=page.locator('#comparison tbody tr')
+        assert rows.evaluate_all('rs=>rs.map(r=>[+r.cells[0].textContent,+r.cells[1].textContent])')==[
+            [key,completed[key]] for key in sorted(completed)]
+        row=rows.nth(sorted(completed).index(n))
+        assert row.locator('.dimensions span').all_inner_texts()==[f'{a} × {b}' for a,b in cases]
+        assert bool(row.locator('.bar-length').evaluate('b=>b.offsetWidth'))==bool(cases)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.tap('#another')
+        assert page.locator('#count').evaluate('s=>s===document.activeElement')
+    page.reload()
+    assert page.locator('#comparison tbody tr').count()==len(completed)
+    page.goto(url+'?rectangles=30')
+    assert page.locator('#count option').all_inner_texts()==['3','5','6','30','36']
+    assert page.locator('#comparison').count()==0
+    page.goto(url+'?rectangles=100&explore=1')
+    page.tap('#clear-results')
+    page.reload()
+    assert not page.is_visible('#comparison')
+    for invalid in ('12','2&explore=1','101&explore=1','3.5&explore=1'):
+        page.goto(url+'?rectangles='+invalid)
+        assert page.locator('#board .cell').count()==100
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
     errors = []
@@ -62,6 +118,7 @@ with sync_playwright() as pw:
             page.tap('#again')
             assert page.input_value('#guess')==''
             assert not page.is_visible('#work')
+        check_exploration(page)
         print(size, 'OK')
         page.close()
     assert not errors,errors

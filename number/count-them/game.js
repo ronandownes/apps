@@ -38,6 +38,7 @@ let scene = firstScene;
 let queue = selection().filter(s => s !== firstScene);
 const requestedMode = query.get('mode');
 let mode = ['tap', 'look', 'warm'].includes(requestedMode) ? requestedMode : 'tap';
+if (mode === 'tap' && query.get('start') === 'backward') mode = 'backward';
 const modelFirst = query.get('start') === 'one';
 let phase, celebrationTimer, celebrationAudio;
 let items = [], extras = [], countOrder = [];
@@ -182,7 +183,9 @@ function resetInteraction(firstItem = null) {
   for (const item of items) { item.counted = false; item.gone = false; }
   $('play-area').hidden = false;
   buildFigures();
-  if (mode === 'warm' || (mode === 'tap' && (modelFirst || firstItem))) {
+  if (mode === 'backward') {
+    startBackwards();
+  } else if (mode === 'warm' || (mode === 'tap' && (modelFirst || firstItem))) {
     step(firstItem || items[0], origin);
   } else {
     render();
@@ -262,7 +265,8 @@ function startBackwards() {
   render();
   speakCount();
   if (mode === 'warm') resetClock(stepTime());
-  (mode === 'warm' ? $('play') : $('count-step')).focus({preventScroll:true});
+  // Only move focus when the pupil explicitly changes direction mid-round.
+  if (mode !== 'backward') (mode === 'warm' ? $('play') : $('count-step')).focus({preventScroll:true});
 }
 
 function step(item = null, origin) {
@@ -430,10 +434,10 @@ function shareView(withScene = false) {
   const fragment = new URLSearchParams(url.hash.slice(1));
   for (const name of ['set','theme','scene','mode','mix','count','notation','lang']) fragment.delete(name);
   fragment.set('theme', sceneSet);
-  fragment.set('mode', mode);
+  if (mode !== 'backward') fragment.set('mode', mode);
   fragment.set('lang', language);
   url.searchParams.delete('start');
-  fragment.set('start', modelFirst ? 'one' : 'question');
+  fragment.set('start', mode === 'backward' ? 'backward' : modelFirst ? 'one' : 'question');
   if (withScene) {
     fragment.set('scene', scene.art);
     fragment.set('count', String(items.length));

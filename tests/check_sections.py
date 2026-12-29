@@ -78,6 +78,89 @@ def check(page):
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def check_questions(page):
+    page.goto(BASE + '#jc-sections')
+    keys = page.locator('.course-row').evaluate_all('rows => rows.map(a => a.dataset.key)')
+    page.get_by_role('link', name='Focused', exact=True).press('Enter')
+    assert page.url.endswith('#focused')
+    assert page.locator('.section-block').evaluate_all(
+        'rows => rows.map(row => row.dataset.section)') == keys
+    questions = page.locator('.section-block .activity small')
+    assert questions.first.is_visible()
+    assert all(q.endswith('?') for q in questions.all_text_contents())
+    assert page.locator('.section-block').evaluate_all("""rows => rows.every(row => {
+        const links = Array.from(row.querySelectorAll('a.activity'));
+        return links.length ? links.every(a => a.dataset.section.split(' ').includes(row.dataset.section))
+          && new Set(links.map(a => a.href)).size === links.length : Boolean(row.querySelector('.think'));
+    })""")
+    page.locator('#descriptions').uncheck()
+    assert not questions.first.is_visible()
+    page.locator('.switcher a', has_text='Open-ended').tap()
+    assert page.url.endswith('#explore')
+    open_rows = page.locator('.section-block')
+    opened = open_rows.evaluate_all('rows => rows.map(row => row.dataset.section)')
+    assert [key for key in keys if key in opened] == opened
+    assert {key.rstrip('0123456789') for key in opened} == {'n', 'gt', 'af', 'sp'}
+    assert open_rows.evaluate_all("""rows => rows.every(row =>
+        row.querySelector('.activity small').textContent.endsWith('?') &&
+        row.querySelectorAll('details:not([open])').length === 2)""")
+    assert questions.first.is_visible()
+    page.locator('.jumpbar select').select_option('explore-n13')
+    assert page.url.endswith('#explore-n13')
+    page.locator('summary', has_text='A way in').press('Enter')
+    assert page.locator('.supports details p').first.is_visible()
+    assert not page.locator('.supports details p').last.is_visible()
+    page.locator('summary', has_text='Take it further').tap()
+    assert page.locator('.supports details p').last.is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.locator('#results .activity').tap()
+    assert page.input_value('#count') == '12'
+    assert page.locator('#count option').count() == 98
+    page.locator('a[href="../../#explore-n13"]').tap()
+    page.locator('.switcher a', has_text='Focused').tap()
+    assert page.url.endswith('#n13')
+    assert not questions.first.is_visible()
+    page.locator('#descriptions').check()
+    assert questions.first.is_visible()
+    assert '30 counters' in questions.first.inner_text()
+    print(f'{len(opened)} investigations, support, extension and focused questions passed.')
+
+
+def check_starts(page):
+    for start, label in [('shaded', 'Shaded'), ('line', 'Number line'), ('subtract', 'Subtraction'),
+                         ('units', 'Compare quantities'), ('brackets', 'Brackets first')]:
+        page.goto(BASE + 'number/fractions/practice/?start=' + start)
+        assert page.locator('#topic option:checked').inner_text().startswith(label)
+    page.goto(BASE + 'number/predecessor-successor/?domain=integers')
+    assert page.is_checked('#integers') and page.inner_text('#current') == '0'
+    page.locator('#left').press('Enter')
+    assert page.inner_text('#current') == '−1'
+    page.goto(BASE + 'number/predecessor-successor/')
+    assert page.is_checked('#natural') and page.inner_text('#current') == '8'
+    for mode in ('watch', 'read', 'mark', 'tree', 'choices'):
+        page.goto(BASE + 'number/keeping-track/#' + mode)
+        page.wait_for_function('m => document.querySelector("#level").value === m', arg=mode)
+    for start, button in [('quantity', 'sq'), ('dots', 's1'), ('pairs', 's2'), ('three', 's3')]:
+        page.goto(BASE + 'number/stick-tally/?stage=' + start)
+        assert page.locator('#'+button).get_attribute('aria-current') == 'step'
+        assert page.inner_text('.intro').endswith('?')
+    for n, size in [(12, 4), (13, 3), (12, 3)]:
+        page.goto(BASE + f'number/dot-studies/?n={n}&size={size}&predict=1')
+        assert page.input_value('#number') == str(n) and page.input_value('#size') == str(size)
+        assert not page.is_visible('#sentence')
+        page.locator('#reveal').tap()
+        assert page.is_visible('#sentence')
+    page.goto(BASE + 'apps/number/skip-counting-lcm/?mode=lcm')
+    assert page.locator('#lcm').get_attribute('aria-pressed') == 'true'
+    for task, title in [('coordinates', 'Reading coordinates'), ('brackets', 'Linear equations with brackets'),
+                        ('sim-easy', 'Simultaneous equations'), ('quadratic-factor', 'Quadratics')]:
+        # A fresh visit, as if opened from the catalogue.
+        page.goto(BASE + '#focused')
+        page.locator('.activity[href="maths-revision-foundations/#'+task+'"]').tap()
+        assert page.inner_text('#title').startswith(title)
+    print('Focused entry points passed.')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
@@ -88,6 +171,8 @@ if __name__ == '__main__':
             page.route('**/*',serve)
             page.set_default_timeout(3000)
             check(page)
+            check_questions(page)
+            check_starts(page)
             assert not errors, errors
             print(f'Passed at {width}px.')
             page.close()

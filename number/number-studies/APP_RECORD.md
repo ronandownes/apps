@@ -9,3 +9,11 @@ Pupils use equal rows and remainders to decide whether a rectangle exists, count
 The investigation shares the existing pair enumeration and SVG renderer. The expected counts for 3, 5, 6, 30 and 36 are 0, 0, 1, 3 and 4. After the list is complete, the optional explanation bounds the shorter side. Ask a partner to explain the stopping rule before revealing it. No written explanation is collected or automatically graded.
 
 Run `python3 tests/check_rectangles.py` with Playwright and Chromium (set `CHROMIUM_PATH` when needed). The local preview checks the default Number Studies route, every allowed row width, incomplete rows, duplicate rotations, squares, retry, keyboard and touch at 360 and 1200 px. Deployment and external links are checked separately with the catalogue. The previous version is available in Git before this change. A useful next check is whether pupils can justify the stopping point for 36 without opening the explanation.
+
+## 29 December 2026 · Comparing different totals
+
+The [open investigation](./?rectangles=12&explore=1) starts with 12 counters and returns to [n13 investigations](../../#explore-n13). The focused route keeps its five original totals. The open route accepts every whole number from 3 to 100. Pupils can look for totals that make exactly one rectangle, compare the largest counts over an interval and justify why they have found every arrangement. The optional **A way in** suggests turning an arrangement of six counters. **Take it further** invites a prediction and a search for a counterexample.
+
+After pupils check a complete list, a bar, a count and the dimensions appear beside previous results. The table shows only totals they have completed, including those with no valid rectangles. Each total appears once. Changing the total resets the current attempt. The completed totals survive a reload in the same tab using session storage. If storage is unavailable, the comparison lasts for the current page. **Clear results** empties the comparison. No pupil details are recorded.
+
+The rectangle test checks both entry points at 360 and 1200 px, including boundary values, repeated attempts, disclosure of results only after completion, reload and clearing. In class, ask pupils to explain how they know they have found a maximum for their chosen interval.

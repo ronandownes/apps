@@ -80,6 +80,16 @@ header{font-size:.76rem}
 #rectangles details{margin:12px 0}
 #proof{color:#0757bc}
 #rectangles footer{border-top:1px solid #dae5e0;margin-top:18px}
+#comparison{border-top:1px solid #dae5e0;margin-top:16px;padding-top:12px}
+#comparison h2{margin:0;font:700 1.3rem Georgia,serif}
+#comparison table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#comparison th,#comparison td{text-align:left;padding:7px 5px;border-bottom:1px solid #dae5e0}
+#comparison thead{font-size:.88rem}
+#comparison tbody td{color:#084ca4}
+#comparison .bar-length{display:inline-block;margin-left:8px;background:#095bbd;height:.7em;border-radius:2px}
+#comparison .dimensions{display:flex;flex-wrap:wrap;gap:3px 12px}
+#comparison .dimensions span{white-space:nowrap}
+#comparison .actions{margin-top:12px}
 @media(max-width:480px){#rectangles .model{padding:9px}#rectangles .line{gap:5px}#rectangles #save{width:100%}#rectangles #array{height:150px}#rectangles .model .line{justify-content:center}#rectangles h1{margin-top:0}#rectangles #record{gap:4px}#record span{padding:4px;font-size:.88rem}#rectangles #prediction:has(input[readonly]) input{min-height:0;padding:0;width:3em!important;border:0;font-weight:700}}
 </style>
 <main><header><svg width="20" height="20" viewBox="0 0 42 42" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#c73a4f"/><circle cx="33" cy="9" r="7" fill="#308650"/><circle cx="21" cy="21" r="7" fill="#a2a7ad"/><circle cx="9" cy="33" r="7" fill="#376fb4"/><circle cx="33" cy="33" r="7" fill="#242a31"/></svg>Well Connected Maths</header><div class="titleline"><h1>Number Studies</h1><p class="credit">V1 · Independent exploration</p></div>
@@ -310,8 +320,11 @@ if(STUDY){
  $('#range').value='100';
 }
 // The optional investigation shares Number Studies' factor pairs and dot renderer.
-const requestedCount=Number(new URLSearchParams(location.search).get('rectangles'));
-if([3,5,6,30,36].includes(requestedCount)) openRectangles(requestedCount);
+const params=new URLSearchParams(location.search);
+const requestedCount=Number(params.get('rectangles'));
+const exploring=params.get('explore')==='1';
+const totals=exploring?Array.from({length:98},(_,i)=>i+3):[3,5,6,30,36];
+if(totals.includes(requestedCount)) openRectangles(requestedCount);
 else reset();
 
 function openRectangles(n){
@@ -320,17 +333,25 @@ function openRectangles(n){
  main.replaceChildren(header);
  document.title='How many rectangles? · Number Studies';
  main.insertAdjacentHTML('beforeend',`
-  <nav><a href="../../#n13">← Factors and divisibility</a>
+  <nav><a href="../../#${exploring?'explore-n13':'n13'}">← Factors and divisibility</a>
    <label><span class="sr-only">Wording</span><select id="wording"><option>Plain</option><option>Compact</option></select></label>
   </nav>
   <div class="line"><h1>How many rectangles?</h1>
-   <label>Counters <select id="count"><option>3</option><option>5</option><option>6</option><option>30</option><option>36</option></select></label>
+   <label>Counters <select id="count"></select></label>
   </div>
   <p id="rules"></p>
   <div id="loose" class="model"></div>
-  <p class="cue">Can I make one? How many? How do I know I have them all?</p>
+  <p class="cue">${exploring?'Which totals make exactly one rectangle? Which make the most?':'Can I make one? How many? How do I know I have them all?'}</p>
+  ${exploring?`<details><summary>A way in</summary>
+   <p>Start with 6 counters. Try two per row, then three. Do the two arrangements look different if you turn the page?</p>
+   <p>Save each new rectangle. When you think you have them all, check your list. Try the next total and compare.</p>
+  </details>
+  <details><summary>Take it further</summary>
+   <p>Choose an interval, such as 10 to 20. Which totals tie for the most rectangles? Can you beat that record with up to 100 counters?</p>
+   <p>What do totals with exactly one rectangle have in common? Can you predict another one? How do you know when to stop checking row lengths?</p>
+  </details>`:''}
   <form id="prediction" class="line">
-   <label>My prediction <input id="guess" type="number" step="1" inputmode="numeric" min="0" required placeholder="?" style="width:5em"></label>
+   <label>${exploring?'I predict':'My prediction'} <input id="guess" type="number" step="1" inputmode="numeric" min="0" required placeholder="?" style="width:5em">${exploring?' rectangles':''}</label>
    <button class="primary">Try it</button>
   </form>
   <section id="work" hidden>
@@ -351,12 +372,61 @@ function openRectangles(n){
    <p role="status" id="feedback" class="cue"></p>
    <details hidden id="reason"><summary>Why can I stop here?</summary><p id="proof"></p><p id="transfer"></p></details>
   </section>
+  ${exploring?`<section id="comparison" aria-labelledby="comparison-title" hidden>
+   <h2 id="comparison-title">Compare your results</h2>
+   <p>Each bar shows how many different rectangles you found. Only completed lists appear here.</p>
+   <table>
+    <thead><tr><th scope="col">Counters</th><th scope="col">Rectangles</th><th scope="col">Dimensions</th></tr></thead>
+    <tbody></tbody>
+   </table>
+   <div class="line actions"><button id="another">Try another total</button><button id="clear-results">Clear results</button></div>
+  </section>`:''}
   <details><summary>What is a factor pair?</summary>
+   ${exploring?`<p>Two whole numbers that multiply to give the total. Count your complete rows and the counters in each row. Are any counters left over?</p>`:`
    <p>Two whole numbers that multiply to give the total. For 12 counters, 3 × 4 means three rows of four. Turning it gives four rows of three. Count that rectangle once.</p>
    <p>Two rows of five leave two counters unused. So 2 and 5 are not a factor pair of 12.</p>
+   `}
   </details>
   <footer><nav><a href="./">Number Studies</a><a href="/maths-book-pretext/looking-factors.html">Book lesson</a><a href="/jcmaths/specification/#N.1">Learning outcome N.1</a></nav></footer>`);
  const width=$('#width'), count=$('#count'), saved=new Set(), guess=$('#guess');
+ for(const total of totals) count.add(new Option(total,total));
+ // Only completed totals are retained, within this tab. The same factor
+ // pairs supply the visual comparison and the proof after a successful check.
+ const completed=new Set(), storageKey='number-studies.rectangles.completed';
+ function compare(){
+  const body=$('#comparison tbody');
+  body.replaceChildren();
+  for(const total of [...completed].sort((a,b)=>a-b)){
+   const results=pairs(total).reverse(), row=body.insertRow();
+   const label=document.createElement('th');
+   label.scope='row';label.textContent=total;row.append(label);
+   const value=row.insertCell(), bar=document.createElement('span');
+   bar.className='bar-length';bar.style.width=results.length*.75+'em';
+   value.append(String(results.length),bar);
+   const list=document.createElement('div');
+   list.className='dimensions';
+   if(!results.length) list.textContent='None';
+   for(const pair of results){
+    const item=document.createElement('span');
+    item.textContent=pairText(pair);list.append(item);
+   }
+   row.insertCell().append(list);
+  }
+  $('#comparison').hidden=!completed.size;
+  try{sessionStorage.setItem(storageKey,JSON.stringify([...completed]))}catch{/* In-memory comparison still works. */}
+ }
+ if(exploring){
+  try{
+   const previous=JSON.parse(sessionStorage.getItem(storageKey));
+   if(Array.isArray(previous)) for(const total of previous) if(totals.includes(total)) completed.add(total);
+  }catch{/* Storage may be unavailable in private browsing. */}
+  if(completed.size) compare();
+  $('#another').onclick=()=>count.focus();
+  $('#clear-results').onclick=()=>{
+   completed.clear();compare();count.focus();
+   $('#feedback').textContent='Comparison cleared.';
+  };
+ }
  let key='';
  function instructions(){
   $('#rules').textContent=$('#wording').selectedIndex
@@ -440,12 +510,16 @@ function openRectangles(n){
   }
   $('#feedback').textContent=(saved.size===Number(guess.value)?'Your prediction was right. ':'You predicted '+guess.value+'. ')+
     (saved.size?'You found '+saved.size+(saved.size===1?' rectangle.':' different rectangles.'):'No rectangle meets the rules.');
+  if(exploring){
+   completed.add(n);compare();
+   $('#feedback').textContent+=' Your comparison is ready below.';
+  }
   const bound=Math.floor(Math.sqrt(n)), limit=bound+1;
   $('#proof').textContent='If both sides were at least '+limit+', we would need at least '+limit+' × '+limit+' = '+limit*limit+' counters. We have '+n+'. '+
    (bound<2?'Even the smallest allowed rectangle is too big.':'So the shorter side is at most '+bound+'. '+
    (bound===2?'Check 2 only.':'Check each width from 2 to '+bound+'. ')+
    (solutions.length?'The complete list is '+solutions.reverse().map(pairText).join(', ').replaceAll(' × ',' × ')+'.':'No width divides '+n+' exactly.'));
-  $('#transfer').textContent=n===30?'Try 36. What happens when both sides are equal?':'Pick another total. How far will you need to check?';
+  $('#transfer').textContent=!exploring&&n===30?'Try 36. What happens when both sides are equal?':'Pick another total. How far will you need to check?';
   $('#reason').hidden=false;
  };
  start();

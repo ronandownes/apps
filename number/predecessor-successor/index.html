@@ -28,5 +28,8 @@ $('natural').onchange=()=>setDomain(true);$('integers').onchange=()=>setDomain(f
 const quiz=[['10 is the successor of 8.',false,'8 + 1 = 9. Ten is bigger, but it is two steps away.'],['9 is the successor of 10.',false,'9 is one less than 10. It is the predecessor of 10.'],['12 is the successor of 11.',true,'11 + 1 = 12.'],['The number 1 has a natural-number predecessor.',false,'One less than 1 is 0, which is not a natural number in this activity.'],['25 is the predecessor of 26.',true,'26 − 1 = 25.']];
 function check(value){const q=quiz[item];$('feedback').textContent=(value===q[1]?'Correct. ':'Not quite. ')+(q[1]?'True. ':'False. ')+q[2]}
 $('true').onclick=()=>check(true);$('false').onclick=()=>check(false);$('another').onclick=()=>{item=(item+1)%quiz.length;$('statement').textContent=quiz[item][0];$('feedback').textContent='';$('statement').setAttribute('tabindex','-1');$('statement').focus()};
+if(new URLSearchParams(location.search).get('domain')==='integers'){
+  $('integers').checked=true;natural=false;n=0n;
+}
 render()})();
 </script></body></html>

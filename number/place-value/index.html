@@ -55,7 +55,8 @@ function draw(k,n,large=false){
  }
  return s+'</svg>'
 }
-const requested=new URLSearchParams(location.search).get('value');let value=requested!==null&&/^\d{1,4}$/.test(requested)?Number(requested):2345,mode=0,split=false;
+const params=new URLSearchParams(location.search),requested=params.get('value');
+let value=requested!==null&&/^\d{1,4}$/.test(requested)?Number(requested):2345,mode=0,split=false;
 for(let k=3;k>=0;k--){
  let el=document.createElement('section');el.style.color=inks[k];
  el.innerHTML='<b>'+names[k]+'</b><strong></strong><div></div>';
@@ -79,19 +80,22 @@ function show(v){
 }
 function exchange(){
  const names=['','ten','hundred','thousand'],parts=['','units','tens','hundreds'];
- $('prompt').textContent=['','A row of ten units makes one ten.','Ten rows of ten make a square of one hundred.','Ten layers of one hundred make a cube of one thousand.'][mode];
+ $('prompt').textContent=mode===1&&split?'How could you group these units? Will the total change?':
+  ['','A row of ten units makes one ten.','Ten rows of ten make a square of one hundred.','Ten layers of one hundred make a cube of one thousand.'][mode];
  $('picture').innerHTML=draw(split?mode-1:mode,split?10:1,true);
  $('label').textContent=(split?'10 '+parts[mode]:'1 '+names[mode])+' = '+fmt(10**mode);
  $('swap').textContent=split?'Make 1 '+names[mode]:'Split into 10 '+parts[mode]
 }
 const tabs=document.querySelectorAll('[data-mode]');
-function select(k){
- mode=k;split=false;tabs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===k));
+function select(k,startSplit=false){
+ mode=k;split=startSplit;tabs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===k));
  $('build').hidden=!!k;$('exchange').hidden=!k;if(k)exchange()
 }
 tabs.forEach(b=>b.onclick=()=>select(+b.dataset.mode));
 $('swap').onclick=()=>{split=!split;exchange()};
 $('clear').onclick=()=>show(0);$('flip').onclick=()=>show(value===14?41:14);
 document.querySelector('form').onsubmit=e=>{e.preventDefault();show(+$('entry').value)};
-show(value);select(0)
+show(value);
+if(value===10&&params.get('exchange')==='ones')select(1,true);
+else select(0);
 </script></html>

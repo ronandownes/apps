@@ -6,9 +6,14 @@ import re
 import statistics
 import subprocess
 
+from check_catalogue import Catalogue
+
 ROOT = Path(__file__).resolve().parents[1]
 MODULE = ROOT / "statistics-probability"
-links = re.findall(r'class="activity" href="statistics-probability/#([^"]+)"', (ROOT / 'index.html').read_text(encoding="utf-8"))
+catalogue = Catalogue()
+catalogue.feed((ROOT / 'index.html').read_text(encoding="utf-8"))
+links = [href.split('#', 1)[1] for _, href in catalogue.links
+         if href.startswith('statistics-probability/#')]
 assert links == ['spaces', 'chance', 'survey', 'displays', 'summary', 'claims', 'sampling']
 routes = (MODULE / 'strand.js').read_text(encoding="utf-8")
 assert re.findall(r"^ \['(\w+)',", routes, re.M) == links

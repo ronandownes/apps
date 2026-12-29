@@ -586,5 +586,7 @@ const start = Number(params.get('n')), initialSize = Number(params.get('size'));
 manual = start === 4 && !params.has('size');
 setNumber(Number.isInteger(start) && start >= 1 && start <= limit ? start : 4);
 if (Number.isInteger(initialSize) && initialSize >= 1 && initialSize <= n) mode(true,initialSize);
+// A section may invite a prediction before the number sentence is revealed.
+if (params.get('predict') === '1') showSentence(false);
 new ResizeObserver(layout).observe($('board'));
 window.addEventListener('resize',layout);
