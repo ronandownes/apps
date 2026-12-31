@@ -90,7 +90,8 @@ function calculation(op,a,b) {
           piles[k].push(...Array(count).fill(k));
           const line = fmt(d*10**i)+' × '+fmt(factor)+' = '+countName(count,k);
           const note = carried ? 'Include the carried blocks. '+countName(count,k)+' + '+countName(carried,k)+' = '+countName(count+carried,k)+'.' :
-            j ? 'Multiplying by '+fmt(10**j)+' shifts the blocks '+j+' place'+(j===1 ? '' : 's')+' left.' :
+            j ? (m>1 ? 'First multiply by '+m+', then by '+fmt(10**j)+'. ' : 'Multiply by '+fmt(factor)+'. ')+
+              'Move the blocks '+j+' place'+(j===1 ? '' : 's')+' left.' :
             'Make '+m+' equal '+(m===1 ? 'group' : 'groups')+' of '+countName(d,i)+'.';
           save('groups',line,note,k,count);
           carry(k);

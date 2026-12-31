@@ -76,11 +76,23 @@ for (const topic of ['place','add','subtract','multiply']) {
       }
       if (q.mistake) assert.notEqual(q.mistake[0],q.answer);
       if (q.blocks) assert.equal(q.blocks,q.answer);
+      if (q.model!=null) {
+        assert.ok(Number.isInteger(q.model) && q.model>=0 && q.model<=9999);
+        if (q.skill===2) assert.ok(q.display.startsWith(q.model.toLocaleString('en-IE')));
+      }
       if (q.rows) assert.equal(q.rows,q.answer);
       if (q.example) {
         const [op,a,b]=q.example;
         const expected=operators[op](a,b);
         assert.ok(expected>=0 && expected<=9999);
+        if (q.part==='first' || q.part==='second') {
+          const known=q.part==='first'?b:a;
+          const expression=q.working.split('.')[0].replaceAll(',','');
+          const solve=op==='multiply' ? expected+' ÷ '+known :
+            op==='add' ? expected+' − '+known :
+            q.part==='first' ? expected+' + '+b : a+' − '+expected;
+          assert.equal(expression,solve+' = '+q.answer);
+        }
         if (q.part) assert.equal(q.answer,q.part==='first'?a:q.part==='second'?b:expected);
         else if (topic==='add') assert.equal(q.answer,(a+b)%10);
         else if (topic==='multiply') assert.equal(q.answer,a*10);

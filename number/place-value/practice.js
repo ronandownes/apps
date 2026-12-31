@@ -65,10 +65,16 @@ function feedback() {
     if (r.working) {
       const work=document.createElement('div'), result=document.createElement('span');
       work.className='working';
-      work.textContent=q.working+' ';
       result.className='result';
       result.textContent=answer;
-      work.append(result);
+      // Box the answer in its equation, so 800 + 1 = 801 appears only once.
+      const equals=q.working.indexOf(' = '+answer);
+      const end=equals+3+answer.length;
+      if (equals>=0 && (!q.working[end] || /[. ]/.test(q.working[end]))) {
+        work.append(q.working.slice(0,equals+3),result,q.working.slice(end));
+      } else {
+        work.append(q.working,document.createElement('br'),'Answer ',result);
+      }
       $('feedback').append(work);
     }
   } else if (r.attempts) {
@@ -80,8 +86,9 @@ function feedback() {
   $('nextQ').hidden=!done;
   $('nextQ').textContent=round.index===round.items.length-1 ? 'See results' : 'Next question ›';
   $('see').hidden=!done;
+  const value=q.model ?? q.blocks;
   $('see').href=q.example ? '../place-value-operations/?op='+q.example[0]+'&a='+q.example[1]+'&b='+q.example[2] :
-    q.skill===4 ? './?base=x' : q.blocks ? './?value='+q.blocks : './';
+    q.skill===4 ? './?base=x'+(q.rows ? '&value='+q.rows*10 : '') : value!=null ? './?value='+value : './';
   $('see').textContent=q.example ? 'See the steps ↗' : 'Explore blocks ↗';
   $('reflect').textContent=done ? 'Explain your answer to a partner. How could you check it?' :
     level ? 'Try it on paper first. You can change your answer after a hint.' : 'Make a prediction. What helped you decide?';
@@ -135,7 +142,7 @@ function report() {
     row.append(label,status);
     $('outcomes').append(row);
   });
-  $('recommendation').textContent=missed.length ? 'Practise '+bands[topic][next].toLowerCase()+' next. Then try the questions that needed help again.' :
+  $('recommendation').textContent=missed.length ? 'Practise level '+next+' next, then retry the questions you needed help with.' :
     level===4 ? 'Explain one answer in two different ways. Then try a fresh set.' :
     !level && topic==='place' ? 'You read the blocks and the exchanges. Now see what changes when the base is x.' :
     'Try the next challenge. Explain your method before you calculate.';

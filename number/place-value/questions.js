@@ -38,29 +38,29 @@ function quizSet(topic,level,random=Math.random) {
     const work=countName(count,k)+' = '+count+' × '+number(place)+' = '+number(worth);
     if (i===3 || i===5) return item(2,'Which digit is in the '+name+' place?',number(n),count,
       'Start at the right with units. Then find tens, hundreds and thousands.',work,
-      {mistake:[worth,'You found the value. A digit is one symbol from 0 to 9.']});
+      {model:n, mistake:[worth,'You found the value. A digit is one symbol from 0 to 9.']});
     if (i===4) return item(2,'What value belongs in the box?',number(n)+' = '+number(ds[3]*1000)+' + □ + '+ds[0],worth,
-      'There are zero hundreds. How much do the tens contribute?',work);
+      'There are zero hundreds. How much do the tens contribute?',work,{model:n});
     return item(2,'How much is the digit in the '+name+' place worth?',number(n),worth,
       'Find the '+name+' digit. Multiply it by '+number(place)+'.',work,
-      {mistake:[count,'That is the digit. How much is each block in its column worth?']});
+      {model:n, mistake:[count,'That is the digit. How much is each block in its column worth?']});
   }
   function exchangeItem(i) {
     const base=pick(2,8)*1000;
     if (i===0) {
       const t=pick(2,8);
-      return item(3,'How many tens are in this many hundreds?',countName(t,2),t*10,
-        'One square splits into ten rows.',t+' × 10 = '+t*10+' tens');
+      return item(3,'How many tens would you have after exchanging all these hundreds?',countName(t,2),t*10,
+        'One square splits into ten rows.',t+' × 10 = '+t*10+' tens',{model:t*100});
     }
     if (i===1) {
       const t=pick(12,89);
       return item(3,'How many complete hundreds can you make?',countName(t,1),Math.floor(t/10),
-        'Put ten rows in each group. Count the complete groups.',countName(t,1)+' = '+countName(Math.floor(t/10),2)+' + '+countName(t%10,1));
+        'Put ten rows in each group. Count the complete groups.',countName(t,1)+' = '+countName(Math.floor(t/10),2)+' + '+countName(t%10,1),{model:t*10});
     }
     if (i===2) {
       const n=pick(2,8)*100+pick(2,8)*10+9;
       return item(3,'Which place receives the new block?',number(n)+' + 1','Tens',
-        'Which block do ten units make?','10 units = 1 ten. The units digit becomes 0.',{choices:options('Tens','Hundreds','Thousands')});
+        'Which block do ten units make?','10 units = 1 ten. The units digit becomes 0.',{model:n,choices:options('Tens','Hundreds','Thousands')});
     }
     const [n,d] = i===3 ? [base+990+nz(),10] : i===4 ? [base,-1] : [base+999,1];
     const op = d<0 ? 'subtract' : 'add', expression = number(n)+(d<0 ? ' − ' : ' + ')+Math.abs(d);
@@ -158,7 +158,12 @@ function quizSet(topic,level,random=Math.random) {
         hint=topic==='multiply' ? 'Divide the product by the known factor.' :
           topic==='add' ? 'Subtract the known part from the total.' :
             right ? 'Subtract the difference from the starting number.' : 'Add back the amount taken away.';
-        why=complete+'. Substitute your number to check the equality.';
+        const known=right ? a : b;
+        const solve=topic==='multiply' ? number(total)+' ÷ '+number(known) :
+          topic==='add' ? number(total)+' − '+number(known) :
+          right ? number(a)+' − '+number(total) : number(total)+' + '+number(b);
+        why=solve+' = '+number(answer)+'. Check with '+complete+'.';
+        delete extra.mistake;
       } else {
         question = {
           add:['A library has '+number(a)+' books. It receives '+b+' more. How many books are there now?',

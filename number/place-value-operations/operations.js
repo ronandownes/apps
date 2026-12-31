@@ -79,16 +79,23 @@ function display(forward=false) {
   $('line').textContent = f.line;
   $('note').textContent = f.note;
   $('counter').textContent = 'Step '+(index+1)+' of '+frames.length;
-  $('back').disabled = $('restart').disabled = index===0;
-  $('next').disabled = index===frames.length-1;
-  $('play').textContent = timer ? 'Pause' : index===frames.length-1 ? 'Replay' : 'Play';
+  controls();
   paper(f);
   board(f,forward);
+}
+function edited() {
+  return $('a').valueAsNumber!==model.a || $('b').valueAsNumber!==model.b;
+}
+function controls() {
+  const pending=edited(), last=!pending && model.index===model.frames.length-1;
+  $('back').disabled = $('restart').disabled = pending || model.index===0;
+  $('next').disabled = last;
+  $('play').textContent = timer ? 'Pause' : last ? 'Replay' : 'Play';
 }
 function pause() {
   clearInterval(timer);
   timer = null;
-  $('play').textContent = model.index===model.frames.length-1 ? 'Replay' : 'Play';
+  controls();
 }
 function go(position,playing=false) {
   const forward = position===model.index+1;
@@ -106,6 +113,13 @@ function choose(op) {
   $('error').hidden = true;
   $('a').value = model.a;
   $('b').value = model.b;
+  if (location.protocol==='http:' || location.protocol==='https:') {
+    const url=new URL(location.href);
+    url.searchParams.set('op',op);
+    url.searchParams.set('a',model.a);
+    url.searchParams.set('b',model.b);
+    history.replaceState(null,'',url);
+  }
   display();
 }
 function loadProblem(a,b) {
@@ -113,21 +127,27 @@ function loadProblem(a,b) {
   try {
     sessions.set(model.op,calculation(model.op,a,b));
     choose(model.op);
+    return true;
   } catch (e) {
     if (!(e instanceof RangeError)) throw e;
     $('error').textContent = e.message;
     $('error').hidden = false;
+    return false;
   }
+}
+function readyToStep() {
+  return !edited() || ($('numbers').reportValidity() && loadProblem($('a').valueAsNumber,$('b').valueAsNumber));
 }
 buttons.forEach(b => b.onclick = () => choose(b.dataset.op));
 $('numbers').onsubmit = e => {e.preventDefault(); loadProblem($('a').valueAsNumber,$('b').valueAsNumber);};
 $('numbers').oninput = () => { pause(); $('error').hidden = true; };
 $('random').onclick = () => loadProblem(...randomPair(model.op));
 $('back').onclick = () => go(model.index-1);
-$('next').onclick = () => go(model.index+1);
+$('next').onclick = () => { if (readyToStep()) go(model.index+1); };
 $('restart').onclick = () => go(0);
 $('play').onclick = () => {
   if (timer) { pause(); return; }
+  if (!readyToStep()) return;
   if (model.index===model.frames.length-1) go(0);
   timer = setInterval(() => go(model.index+1,true),2700);
   go(model.index+1,true);
