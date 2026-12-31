@@ -4,6 +4,18 @@
 
 - [Place value](./) and the [book example](./?value=2345) open Build. The [Junior Cycle lesson](https://ronandownes.github.io/maths-book-pretext/looking-place-value.html) starts with units, tens, hundreds and thousands.
 - [Group ten ones](./?value=10&exchange=ones) opens the 10 tab with ten separate units. The earlier [Build 10](./?value=10) link still shows the digits of 10.
+- [Regroup 4,967](./?value=4967) and [the same coefficients with x](./?value=4967&base=x) compare powers of ten with powers of an unknown. The algebra catalogue link uses [the book digits](./?base=x).
+- The number activity connects to [N.1](/jcmaths/specification/#N.1). The algebra view connects to [AF.2](/jcmaths/specification/#AF.2) and the [book section on terms and coefficients](/maths-book-pretext/algebra-words.html).
+
+## 31 December 2026 · Carrying and coefficients
+
+Priors include counting equal groups, identifying a digit’s place and reading powers. Ask which digits change when one hundred is added to 4,967. A pupil can explain why four original thousands and the ten hundreds now make five thousands. Try ten strips of squared paper, then stack ten such squares.
+
+Build accepts 0 to 9,999. A group of ten forms in its own column. Its colour records the column it came from. Its new position and shape give its value. A second press finishes any pending carry before applying the next operation. Reduced motion skips the movement. Subtracting across a zero splits a larger block. Show starts a new model.
+
+Algebra starts with the current digits on first entry. The two boards keep separate work. Use copies the current decimal digits again. Braces mark unspecified lengths. The minus sign applies to the coefficient. For magnitudes above twelve the diagram uses an explicit multiplier. Ask whether 9x + x gives a square. Compare 10x with x² at x = 3 and x = 10. Ask pupils to explain why an equality at one value does not justify a general carry.
+
+The local preview passed `node tests/check_place_value.mjs` for all 77,778 valid decimal steps, colour origins, carry chains, expressions and diagram counts. The catalogue check used the Git tree for file paths. The local Chromium executable was unavailable for the older focused-start suite. Check the live example, controls, links and small screens on deployment. The parent revision `17788d4` preserves the previous app and catalogue. Revert the place value change to recover them.
 
 ## 29 December 2026 · Group ten ones
 
@@ -11,6 +23,6 @@ Pupils who can count to ten predict whether the total changes when they exchange
 
 The focused link uses the existing reversible exchange and keeps 10 in Build. Reopening the link restores the original ten units. The other tabs remain available for investigating hundreds and thousands.
 
-## Checks and next step
+## Checks on 29 December
 
 The local Chromium preview passed `python3 tests/check_focused_starts.py` at 360 and 1200 px. Checks cover tapping to group, using the keyboard to split, returning to Build, reloading and opening the original book link. Live deployment is checked with the catalogue. Reverting the focused starts change restores the earlier Build entry. Next, ask pupils to explain how many tens would make one hundred.

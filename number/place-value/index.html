@@ -1,101 +1,512 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Place value</title><style>
-*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:2vw 4vw;background:#f6f7fc;color:#202942;font:17px/1.45 system-ui,sans-serif}
-nav,header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-a{color:#454797;font-weight:650;text-decoration:none}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;margin:18px 0 0}
-p{margin:8px 0 20px}button,select,input{font:inherit;font-weight:650;color:inherit;background:white;border:1px solid #ccd1e4;border-radius:12px;padding:10px 15px;cursor:pointer;min-height:46px;touch-action:manipulation}
-button:enabled:hover{border-color:#5155cb}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #cb640e;outline-offset:3px}
-.primary{color:white;background:#494aac;border-color:transparent}footer{margin-top:20px}svg{display:block;width:100%}button:disabled{cursor:default}
-@media(max-width:600px){body{padding:14px;font-size:15px}button,select,input{padding:8px 12px}h1{margin-top:12px}p{margin-bottom:12px}}
-#mat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-section{text-align:center;background:white;border-radius:16px;border-top:6px solid currentColor;padding:12px 4px;min-width:0}
-strong{font-size:clamp(36px,5vw,56px);display:block}section svg{height:clamp(160px,30vh,295px)}
-section button{padding:0;width:44px;font-size:23px;color:inherit}button:disabled{opacity:.35}
-#sum{font-size:clamp(21px,3vw,34px);font-weight:700;text-align:center;padding:8px}
-#examples{display:flex;gap:6px;flex-wrap:wrap}
-input{width:7em}#zoom{background:white;border-radius:18px;margin-top:16px;text-align:center;padding:14px}
-#zoom svg{height:clamp(195px,38vh,360px)}#zoom b{font-size:1.4em}
-[aria-pressed=true]{background:#494aac;color:white}
-@media(max-width:600px){#mat{gap:4px}section{font-size:clamp(11px,3.3vw,15px);padding:8px 0}section button{width:46%;font-size:20px}section svg{height:175px}section b{letter-spacing:-.04em}#examples button{padding:7px}footer{gap:6px}}
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place value</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1120px;padding:clamp(14px,2vw,28px) 4vw;background:#f6f7fc;color:#202942;font:17px/1.45 system-ui,sans-serif}
+nav,header,footer,.controls,.group,#examples,.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav,header,footer,.controls{justify-content:space-between}
+header{margin:14px 0 10px}
+a{color:#454797;font-weight:650;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.2;letter-spacing:-.045em;margin:0}
+p{margin:8px 0 16px}
+button,input{font:inherit;font-weight:650;color:inherit;background:white;border:1px solid #ccd1e4;border-radius:12px;padding:9px 14px;cursor:pointer;min-height:46px;touch-action:manipulation}
+button:enabled:hover{border-color:#5155cb;box-shadow:0 2px 6px #22214b0c}
+button:enabled:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #cb640e;outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+.primary,[aria-pressed=true]{color:white;background:#494aac;border-color:transparent}
+input{width:7em;cursor:text}
+svg{display:block;width:100%}
+#mat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+section{text-align:center;background:white;border-radius:16px;border-top:6px solid currentColor;padding:12px 6px;min-width:0}
+section strong{font-size:clamp(36px,5vw,56px);font-variant-numeric:tabular-nums;display:block;line-height:1.25;margin:4px 0}
+section svg{height:clamp(152px,29vh,286px)}
+section button{padding:0;width:min(46px,48%);font-size:23px}
+.steps{gap:4px;justify-content:center;flex-wrap:nowrap;margin-top:8px}
+.solid{transform-box:fill-box;transform-origin:center}
+.moving svg{position:relative;overflow:visible;pointer-events:none;z-index:1}
+#sum,#expression{font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;line-height:1.35;padding:6px 0;overflow-wrap:anywhere}
+#sum span,#expression span{white-space:nowrap}
+#zoom{background:white;border-radius:18px;margin-top:16px;text-align:center;padding:14px}
+#zoom svg{height:clamp(195px,38vh,360px)}
+#zoom b{font-size:1.4em}
+#cue{color:#1f293e}
+#cue.exchange{color:#146335;font-weight:650}
+#examples{gap:6px}
+var{font:italic 1.15em Georgia,serif}
+.algebra b{font-size:1.35em;line-height:1}
+.algebra strong{font-size:clamp(30px,4.6vw,52px)}
+.algebra section{display:flex;flex-direction:column;justify-content:space-between}
+.algebra .art{position:relative}
+.algebra .compact{font-size:clamp(18px,3vw,36px);overflow-wrap:anywhere}
+#expression{padding:0;text-align:left}
+#x-controls{min-height:46px}
+footer{font-size:.92em;margin:18px 0;color:#47536d;gap:12px}
+footer a{color:inherit}
+summary{cursor:pointer;color:#285d42;font-weight:650}
+details{margin-top:12px}
+details p{margin:6px 0;max-width:72ch}
+@media(max-width:780px){
+  body{padding:14px 2vw;font-size:16px}
+  button,input{padding:8px 11px}
+  #mat{gap:6px}
+  section{padding:10px 4px}
+}
+@media(max-width:600px){
+  body{padding:12px 9px;font-size:15px}
+  header{gap:10px;margin:10px 0}
+  #examples{gap:4px}
+  #examples button{padding:6px 9px}
+  #mat{gap:4px}
+  section{font-size:clamp(11px,3.35vw,15px);padding:9px 2px;border-radius:11px}
+  section b{letter-spacing:-.04em}
+  section strong{font-size:clamp(32px,8.5vw,40px)}
+  section button{font-size:21px;border-radius:9px}
+  .steps{gap:2px}
+  section svg{height:clamp(128px,38vw,180px)}
+  .controls,.group{gap:5px}
+  input{font-size:16px;width:5.2em}
+  .controls button{padding:6px 9px}
+  #expression{width:100%;text-align:center}
+  #x-controls{justify-content:center}
+  p{margin-bottom:10px}
+  footer{gap:6px}
+}
+@media(max-width:400px){
+  #examples{width:100%}
+  #examples button{padding:5px;flex:1}
+  #examples button:last-child{flex:1.75;white-space:nowrap}
+  #decimal-controls .group{flex:1}
+  #entry{flex:1}
+  #decimal-controls .group:last-child{justify-content:space-between;flex-basis:100%}
+  #decimal-controls .group:last-child button{flex:auto}
+}
 </style>
+</head>
+<body>
 <nav><a href="../../">‹ Maths apps</a><a href="../dot-match/">Dot match →</a></nav>
-<header><h1>Place value</h1><div id="examples"><button data-mode="0">Build</button><button data-mode="1">10</button><button data-mode="2">100</button><button data-mode="3">1,000</button></div></header>
+<header>
+  <h1>Place value</h1>
+  <div id="examples" role="group" aria-label="Choose a model">
+    <button data-mode="0">Build</button>
+    <button data-mode="1">10</button>
+    <button data-mode="2">100</button>
+    <button data-mode="3">1,000</button>
+    <button data-mode="x">Algebra <var>x</var></button>
+  </div>
+</header>
 <main id="build">
-<p>A unit, a row of ten, a square of one hundred and a cube of one thousand. Change one place at a time.</p>
-<form class="controls"><div><input id="entry" aria-label="Whole number from zero to 9999" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" required> <button class="primary">Show</button></div><div><button type="button" id="flip">14 ⇄ 41</button> <button type="button" id="clear">Clear</button></div></form>
-<div id="mat"></div><div id="sum" role="status"></div>
+  <p id="cue" role="status"></p>
+  <form class="controls" id="decimal-controls">
+    <div class="group">
+      <input id="entry" aria-label="Whole number from zero to 9999" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" required>
+      <button class="primary">Show</button>
+    </div>
+    <div class="group">
+      <button type="button" id="carry-example">Try 4,967</button>
+      <button type="button" id="flip">14 ⇄ 41</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+  </form>
+  <div id="x-controls" class="controls" hidden>
+    <div id="expression" role="status"></div>
+    <div class="group"><button id="copy"></button><button id="x-clear">Clear</button></div>
+  </div>
+  <div id="mat"></div>
+  <div id="sum" role="status"></div>
+  <details id="decimal-help">
+    <summary>What do the colours tell you?</summary>
+    <p>A row holds ten units. Ten rows make a square. Ten squares make a cube. After a carry, the new block keeps the colour of the column it came from.</p>
+    <p>Try 4,967. Predict the result of adding four tens, then press + in Tens four times. Where did the red square go?</p>
+  </details>
+  <details id="x-help" hidden>
+    <summary>How do I read the diagrams?</summary>
+    <p>Each brace marks a length <var>x</var>. The dots leave the length open. A row stands for <var>x</var>, a square for <var>x</var> × <var>x</var> and a cube for <var>x</var> × <var>x</var> × <var>x</var>.</p>
+    <p><b>Notation</b> · Read 6<var>x</var> as “six lots of <var>x</var>”. The 6 is the coefficient. Read <var>x</var>² as “<var>x</var> squared” and <var>x</var>³ as “<var>x</var> cubed”. A minus sign means we subtract those blocks. The lengths stay positive.</p>
+    <p>Try adding one more <var>x</var> to 9<var>x</var>. Would 10<var>x</var> and <var>x</var>² give the same number if <var>x</var> were 3?</p>
+  </details>
 </main>
 <main hidden id="exchange">
-<p id="prompt"></p><div id="zoom"><b id="label" role="status"></b><div id="picture"></div><button class="primary" id="swap"></button></div>
+  <p id="prompt"></p>
+  <div id="zoom"><b id="label" role="status"></b><div id="picture"></div><button class="primary" id="swap"></button></div>
 </main>
+<footer><a id="lesson" href="/maths-book-pretext/looking-place-value.html">Place value in the book</a><a id="outcome" href="/jcmaths/specification/#N.1">Learning outcome N.1</a></footer>
 <script>
-const $=id=>document.getElementById(id),names=['Units','Tens','Hundreds','Thousands'],inks=['#202020','#b4232a','#23783a','#175cb4'],fills=['#dedede','#f5b5b5','#b2dfb6','#a5ccf7'];
-const fmt=x=>x.toLocaleString('en-IE');
-function block(k){
- let w=k?10:1,h=k>=2?10:1,z=k===3?10:1;
- function face(a,b,t,shade){
- let d='';
- for(let i=1;i<a;i++)d+='M'+i+' 0v'+b;
- for(let j=1;j<b;j++)d+='M0 '+j+'h'+a;
- return '<g transform="'+t+'"><rect width="'+a+'" height="'+b+'" fill="'+fills[k]+'"/><rect width="'+a+'" height="'+b+'" fill="#182044" fill-opacity="'+shade+'"/><path d="'+d+'" fill="none"/></g>'
- }
- return '<g stroke="'+inks[k]+'" stroke-width=".054" stroke-linejoin="round">'+face(w,z,'matrix(1 0 .45 -.32 0 0)',0)+face(z,h,'matrix(.45 -.32 0 1 '+w+' 0)',.22)+face(w,h,'translate(0 0)',.07)+'</g>'
+'use strict';
+const $ = id => document.getElementById(id);
+const names = ['Units','Tens','Hundreds','Thousands'];
+const singular = ['unit','ten','hundred','thousand'];
+const inks = ['#202020','#b4232a','#23783a','#175cb4'];
+const fills = ['#dedede','#f5b5b5','#b2dfb6','#a5ccf7'];
+const powers = ['1','x','x²','x³'];
+const words = ['one','x','x squared','x cubed'];
+const fmt = x => x.toLocaleString('en-IE');
+const descending = [3,2,1,0];
+
+// Keep the origin of each block even after it moves to a different column.
+function digits(v) {
+  return names.map((_,k) => Math.floor(v / 10**k) % 10);
 }
-function draw(k,n,large=false){
- if(!n)return '<svg aria-hidden="true"></svg>';
- let w=[1.45,10.45,10.45,14.5][k],h=[1.32,1.32,10.32,13.2][k];
- let cols=k===1?1:k===0?Math.min(n,large?10:3):n<=2?(large?n:1):large?5:n<=6?2:3;
- let rows=Math.ceil(n/cols),gap=k<2?.55:1.5,dx=w+gap,dy=h+gap;
- let width=cols*dx-gap,height=rows*dy-gap;
- let vw=Math.max(width+.5,large?0:k<2?12:16),vh=Math.max(height+.5,large?0:15);
- let s='<svg aria-hidden="true" viewBox="'+[-vw/2,-vh/2,vw,vh].join(' ')+'">';
- for(let i=0;i<n;i++){
- let row=Math.floor(i/cols),len=Math.min(cols,n-row*cols);
- let x=(i%cols-(len-1)/2)*dx-w/2,y=(row-(rows-1)/2)*dy-h/2+h-(k>=2?10:1);
- s+='<g transform="translate('+x+' '+y+')">'+block(k)+'</g>'
- }
- return s+'</svg>'
+function initial(v) {
+  return digits(v).map((count,k) => Array(count).fill(k));
 }
-const params=new URLSearchParams(location.search),requested=params.get('value');
-let value=requested!==null&&/^\d{1,4}$/.test(requested)?Number(requested):2345,mode=0,split=false;
-for(let k=3;k>=0;k--){
- let el=document.createElement('section');el.style.color=inks[k];
- el.innerHTML='<b>'+names[k]+'</b><strong></strong><div></div>';
- for(let delta of [-1,1]){
- let b=document.createElement('button');b.textContent=delta<0?'−':'+';
- b.setAttribute('aria-label',(delta<0?'Subtract ':'Add ')+10**k);
- b.onclick=()=>show(value+delta*10**k);el.append(b)
- }
- $('mat').append(el)
+function change(columns, k, delta) {
+  const next = columns.map(stack => stack.slice());
+  const carries = [], splits = [];
+  if (delta > 0) {
+    next[k].push(k);
+    while (next[k].length === 10) {
+      // Only these two stacks change in this step of a chain.
+      carries.push({k, ten:next[k], into:[...next[k+1],k]});
+      next[k] = [];
+      next[k+1].push(k);
+      k++;
+    }
+  } else {
+    let source = k;
+    while (!next[source].length) source++;
+    while (source > k) {
+      next[source].pop();
+      splits.push(source);
+      source--;
+      next[source] = Array(10).fill(source);
+    }
+    next[k].pop();
+  }
+  return {next,carries,splits};
 }
-function show(v){
- if(v<0||v>9999||!Number.isInteger(v))return;
- value=v;$('entry').value=v;let terms=[];
- [...$('mat').children].forEach((el,i)=>{
- const k=3-i,n=Math.floor(v/10**k)%10;
- el.querySelector('strong').textContent=n;el.querySelector('div').innerHTML=draw(k,n);
- const bs=el.querySelectorAll('button');bs[0].disabled=!n;bs[1].disabled=n===9;
- if(n)terms.push('<span style="color:'+inks[k]+'">'+fmt(n*10**k)+'</span>')
- });
- $('sum').innerHTML=fmt(v)+(terms.length>1?' = '+terms.join(' + '):'')
+function polynomial(coefficients) {
+  let expression = '';
+  for (const k of descending) {
+    const n = coefficients[k];
+    if (!n) continue;
+    const sign = n < 0 ? '−' : '+';
+    const prefix = expression ? ' '+sign+' ' : n < 0 ? '−' : '';
+    const magnitude = k && Math.abs(n) === 1 ? '' : Math.abs(n);
+    expression += prefix+'<span style="color:'+inks[k]+'">'+magnitude+(k ? powers[k] : '')+'</span>';
+  }
+  return expression || '0';
 }
-function exchange(){
- const names=['','ten','hundred','thousand'],parts=['','units','tens','hundreds'];
- $('prompt').textContent=mode===1&&split?'How could you group these units? Will the total change?':
-  ['','A row of ten units makes one ten.','Ten rows of ten make a square of one hundred.','Ten layers of one hundred make a cube of one thousand.'][mode];
- $('picture').innerHTML=draw(split?mode-1:mode,split?10:1,true);
- $('label').textContent=(split?'10 '+parts[mode]:'1 '+names[mode])+' = '+fmt(10**mode);
- $('swap').textContent=split?'Make 1 '+names[mode]:'Split into 10 '+parts[mode]
+
+// The shape determines the value. The ink can come from the preceding place.
+function block(k, origin) {
+  const w = k ? 10 : 1, h = k >= 2 ? 10 : 1, z = k === 3 ? 10 : 1;
+  function face(a,b,t,shade) {
+    let d = '';
+    for (let i=1; i<a; i++) d += 'M'+i+' 0v'+b;
+    for (let j=1; j<b; j++) d += 'M0 '+j+'h'+a;
+    return '<g transform="'+t+'"><rect width="'+a+'" height="'+b+'" fill="'+fills[origin]+'"/>'+
+      '<rect width="'+a+'" height="'+b+'" fill="#182044" fill-opacity="'+shade+'"/>'+
+      '<path d="'+d+'" fill="none"/></g>';
+  }
+  return '<g class="solid" stroke="'+inks[origin]+'" stroke-width=".054" stroke-linejoin="round">'+
+    face(w,z,'matrix(1 0 .45 -.32 0 0)',0)+face(z,h,'matrix(.45 -.32 0 1 '+w+' 0)',.22)+
+    face(w,h,'translate(0 0)',.07)+'</g>';
 }
-const tabs=document.querySelectorAll('[data-mode]');
-function select(k,startSplit=false){
- mode=k;split=startSplit;tabs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===k));
- $('build').hidden=!!k;$('exchange').hidden=!k;if(k)exchange()
+function packed(k) {
+  let layers = '';
+  for (let i=0; i<10; i++) {
+    // Draw the back layers first so that the front faces remain visible.
+    const x = k === 1 ? i : k === 2 ? 0 : (9-i)*.45;
+    const y = k === 1 ? 0 : k === 2 ? i : (9-i)*-.32;
+    layers += '<g transform="translate('+x+' '+y+')">'+block(k-1,k-1)+'</g>';
+  }
+  return layers;
 }
-tabs.forEach(b=>b.onclick=()=>select(+b.dataset.mode));
-$('swap').onclick=()=>{split=!split;exchange()};
-$('clear').onclick=()=>show(0);$('flip').onclick=()=>show(value===14?41:14);
-document.querySelector('form').onsubmit=e=>{e.preventDefault();show(+$('entry').value)};
-show(value);
-if(value===10&&params.get('exchange')==='ones')select(1,true);
-else select(0);
-</script></html>
+function draw(k, origins, large=false, assemble=false) {
+  const n = origins.length;
+  if (!n) return '<svg aria-hidden="true"></svg>';
+  const w = [1.45,10.45,10.45,14.5][k], h = [1.32,1.32,10.32,13.2][k];
+  const cols = k===1 ? 1 : k===0 ? Math.min(n,large ? 10 : 3) :
+    large ? Math.min(n,5) : n<=2 ? 1 : n<=6 ? 2 : 3;
+  const rows = Math.ceil(n/cols), gap = k<2 ? .55 : 1.5, dx = w+gap, dy = h+gap;
+  const vw = Math.max(cols*dx-gap+.5,large ? 0 : k<2 ? 12 : 16);
+  const vh = Math.max(rows*dy-gap+.5,large ? 0 : 15);
+  let s = '<svg aria-hidden="true" viewBox="'+[-vw/2,-vh/2,vw,vh].join(' ')+'">';
+  origins.forEach((origin,i) => {
+    const row = Math.floor(i/cols), len = Math.min(cols,n-row*cols);
+    const x = (i%cols-(len-1)/2)*dx-w/2, y = (row-(rows-1)/2)*dy-h/2+h-(k>=2 ? 10 : 1);
+    s += '<g data-origin="'+origin+'" transform="translate('+x+' '+y+')">'+
+      (assemble ? packed(k) : block(k,origin))+'</g>';
+  });
+  return s+'</svg>';
+}
+
+// Put the old positions onto the new SVG pieces, then let them settle into place.
+function movePiece(piece, from, flying) {
+  const to = piece.getBoundingClientRect();
+  const scale = piece.getScreenCTM()?.a;
+  if (!scale || !to.width || !from.width) return;
+  const dx = (from.left+from.width/2-to.left-to.width/2)/scale;
+  const dy = (from.top+from.height/2-to.top-to.height/2)/scale;
+  const ratio = from.width/to.width;
+  const at = (x,y,s) => 'translate('+x+'px,'+y+'px) scale('+s+')';
+  const frames = [{transform:at(dx,dy,ratio)}];
+  if (flying) {
+    frames.push({offset:.42,transform:at(dx*.55,dy*.55-32/scale,(ratio+1)/2)},
+      {offset:.78,transform:at(0,0,1)}, {offset:.89,transform:at(0,-7/scale,1)});
+  }
+  frames.push({transform:at(0,0,1)});
+  piece.animate(frames,{duration:flying ? 600 : 390,easing:flying ? 'ease-in-out' : 'ease-out'});
+}
+
+// The diagrams show the ends of each edge, leaving its length unspecified.
+function dots(x,y,angle=0) {
+  return '<g transform="translate('+x+' '+y+') rotate('+angle+')" fill="currentColor" stroke="none">'+
+    [-6,0,6].map(dx => '<circle cx="'+dx+'" r="1.65"/>').join('')+'</g>';
+}
+function brace(x,y,len,angle,size) {
+  const a = Math.min(len/6,size*.4), m = len/2;
+  const d = 'M0 0 q0 '+a+' '+a+' '+a+' H'+(m-a)+' q'+a+' 0 '+a+' '+a+
+    ' q0 -'+a+' '+a+' -'+a+' H'+(len-a)+' q'+a+' 0 '+a+' -'+a;
+  return '<g class="brace" transform="translate('+x+' '+y+') rotate('+angle+')">'+
+    '<path d="'+d+'" fill="none" stroke="currentColor" stroke-width="'+Math.max(1.6,size/11)+'"/>'+
+    '<text transform="translate('+m+' '+(2*a+size*.63)+') rotate('+(-angle)+')" text-anchor="middle" '+
+    'dy=".29em" fill="currentColor" font-family="Georgia,serif" font-style="italic" font-size="'+size+'">x</text></g>';
+}
+function xShape(k,negative) {
+  if (!k) return '<g transform="scale(14)">'+block(0,0)+'</g>';
+  const h = k===1 ? 14 : 68, dx = k===3 ? 28 : 5, dy = k===3 ? -20 : -3.5;
+  const top = '0,0 '+dx+','+dy+' '+(68+dx)+','+dy+' 68,0';
+  const side = '68,0 '+(68+dx)+','+dy+' '+(68+dx)+','+(dy+h)+' 68,'+h;
+  let shape = '<g stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" fill="'+fills[k]+'">'+
+    '<polygon points="'+top+'"/><polygon points="'+side+'"/>'+
+    '<polygon fill="currentColor" opacity=".23" points="'+side+'"/>'+
+    '<rect width="68" height="'+h+'"/>'+
+    '<path opacity=".6" d="M12 0v'+h+' M56 0v'+h+(k>=2 ? ' M0 12h68 M0 56h68' : '')+'"/>'+
+    dots(34,k===1 ? 7 : 6);
+  if (k>=2) shape += dots(6,34,90)+dots(62,34,90)+dots(34,62);
+  if (k===3) shape += dots(48,-10,-35.54);
+  if (negative) shape += '<rect width="68" height="'+h+'" stroke="none" fill="url(#hatch'+k+')"/>';
+  return shape+'</g>';
+}
+function xDiagram(k,n) {
+  // For large coefficients, use an explicit multiplier and one labelled model.
+  const count = Math.abs(n)>12 ? 1 : Math.abs(n);
+  if (!count) return '<svg aria-hidden="true"></svg>';
+  const cols = k===1 ? 1 : count<=2 ? count : count<=4 ? 2 : count<=9 ? 3 : 4;
+  const rows = Math.ceil(count/cols);
+  const width = [21,73,73,96][k], height = [19,17.5,71.5,88][k];
+  const gap = k===1 ? 5 : 10, dx=width+gap, dy=height+gap;
+  const depth = [4.5,3.5,3.5,20][k], textSize = k===1 ? Math.max(12,rows*1.65) : 14*cols;
+  const pad = 2*textSize+6, left = k>=2 ? pad : 3, right = k===3 ? pad*.7 : 3;
+  const w = cols*dx-gap+left+right, h = rows*dy-gap+(k ? pad : 3)+3;
+  const vw = Math.max(w,k ? 102 : 112), vh = Math.max(h,k ? 106 : 112);
+  let s = '<svg aria-hidden="true" viewBox="'+[(w-vw)/2,(h-vh)/2,vw,vh].join(' ')+'">';
+  if (n<0) s += '<defs><pattern id="hatch'+k+'" width="7" height="7" patternUnits="userSpaceOnUse">'+
+    '<path d="M0 7L7 0" stroke="currentColor" opacity=".5" stroke-width="1.6"/></pattern></defs>';
+  for (let i=0; i<count; i++) {
+    const col = i%cols, row = Math.floor(i/cols);
+    const x = left+col*dx, y = 3+depth+row*dy;
+    s += '<g class="model" transform="translate('+x+' '+y+')">'+xShape(k,n<0)+'</g>';
+  }
+  // Braces attach to individual edges, never to the whole collection.
+  const bottom = rows*dy-gap+3;
+  if (k) s += brace(left,bottom+4,68,0,textSize);
+  if (k>=2) s += brace(left-4,bottom-68,68,90,textSize);
+  if (k===3) s += brace(left+((count-1)%cols)*dx+73,bottom+2,Math.hypot(28,20),-35.54,textSize);
+  return s+'</svg>';
+}
+
+const params = new URLSearchParams(location.search);
+const requested = params.get('value');
+let value = /^\d{1,4}$/.test(requested) ? Number(requested) : 2345;
+let columns = initial(value), mode = '0', split = false, coefficients = null;
+let revision = 0, decimalFeedback = '', algebraFeedback = '';
+const cells = [], tabs = document.querySelectorAll('[data-mode]');
+for (const k of descending) {
+  const section = document.createElement('section');
+  section.style.color = inks[k];
+  section.innerHTML = '<b></b><strong></strong><div class="art" role="img"></div><div class="steps"></div>';
+  for (const delta of [-1,1]) {
+    const button = document.createElement('button');
+    button.textContent = delta<0 ? '−' : '+';
+    button.onclick = () => mode==='x' ? adjustX(k,delta) : adjust(k,delta);
+    section.lastChild.append(button);
+  }
+  $('mat').append(section);
+  cells[k] = {title:section.querySelector('b'),count:section.querySelector('strong'),
+    art:section.querySelector('.art'),buttons:section.querySelectorAll('button')};
+}
+function labelButtons(k,algebra) {
+  cells[k].buttons.forEach((button,i) => {
+    button.setAttribute('aria-label',(i ? 'Add ' : 'Subtract ')+(algebra ? words[k] : 10**k));
+    button.disabled = algebra ? !Number.isSafeInteger(coefficients[k]+(i ? 1 : -1)) :
+      i ? value+10**k>9999 : value<10**k;
+  });
+}
+function displayStack(k,stack) {
+  const {count,art} = cells[k];
+  count.textContent = stack.length;
+  art.className = 'art';
+  art.innerHTML = draw(k,stack);
+  const from = stack.filter(origin => origin!==k).length;
+  const label = stack.length+' '+(stack.length===1 ? singular[k] : names[k].toLowerCase())+
+    (from ? ', including '+from+' made from '+names[k-1].toLowerCase() : '');
+  art.setAttribute('aria-label',label);
+  art.title = label;
+}
+function cue(message,feedback=false) {
+  $('cue').classList.toggle('exchange',feedback);
+  $('cue').textContent = message;
+}
+function showDecimal(visible=columns) {
+  $('entry').value = value;
+  const terms = [];
+  for (const k of descending) {
+    cells[k].title.textContent = names[k];
+    displayStack(k,visible[k]);
+    labelButtons(k,false);
+    const amount = columns[k].length*10**k;
+    if (amount) terms.push('<span style="color:'+inks[k]+'">'+fmt(amount)+'</span>');
+  }
+  $('sum').innerHTML = fmt(value)+(terms.length>1 ? ' = '+terms.join(' + ') : '');
+  const question = value===4967 ? 'Which digits will change if you add one hundred? Try + in Hundreds.' :
+    'Which digits will change when you add one more block?';
+  cue(decimalFeedback || question,!!decimalFeedback);
+}
+function show(v) {
+  if (v<0 || v>9999 || !Number.isInteger(v)) return;
+  revision++;
+  value = v;
+  columns = initial(v);
+  decimalFeedback = '';
+  showDecimal();
+}
+const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+const trade = k => '10 '+names[k].toLowerCase()+' = 1 '+singular[k+1];
+async function animateCarries(carries,token) {
+  for (const {k,ten,into} of carries) {
+    const source = cells[k], target = cells[k+1];
+    displayStack(k,ten);
+    cue(trade(k),true);
+    await wait(280);
+    if (token!==revision) return;
+    const rects = Array.from(source.art.querySelectorAll('.solid'),g => g.getBoundingClientRect());
+    source.art.classList.add('moving');
+    source.art.innerHTML = draw(k+1,[k],false,true);
+    source.art.querySelectorAll('.solid').forEach((piece,i) => movePiece(piece,rects[i],false));
+    await wait(410);
+    if (token!==revision) return;
+    source.art.innerHTML = draw(k+1,[k]);
+    await wait(850);
+    if (token!==revision) return;
+    const start = source.art.querySelector('.solid').getBoundingClientRect();
+    displayStack(k,[]);
+    const prior = target.count.textContent;
+    displayStack(k+1,into);
+    target.count.textContent = prior;
+    target.art.classList.add('moving');
+    movePiece(target.art.querySelector('svg > g:last-child .solid'),start,true);
+    await wait(610);
+    if (token!==revision) return;
+    target.art.classList.remove('moving');
+    target.count.textContent = into.length;
+  }
+  cue(decimalFeedback,true);
+}
+function adjust(k,delta) {
+  const v = value+delta*10**k;
+  if (v<0 || v>9999) return;
+  // Commit the arithmetic before playing the demonstration. A new action
+  // instantly finishes the old one, so fast clicks never lose an addition.
+  const token = ++revision, before = columns;
+  const {next,carries,splits} = change(columns,k,delta);
+  value = v;
+  columns = next;
+  decimalFeedback = carries.map(step => trade(step.k)).join('  ·  ') ||
+    splits.map(place => '1 '+singular[place]+' = 10 '+names[place-1].toLowerCase()).join('  ·  ');
+  const play = carries.length && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    typeof Element.prototype.animate==='function';
+  showDecimal(play ? before : columns);
+  if (play) animateCarries(carries,token).catch(() => {
+    if (token===revision) showDecimal();
+  });
+}
+
+function showAlgebra() {
+  $('copy').textContent = 'Use '+fmt(value);
+  $('expression').innerHTML = polynomial(coefficients);
+  cue(algebraFeedback || 'Each brace shows a length x. What happens after 9x? Try − at zero.',!!algebraFeedback);
+  for (const k of descending) {
+    const n = coefficients[k], {title,count,art} = cells[k];
+    title.textContent = powers[k];
+    count.textContent = String(n).replace('-','−')+(Math.abs(n)>12 ? ' ×' : '');
+    count.classList.toggle('compact',Math.abs(n)>99);
+    labelButtons(k,true);
+    art.className = 'art';
+    art.innerHTML = xDiagram(k,n);
+    const unit = ['unit','row of length x','square with sides of length x','cube with edges of length x'][k];
+    const label = (n<0 ? 'Subtract ' : '')+Math.abs(n)+' times one '+unit;
+    art.setAttribute('aria-label',label);
+    art.title = label;
+  }
+}
+function adjustX(k,delta) {
+  const n = coefficients[k]+delta;
+  if (!Number.isSafeInteger(n)) return;
+  coefficients[k] = n;
+  const term = k ? (Math.abs(n)===1 ? '' : Math.abs(n))+powers[k] : Math.abs(n);
+  algebraFeedback = n<0 ? 'The minus sign means subtract '+term+'. The other columns stay the same.' :
+    n>=10 ? term+' stays in this column. There is no carrying with an unknown x.' :
+    n===0 ? 'Zero removes this term. Press − again to go below zero.' : '';
+  showAlgebra();
+}
+function resetX(source) {
+  coefficients = digits(source);
+  algebraFeedback = '';
+  showAlgebra();
+}
+function exchange() {
+  const parts = names[mode-1].toLowerCase();
+  $('prompt').textContent = mode==='1' && split ? 'How could you group these units? Will the total change?' :
+    ['','A row of ten units makes one ten.','Ten rows of ten make a square of one hundred.',
+      'Ten layers of one hundred make a cube of one thousand.'][mode];
+  const k = split ? mode-1 : Number(mode);
+  $('picture').innerHTML = draw(k,Array(split ? 10 : 1).fill(k),true);
+  $('label').textContent = (split ? '10 '+parts : '1 '+singular[mode])+' = '+fmt(10**mode);
+  $('swap').textContent = split ? 'Make 1 '+singular[mode] : 'Split into 10 '+parts;
+}
+function select(next,startSplit=false) {
+  revision++;
+  mode = next;
+  split = startSplit;
+  const algebra = mode==='x', build = mode==='0' || algebra;
+  tabs.forEach(b => b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('build').hidden = !build;
+  $('exchange').hidden = build;
+  $('decimal-controls').hidden = $('sum').hidden = $('decimal-help').hidden = algebra;
+  $('x-controls').hidden = $('x-help').hidden = !algebra;
+  $('mat').classList.toggle('algebra',algebra);
+  $('lesson').href = '/maths-book-pretext/'+(algebra ? 'algebra-words' : 'looking-place-value')+'.html';
+  $('lesson').textContent = algebra ? 'Terms and coefficients in the book' : 'Place value in the book';
+  const outcome = algebra ? 'AF.2' : 'N.1';
+  $('outcome').href = '/jcmaths/specification/#'+outcome;
+  $('outcome').textContent = 'Learning outcome '+outcome;
+  if (algebra) {
+    if (coefficients===null) coefficients = digits(value);
+    showAlgebra();
+  } else {
+    showDecimal();
+    if (!build) exchange();
+  }
+}
+tabs.forEach(b => b.onclick = () => select(b.dataset.mode));
+$('swap').onclick = () => { split = !split; exchange(); };
+$('clear').onclick = () => show(0);
+$('carry-example').onclick = () => show(4967);
+$('flip').onclick = () => show(value===14 ? 41 : 14);
+$('decimal-controls').onsubmit = e => { e.preventDefault(); show(Number($('entry').value)); };
+$('copy').onclick = () => resetX(value);
+$('x-clear').onclick = () => resetX(0);
+const groupOnes = value===10 && params.get('exchange')==='ones';
+select(params.get('base')==='x' ? 'x' : groupOnes ? '1' : '0',groupOnes);
+</script>
+</body>
+</html>
