@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfL and quizzes · Place value</title>
+<link rel="stylesheet" href="../place-value-operations/studio.css">
+<link rel="stylesheet" href="practice.css">
+<script defer src="blocks.js"></script>
+<script defer src="../place-value-operations/arithmetic.js"></script>
+<script defer src="questions.js"></script>
+<script defer src="practice.js"></script>
+</head>
+<body>
+<nav><a href="../../">‹ Maths apps</a><a href="./">Place value</a><a id="ops" href="../place-value-operations/">Operations →</a></nav>
+<main>
+<header>
+  <h1>AfL &amp; quizzes</h1>
+  <select id="topic" aria-label="Topic">
+    <option value="place">Place value</option>
+    <option value="add">Addition</option>
+    <option value="subtract">Subtraction</option>
+    <option value="multiply">Multiplication</option>
+  </select>
+</header>
+<div id="levels" role="group" aria-label="Choose a check or quiz"></div>
+<div class="row heading">
+  <strong id="title"></strong><span id="position"></span>
+</div>
+<div id="track" aria-hidden="true"></div>
+<div class="panel" id="exercise">
+  <h2 tabindex="-1" id="prompt"></h2>
+  <div id="representation"></div>
+  <form class="row" id="response" novalidate>
+    <button type="button" id="minus" hidden aria-label="Change sign">±</button>
+    <input id="answer" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="14" aria-label="Your answer" placeholder="Answer">
+    <button class="primary" type="submit">Check</button>
+  </form>
+  <div id="choices" class="row" role="group" aria-labelledby="prompt" hidden></div>
+  <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+  <div class="row" id="actions">
+    <button id="reveal" hidden>Show working</button>
+    <a id="see" hidden target="_blank" rel="noopener">See the blocks ↗</a>
+    <button class="primary" id="nextQ" hidden>Next question ›</button>
+  </div>
+</div>
+<div class="panel" id="report" hidden>
+  <h2 id="report-title" tabindex="-1"></h2>
+  <div id="outcomes"></div>
+  <p id="recommendation"></p>
+  <div class="row">
+    <button class="primary" id="suggest"></button>
+    <button id="again" hidden>Retry missed questions</button>
+    <button id="fresh">New set</button>
+  </div>
+</div>
+<p id="reflect"></p>
+</main>
+<footer><a id="book" href="/maths-book-pretext/looking-place-value.html">Place value in the book</a><a id="outcome" href="/jcmaths/specification/#N.1">Learning outcome N.1</a></footer>
+</body>
+</html>

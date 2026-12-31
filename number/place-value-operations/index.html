@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place value operations · Maths apps</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="../place-value/blocks.js"></script>
+<script defer src="arithmetic.js"></script>
+<script defer src="operations.js"></script>
+</head>
+<body>
+<nav><a href="../../">‹ Maths apps</a><a href="../place-value/">Place value</a><a id="practice" href="../place-value/practice.html?topic=add">AfL &amp; quizzes →</a></nav>
+<main>
+<header>
+  <h1>Place value operations</h1>
+  <div class="row switches" role="group" aria-label="Operation">
+    <button data-op="add">+ Addition</button>
+    <button data-op="subtract">− Subtraction</button>
+    <button data-op="multiply">× Multiplication</button>
+  </div>
+</header>
+<form id="numbers" class="row">
+  <input id="a" aria-label="First number" type="number" inputmode="numeric" min="0" max="9999" step="1" required>
+  <b id="symbol">+</b>
+  <input id="b" aria-label="Second number" type="number" inputmode="numeric" min="0" max="9999" step="1" required>
+  <button type="submit" class="primary">Show</button>
+  <button id="random" type="button">Random</button>
+  <span id="counter"></span>
+</form>
+<p id="error" role="alert" hidden></p>
+<div id="desk">
+  <aside id="paper" aria-label="Written calculation"></aside>
+  <div class="mat" id="board" aria-label="Place value blocks"></div>
+</div>
+<div class="explain" aria-live="polite" aria-atomic="true">
+  <div id="line"></div>
+  <div id="note"></div>
+</div>
+<div class="row playback">
+  <button id="restart">Restart</button>
+  <button id="back">‹ Back</button>
+  <button id="next" class="primary">Next step ›</button>
+  <button id="play">Play</button>
+</div>
+</main>
+<footer><a href="/maths-book-pretext/jc-working-with-numbers.html">Working with numbers</a><a href="/jcmaths/specification/#N.1">Learning outcome N.1</a></footer>
+</body>
+</html>

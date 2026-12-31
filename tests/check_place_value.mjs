@@ -5,7 +5,8 @@ import { runInNewContext } from 'node:vm';
 
 const page = readFileSync(new URL('../number/place-value/index.html',import.meta.url),'utf8');
 const script = page.split('<script>')[1].split('</script>')[0];
-const model = script.slice(0,script.indexOf('const params ='));
+const model = readFileSync(new URL('../number/place-value/blocks.js',import.meta.url),'utf8');
+new Function(model+'\n'+script);
 const {initial,change,polynomial,draw,xDiagram,randomValue} = runInNewContext(
   model + '\n;({initial, change, polynomial, draw, xDiagram, randomValue})'
 );

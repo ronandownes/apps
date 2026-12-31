@@ -8,6 +8,16 @@
 - [Regroup 4,967](./?value=4967) and [the same coefficients with x](./?value=4967&base=x) compare powers of ten with powers of an unknown. The algebra catalogue link uses [the book digits](./?base=x).
 - The number activity connects to [N.1](https://ronandownes.github.io/jcmaths/specification/#N.1). The algebra view connects to [AF.2](https://ronandownes.github.io/jcmaths/specification/#AF.2) and the [book section on terms and coefficients](https://ronandownes.github.io/maths-book-pretext/algebra-words.html#algebra-vocabulary-definitions).
 
+## 31 December 2026 · AfL and levelled practice
+
+[AfL and quizzes](./practice.html) opens separately from Build. The original boards retain their controls and use the shared block drawings in `blocks.js`. [Operations](../place-value-operations/) is a separate demonstration. Dot match is still linked at the foot of the page.
+
+Use the three-question check to identify where a pupil needs support. The pupil reads blocks with an empty column, distinguishes a digit from its value and predicts a carry. After the first attempt, a hint targets the likely error. The pupil can retry or open the blue working. The summary distinguishes independent answers, retries and use of worked solutions. Oral explanations are for the pupil or teacher to assess. Progress stays in the current page and switching levels preserves work.
+
+Each level contains six questions. Choose [reading blocks](./practice.html?level=1), [digit value](./practice.html?level=2), [exchanging](./practice.html?level=3) or [algebra](./practice.html?level=4). The algebra questions include a signed coefficient and the distinction between 10x and x². The same page provides [addition](./practice.html?topic=add), [subtraction](./practice.html?topic=subtract) and [multiplication](./practice.html?topic=multiply). The operation levels progress from facts to word problems. For a paper alternative, draw the columns and sketch the blocks, then compare the explanation after answering.
+
+The preview passed the existing place value model checks and a deterministic sample of 10,800 questions covering all topic and level combinations. Run `node tests/check_block_operations.mjs` for arithmetic and response checks. The catalogue check used Git paths. Test a retry, an answer reveal, switching levels and a fresh set in the live app. Revert the combined operations and practice change to return to `d0bd19a`.
+
 ## 31 December 2026 · Choosing a number
 
 The tabs now follow the columns from left to right, 1,000, 100, 10, 1. This supersedes the earlier ascending tab order. The 1 tab still starts the progression from one cube to ten units.
