@@ -18,14 +18,21 @@ function calculation(op,a,b) {
   const result = resultOf(op,a,b);
   if (result>maximum) throw new RangeError('This board has four places. Choose smaller numbers so the result fits.');
   const frames = [], partials = [];
-  let piles = initial(a), reversed = false, combined = false;
-  function save(kind,line,note,k=-1,amount=0) {
-    frames.push({kind,line,note,k,amount,reversed,combined,partials:[...partials],piles:piles.map(p => p.slice())});
+  let piles = initial(a), lower = op==='multiply' ? null : initial(b);
+  let reversed = false, combined = false;
+  const copy = stacks => stacks.map(p => p.slice());
+  function save(kind,line,note,k=-1,amount=0,matched=null) {
+    frames.push({kind,line,note,k,amount,reversed,combined,partials:[...partials],
+      piles:copy(piles),lower:lower && copy(lower),matched});
   }
   function carry(k) {
     const quantity = piles[k].length;
     if (quantity<10) return;
     const groups = Math.floor(quantity/10), left = quantity%10;
+    if (op==='add') {
+      save('bundle',countName(10,k)+' = '+countName(1,k+1),
+        'Ten blocks fit together. How many '+names[k].toLowerCase()+' will stay behind?',k,10);
+    }
     piles[k].splice(left);
     piles[k+1].push(...Array(groups).fill(k));
     save('carry',countName(quantity,k)+' = '+countName(groups,k+1)+(left ? ' + '+countName(left,k) : ''),
@@ -33,45 +40,58 @@ function calculation(op,a,b) {
   }
   const problem = fmt(a)+' '+operations[op].symbol+' '+fmt(b);
   save('start',problem+' = ?',
-    op==='add' ? 'Start with the first number. Will you need to carry?' :
-    op==='subtract' ? 'Which number is larger? Predict the sign of the answer.' :
+    op==='add' ? 'Put the two sets together. Which columns will have ten or more blocks?' :
+    op==='subtract' ? 'Take the lower set away from the top set. Which blocks can you match?' :
     'The blocks show the first number. How could you split the second number into place values?');
 
   if (op==='add') {
-    for (const [k,d] of digits(b).entries()) {
-      if (d) {
-        const old = piles[k].length;
-        piles[k].push(...Array(d).fill(k));
-        save('add',countName(old,k)+' + '+countName(d,k)+' = '+countName(old+d,k),
-          'Add '+countName(d,k)+'. '+(old+d>=10 ? 'How many groups of ten can you make?' : 'Keep these blocks in this column.'),k,d);
-      }
-      carry(k);
-    }
+    // Let every column overflow before a single exchange is made.
+    lower.forEach((blocks,k)=>piles[k].push(...blocks));
+    lower=null;
+    const first=piles.findIndex(p=>p.length>=10);
+    const amounts=descending.filter(k=>piles[k].length).map(k=>countName(piles[k].length,k));
+    save('join',amounts.join(' + ') || '0 units',first<0 ?
+      'Each column has fewer than ten blocks. Read the total.' :
+      'Start with the '+names[first].toLowerCase()+'. Can you pick out a group of ten?',first);
+    for (let k=0;k<3;k++) carry(k);
   } else if (op==='subtract') {
     if (result<0) {
       reversed = true;
-      piles = initial(b);
+      [piles,lower]=[lower,piles];
       save('reverse',problem+' = −('+fmt(b)+' − '+fmt(a)+')',
         'Find the gap from the smaller number to the larger one. The final answer will be negative.');
     }
-    for (const [k,d] of digits(Math.min(a,b)).entries()) {
-      if (!d) continue;
-      if (piles[k].length<d) {
-        let j = k+1;
-        while (!piles[j].length) j++;
-        while (j>k) {
-          piles[j].pop();
-          piles[j-1].push(...Array(10).fill(j));
-          save('split','1 '+singular[j]+' = '+countName(10,j-1),
-            'Exchange one '+singular[j]+'. We now have '+countName(piles[j-1].length,j-1)+'. The total stays the same.',j-1,10);
-          j--;
-        }
+    // Remove the same value from each row. When no pair remains, exchange
+    // down to the lowest unmatched place, then match the newly made shapes.
+    while (totalOf(lower)>0) {
+      const top=totalOf(piles), bottom=totalOf(lower);
+      const matched=piles.map((stack,k)=>{
+        const n=Math.min(stack.length,lower[k].length);
+        lower[k].splice(lower[k].length-n);
+        return stack.splice(stack.length-n);
+      });
+      const removed=totalOf(matched);
+      if (removed) {
+        const remain=totalOf(lower);
+        const work=fmt(top)+' − '+fmt(bottom);
+        save('match',remain ? work+' = '+fmt(top-removed)+' − '+fmt(remain) : work+' = ?',
+          remain ? 'Remove '+fmt(removed)+' from both sets. We still need to take away '+fmt(remain)+'.' :
+          'Every lower block has a match. Count the blocks left without a line through them.',-1,removed,matched);
       }
-      const old = piles[k].length;
-      piles[k].splice(old-d);
-      save('take',countName(old,k)+' − '+countName(d,k)+' = '+countName(old-d,k),
-        'Take away '+countName(d,k)+' from the '+names[k].toLowerCase()+' column.',k,d);
+      const k=lower.findIndex(p=>p.length);
+      if (k<0) break;
+      let j=k+1;
+      while (j<4 && !piles[j].length) j++;
+      if (j===4) throw new Error('No block available for exchange');
+      while (j>k) {
+        piles[j].pop();
+        piles[j-1].push(...Array(10).fill(j));
+        save('split',countName(1,j)+' = '+countName(10,j-1),
+          'Split one '+singular[j]+' in the top set. Its total is still '+fmt(totalOf(piles))+'.',j-1,10);
+        j--;
+      }
     }
+    lower=null;
   } else {
     const parts = digits(b).map((d,j) => d*10**j).filter(Boolean);
     if (!a || !b) {

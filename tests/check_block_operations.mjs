@@ -4,7 +4,8 @@ import { strict as assert } from 'node:assert';
 import { runInNewContext } from 'node:vm';
 const source = path => readFileSync(new URL('../number/'+path,import.meta.url),'utf8');
 const common = source('place-value/blocks.js')+'\n'+source('place-value-operations/arithmetic.js');
-const {calculation,totalOf} = runInNewContext(common+'\n;({calculation,totalOf})');
+const drawingCode=source('place-value-operations/groups.js');
+const {calculation,totalOf,groupColumns} = runInNewContext(common+'\n'+drawingCode+'\n;({calculation,totalOf,groupColumns})');
 const operators = {add:(a,b)=>a+b,subtract:(a,b)=>a-b,multiply:(a,b)=>a*b};
 let count=0;
 function check(op,a,b) {
@@ -16,16 +17,58 @@ function check(op,a,b) {
   assert.equal(totalOf(last.piles),Math.abs(expected),op+' '+a+' '+b);
   assert.equal(last.piles.map(p=>p.length).reverse().join(''),String(Math.abs(expected)).padStart(4,'0'));
   assert.equal(totalOf(model.frames[0].piles),a);
-  let before=a;
+  assert.equal(last.lower,null);
+  if (op!=='multiply') assert.equal(totalOf(model.frames[0].lower),b);
+  let before=a, prev;
   for (const f of model.frames) {
     const after=totalOf(f.piles);
+    const below=f.lower ? totalOf(f.lower) : 0;
+    if (op==='add') {
+      assert.equal(after+below,expected);
+      if (f.kind==='join') {
+        assert.equal(prev.kind,'start');
+        assert.equal(f.lower,null);
+        f.piles.forEach((blocks,k)=>assert.equal(blocks.length,prev.piles[k].length+prev.lower[k].length));
+      }
+      if (f.kind==='bundle') {
+        assert.ok(f.piles[f.k].length>=10 && f.piles[f.k].length<20);
+        assert.equal(f.amount,10);
+        assert.equal(after,before);
+      }
+      if (f.kind==='carry') {
+        assert.equal(prev.kind,'bundle');
+        assert.equal(prev.k,f.k-1);
+        assert.equal(f.piles[f.k-1].length,prev.piles[f.k-1].length-10);
+        assert.equal(f.piles[f.k].length,prev.piles[f.k].length+1);
+        assert.equal(f.piles[f.k].at(-1),f.k-1);
+      }
+    }
+    if (op==='subtract') {
+      assert.equal(after-below,f.kind==='start'?expected:Math.abs(expected));
+      if (f.kind==='match') {
+        assert.equal(totalOf(f.matched),f.amount);
+        assert.equal(before-after,f.amount);
+        assert.equal(totalOf(prev.lower)-below,f.amount);
+        f.matched.forEach((matches,k)=>{
+          assert.equal(matches.length,Math.min(prev.piles[k].length,prev.lower[k].length));
+          assert.equal(prev.piles[k].length,f.piles[k].length+matches.length);
+          assert.equal(prev.lower[k].length,f.lower[k].length+matches.length);
+        });
+      }
+      if (f.kind==='split') {
+        assert.equal(f.piles[f.k+1].length,prev.piles[f.k+1].length-1);
+        assert.equal(f.piles[f.k].length,prev.piles[f.k].length+10);
+        assert.ok(f.piles[f.k].slice(-10).every(origin=>origin===f.k+1));
+        assert.equal(totalOf(prev.lower),below);
+      }
+    }
     if (['carry','split'].includes(f.kind)) assert.equal(after,before);
-    if (['add','take'].includes(f.kind)) assert.equal(after,before+(f.kind==='add' ? 1 : -1)*f.amount*10**f.k);
     if (f.kind==='partial') assert.equal(after,f.partials.at(-1));
     if (f.kind==='combine') assert.equal(after,expected);
     assert.ok(f.piles.every(p=>p.every(o=>o>=0 && o<=3)));
     assert.doesNotMatch(f.line+f.note,/undefined|NaN|Infinity/);
     before=after;
+    prev=f;
   }
   count++;
   return model;
@@ -47,7 +90,29 @@ assert.deepEqual(Array.from(check('add',398,47).frames.filter(f=>f.kind==='carry
 for (const [a,b] of [[3,1001],[9,1009],[31,204],[111,90],[9999,1],[0,9002],[45,101]]) check('multiply',a,b);
 assert.throws(()=>calculation('add',-1,2),/whole/);
 assert.throws(()=>calculation('add',1.2,2),/whole/);
-new Function(common+'\n'+source('place-value-operations/operations.js'));
+new Function(common+'\n'+drawingCode+'\n'+source('place-value-operations/operations.js'));
+const joined=calculation('add',398,47).frames;
+assert.deepEqual(Array.from(joined[1].piles,p=>p.length),[15,13,3,0]);
+assert.deepEqual(Array.from(joined,f=>f.kind),['start','join','bundle','carry','bundle','carry','result']);
+const matched=calculation('subtract',502,178).frames;
+assert.equal(totalOf(matched[1].piles),400);
+assert.equal(totalOf(matched[1].lower),76);
+for (const op of ['add','subtract']) {
+  for (const [a,b] of [[398,47],[502,178],[1000,1],[9,9],[5,0],[0,0],[0,5],[999,1],[4999,4999],[129,204]]) {
+    const countBlocks=piles=>piles?piles.reduce((n,p)=>n+p.length,0):0;
+    for (const f of calculation(op,a,b).frames) {
+      const svg=groupColumns(f,op);
+      const ids=Array.from(svg.matchAll(/data-piece="([^"]+)"/g),m=>m[1]);
+      assert.equal(new Set(ids).size,ids.length);
+      assert.equal(ids.length,countBlocks(f.piles)+countBlocks(f.lower)+countBlocks(f.matched));
+      assert.equal((svg.match(/class="crossed"/g)||[]).length,countBlocks(f.matched));
+      assert.equal((svg.match(/class="lower|class="lane lower/g)||[]).length,f.lower?4:0);
+      assert.equal((svg.match(/data-bundle=/g)||[]).length,f.kind==='bundle'?1:0);
+      assert.equal((svg.match(/class="ten-frame"/g)||[]).length,op==='add'?f.piles.filter(p=>p.length>=10).length:0);
+      assert.doesNotMatch(svg,/undefined|NaN|Infinity/);
+    }
+  }
+}
 console.log('Verified '+count+' arithmetic traces including exchanges and partial products.');
 
 const questionsCode=common+'\n'+source('place-value/questions.js');

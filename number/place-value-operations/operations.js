@@ -10,9 +10,9 @@ function paperRow(n,sign,style,lit=-1) {
 }
 function paper(f) {
   const {op,a,b,result} = model;
-  const [first,second] = f.reversed ? [b,a] : [a,b];
+  const [first,second] = f.lower ? [totalOf(f.piles),totalOf(f.lower)] : [a,b];
   const symbol = operations[op].symbol;
-  const active = op==='multiply' && f.kind==='groups' ? -1 : f.k;
+  const active = f.lower || f.kind==='groups' ? -1 : f.k;
   let html = paperRow(first,'','',active)+paperRow(second,symbol,'lined',active);
   const label = [fmt(first),symbol,fmt(second)];
   const ready = f.combined;
@@ -24,7 +24,7 @@ function paper(f) {
   if (f.kind==='result') {
     html += paperRow(result,result<0 ? '−' : '','total');
     label.push('equals',signed(result));
-  } else html += '<div class="unknown">?</div>';
+  } else if (!f.lower) html += '<div class="unknown">?</div>';
   $('paper').innerHTML = '<div class="sum" role="img" aria-label="'+label.join(' ')+'">'+html+'</div>';
 }
 
@@ -45,14 +45,10 @@ function picture(k,pile) {
     return '<g transform="translate('+x+' '+y+')">'+block(k,origin)+'</g>';
   }).join('')+'</svg>';
 }
-function board(f,forward) {
-  const moving = forward && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-    typeof Element.prototype.animate==='function';
-  const exchange = f.kind==='split' || f.kind==='carry';
+function productBoard(f,moving) {
   let source;
-  if (moving && exchange) {
-    const k = f.k+(f.kind==='split' ? 1 : -1);
-    source = $('column'+k)?.querySelector('svg > g:last-child .solid')?.getBoundingClientRect();
+  if (moving && f.kind==='carry') {
+    source = $('column'+(f.k-1))?.querySelector('svg > g:last-child .solid')?.getBoundingClientRect();
   }
   $('board').innerHTML = descending.map(k => {
     const pile = f.piles[k], active = k===f.k;
@@ -63,10 +59,6 @@ function board(f,forward) {
   }).join('');
   if (!moving || f.k<0 || !f.amount) return;
   const tile = $('column'+f.k);
-  if (f.kind==='take') {
-    tile.querySelector('strong').animate([{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:380});
-    return;
-  }
   const pieces = Array.from(tile.querySelectorAll('.solid')).slice(-f.amount);
   pieces.forEach((p,i) => {
     if (source) movePiece(p,source,true);
@@ -75,13 +67,22 @@ function board(f,forward) {
   });
 }
 function display(forward=false) {
-  const {index,frames} = model, f = frames[index];
+  const {index,frames,op} = model, f = frames[index];
+  const moving=forward && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    typeof Element.prototype.animate==='function';
+  const bounds=moving && op!=='multiply' ? positionsOf($('board')) : null;
+  $('desk').classList.toggle('sets',op!=='multiply');
+  $('desk').classList.toggle('two',!!f.lower);
   $('line').textContent = f.line;
   $('note').textContent = f.note;
   $('counter').textContent = 'Step '+(index+1)+' of '+frames.length;
   controls();
   paper(f);
-  board(f,forward);
+  if (op==='multiply') productBoard(f,moving);
+  else {
+    $('board').innerHTML=groupColumns(f,op);
+    if (bounds) moveGroups($('board'),bounds,frames[index-1],f);
+  }
 }
 function edited() {
   return $('a').valueAsNumber!==model.a || $('b').valueAsNumber!==model.b;
