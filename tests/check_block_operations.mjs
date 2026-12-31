@@ -106,7 +106,13 @@ for (const op of ['add','subtract']) {
       assert.equal(new Set(ids).size,ids.length);
       assert.equal(ids.length,countBlocks(f.piles)+countBlocks(f.lower)+countBlocks(f.matched));
       assert.equal((svg.match(/class="crossed"/g)||[]).length,countBlocks(f.matched));
-      assert.equal((svg.match(/class="lower|class="lane lower/g)||[]).length,f.lower?4:0);
+      assert.equal((svg.match(/class="lane lower"/g)||[]).length,f.lower?4:0);
+      if (f.lower) {
+        for (const column of svg.split('<b>').slice(1)) {
+          const sizes=Array.from(column.matchAll(/viewBox="[^"]+? ([0-9.]+) ([0-9.]+)"/g),m=>m[1]+' '+m[2]);
+          assert.ok(new Set(sizes).size<=1,'Both rows must use the same scale');
+        }
+      }
       assert.equal((svg.match(/data-bundle=/g)||[]).length,f.kind==='bundle'?1:0);
       assert.equal((svg.match(/class="ten-frame"/g)||[]).length,op==='add'?f.piles.filter(p=>p.length>=10).length:0);
       assert.doesNotMatch(svg,/undefined|NaN|Infinity/);

@@ -21,7 +21,7 @@ function packedTen(k) {
   return {width,height,positions:Array.from({length:10},(_,i)=>
     k===0 ? [i,0] : k===1 ? [0,i] : [(9-i)*.45,i*.32])};
 }
-function groupDrawing(k,pile,crossed,lower,bundle,outline) {
+function groupDrawing(k,pile,crossed,lower,bundle,outline,common) {
   const all=pile.concat(crossed);
   if (!all.length) return '<svg aria-hidden="true"></svg>';
   const [w,h]=sizeOf(k), gap=k===0 ? 1.4 : k===1 ? 3.2 : 7;
@@ -33,8 +33,8 @@ function groupDrawing(k,pile,crossed,lower,bundle,outline) {
   const width=beside ? top.width+gap+rest.width : Math.max(top.width,rest?.width || 0);
   const height=beside ? Math.max(top.height,rest.height) : top.height+(rest ? gap+rest.height : 0);
   const padding=group && outline ? gap*.38 : gap*.09;
-  const vw=Math.max(width+2*padding,[9.2,12,16,19][k]);
-  const vh=Math.max(height+2*padding,[5.7,7,14,16][k]);
+  const vw=Math.max(Math.max(width,common.width)+2*padding,[9.2,12,16,19][k]);
+  const vh=Math.max(Math.max(height,common.height)+2*padding,[5.7,7,14,16][k]);
   const start='<svg aria-hidden="true" viewBox="'+[(width-vw)/2,(height-vh)/2,vw,vh].join(' ')+'">';
   function pieces(layout,x,y,offset) {
     return layout.positions.map(([dx,dy],i)=>{
@@ -62,7 +62,7 @@ function groupDrawing(k,pile,crossed,lower,bundle,outline) {
 }
 
 function groupColumns(f,op) {
-  function lane(k,lower) {
+  function lane(k,lower,common) {
     const pile=(lower ? f.lower : f.piles)[k];
     const crossed=(!lower && f.matched) ? f.matched[k] : [];
     const bundle=f.kind==='bundle' && f.k===k;
@@ -72,17 +72,33 @@ function groupColumns(f,op) {
     const sign=lower && pile.length ? '<span class="row-symbol">'+operations[op].symbol+'</span>' : '';
     return '<div role="img" aria-label="'+label+'" class="lane'+(lower ? ' lower' : '')+'">'+
       '<strong>'+sign+pile.length+'</strong>'+
-      groupDrawing(k,pile,crossed,lower,bundle,op==='add')+'</div>';
+      groupDrawing(k,pile,crossed,lower,bundle,op==='add',common)+'</div>';
   }
-  return descending.map(k=>'<div class="tile'+(k===f.k ? ' focused' : '')+'" style="color:'+inks[k]+
-    '" id="column'+k+'"><b>'+names[k]+'</b>'+lane(k,false)+(f.lower ? lane(k,true) : '')+'</div>').join('');
+  return descending.map(k=>{
+    // Both rows use the same scale. One square must be exactly the same size
+    // as each of the five squares it is being matched against.
+    const common={width:0,height:0};
+    if (f.lower) {
+      for (const n of [f.piles[k].length+(f.matched?.[k].length || 0),f.lower[k].length]) {
+        if (!n) continue;
+        const grid=gridOf(k,n);
+        common.width=Math.max(common.width,grid.width);
+        common.height=Math.max(common.height,grid.height);
+      }
+    }
+    return '<div class="tile'+(k===f.k ? ' focused' : '')+'" style="color:'+inks[k]+
+      '" id="column'+k+'"><b>'+names[k]+'</b>'+lane(k,false,common)+(f.lower ? lane(k,true,common) : '')+'</div>';
+  }).join('');
 }
 
 // Measure only the pieces on the teaching board. No animation owns arithmetic
 // state. Another step, a new problem or Back can replace the whole frame.
 function positionsOf(board) {
   const bounds=new Map();
-  board.querySelectorAll('.live[data-piece]').forEach(g=>bounds.set(g.dataset.piece,g.getBoundingClientRect()));
+  board.querySelectorAll('.live[data-piece]').forEach(g=>{
+    bounds.set(g.dataset.piece,g.getBoundingClientRect());
+    if (g.dataset.piece[0]==='b') bounds.set('shape'+g.dataset.piece,g.querySelector('.solid'));
+  });
   const packed=board.querySelector('[data-bundle]');
   if (packed) bounds.set('bundle',packed.getBoundingClientRect());
   return bounds;
@@ -134,11 +150,12 @@ function moveGroups(board,bounds,prev,f) {
       // Fly the matching lower piece onto the upper one, then strike the
       // pair. The crossed-out top remains visible until the next step.
       const index=i-f.piles[k].length;
-      const copy=piece.cloneNode(true);
+      const source='b'+k+'-'+(f.lower[k].length+index);
+      const copy=(bounds.get('shape'+source) || piece).cloneNode(true);
       copy.classList.add('incoming');
       g.insertBefore(copy,g.querySelector('.cut'));
       const time=index*32;
-      const lower=bounds.get('b'+k+'-'+(f.lower[k].length+index));
+      const lower=bounds.get(source);
       moves.push(()=>glide(copy,lower,time,true));
       moves.push(()=>g.querySelector('.cut').animate([{opacity:0},{opacity:1}],
         {duration:180,delay:time+620,fill:'backwards'}));

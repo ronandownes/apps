@@ -11,6 +11,8 @@ Priors are reading each column and exchanging a group of ten. A pupil can explai
 
 The two-set preview passed the arithmetic and diagram tests, including the value of both sets at every step, exact matching, split and carry colours, a negative gap and a chain of three carries. The previous single-set version is recoverable at `2ddb991`.
 
+The first live check at `553b2ec` confirmed 398 + 47, the two matches in 502 − 178, keyboard operation on the original board, and the 360 px layout. Comparing the pictures revealed that separate scales could make four rods look longer than nine. The revised diagram uses the same scale for both rows of a place. A regression test compares the SVG dimensions. The board shares vertical space with the buttons and equation so controls remain accessible on shorter screens.
+
 ## 31 December 2026 · A separate demonstration
 
 The [addition](./), [subtraction](./?op=subtract) and [multiplication](./?op=multiply) links open the same app at the corresponding operation. The catalogue pairs these with n6, n7 and n8, [Working with numbers](https://ronandownes.github.io/maths-book-pretext/jc-working-with-numbers.html) and [N.1](https://ronandownes.github.io/jcmaths/specification/#N.1). An example can supply integer parameters a and b. For instance, [37 + 8](./?op=add&a=37&b=8) opens at the prediction.

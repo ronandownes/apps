@@ -10,7 +10,7 @@
 
 ## 31 December 2026 · Keep the expanded number in view
 
-The Build and Algebra drawings now take the space left after the controls and expanded number have been laid out. This replaces a fixed fraction of screen height that could push the expansion below the fold. Very short windows and open explanations can still scroll, preserving legible blocks. Use [4,211](./?value=4211) to read 4,000 + 200 + 10 + 1 aloud, then increase the tens digit and check the term that changes. The model tests and catalogue checks pass. Check the phone width, classroom projector height and an exchange with the equation in view. The earlier layout is at `c06f0e2`.
+The Build and Algebra drawings now take the space left after the controls and expanded number have been laid out. This replaces a fixed fraction of screen height that could push the expansion below the fold. Very short windows and open explanations can still scroll, preserving legible blocks. Use [4,211](./?value=4211) to read 4,000 + 200 + 10 + 1 aloud, then increase the tens digit and check the term that changes. The model tests and catalogue checks pass. On the published page, the expanded number fitted at 1,203 × 622, 1,024 × 520 and 360 × 640. All four terms of 9,999 were visible at 320 × 568. The keyboard carry from 4,967 to 5,067 showed a green cube and the correct expansion. The earlier layout is at `c06f0e2`.
 
 ## 31 December 2026 · AfL and levelled practice
 
