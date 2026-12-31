@@ -7,7 +7,8 @@
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:auto;max-width:1120px;padding:clamp(14px,2vw,28px) 4vw;background:#f6f7fc;color:#202942;font:17px/1.45 system-ui,sans-serif}
+body{margin:auto;max-width:1120px;padding:clamp(14px,2vw,28px) 4vw;background:#f6f7fc;color:#202942;font:17px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+body>*{flex:none}
 nav,header,footer,.controls,.group,#examples,.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 nav,header,footer,.controls{justify-content:space-between}
 header{margin:14px 0 10px}
@@ -36,14 +37,19 @@ button:disabled{opacity:.35;cursor:default}
 .scale{display:flex;align-items:center;gap:10px;font-size:.88em;font-weight:600;color:#47536d;white-space:nowrap;min-width:0}
 #slider{flex:1;min-width:0;width:100%;min-height:44px;margin:0;padding:0;border:none;background:transparent;accent-color:#494aac;cursor:pointer;touch-action:pan-y}
 svg{display:block;width:100%}
-#mat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 8px}
-section{text-align:center;background:white;border-radius:16px;border-top:6px solid currentColor;padding:12px 6px;min-width:0}
+/* Reserve space for the equation and controls. The drawings share whatever
+   height remains. Keep a legible minimum if text wraps or help is opened. */
+#build{display:flex;flex-direction:column;flex:1 0 auto}
+#build>*{flex:none}
+#mat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 8px;flex:1 0 auto;max-height:540px}
+section{text-align:center;background:white;border-radius:16px;border-top:6px solid currentColor;padding:12px 6px;min-width:0;display:flex;flex-direction:column}
 section strong{font-size:clamp(36px,5vw,56px);font-variant-numeric:tabular-nums;display:block;line-height:1.25;margin:4px 0}
-section svg{height:clamp(152px,29vh,286px)}
+.art{position:relative;flex:1 0 auto;min-height:clamp(96px,18vh,160px)}
+.art svg{position:absolute;inset:0;height:100%}
 section button{padding:0;width:min(46px,48%);font-size:23px}
 .steps{gap:4px;justify-content:center;flex-wrap:nowrap;margin-top:8px}
 .solid{transform-box:fill-box;transform-origin:center}
-.moving svg{position:relative;overflow:visible;pointer-events:none;z-index:1}
+.moving svg{overflow:visible;pointer-events:none;z-index:1}
 #sum,#expression{font-size:clamp(22px,3vw,34px);font-weight:700;text-align:center;line-height:1.35;padding:6px 0;overflow-wrap:anywhere}
 #sum span,#expression span{white-space:nowrap}
 #zoom{background:white;border-radius:18px;margin-top:16px;text-align:center;padding:14px}
@@ -55,12 +61,10 @@ section button{padding:0;width:min(46px,48%);font-size:23px}
 var{font:italic 1.15em Georgia,serif}
 .algebra b{font-size:1.35em;line-height:1}
 .algebra strong{font-size:clamp(30px,4.6vw,52px)}
-.algebra section{display:flex;flex-direction:column;justify-content:space-between}
-.algebra .art{position:relative}
 .algebra .compact{font-size:clamp(18px,3vw,36px);overflow-wrap:anywhere}
 #expression{padding:0;text-align:left}
 #x-controls{min-height:46px}
-footer{font-size:.92em;margin:18px 0;color:#47536d;gap:12px}
+footer{font-size:.92em;margin-top:14px;color:#47536d;gap:12px}
 footer a{color:inherit}
 summary{cursor:pointer;color:#285d42;font-weight:650}
 details{margin-top:12px}
@@ -68,9 +72,11 @@ details p{margin:6px 0;max-width:72ch}
 #models{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px auto;text-align:center}
 #models figure{margin:0;padding:10px 5px;background:#fff;border-radius:12px;font-weight:650}
 #models svg{height:150px}
-@media(max-width:780px){
+@media(max-width:860px){
   body{padding:14px 2vw;font-size:16px}
   button,input{padding:8px 11px}
+  h1{font-size:clamp(28px,4.5vw,38px)}
+  #examples button{padding-inline:clamp(5px,1vw,10px)}
   #mat{gap:6px}
   section{padding:10px 4px}
 }
@@ -81,13 +87,13 @@ details p{margin:6px 0;max-width:72ch}
   #examples button{padding:6px 2px;font-size:clamp(13px,4vw,15px);white-space:nowrap}
   #cue{min-height:2.9em}
   #models{grid-template-columns:repeat(2,1fr)}
-  #mat{gap:4px}
+  #mat{gap:4px;max-height:390px}
   section{font-size:clamp(11px,3.35vw,15px);padding:9px 2px;border-radius:11px}
   section b{letter-spacing:-.04em}
   section strong{font-size:clamp(32px,8.5vw,40px)}
   section button{font-size:21px;border-radius:9px}
   .steps{gap:2px}
-  section svg{height:clamp(128px,38vw,180px)}
+  #sum{font-size:clamp(17px,5.25vw,25px)}
   .controls,.group{gap:5px}
   #decimal-controls{grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
   #decimal-controls .number-box{flex:1;max-width:10em}
@@ -105,6 +111,30 @@ details p{margin:6px 0;max-width:72ch}
   #decimal-controls .group>button{padding-inline:6px}
   #entry{padding-inline:5px}
   .number-box{grid-template-columns:minmax(0,1fr) 32px}
+}
+@media(max-height:820px){
+  body{padding-block:clamp(6px,1.3vh,12px)}
+  header{margin:clamp(5px,1.2vh,10px) 0}
+  h1{font-size:clamp(27px,min(4.5vw,6.1vh),43px)}
+  #cue{margin:0 0 9px}
+  #mat{margin:9px 0 4px}
+  section{padding-block:7px}
+  section strong,.algebra strong{font-size:clamp(32px,min(5vw,7.5vh),52px);margin:2px 0;line-height:1.12}
+  .steps{margin-top:5px}
+  #sum{padding:3px 0}
+  footer,details{margin-top:7px}
+}
+@media(max-height:600px){
+  body{padding-block:5px}
+  header{gap:4px;margin:4px 0}
+  #examples button{min-height:38px;padding-block:4px}
+  #cue{margin-bottom:5px;line-height:1.25;min-height:0}
+  section{padding-block:4px}
+  .art{min-height:82px}
+  #mat{margin:5px 0 2px}
+  #zoom svg{height:32vh}
+  .steps button{min-height:38px}
+  footer,details{margin-top:4px}
 }
 </style>
 </head>

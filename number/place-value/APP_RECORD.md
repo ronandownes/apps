@@ -8,6 +8,10 @@
 - [Regroup 4,967](./?value=4967) and [the same coefficients with x](./?value=4967&base=x) compare powers of ten with powers of an unknown. The algebra catalogue link uses [the book digits](./?base=x).
 - The number activity connects to [N.1](https://ronandownes.github.io/jcmaths/specification/#N.1). The algebra view connects to [AF.2](https://ronandownes.github.io/jcmaths/specification/#AF.2) and the [book section on terms and coefficients](https://ronandownes.github.io/maths-book-pretext/algebra-words.html#algebra-vocabulary-definitions).
 
+## 31 December 2026 · Keep the expanded number in view
+
+The Build and Algebra drawings now take the space left after the controls and expanded number have been laid out. This replaces a fixed fraction of screen height that could push the expansion below the fold. Very short windows and open explanations can still scroll, preserving legible blocks. Use [4,211](./?value=4211) to read 4,000 + 200 + 10 + 1 aloud, then increase the tens digit and check the term that changes. The model tests and catalogue checks pass. Check the phone width, classroom projector height and an exchange with the equation in view. The earlier layout is at `c06f0e2`.
+
 ## 31 December 2026 · AfL and levelled practice
 
 [AfL and quizzes](./practice.html) opens separately from Build. The original boards retain their controls and use the shared block drawings in `blocks.js`. [Operations](../place-value-operations/) is a separate demonstration. Dot match is still linked at the foot of the page.
