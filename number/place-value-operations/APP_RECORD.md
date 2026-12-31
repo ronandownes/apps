@@ -13,6 +13,8 @@ The two-set preview passed the arithmetic and diagram tests, including the value
 
 The first live check at `553b2ec` confirmed 398 + 47, the two matches in 502 − 178, keyboard operation on the original board, and the 360 px layout. Comparing the pictures revealed that separate scales could make four rods look longer than nine. The revised diagram uses the same scale for both rows of a place. A regression test compares the SVG dimensions. The board shares vertical space with the buttons and equation so controls remain accessible on shorter screens.
 
+The published two-set board fitted at 1,203 × 622 and 360 × 640. Play took 999 + 1 through all three exchanges to a green thousand. Keyboard stepping back restored the ten hundreds with one red square. Both rows now fill their full column width, with equal space for matching pieces. The book and learning outcome links opened successfully.
+
 ## 31 December 2026 · A separate demonstration
 
 The [addition](./), [subtraction](./?op=subtract) and [multiplication](./?op=multiply) links open the same app at the corresponding operation. The catalogue pairs these with n6, n7 and n8, [Working with numbers](https://ronandownes.github.io/maths-book-pretext/jc-working-with-numbers.html) and [N.1](https://ronandownes.github.io/jcmaths/specification/#N.1). An example can supply integer parameters a and b. For instance, [37 + 8](./?op=add&a=37&b=8) opens at the prediction.

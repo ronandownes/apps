@@ -83,7 +83,7 @@ footer a,#counter{color:#485471}
 }
 @media(max-width:510px){
   #numbers{position:relative}
-  #counter{position:absolute;right:9px;top:calc(100% + 15px);width:5em;text-align:right;font-size:.8em}
+  #counter{position:absolute;right:9px;top:calc(100% + 15px);width:6.8em;text-align:right;font-size:.8em}
   #numbers:has(+ #error:not([hidden])) #counter{display:none}
   .switches button{font-size:clamp(13px,3.6vw,15px)}
   #numbers input{max-width:none;appearance:textfield}
@@ -107,7 +107,7 @@ body:has(#desk.sets) footer{margin:9px 0 0}
 #desk.sets{--cap:35px;flex:1 0 248px;max-height:490px;min-height:0;grid-template-columns:clamp(158px,17vw,208px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px}
 .sets #board{flex:1 0 0;min-height:0;contain:size;grid-template-rows:minmax(0,1fr)}
 .sets #paper{font-size:clamp(23px,2.95vw,36px);padding:10px}
-.sets .tile{display:grid;grid-template-rows:var(--cap) minmax(0,1fr);padding:0;min-height:0}
+.sets .tile{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--cap) minmax(0,1fr);padding:0;min-height:0}
 .sets .tile b{align-self:center;line-height:1.1}
 .sets .lane{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;padding:2px 6px 10px}
 .sets .lane strong{line-height:1.1;margin:0 0 6px}
@@ -117,8 +117,8 @@ body:has(#desk.sets) footer{margin:9px 0 0}
 .two .sum{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));height:100%;padding-top:calc(var(--cap) + 5px)}
 .two .digit-row{align-items:center;padding:0 9px}
 .two .digit-row.lined,.two .lower{margin:0;border-bottom:0;border-top:1px dashed #b5c1d9;background:#f0f3fb;border-radius:0 0 16px 16px}
-.two .lane{padding:5px 6px 7px}
-.two .lane.lower{padding-top:4px}
+.two .lane{padding:4px 6px 7px}
+.two .lane:not(.lower){border-top:1px solid transparent}
 .two .lane strong{font-size:clamp(22px,3.8vh,34px);margin-bottom:3px}
 .row-symbol{display:none}
 .sets .tile.focused{outline:2px solid currentColor;outline-offset:-2px;box-shadow:none}
@@ -143,7 +143,6 @@ body:has(#desk.sets) footer{margin:9px 0 0}
   .two .digit-row.lined{background:transparent;border-radius:0;border-top:0;border-bottom:1.5px solid #354057}
   .two .lower{border-radius:0 0 10px 10px}
   .sets .lane,.sets.two .lane{padding:4px 3px 6px}
-  .sets.two .lane.lower{padding-top:3px}
   .row-symbol{display:inline;font-size:.86em;margin-right:.06em}
   .sets + .explain{margin:7px 0}
   .sets + .explain #note{min-height:2.7em;margin-top:3px}
