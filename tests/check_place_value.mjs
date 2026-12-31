@@ -6,11 +6,25 @@ import { runInNewContext } from 'node:vm';
 const page = readFileSync(new URL('../number/place-value/index.html',import.meta.url),'utf8');
 const script = page.split('<script>')[1].split('</script>')[0];
 const model = script.slice(0,script.indexOf('const params ='));
-const {initial,change,polynomial,draw,xDiagram} = runInNewContext(
-  model + '\n;({initial, change, polynomial, draw, xDiagram})'
+const {initial,change,polynomial,draw,xDiagram,randomValue} = runInNewContext(
+  model + '\n;({initial, change, polynomial, draw, xDiagram, randomValue})'
 );
 const orderedTabs = Array.from(page.matchAll(/<button data-mode="[^"]+">([0-9,]+)<\/button>/g), m => m[1]);
-assert.deepEqual(orderedTabs,['1','10','100','1,000']);
+assert.deepEqual(orderedTabs,['1,000','100','10','1']);
+assert.doesNotMatch(page,/carry-example|14 ⇄ 41|4,967|4967/);
+for (const id of ['slider','entry']) {
+  const field = page.match(new RegExp('<input id="'+id+'"[^>]*>'))[0];
+  assert.match(field,/min="0" max="9999" step="1"/);
+}
+for (const current of [0,1,2345,9998,9999]) {
+  const possible = new Set();
+  for (let i=0; i<9999; i++) {
+    const pick = randomValue(current,() => (i+.5)/9999);
+    assert.ok(Number.isInteger(pick) && pick>=0 && pick<=9999 && pick!==current);
+    possible.add(pick);
+  }
+  assert.equal(possible.size,9999);
+}
 const unit = draw(0,[0],true), loose = draw(0,Array(10).fill(0),true), ten = draw(1,[1],true);
 const viewBox = svg => svg.match(/viewBox="([^"]+)"/)[1];
 assert.equal(viewBox(unit),viewBox(loose));
@@ -73,4 +87,4 @@ for (let k=0;k<4;k++) {
     assert.doesNotMatch(svg,/undefined|NaN|Infinity/);
   }
 }
-console.log('Passed '+checked+' valid decimal steps, colour origins, signed terms and diagrams.');
+console.log('Passed Build controls, random choices, '+checked+' valid decimal steps, colour origins, signed terms and diagrams.');

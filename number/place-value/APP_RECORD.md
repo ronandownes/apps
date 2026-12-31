@@ -8,6 +8,14 @@
 - [Regroup 4,967](./?value=4967) and [the same coefficients with x](./?value=4967&base=x) compare powers of ten with powers of an unknown. The algebra catalogue link uses [the book digits](./?base=x).
 - The number activity connects to [N.1](https://ronandownes.github.io/jcmaths/specification/#N.1). The algebra view connects to [AF.2](https://ronandownes.github.io/jcmaths/specification/#AF.2) and the [book section on terms and coefficients](https://ronandownes.github.io/maths-book-pretext/algebra-words.html#algebra-vocabulary-definitions).
 
+## 31 December 2026 · Choosing a number
+
+The tabs now follow the columns from left to right, 1,000, 100, 10, 1. This supersedes the earlier ascending tab order. The 1 tab still starts the progression from one cube to ten units.
+
+Build keeps the book start and all existing links. The slider and Random replace the fixed examples. Choose any whole number from 0 to 9,999, predict which digits will change and step by one using the arrows in the number box or the up and down keys. A pupil can explain why 999 becomes 1,000 and why stepping back restores three nines. Show or Enter displays a typed value. Stepping from a typed value also works before Show. Dragging the slider sets the whole number directly. Random always changes the displayed number.
+
+The preview passed `node tests/check_place_value.mjs`, including tab order, ranges, random choices and the arithmetic regressions. For a live check, cross a carry with the arrows and then move the slider. The number, range thumb, four columns and expanded form should agree. Reverting this controls change restores the earlier interface at `3be2f1a`.
+
 ## 31 December 2026 · Carrying and coefficients
 
 Priors include counting equal groups, identifying a digit’s place and reading powers. Ask which digits change when one hundred is added to 4,967. A pupil can explain why four original thousands and the ten hundreds now make five thousands. Try ten strips of squared paper, then stack ten such squares.
@@ -16,7 +24,7 @@ Build accepts 0 to 9,999. A group of ten forms in its own column. Its colour rec
 
 Algebra starts with the current digits on first entry. The two boards keep separate work. The **Use** button copies the current decimal digits again. Braces mark unspecified lengths. The minus sign applies to the coefficient. For magnitudes above twelve the diagram uses an explicit multiplier. Ask whether 9x + x gives a square. Compare 10x with x² at x = 3 and x = 10. Ask pupils to explain why an equality at one value does not justify a general carry.
 
-The local preview passed `node tests/check_place_value.mjs` for all 77,778 valid decimal steps, colour origins, carry chains, expressions and diagram counts. The catalogue check used the Git tree for file paths. Live checks on the first release covered 4,967 + 100, four additions of 10, reversing a carry, signed coefficients, 10x, 10x², keyboard operation, preserving both boards and the 360 px layout. Check the new 1 tab before the next classroom use. The full older focused-start suite could not launch locally. The parent revision `17788d4` preserves the previous app and catalogue. Revert the unit tab change and then the original carrying change to recover them.
+The local preview passed `node tests/check_place_value.mjs` for all 77,778 valid decimal steps, colour origins, carry chains, expressions and diagram counts. The catalogue check used the Git tree for file paths. Live checks on the first release covered 4,967 + 100, four additions of 10, reversing a carry, signed coefficients, 10x, 10x², keyboard operation, preserving both boards and the 360 px layout. The 1 tab, ten loose cubes and one grouped ten passed live checks at desktop and phone widths. The full older focused-start suite could not launch locally. The parent revision `17788d4` preserves the previous app and catalogue.
 
 ## 29 December 2026 · Group ten ones
 

@@ -21,7 +21,20 @@ button:enabled:active{transform:translateY(1px)}
 :focus-visible{outline:3px solid #cb640e;outline-offset:3px}
 button:disabled{opacity:.35;cursor:default}
 .primary,[aria-pressed=true]{color:white;background:#494aac;border-color:transparent}
-input{width:7em;cursor:text}
+#decimal-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,2.5vw,30px)}
+#decimal-controls .group{flex-wrap:nowrap}
+#decimal-controls .group>button{min-height:50px}
+.number-box{display:grid;grid-template-columns:minmax(0,1fr) 36px;grid-template-rows:24px 24px;width:7.5em;border:1px solid #ccd1e4;border-radius:12px;background:white}
+#entry{grid-row:1/3;min-width:0;width:100%;border:0;cursor:text;appearance:textfield;font-variant-numeric:tabular-nums;padding:0 6px 0 13px}
+#entry::-webkit-inner-spin-button,#entry::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.number-box button{display:grid;place-items:center;min-height:24px;border:0;border-left:1px solid #d5daeb;border-radius:0 11px 0 0;background:#f9faff;color:#454797;padding:0}
+.number-box button:enabled:hover{background:#edf0ff;box-shadow:none}
+.number-box button::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(2px) rotate(-45deg)}
+.number-box #down{border-top:1px solid #d5daeb;border-radius:0 0 11px 0}
+.number-box #down::before{transform:translateY(-2px) rotate(135deg)}
+.number-box :focus-visible{outline-offset:-2px;z-index:1}
+.scale{display:flex;align-items:center;gap:10px;font-size:.88em;font-weight:600;color:#47536d;white-space:nowrap;min-width:0}
+#slider{flex:1;min-width:0;width:100%;min-height:44px;margin:0;padding:0;border:none;background:transparent;accent-color:#494aac;cursor:pointer;touch-action:pan-y}
 svg{display:block;width:100%}
 #mat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 8px}
 section{text-align:center;background:white;border-radius:16px;border-top:6px solid currentColor;padding:12px 6px;min-width:0}
@@ -64,7 +77,7 @@ details p{margin:6px 0;max-width:72ch}
 @media(max-width:600px){
   body{padding:12px 9px;font-size:15px}
   header{gap:10px;margin:10px 0}
-  #examples{display:grid;grid-template-columns:1fr .85fr .9fr 1fr 1.2fr 1.75fr;gap:4px;width:100%}
+  #examples{display:grid;grid-template-columns:1fr 1.2fr 1fr .9fr .85fr 1.75fr;gap:4px;width:100%}
   #examples button{padding:6px 2px;font-size:clamp(13px,4vw,15px);white-space:nowrap}
   #cue{min-height:2.9em}
   #models{grid-template-columns:repeat(2,1fr)}
@@ -76,18 +89,21 @@ details p{margin:6px 0;max-width:72ch}
   .steps{gap:2px}
   section svg{height:clamp(128px,38vw,180px)}
   .controls,.group{gap:5px}
-  input{font-size:16px;width:5.2em}
+  #decimal-controls{grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
+  #decimal-controls .number-box{flex:1;max-width:10em}
+  #entry{font-size:16px;padding-left:9px}
+  .scale{grid-column:1/-1;grid-row:2;gap:8px}
+  #decimal-controls:not([hidden]) ~ #mat{margin-top:0}
   .controls button{padding:6px 9px}
   #expression{width:100%;text-align:center}
   #x-controls{justify-content:center}
   p{margin-bottom:10px}
   footer{gap:6px}
 }
-@media(max-width:400px){
-  #decimal-controls .group{flex:1}
-  #entry{flex:1}
-  #decimal-controls .group:last-child{justify-content:space-between;flex-basis:100%}
-  #decimal-controls .group:last-child button{flex:auto}
+@media(max-width:370px){
+  #decimal-controls .group>button{padding-inline:6px}
+  #entry{padding-inline:5px}
+  .number-box{grid-template-columns:minmax(0,1fr) 32px}
 }
 </style>
 </head>
@@ -97,10 +113,10 @@ details p{margin:6px 0;max-width:72ch}
   <h1>Place value</h1>
   <div id="examples" role="group" aria-label="Choose a model">
     <button data-mode="0">Build</button>
-    <button data-mode="unit">1</button>
-    <button data-mode="1">10</button>
-    <button data-mode="2">100</button>
     <button data-mode="3">1,000</button>
+    <button data-mode="2">100</button>
+    <button data-mode="1">10</button>
+    <button data-mode="unit">1</button>
     <button data-mode="x">Algebra <var>x</var></button>
   </div>
 </header>
@@ -108,12 +124,20 @@ details p{margin:6px 0;max-width:72ch}
   <p id="cue" role="status"></p>
   <form class="controls" id="decimal-controls">
     <div class="group">
-      <input id="entry" aria-label="Whole number from zero to 9999" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" required>
-      <button class="primary">Show</button>
+      <div class="number-box">
+        <input id="entry" aria-label="Whole number from zero to 9999" type="number" inputmode="numeric" min="0" max="9999" step="1" required>
+        <button type="button" id="up" aria-label="Increase by one" title="Increase by one"></button>
+        <button type="button" id="down" aria-label="Decrease by one" title="Decrease by one"></button>
+      </div>
+      <button type="submit" class="primary">Show</button>
     </div>
+    <label class="scale">
+      <span>0</span>
+      <input id="slider" type="range" min="0" max="9999" step="1" aria-label="Choose a whole number">
+      <span>9,999</span>
+    </label>
     <div class="group">
-      <button type="button" id="carry-example">Try 4,967</button>
-      <button type="button" id="flip">14 ⇄ 41</button>
+      <button type="button" id="random">Random</button>
       <button type="button" id="clear">Clear</button>
     </div>
   </form>
@@ -126,7 +150,7 @@ details p{margin:6px 0;max-width:72ch}
   <details id="decimal-help">
     <summary>What do the colours tell you?</summary>
     <p>A row holds ten units. Ten rows make a square. Ten squares make a cube. After a carry, the new block keeps the colour of the column it came from.</p>
-    <p>Try 4,967. Predict the result of adding four tens, then press + in Tens four times. Where did the red square go?</p>
+    <p>Start with nine tens. Predict what will happen when you add another ten. Where does the red square go?</p>
   </details>
   <details id="x-help" hidden>
     <summary>How do I read the diagrams?</summary>
@@ -152,6 +176,13 @@ const powers = ['1','x','x²','x³'];
 const words = ['one','x','x squared','x cubed'];
 const fmt = x => x.toLocaleString('en-IE');
 const descending = [3,2,1,0];
+const maximum = 9999;
+
+// Draw uniformly from the other values so every press changes the board.
+function randomValue(current, random=Math.random) {
+  const pick = Math.floor(random()*maximum);
+  return pick<current ? pick : pick+1;
+}
 
 // Keep the origin of each block even after it moves to a different column.
 function digits(v) {
@@ -346,7 +377,7 @@ function labelButtons(k,algebra) {
   cells[k].buttons.forEach((button,i) => {
     button.setAttribute('aria-label',(i ? 'Add ' : 'Subtract ')+(algebra ? words[k] : 10**k));
     button.disabled = algebra ? !Number.isSafeInteger(coefficients[k]+(i ? 1 : -1)) :
-      i ? value+10**k>9999 : value<10**k;
+      i ? value+10**k>maximum : value<10**k;
   });
 }
 function displayStack(k,stack) {
@@ -366,6 +397,8 @@ function cue(message,feedback=false) {
 }
 function showDecimal(visible=columns) {
   $('entry').value = value;
+  $('slider').value = value;
+  updateArrows();
   const terms = [];
   for (const k of descending) {
     cells[k].title.textContent = names[k];
@@ -375,12 +408,12 @@ function showDecimal(visible=columns) {
     if (amount) terms.push('<span style="color:'+inks[k]+'">'+fmt(amount)+'</span>');
   }
   $('sum').innerHTML = fmt(value)+(terms.length>1 ? ' = '+terms.join(' + ') : '');
-  const question = value===4967 ? 'Which digits will change if you add one hundred? Try + in Hundreds.' :
+  const question = value===maximum ? 'Which digits will change when you take one block away?' :
     'Which digits will change when you add one more block?';
   cue(decimalFeedback || question,!!decimalFeedback);
 }
 function show(v) {
-  if (v<0 || v>9999 || !Number.isInteger(v)) return;
+  if (v<0 || v>maximum || !Number.isInteger(v)) return;
   revision++;
   value = v;
   columns = initial(v);
@@ -421,7 +454,7 @@ async function animateCarries(carries,token) {
 }
 function adjust(k,delta) {
   const v = value+delta*10**k;
-  if (v<0 || v>9999) return;
+  if (v<0 || v>maximum) return;
   // Commit the arithmetic before playing the demonstration. A new action
   // instantly finishes the old one, so fast clicks never lose an addition.
   const token = ++revision, before = columns;
@@ -521,10 +554,30 @@ $('swap').onclick = () => {
   if (mode==='unit') select('1',true);
   else { split = !split; exchange(); }
 };
+const entry = $('entry');
+function updateArrows() {
+  $('up').disabled = entry.valueAsNumber >= maximum;
+  $('down').disabled = entry.valueAsNumber <= 0;
+}
+function stepNumber(delta) {
+  if (!entry.reportValidity()) return;
+  // If a number has just been typed, step from that number, even before Show.
+  if (entry.valueAsNumber!==value) show(entry.valueAsNumber);
+  adjust(0,delta);
+}
+entry.oninput = updateArrows;
+entry.onkeydown = e => {
+  if (e.key==='ArrowUp' || e.key==='ArrowDown') {
+    e.preventDefault();
+    stepNumber(e.key==='ArrowUp' ? 1 : -1);
+  }
+};
+$('up').onclick = () => stepNumber(1);
+$('down').onclick = () => stepNumber(-1);
+$('slider').oninput = e => show(e.target.valueAsNumber);
+$('random').onclick = () => show(randomValue(value));
 $('clear').onclick = () => show(0);
-$('carry-example').onclick = () => show(4967);
-$('flip').onclick = () => show(value===14 ? 41 : 14);
-$('decimal-controls').onsubmit = e => { e.preventDefault(); show(Number($('entry').value)); };
+$('decimal-controls').onsubmit = e => { e.preventDefault(); show(entry.valueAsNumber); };
 $('copy').onclick = () => resetX(value);
 $('x-clear').onclick = () => resetX(0);
 if (params.get('base')==='x') select('x');
