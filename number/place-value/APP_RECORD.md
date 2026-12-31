@@ -3,9 +3,10 @@
 ## Entry points
 
 - [Place value](./) and the [book example](./?value=2345) open Build. The [Junior Cycle lesson](https://ronandownes.github.io/maths-book-pretext/looking-place-value.html) starts with units, tens, hundreds and thousands.
+- [One unit](./?value=1&exchange=unit) opens the 1 tab. Show 10 units leads into grouping ten loose units. The first cube, loose units and grouped row use one scale. [Build 1](./?value=1) still shows the digits.
 - [Group ten ones](./?value=10&exchange=ones) opens the 10 tab with ten separate units. The earlier [Build 10](./?value=10) link still shows the digits of 10.
 - [Regroup 4,967](./?value=4967) and [the same coefficients with x](./?value=4967&base=x) compare powers of ten with powers of an unknown. The algebra catalogue link uses [the book digits](./?base=x).
-- The number activity connects to [N.1](/jcmaths/specification/#N.1). The algebra view connects to [AF.2](/jcmaths/specification/#AF.2) and the [book section on terms and coefficients](/maths-book-pretext/algebra-words.html).
+- The number activity connects to [N.1](https://ronandownes.github.io/jcmaths/specification/#N.1). The algebra view connects to [AF.2](https://ronandownes.github.io/jcmaths/specification/#AF.2) and the [book section on terms and coefficients](https://ronandownes.github.io/maths-book-pretext/algebra-words.html#algebra-vocabulary-definitions).
 
 ## 31 December 2026 · Carrying and coefficients
 
@@ -13,9 +14,9 @@ Priors include counting equal groups, identifying a digit’s place and reading 
 
 Build accepts 0 to 9,999. A group of ten forms in its own column. Its colour records the column it came from. Its new position and shape give its value. A second press finishes any pending carry before applying the next operation. Reduced motion skips the movement. Subtracting across a zero splits a larger block. Show starts a new model.
 
-Algebra starts with the current digits on first entry. The two boards keep separate work. Use copies the current decimal digits again. Braces mark unspecified lengths. The minus sign applies to the coefficient. For magnitudes above twelve the diagram uses an explicit multiplier. Ask whether 9x + x gives a square. Compare 10x with x² at x = 3 and x = 10. Ask pupils to explain why an equality at one value does not justify a general carry.
+Algebra starts with the current digits on first entry. The two boards keep separate work. The **Use** button copies the current decimal digits again. Braces mark unspecified lengths. The minus sign applies to the coefficient. For magnitudes above twelve the diagram uses an explicit multiplier. Ask whether 9x + x gives a square. Compare 10x with x² at x = 3 and x = 10. Ask pupils to explain why an equality at one value does not justify a general carry.
 
-The local preview passed `node tests/check_place_value.mjs` for all 77,778 valid decimal steps, colour origins, carry chains, expressions and diagram counts. The catalogue check used the Git tree for file paths. The local Chromium executable was unavailable for the older focused-start suite. Check the live example, controls, links and small screens on deployment. The parent revision `17788d4` preserves the previous app and catalogue. Revert the place value change to recover them.
+The local preview passed `node tests/check_place_value.mjs` for all 77,778 valid decimal steps, colour origins, carry chains, expressions and diagram counts. The catalogue check used the Git tree for file paths. Live checks on the first release covered 4,967 + 100, four additions of 10, reversing a carry, signed coefficients, 10x, 10x², keyboard operation, preserving both boards and the 360 px layout. Check the new 1 tab before the next classroom use. The full older focused-start suite could not launch locally. The parent revision `17788d4` preserves the previous app and catalogue. Revert the unit tab change and then the original carrying change to recover them.
 
 ## 29 December 2026 · Group ten ones
 

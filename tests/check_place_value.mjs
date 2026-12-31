@@ -9,6 +9,15 @@ const model = script.slice(0,script.indexOf('const params ='));
 const {initial,change,polynomial,draw,xDiagram} = runInNewContext(
   model + '\n;({initial, change, polynomial, draw, xDiagram})'
 );
+const orderedTabs = Array.from(page.matchAll(/<button data-mode="[^"]+">([0-9,]+)<\/button>/g), m => m[1]);
+assert.deepEqual(orderedTabs,['1','10','100','1,000']);
+const unit = draw(0,[0],true), loose = draw(0,Array(10).fill(0),true), ten = draw(1,[1],true);
+const viewBox = svg => svg.match(/viewBox="([^"]+)"/)[1];
+assert.equal(viewBox(unit),viewBox(loose));
+assert.equal(viewBox(unit),viewBox(ten));
+assert.equal(unit.match(/class="solid"/g).length,1);
+assert.equal(loose.match(/class="solid"/g).length,10);
+
 const counts = columns => Array.from(columns,c => c.length).reverse().join('');
 let checked = 0;
 for (let n=0; n<=9999; n++) {
