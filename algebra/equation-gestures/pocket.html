@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What was in my pocket? · Well Connected Maths</title>
+<link rel="stylesheet" href="pocket.css">
+<script src="pocket-art.js" defer></script>
+<script src="pocket.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the activity</a>
+<header><div class="top">
+<a class="logo" href="../../#af29" aria-label="Well Connected Maths activities"><img src="../../assets/maths-logo.svg" width="246" height="46" alt="Well Connected Maths by Mr Ronan Downes"></a>
+<div class="tools">
+<label><span>Language</span><select id="lang"><option>Everyday</option><option selected>Classroom</option><option>Formal</option></select></label>
+<a class="book" href="https://ronandownes.github.io/maths-book-pretext/algebra-first-equations.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Book</a>
+</div></div></header>
+<main>
+<div class="heading"><div><p class="eyebrow">Junior Cycle &nbsp; / &nbsp; Algebra</p><h1>What was in my pocket?</h1></div>
+<button class="subtle" id="restart">↺ &nbsp; Start again</button></div>
+<nav id="trail" aria-label="Lesson steps"></nav>
+<noscript><p>To play, switch on JavaScript. For the same problem on paper, <a href="https://ronandownes.github.io/maths-book-pretext/algebra-first-equations.html">open the book</a>.</p></noscript>
+<section id="work" tabindex="-1" aria-label="Activity"></section>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="recall"></div>
+<footer>
+<a href="https://ronandownes.github.io/maths-book-pretext/primary-equations.html">Primary reminder</a>
+<a href="./">More linear equations</a>
+<details><summary>Learning outcomes</summary><p><a href="https://ronandownes.github.io/learning-outcomes/primary.html?subject=maths#expressions-and-equations">Primary · Expressions and equations</a></p>
+<p><a href="https://ronandownes.github.io/learning-outcomes/?subject=jc-maths#AF.2-c">AF.2(c) · Write an equation</a></p>
+<p><a href="https://ronandownes.github.io/learning-outcomes/?subject=jc-maths#AF.4-a">AF.4(a) · Solve a linear equation</a></p>
+<p><a href="https://curriculumonline.ie/getmedia/6a7f1ff5-9b9e-4d71-8e1f-6d4f932191db/JC_Mathematics_Specification.pdf#page=18">Junior Cycle Mathematics (PDF)</a></p></details>
+</footer></main>
+<dialog id="screen" aria-labelledby="film-title">
+<div class="row"><h2 id="film-title"></h2><form method="dialog"><button autofocus>Close</button></form></div>
+<video id="film" controls playsinline preload="none" aria-labelledby="film-title"></video>
+<details><summary>Read the transcript</summary><p id="transcript"></p></details>
+</dialog>
+<dialog id="confirm"><form method="dialog"><h2>Start again?</h2><p>This clears your answers and puts the counters back.</p><div class="row"><button value="cancel" autofocus>Keep working</button><button class="primary" value="reset">Start again</button></div></form></dialog>
+</body></html>

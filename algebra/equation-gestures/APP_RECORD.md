@@ -34,3 +34,20 @@ Pupils model an unknown starting count after adding three to reach seven. The fi
 
 For a quick check, choose the shorter equation first, then build the full operation on both sides. Match the reasons and try the six paper items, including the comparison problem. Review whether pupils distinguish the identity of the three counters from their number. The release is isolated to the preview directory and this record. Revert the preview commit to remove it.
 
+## 1 January 2027 · What was in my pocket?
+
+[Start with the pocket](https://ronandownes.github.io/apps/algebra/equation-gestures/pocket.html) opens the first lesson alongside the existing [equation tools](./). The old routes and the archived versions remain available. This lesson is paired with [Algebra AF11.1](https://ronandownes.github.io/maths-book-pretext/algebra-first-equations.html) and shares the first six exercises in order. The three-view proposal above concerns the wider solver.
+
+**Priors.** Pupils can count a collection, describe a change and interpret the equals sign. Use the [primary reminder](https://ronandownes.github.io/maths-book-pretext/primary-equations.html) as needed. The starting count stays hidden until the pupil reasons about the total. Show a complete equation before naming an expression. The meaning of each expression stays with it when the two sides swap. Ask which step preserves equality and undoes the last operation. Give separate feedback for valid but unhelpful moves.
+
+| Internal skill | What a pupil can show | Junior Cycle | App and paper evidence |
+| --- | --- | --- | --- |
+| pocket-model | Define the unknown, write the whole equation and read it each way. | [AF.2(c)](https://ronandownes.github.io/learning-outcomes/?subject=jc-maths#AF.2-c) and AF.2(a) | Pocket and Equation. On paper draw a bag plus three dots opposite seven dots. Explain the left-hand side. |
+| pocket-inverse | Choose a reversible step and verify the resulting value. | [AF.4(a)](https://ronandownes.github.io/learning-outcomes/?subject=jc-maths#AF.4-a) and AF.2(b) | Solve and Practise. Write out both subtractions and check the original equation. |
+| pocket-interpret | Explain why the context matters for a negative solution. | AF.4(a) | Apply. Compare a pocket count with a temperature in degrees Celsius. |
+
+Use Everyday, Classroom or Formal at any point. The mathematical state remains shared. On paper use the chapter diagram, the two sets of six questions and the temperature task. Only the first set is repeated here. Responses live in the current tab in memory. Restart clears them. There is no pupil data collection.
+
+**Checks.** Run `python3 tests/check_pocket.py` with Playwright and Chromium, setting CHROMIUM_PATH when using a system executable. POCKET_URL can point to the deployed route. The release was exercised locally with keyboard, mouse and emulated touch at 320, 375, 768 and 1280 pixels across all three language options. Inspect the physical activity with a class before drawing conclusions about pupil understanding.
+
+The optional film controls reuse the two captioned video files and posters in `versions/pocket-v1/`. The question is offered after pupils count all seven, and the explanation follows the attempt to solve. Keep the four media assets available if you retire the standalone preview.
