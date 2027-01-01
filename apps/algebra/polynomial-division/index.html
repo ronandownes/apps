@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IE"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polynomial division · Well Connected</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3dots">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<header class="bar">
+ <a class="brand" href="../../../#af68" aria-label="Maths Apps catalogue"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 7V37M37 7V37M7 7L37 37M7 37L37 7" stroke="#969696" stroke-width="2" fill="none"/><circle cx="7" cy="7" r="6" fill="#db352c"/><circle cx="37" cy="7" r="6" fill="#359844"/><circle cx="7" cy="37" r="6" fill="#2779c9"/><circle cx="37" cy="37" r="6" fill="#1d1d1f"/><circle cx="22" cy="22" r="6" fill="#898989"/></svg><span>Polynomial division</span></a>
+ <nav class="tabs" aria-label="Choose a topic"><button data-set="0">Linear<span class="wide"> quotient</span></button><button data-set="1">Quadratic<span class="wide"> quotient</span></button><button data-set="2">Cubes</button></nav>
+ <div class="nav"><button id="prev" title="Previous question" aria-label="Previous question">‹</button><select id="q" aria-label="Question"><option value="0">Example</option></select><button id="next" title="Next question" aria-label="Next question">›</button></div>
+</header>
+<main>
+ <div class="meta"><h1 id="where"></h1><button id="resource" aria-expanded="false" aria-controls="reference">AF.3(c) · Help</button>
+ <div class="settings"><label for="register">Wording</label><select id="register" aria-label="Wording"><option value="0">Short</option><option value="1" selected>Standard</option><option value="2">Formal</option></select><button id="print" aria-label="Print current view" title="Print current view">Print</button></div></div>
+ <section id="source" aria-label="Question"><div id="prompt"></div><div id="formula"></div></section>
+ <div id="work" aria-label="Solution"><div id="board"></div></div>
+ <section id="response" hidden>
+  <form id="tryit" autocomplete="off">
+   <h2 id="predict"></h2>
+   <div id="fields"></div>
+   <button id="check">Check</button><button type="button" id="retry">Clear</button>
+   <p role="status" id="feedback"></p>
+  </form>
+ </section>
+ <section id="reference" aria-label="Learning outcome and help" hidden>
+  <h2>Junior Cycle Mathematics · AF.3(c)</h2>
+  <blockquote>“divide quadratic <b>and cubic expressions</b> by linear expressions, where all coefficients are integers and <mark>there is no remainder</mark>”</blockquote>
+  <p>Quadratic dividends are common to both levels. Cubic dividends are for Higher Level. The two-variable examples extend this idea.</p>
+  <p><b>Priors</b> · Expand brackets, collect like terms and keep the sign of each coefficient. The degree is the highest power with a non-zero coefficient.</p>
+  <p><b>Check by multiplying.</b> When the remainder is zero, the divisor times the quotient gives the dividend. With 12 ÷ 3 = 4, those three numbers are 3, 4 and 12 respectively.</p>
+  <p><b>Divide the ends.</b> Only the leading terms give the highest power. Only the constants give the constant term. Divide the constants when the divisor has a non-zero constant. For a divisor like 3x, divide each term separately.</p>
+  <p><b>Synthetic division.</b> Use the value that makes the divisor zero. Include a zero coefficient for any missing power. Bring down the first number, multiply, then add. If the divisor starts with 2x, divide the resulting quotient coefficients by 2.</p>
+  <p><b>Explain your answer.</b> Which coefficient can you find two ways? What changes if you add 1 to the dividend and keep the divisor?</p>
+  <div class="links"><a href="https://ronandownes.github.io/maths-book-pretext/chapter-algebra-division-fractions.html" target="_blank" rel="noopener">Algebraic division and fractions ↗</a><a href="https://ronandownes.github.io/jcmaths/specification/#AF.3-c" target="_blank" rel="noopener">Learning outcome ↗</a><a href="https://www.curriculumonline.ie/getmedia/6a7f1ff5-9b9e-4d71-8e1f-6d4f932191db/JC_Mathematics_Speci-fication.pdf#page=18" target="_blank" rel="noopener">Specification, p. 18 ↗</a></div>
+ </section>
+</main>
+<footer class="bottom">
+ <div class="modes" role="group" aria-label="Solution view"><button id="blank" title="Question only (B)">Blank</button><button id="steps" title="Reveal one step at a time (S)">Steps</button><button id="worked" title="Show all working (A)">Worked</button></div>
+ <select id="method" aria-label="Solution method"></select>
+ <div class="buttons"><span id="status" role="status"></span><button id="undo" title="Previous step (left arrow)">Undo<span class="optional"> step</span></button><button id="reveal" title="Next step (space or right arrow)">Reveal ›</button></div>
+</footer>
+<script src="questions.js"></script><script src="notation.js"></script><script src="working.js"></script><script src="lesson.js"></script>
+</body></html>
