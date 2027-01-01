@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 or 31 counters? · Well Connected Education</title>
+  <meta name="description" content="Make rectangles, investigate odd and prime numbers, explain a counterexample, practise with hints and take a timed test.">
+  <link rel="icon" href="/well-connected-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lesson.css">
+  <script type="module" src="30-or-31.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="/" aria-label="Well Connected Education home">
+        <svg viewBox="0 0 44 44" width="32" height="32" aria-hidden="true"><path d="M7 7V37M37 7V37M7 7L37 37M7 37L37 7" stroke="#969696" stroke-width="2" fill="none"/><circle cx="7" cy="7" r="6" fill="#db352c"/><circle cx="37" cy="7" r="6" fill="#359844"/><circle cx="7" cy="37" r="6" fill="#2779c9"/><circle cx="37" cy="37" r="6" fill="#1d1d1f"/><circle cx="22" cy="22" r="6" fill="#898989"/></svg>
+        <span>Well Connected<span class="long"> Education</span></span>
+      </a>
+      <a class="back" href="../../#n13">← Apps</a>
+      <label class="register"><span>Wording</span>
+        <select id="wording" aria-label="Wording">
+          <option value="0">Plain</option>
+          <option value="1" selected>Standard</option>
+          <option value="2">Compact</option>
+          <option value="3">Formal</option>
+        </select>
+      </label>
+    </div>
+    <nav class="wrap journey" aria-label="Lesson stages">
+      <a href="#show" aria-label="Show me">Show<span class="long"> me</span></a>
+      <a href="#read">Read</a>
+      <a href="#try" aria-label="Try it">Try<span class="long"> it</span></a>
+      <a href="#teach" aria-label="Teach it">Teach<span class="long"> it</span></a>
+      <a href="#quiz">Quiz</a>
+      <a href="#test">Test</a>
+    </nav>
+  </header>
+  <main>
+    <noscript>Turn on JavaScript to move the counters and run the test.</noscript>
+    <section id="model" hidden aria-labelledby="question">
+      <div class="wash">
+        <div class="wrap spread">
+          <div class="copy">
+            <div class="voice">You learn to learn. I learn to teach.</div>
+            <h1 id="question" tabindex="-1"></h1>
+            <p id="task"></p>
+            <p id="cue" class="thinking"></p>
+            <div id="steps" class="actions" hidden>
+              <button id="prev-example" aria-label="Previous example">← Back</button>
+              <span id="step-number"></span>
+              <button id="next-example" class="primary">Next →</button>
+            </div>
+          </div>
+          <div class="work">
+            <div class="actions" id="totals" role="group" aria-label="Number of counters"></div>
+            <div class="stage" role="img" id="array" aria-label="Counters"></div>
+            <div class="working" id="count" aria-live="polite" aria-atomic="true"></div>
+            <div class="actions" id="row-tools">
+              <label for="rows">Number of rows</label>
+              <div class="stepper">
+                <button id="less" aria-label="One fewer row">−</button>
+                <select id="rows"></select>
+                <button id="more" aria-label="One more row">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap below">
+        <div>
+          <p id="prompt"></p>
+          <details id="help"><summary></summary><p class="thinking"></p></details>
+        </div>
+        <a id="follow" class="next" href="#teach">Teach it →</a>
+      </div>
+    </section>
+    <section id="reading" class="wrap" aria-labelledby="read-title" hidden>
+      <h1 id="read-title" tabindex="-1">Which group sizes fit?</h1>
+      <p class="thinking" id="read-intro"></p>
+      <div class="read-grid">
+        <div>
+          <h2>Words to use</h2>
+          <dl id="words"></dl>
+        </div>
+        <div>
+          <h2>One more counter</h2>
+          <div id="examples"></div>
+        </div>
+      </div>
+      <div class="below">
+        <p id="paper"></p>
+        <a class="next" href="#try">Try it →</a>
+      </div>
+    </section>
+    <section id="practice" class="wrap assessment" aria-label="Practice quiz" hidden></section>
+    <section id="exam" aria-label="Timed test" hidden></section>
+  </main>
+  <footer class="wrap">
+    <a href="/maths-book-pretext/factors-intro.html">Book <span aria-hidden="true">·</span> Which group sizes fit?</a>
+    <a href="?rectangles=12&amp;explore=1">Explore other totals</a>
+    <a href="/jcmaths/specification/#N.1-d">Junior Cycle <span aria-hidden="true">·</span> N.1(d)</a>
+  </footer>
+</body>
+</html>
