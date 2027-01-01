@@ -25,3 +25,12 @@ Start with `x + 4 = 12`. In the Number Line view, the point at 12 marks the shar
 | Date | Change | Evidence and limits | Status |
 | --- | --- | --- | --- |
 | 2026-12-18 | Recorded the three-view proposal and baseline | Documentation only; the proposed interaction has not been built or browser-tested | Proposed; no app release |
+
+## The pocket problem · 1 January 2027
+
+[What comes next?](versions/pocket-v1/) is a separate preview for the addition case in [First equations](https://ronandownes.github.io/maths-book-pretext/algebra-first-equations.html), Junior Cycle [AF.4](https://ronandownes.github.io/jcmaths/specification/#AF.4). The classroom route and V3 are unchanged.
+
+Pupils model an unknown starting count after adding three to reach seven. The first narrated film ends with the question. The second shows why setting aside any three works. The prior skills are counting, addition and subtraction. Success means choosing the next equivalent line, explaining why equality is preserved and checking the original total. A valid later line gets a prompt to fill the gap. A one-sided operation gets a targeted retry. Keep the numbers and the pupil's place when changing language. Step narration uses the shared English voice controls. Both films have embedded narration, visible captions and text transcripts.
+
+For a quick check, choose the shorter equation first, then build the full operation on both sides. Match the reasons and try the six paper items, including the comparison problem. Review whether pupils distinguish the identity of the three counters from their number. The release is isolated to the preview directory and this record. Revert the preview commit to remove it.
+

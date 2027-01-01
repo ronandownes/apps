@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What comes next? · The pocket problem · Well Connected Maths</title>
+<meta name="description" content="Watch the pocket problem, build an equation one step at a time, then match the reasons and try six problems on paper.">
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#172e31;--sub:#4c6164;--line:#d7e2df;--green:#006451;--wash:#eaf6f0;--blue:#0959b9;--cream:#fffaf0;--serif:Georgia,'Times New Roman',serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fafbf9;font:17px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #becfcb;border-radius:9px;min-height:44px;padding:8px 13px;max-width:100%}
+button,select,summary{cursor:pointer}
+button{font-weight:620;line-height:1.26}
+button:hover:not(:disabled),select:hover{border-color:var(--green);background:#f3faf7}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #1268c2;outline-offset:3px}
+h1,h2,p,ol,dl,dd{margin:0}
+a{color:var(--green);text-underline-offset:.2em}
+[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{width:min(1190px,94%);margin:auto}
+.top,.row,.brand,footer,.mini,.tools,.segment,.segments,.action,.paperrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.tools,footer,.mini,.paperrow{justify-content:space-between}
+.top{min-height:70px;padding:11px 0}
+.brand{text-decoration:none;color:var(--ink);font-weight:720;letter-spacing:-.03em;font-size:19px}
+.brand svg{width:32px;height:32px}
+.top label{font-size:14px;color:var(--sub)}
+.top select{font-size:15px;margin-left:5px;color:var(--ink)}
+h1{font:700 clamp(34px,4.2vw,52px)/1.07 var(--serif);letter-spacing:-.041em}
+h2{font-size:21px;letter-spacing:-.035em;line-height:1.26}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:750;color:var(--green);margin:0 0 7px}
+.tools{margin:26px 0 22px;gap:18px}
+main{padding-bottom:10px}
+.segment{border-radius:11px;background:#e8eeea;padding:4px;gap:3px;display:inline-flex}
+.segment button{border:0;background:transparent;font-size:15px;padding:9px 16px;font-weight:620}
+.segment button[aria-pressed=true],button.solid,button.solid:hover:not(:disabled){background:var(--green);color:white;border-color:var(--green)}
+button.solid:hover:not(:disabled){background:#004d40}
+.cols{display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);gap:22px;align-items:start}
+.panel{padding:clamp(15px,2.1vw,25px);background:#fff;border:1px solid var(--line);border-radius:19px;min-width:0;box-shadow:0 3px 6px #11383203}
+#question{font-size:18px;color:#151c1c;line-height:1.55}
+#question strong{font-weight:660}
+.screen{position:relative;background:var(--cream);border-radius:12px;margin:17px 0 8px;overflow:hidden;border:1px solid #e8e4d7}
+video{display:block;width:100%;aspect-ratio:16/9;background:#fffcf5}
+#play{position:absolute;bottom:5.7%;left:5%;display:flex;align-items:center;gap:8px;border-radius:30px;font-weight:700;font-size:15px;padding:10px 18px;box-shadow:0 2px 6px #0635291a}
+#play span{font-weight:400;font-variant-numeric:tabular-nums}
+.textBtn{background:none;border:0;color:var(--green);text-decoration:underline;text-underline-offset:4px;font-size:15px;padding:6px 1px}
+.mini{gap:4px 13px}
+#caption{font-size:14px;line-height:1.55;color:var(--sub);margin:7px 0 13px}
+details{border-top:1px solid var(--line);font-size:15px}
+summary{font-weight:640;color:var(--green);padding:13px 0}
+dd{margin:0 0 .75em}
+dt{font-weight:700;margin-bottom:3px}
+#tray{border-radius:10px;background:var(--cream);padding:16px;margin:12px 0}
+#discs{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:16px 0}
+#discs button{height:46px;width:46px;min-width:46px;padding:0;border-radius:50%;background:linear-gradient(#ffda79,#ffb12a);border:2px solid #d78313;box-shadow:inset 0 0 0 4px #ffcd5b,inset 0 0 0 5px #e59821,0 3px #be6819;position:relative}
+#discs button[aria-pressed=true]{background:#e8e6e1;box-shadow:none;border:2px dashed #495e59}
+#discs button[aria-pressed=true]:after{content:'×';font-size:28px;line-height:1}
+#trayStatus{min-height:48px;color:var(--green);font-weight:600}
+#right{min-height:430px}
+#selector{font-size:15px;display:flex;gap:6px;align-items:center}
+#selector select{font-weight:620}
+#progress{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums;font-weight:610}
+#rail{display:flex;gap:5px;margin:12px 0 19px}
+#rail b{flex:1;height:5px;background:#e6eeea;border-radius:3px}
+#rail .past{background:var(--green)}
+#rail .now{background:#80b8a4}
+#instruction{font-size:20px;font-weight:650;letter-spacing:-.02em;color:#111;line-height:1.4;margin:0 0 13px}
+#notice{background:#edf6f1;color:#075c43;border-radius:10px;padding:12px 14px;margin:12px 0 12px;font-size:16px}
+#notice:empty{display:none}
+#notice[data-tone=retry]{background:#fff4df;color:#71420c}
+#notice[data-tone=ahead]{background:#eef5ff;color:#154e87}
+.math,.eq{font:normal 26px/1.22 var(--serif);font-variant-numeric:lining-nums;color:#121d22;letter-spacing:0}
+.math i,.eq i{font-family:var(--serif)}
+.eq{display:grid;grid-template-columns:1fr 22px 1fr;text-align:center;width:100%;max-width:400px;margin:auto}
+.eq span:first-child{text-align:right}
+.eq span:last-child{text-align:left}
+#chosen{list-style:none;padding:0}
+#chosen li{padding:8px 0;border-bottom:1px solid #e2ebe7;position:relative}
+#chosen li:last-child{margin-bottom:16px}
+#chosen li .eq{color:var(--blue)}
+#chosen li .why{display:block;text-align:center;color:var(--green);font-size:15px;margin-top:3px}
+#chosen li .tick{color:#bf321f;font-size:19px;font-weight:700;position:absolute;right:4px;top:10px}
+#chosen .final .eq{outline:2px solid var(--blue);border-radius:8px;max-width:143px;padding:4px}
+#given{padding:14px 0;background:#f2f6fa;border-radius:10px;margin-bottom:15px}
+#given .eq{font-size:30px}
+#pool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pool:not(.words){grid-template-columns:1fr}#pool.words{grid-template-columns:1fr;gap:8px}
+#pool button{text-align:left;display:flex;align-items:center;gap:10px;font-size:16px;min-height:64px;padding:12px;line-height:1.35;border:1px solid #bdceca;font-weight:520;position:relative}
+#pool .key{flex:none;color:#456560;border-radius:6px;font-size:13px;font-weight:650;background:#edf3f1;text-align:center;min-width:25px;padding:4px 6px}
+#pool button:hover,#pool button:focus-visible{border-color:var(--green);background:#f3faf7}
+#pool .math{flex:1;text-align:center;font-size:clamp(21px,1.9vw,25px)}
+#pool .wide{grid-column:1/-1}
+#pool button.wrong{border-color:#b87816;background:#fff8ec}
+#pool.words button{min-height:54px}
+.action{margin:13px 0;gap:7px}
+.action button{font-size:15px}
+#voice{border-top:1px solid var(--line);margin-top:15px;color:var(--sub)}
+#voice button,#voice select{font-size:14px;padding:7px 11px}
+#voice button[aria-pressed=true]{background:var(--wash);color:var(--green)}
+#voice>div{margin:13px 0 4px!important}
+.small,#paperhint{font-size:15px;color:var(--sub)}
+#finish .row{margin-top:14px}
+#finish p{color:var(--green);font-size:17px}
+#finish h2{margin-bottom:6px}
+footer{padding:17px 0 25px;margin-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+footer a{text-decoration:none}
+#paperList{padding:0;list-style:none;display:grid;gap:15px;counter-reset:num}
+#paperList>li{padding:0 0 14px;border-bottom:1px solid var(--line);counter-increment:num}
+#paperList .ask:before{content:counter(num) '. ';color:var(--green);font-weight:700}
+.ask{margin-bottom:8px;color:#161d20}
+#paperList input{width:86px;text-align:center}
+#paperList button{font-size:15px}
+#paperList .row{gap:6px}
+#paperList .respond{font-size:15px;color:var(--green);margin:6px 0}
+#paperList .worked{margin:10px 0;background:#f3f8fe;padding:8px;border-radius:8px}
+.worked .eq{color:var(--blue);font-size:23px}
+#paper h2{margin-bottom:12px}
+#paperhint{margin-bottom:16px}
+#exit{margin-top:15px;color:var(--green)}
+#printSheet{display:none}
+@media(min-width:1040px){#pool .math{white-space:nowrap}}
+@media(max-width:1050px){#pool{grid-template-columns:1fr}#pool button{min-height:54px}.cols{gap:14px}.top .brand{font-size:17px}#pool .math{font-size:23px}.math,.eq{font-size:23px}}
+@media(max-width:810px){.cols{grid-template-columns:1fr}.wrap{max-width:630px;width:94%}.tools{margin:17px 0 14px;gap:14px}.panel{padding:16px}.top{gap:6px}.top label{font-size:0}.top select{font-size:14px;padding:6px}.segment{width:100%}.segment button{flex:1;padding:8px 5px;font-size:14px}.brand{gap:7px}.brand svg{width:25px}.top .brand{font-size:16px}#play{font-size:14px;bottom:4%;padding:8px 12px}#question{font-size:17px}.screen{margin:10px 0 2px}#pool{grid-template-columns:repeat(2,minmax(0,1fr))}#pool .math{font-size:22px}#right{min-height:0}#given .eq{font-size:24px}#instruction{font-size:18px}#chosen li .tick{right:1px}.panel{border-radius:14px}}
+@media(max-width:530px){#pool{grid-template-columns:1fr;gap:8px}#pool button{min-height:50px;padding:10px 12px}.eq{font-size:21px}.top .brand{font-size:15px}.top select{max-width:115px}#selector{font-size:14px}.top{min-height:59px}#play{font-size:13px;bottom:2.5%;padding:7px 11px}#play span{display:none}.panel{padding:13px}.mini{gap:0 9px}.textBtn{font-size:14px}#progress{font-size:13px}.segment button{font-size:13px}.brand svg{width:22px}#selector select{max-width:152px}#chosen .eq{padding-right:10px}#chosen .final .eq{padding:3px}.tools{gap:11px}}
+@media(max-width:360px){.wrap{width:96%}.top .brand{font-size:14px}.top select{max-width:97px}.segment button{font-size:12px}#pool .math{font-size:20px}#selector{flex-wrap:wrap}.eq{font-size:19px}#play{left:3%;bottom:3%;min-height:39px}}
+@media print{body{background:white;color:black;font:13pt/1.45 system-ui}header,main{display:none}#printSheet{display:block}#printSheet h1{font-size:24pt;margin:12px 0}#printSheet li{min-height:29mm;break-inside:avoid;border-bottom:1px dotted #999;padding-top:5mm}#printSheet p{margin:3mm 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="../../../../?topic=Algebra#junior-cycle" aria-label="Well Connected Maths, algebra apps"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 5V25M25 5V25M5 5L25 25M25 5L5 25" stroke="#999" stroke-width="1.5" fill="none"/><circle cx="5" cy="5" r="4" fill="#d93f38"/><circle cx="25" cy="5" r="4" fill="#3ba34c"/><circle cx="15" cy="15" r="4" fill="#999"/><circle cx="5" cy="25" r="4" fill="#2589cb"/><circle cx="25" cy="25" r="4" fill="#222"/></svg>Well Connected Maths</a>
+<label>Language <select id="lang" aria-label="Language level"><option>Everyday</option><option selected>Classroom</option><option>Concise</option></select></label>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<div><p class="kicker">Algebra &nbsp; / &nbsp; The pocket problem</p><h1>What comes next?</h1></div>
+<nav class="segment" aria-label="Activity">
+<button data-mode="0" aria-pressed="true">Choose steps</button><button data-mode="1" aria-pressed="false">Match reasons</button><button data-mode="2" aria-pressed="false">Pen &amp; paper</button>
+</nav>
+</div>
+<div class="cols">
+<section class="panel" id="left" aria-label="The pocket problem">
+<p id="question"></p>
+<div class="screen" id="screen">
+<video id="film" aria-label="The pocket problem, narrated question with open captions" playsinline preload="metadata" poster="question.webp" src="question.mp4" controls></video>
+<button type="button" class="solid" id="play">▶ Play question <span>0:21</span></button>
+</div>
+<div id="tray" hidden><p id="trayPrompt"></p><div id="discs" role="group" aria-label="Seven identical counters"></div><p id="trayStatus" role="status"></p><button id="clear" class="textBtn">Try another three</button></div>
+<div class="mini"><button id="try" class="textBtn">Try the counters</button><button id="switch" class="textBtn">Watch explanation</button><button id="trans" class="textBtn" aria-expanded="false" aria-controls="caption">Read transcript</button></div>
+<p id="caption" hidden></p>
+<details id="words"><summary>Words and symbols</summary>
+<dl><dt>Unknown</dt><dd id="gloss"></dd>
+<dt>Notation</dt><dd><i>x</i> stands for the number of counters in your pocket at the start. Read + as “plus”, − as “minus” and = as “is equal to”.</dd>
+<dt>Equation</dt><dd>The two sides of an equation have the same value when it is true. For example, 5 + 2 = 7 is true. The same sum cannot also equal 8.</dd>
+<dt>Inverse operations</dt><dd>One operation undoes the other. Subtracting two undoes adding two. Adding two again would increase the total.</dd>
+<dt>Isolate</dt><dd>Get <i>x</i> on its own on one side of the equation. “Solve for <i>x</i>” asks you to find its value.</dd>
+<dt>Transpose a term</dt><dd>In a shorter solution, +3 on one side becomes −3 on the other. This records the effect of subtracting 3 from both sides.</dd>
+<dt>Check by substitution</dt><dd>Replace <i>x</i> with your answer in the original equation. Do the two sides have the same value?</dd></dl></details>
+<details><summary>Try it with a partner</summary><p>Close your eyes. Ask a partner to put a handful of identical counters into a bag. Add three more and give the bag a good shake. Tip them out and count them.</p><p style="margin:10px 0">How many went in first? Explain how you know. Swap roles and change the number you add.</p></details>
+</section>
+<section class="panel" id="right" aria-label="Your work">
+<div id="activity">
+<div class="mini"><label id="selector">Method <select id="method"><option>First principles</option><option>Refined</option><option>Mental</option></select></label><span id="progress"></span></div>
+<div id="rail" aria-hidden="true"></div>
+<ol id="chosen" aria-label="Steps so far"></ol>
+<div id="given" hidden></div>
+<div aria-live="polite" aria-atomic="true"><div id="notice"></div><p id="instruction"></p></div>
+<div id="pool" role="group" aria-label="Possible next steps"></div>
+<div id="finish" hidden><h2>Four counters to begin with.</h2><p id="explain"></p><div class="row"><button id="advance" class="solid"></button><button id="watch">Play explanation</button></div></div>
+<div class="action"><button id="undo">Undo</button><button id="reset">Start again</button><button id="hint">Hint</button></div>
+<div id="voice"></div><p class="small" id="keynote">Choose a line or press its letter. The voice reads the prompt and feedback.</p>
+</div>
+<div id="paper" hidden>
+<div class="paperrow"><h2>Over to you</h2><button class="textBtn" id="print">Print questions</button></div>
+<p id="paperhint"></p><ol id="paperList"></ol><p id="exit"></p>
+</div>
+</section></div>
+<footer><span>Junior Cycle · Linear equations</span><div class="row"><a href="../../">Equation models</a><a href="https://ronandownes.github.io/maths-book-pretext/algebra-first-equations.html">Read the lesson</a><a href="https://ronandownes.github.io/jcmaths/specification/#AF.4">Outcome AF.4</a></div></footer>
+</main>
+<section id="printSheet"><strong>Well Connected Maths &nbsp; / &nbsp; Junior Cycle Algebra</strong><h1>What comes next?</h1><p>Some counters are hidden in a pocket. I add three. Now there are seven. How many were hidden at the start? Explain how you know.</p><p>Write an equation for each problem. Solve it and check your answer.</p><ol id="printList"></ol><p>Make up a different story for your last equation. Explain what the unknown means.</p></section>
+<script src="../../../../apps/shared/step-narration.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const film=$('film'),speech=window.WCMStepNarration?.mount($('voice'))||{update(){},stop(){}};
+let level=1, mode=0, method=0,clip=0,tray=false;
+const T=(...a)=>a[level],selected=new Set();
+const films=[
+ ['question','question','0:21','There are some counters in your pocket. You’ve never seen them. Now put in three more. Give them a good mix. Empty your pocket. Seven counters, all alike. Can you tell which three you added? How many were in your pocket to begin with?'],
+ ['explanation','explanation','0:25','Pick any three of the seven counters and slide them aside. Four are left. Does it matter which three you picked? Try a different three. You still have four. We know how many we added, so we can undo the addition. And we can check. Four plus three is seven.']
+];
+function story(){
+ $('question').innerHTML=T('You have some counters in your pocket. You put in three more. Mix them up and tip them out. There are seven. <strong>How many did you have at first?</strong>','You add three counters to the ones in your pocket. You mix them up, take them out and count seven altogether. <strong>How many were there to begin with?</strong>','Adding three counters brings the total to seven. <strong>Find the original number of counters.</strong>');
+ $('gloss').textContent=T('A number we want to find. We know how many we have now. How many did we have at first?','The number we need to find. Here the total is known but the starting number is unknown.','A quantity whose value is to be determined.');
+ $('trayPrompt').textContent=T('Tap any three counters to put them aside.','Set aside any three counters. How many remain?','Select any three. Determine the remainder.');
+ $('keynote').textContent=T('Tap a choice or press its letter. Turn on audio to hear the question and feedback.','Choose an option or press its letter. The voice reads the prompt and feedback.','Select an option or press its letter. Audio reads prompts and feedback.');
+ drawDiscs();
+}
+function updateMedia(){
+ $('screen').hidden=tray;$('tray').hidden=!tray;$('try').textContent=tray?'Back to film':'Try the counters';
+ $('switch').textContent=clip?'Watch question':'Watch explanation';
+ $('trans').hidden=tray;$('caption').hidden=tray||$('trans').getAttribute('aria-expanded')!=='true';
+ $('caption').textContent=films[clip][3];
+}
+function playFilm(){speech.stop();film.controls=true;$('play').hidden=true;film.play().catch(()=>{$('play').hidden=false;film.controls=true})}
+function switchFilm(n,play=true){
+ film.pause();speech.stop();tray=false;clip=n;
+ const [name,what,time]=films[n];
+ film.setAttribute('aria-label','The pocket problem, narrated '+what+' with open captions');
+ film.poster=name+'.webp';film.src=name+'.mp4';film.controls=false;
+ $('play').innerHTML='▶ Play '+what+' <span>'+time+'</span>';$('play').hidden=false;
+ $('trans').setAttribute('aria-expanded','false');$('trans').textContent='Read transcript';updateMedia();
+ if(play)playFilm()
+}
+film.controls=false;film.onplay=()=>{speech.stop();$('play').hidden=true};
+film.onended=()=>{film.controls=false;$('play').hidden=false;$('play').textContent='↻ Replay '+films[clip][1]};
+film.onerror=()=>{if(!film.error)return;$('play').hidden=true;$('trans').setAttribute('aria-expanded','true');$('trans').textContent='Hide transcript';updateMedia();$('caption').textContent='Film unavailable. '+films[clip][3]};
+$('play').onclick=playFilm;
+$('trans').onclick=()=>{const show=$('caption').hidden;$('trans').setAttribute('aria-expanded',String(show));$('trans').textContent=show?'Hide transcript':'Read transcript';updateMedia()};
+$('switch').onclick=()=>switchFilm(1-clip);
+$('watch').onclick=()=>{switchFilm(1);$('screen').scrollIntoView({block:'nearest'})};
+$('try').onclick=()=>{film.pause();speech.stop();tray=!tray;updateMedia();if(tray)$('discs').firstChild.focus({preventScroll:true})};
+$('voice').addEventListener('click',e=>{if(e.target.closest('button'))film.pause()},true);
+for(let i=0;i<7;i++){
+ const b=document.createElement('button');b.setAttribute('aria-label','Counter '+(i+1));b.onclick=()=>{
+ if(selected.has(i))selected.delete(i);else if(selected.size<3)selected.add(i);else{$('trayStatus').textContent='You have set three aside. Put one back first, or try another three.';return}
+ drawDiscs()};$('discs').append(b)
+}
+function drawDiscs(){
+ [...$('discs').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(selected.has(i))));
+ $('trayStatus').textContent=selected.size===3?T('Four left. Try a different three. What happens?','Four remain. Would choosing a different three change that?','Four remain. Explain why the choice of three makes no difference.'):selected.size+' of 3 set aside';
+}
+$('clear').onclick=()=>{selected.clear();drawDiscs();$('discs').firstChild.focus()};
+const lines=['x + 3 = 7','x + 3 − 3 = 7 − 3','x = 7 − 3','x = 4','4 + 3 = 7','x + 3 − 3 = 7','x = 7 + 3','x + 3 + 3 = 7 + 3','x − 3 = 7','4 − 3 = 7','x = 10','x = 3','7 + 3 = 10','4 + 3 = 4'];
+const asWords=['x plus three is equal to seven','x plus three minus three is equal to seven minus three','x is equal to seven minus three','x is equal to four','four plus three is equal to seven'];
+const routes=[[0,1,2,3,4],[0,2,3,4],[0,3,4]];
+const groups=[[0,8,2,1],[1,2,5,7],[2,6,3,5],[3,10,11,6],[4,9,12,13]];
+const why=[
+ ['I add three to the number I had at first. That gives seven.','The starting number plus three equals the total.','Represent the original relationship.'],
+ ['I take three from each side so the sides stay equal.','Subtract three from both sides to undo the addition.','Apply the inverse operation to both sides.'],
+ ['Three minus three is zero. That leaves x on its own.','The opposite terms add to zero, leaving x alone.','Simplify the left-hand side to isolate x.'],
+ ['I work out how many I had at first.','Calculate the starting number.','Evaluate the right-hand side.'],
+ ['I put my answer back into the story and add three.','Check by adding three to the starting number.','Verify by substitution.'],
+ ['I take three from just one side.','Subtract three from the left-hand side only.','Subtract three only on the left.'],
+ ['I add another three to the seven.','Add three to the total again.','Increase the total by three.']
+];
+function reason(i){
+ if(method===1&&i===2)return T('I undo adding three by taking three from seven.','Transpose +3 by subtracting three from both sides.','Transpose the constant term to isolate x.');
+ if(method===2&&i===3)return T('I count back three from seven in my head.','Undo the addition and calculate in one step.','Combine the inverse operation and evaluation.');
+ return why[i][level]
+}
+const prompts=[
+ ['Let x mean how many you had at first. Which line tells the story?','Let x be the starting number of counters. Which equation describes what happened?','Let x denote the initial number. Form the equation before solving.'],
+ ['Show how to undo adding three. What do you do to both sides?','Show the inverse operation on both sides before simplifying.','Apply the inverse operation explicitly to both sides.'],
+ ['Leave x on its own. Keep the subtraction on the right for now.','Simplify the left-hand side. Leave the calculation on the right.','Simplify the left-hand side only.'],
+ ['How many were in your pocket at first?','Work out the value of x.','Evaluate x.'],
+ ['Put your answer back in the story. Which line checks it?','Which line checks your answer in the original equation?','Verify by substitution in the original equation.']
+];
+function prompt(i){
+ if(mode===1)return T('What does this line do? Choose the words that fit.','Which explanation matches this line?','Match the line to its justification.');
+ if(method===1&&i===2)return T('Get x on its own. Show the sum you still have to work out.','Transpose +3. Leave the calculation on the right.','Isolate x by transposing the constant term.');
+ if(method===2&&i===3)return T('Work it out in your head. How many did you start with?','Undo the addition mentally. Choose the value of x.','Solve mentally.');
+ return prompts[i][level];
+}
+function hint(i){
+ if(mode===1&&i===0)return T('Read the story again. Which number counts everything at the end?','Which line in the story describes the total after the change?','Identify the relationship between the initial amount and the total.');
+ if(mode===1)return T('Look at what changed from the line before. ','Read this line aloud. ','Identify the operation. ')+[
+ 'Which number counts everything at the end?','What happened on each side of the equals sign?',method===1?'Which operation undoes adding three?':'What happened to the three on the left?',method===2?'Which two steps did you do together?':'Which calculation did you finish?','Where did the four come from?'][i];
+ return [T('Start with x. We put three more in. Seven is how many we have now.','Write the original addition in the order it happened, before undoing it.','Use starting quantity + increase = total.'),
+ T('To undo putting three in, take three away. Do it on both sides.','Subtract the same amount from the left and the right.','Subtract three on each side to preserve equality.'),
+ T('Putting three in and taking three out leaves you where you started.','Adding and subtracting three gives no overall change.','Use the fact that +3 and −3 sum to zero.'),
+ T('Start at seven and count back three steps.','Find the difference between seven and three.','Evaluate seven minus three.'),
+ T('Use the number you found in place of x. Add three as you did at the start.','Replace x in the original equation with the number you found.','Substitute for x without changing the original operation.')][i]
+}
+function math(s){return s.replace(/\bx\b/g,'<i>x</i>')}
+function equation(s){const [l,r]=s.split(' = ');return '<span class="eq"><span>'+math(l)+'</span><span> = </span><span>'+math(r)+'</span></span>'}
+function shuffle(items){let a=items.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function initial(){return {done:[],seed:shuffle(Array.from({length:lines.length},(_,i)=>i)),reply:'',pick:-1}}
+const states=Array.from({length:2},()=>routes.map(initial));
+const state=()=>states[mode][method];
+function offer(i){
+ if(mode===1)return [...routes[method].slice(state().done.length),5,6];
+ if(i===0&&method!==0)return [0,8,2,6];
+ if(i===2&&method===1)return [2,3,6,1];
+ if(i===3&&method===2)return [3,10,11,2];
+ return groups[i]
+}
+function reply(i,k){
+ if(mode===1){
+ if(k===5)return T('You would change just one side. Look for an explanation that keeps both sides equal.','Changing one side alone would break equality. Look again at both sides.','A one-sided subtraction does not preserve equality.');
+ if(k===6)return T('The three new counters are already in the seven.','Seven already includes the three that went in.','The total already includes the increase.');
+ return T('That explains a later line. Can you say what just happened here?','Keep that reason for a later step. Look at this line again.','That justifies a subsequent step.')+' '+hint(i);
+ }
+ if(k===5&&i===2)return T('Keep the subtraction on the right. What can you do on the left?', 'You dropped the subtraction on the right. Keep it and simplify the left-hand side.', 'Retain the right-hand side and simplify the left.');
+ if(k<=4){
+ if(i===2&&method===1&&k===1)return T('That works. Now show it in one shorter line with x on its own.','Correct in full. Which line shows the result of that subtraction with x alone?','Equivalent. Now show the transposed form.');
+ if(i===3&&method===2&&k===2)return T('That will work. Finish the calculation in your head.','Correct calculation. Give the value of x in one step.','Valid operation. Complete the evaluation mentally.');
+ return T('That line is true. You’re a little ahead. ','That is a valid later line. Let’s fill the gap. ','Valid, but an intermediate step is missing. ')+hint(i)
+ }
+ return ({
+ 5:T('You took three away on the left. What needs to happen on the right?','Only the left-hand side changed. How can you keep both sides equal?','A one-sided change breaks equality. Apply the operation to both sides.'),
+ 6:T('The seven already includes the extra three. What undoes adding them?','Adding another three repeats the change. Which operation reverses it?','Reverse the increase to recover the original value.'),
+ 7:T('Adding three to both sides keeps them equal. Does it undo adding three?','This keeps equality, but adds another three. Which operation isolates x?','An equivalent equation. Choose the inverse operation to isolate x.'),
+ 8:T('Did three counters go in or come out? Read the story forwards.','The number increased by three. Which sign records that change?','The equation must describe an increase of three.'),
+ 9:T('We put three counters in. Keep that action in your check.','Use the original addition when checking.','Retain the original operation when substituting.'),
+ 10:T('Ten plus three would give thirteen. We need seven at the end.','Check ten by adding three. Does that give the total of seven?','Substituting ten gives thirteen, whereas the required total is seven.'),
+ 11:T('Three tells you how many went in. We want how many were there before that.','Three is the increase. What was the starting number?','Distinguish the increment from the original amount.'),
+ 12:T('That sum is true. Start the check with the number you found.','True, but seven is the total. Substitute your starting number for x.','A true equation, but it does not verify the proposed solution.'),
+ 13:T('Count on three from four. Does the total stay at four?','Check the right-hand side against the total in the story.','Substitute into the original equation. Keep the total unchanged.')
+ })[k]
+}
+function draw(focus=false){
+ if(mode===2)return;
+ const s=state(),r=routes[method],idx=s.done.length,i=r[idx],end=idx===r.length;
+ $('progress').textContent=end?'Complete':'Step '+(idx+1)+' of '+r.length;
+ $('rail').innerHTML=r.map((_,j)=>'<b class="'+(j<idx?'past':j===idx?'now':'')+'"></b>').join('');
+ $('chosen').innerHTML=s.done.map(j=>'<li class="'+(j===3?'final':'')+'">'+equation(lines[j])+'<span class="tick" aria-hidden="true">✓</span><span class="why">'+reason(j)+'</span></li>').join('');
+ $('given').hidden=mode!==1||end;
+ $('given').innerHTML=mode===1&&!end?equation(lines[i]):'';
+ $('finish').hidden=!end;
+ $('undo').disabled=!idx;
+ $('hint').hidden=end;
+ $('instruction').hidden=end;
+ $('instruction').textContent=end?'':prompt(i);
+ $('notice').textContent=s.reply==='hint'?hint(i):s.reply==='pick'?reply(i,s.pick):'';
+ $('notice').dataset.tone=s.reply==='pick'?((mode===0&&(s.pick<=4||s.pick===7||s.pick===12))||(mode===1&&s.pick<5)?'ahead':'retry'):'hint';
+ $('explain').textContent=T('Any three will do. Why can you know how many you had without knowing which counters they were?','Explain why setting aside any three of the seven always leaves four.','Justify why the choice of three cannot affect the remainder.');
+ $('advance').textContent=mode===0?'Match the reasons':'Try on paper';
+ const pool=$('pool');pool.className=mode===1?'words':'';pool.replaceChildren();pool.setAttribute('aria-label',mode===1?'Possible reasons':'Possible next steps');
+ if(!end){
+ const options=offer(i),order=s.seed.filter(n=>options.includes(n));
+ order.forEach((k,j)=>{
+ let b=document.createElement('button');b.dataset.pick=k;
+ b.innerHTML='<span aria-hidden="true" class="key">'+String.fromCharCode(65+j)+'</span>'+(mode===1?'<span>'+reason(k)+'</span>':'<span class="math">'+math(lines[k])+'</span>');
+ 
+ if(s.pick===k&&s.reply==='pick')b.classList.add('wrong');
+ b.onclick=()=>{film.pause();if(k===i){s.done.push(k);s.pick=-1;s.reply='';draw(true)}
+ else{s.pick=k;s.reply='pick';draw(false);pool.querySelector('[data-pick="'+k+'"]').focus({preventScroll:true});keepVisible($('notice'))}};
+ pool.append(b);
+ });
+
+ }
+ const last=idx?asWords[s.done.at(-1)]+'. '+reason(s.done.at(-1))+' ':'';
+ const audio=end?last+$('finish').querySelector('h2').textContent+' '+$('explain').textContent:
+ (s.reply?$('notice').textContent+' ':last)+(mode===1?asWords[i]+'. ':'')+prompt(i);
+ if($('voice').querySelector('[aria-pressed=true]'))film.pause();
+ speech.update(audio,[mode,method,level,idx,s.reply,s.pick].join('/'));
+ if(focus){const target=end?$('advance'):pool.firstChild;target.focus({preventScroll:true});keepVisible(end?$('finish'):$('instruction'))}
+}
+function keepVisible(el){if(el.getBoundingClientRect().top<12||el.getBoundingClientRect().bottom>innerHeight-115)el.scrollIntoView({block:'center'})}
+function setMode(m,follow=false){
+ mode=m;film.pause();speech.stop();document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mode===mode)));
+ $('activity').hidden=mode===2;$('paper').hidden=mode!==2;
+ if(mode===2)renderPaper();else draw();
+ if(follow||matchMedia('(max-width:810px)').matches)$('right').scrollIntoView({block:'start'})
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(+b.dataset.mode));
+$('method').onchange=e=>{method=e.target.selectedIndex;draw()};
+$('lang').onchange=e=>{level=e.target.selectedIndex;story();if(mode===2)renderPaper();else draw()};
+$('undo').onclick=()=>{let s=state();s.done.pop();s.reply='';s.pick=-1;draw(true)};
+$('reset').onclick=()=>{states[mode][method]=initial();draw(true)};
+$('hint').onclick=()=>{let s=state();s.reply='hint';s.pick=-1;draw();keepVisible($('notice'))};
+$('advance').onclick=()=>setMode(mode+1,true);
+document.addEventListener('keydown',e=>{if(mode===2||e.repeat||e.altKey||e.ctrlKey||e.metaKey||!e.target.matches('body,#pool button')||!/^[a-g]$/i.test(e.key))return;let b=$('pool').children[e.key.toUpperCase().charCodeAt(0)-65];if(b){e.preventDefault();b.click()}});
+const paperTasks=[
+ [4,12,'You put four more counters in a bag. Now you have twelve. How many were in the bag at first?','Adding four counters brings the total to twelve. How many were in the bag initially?','Four counters are added, giving twelve. Find the initial number.'],
+ [6,17,'You have some cards. A friend gives you six more. Now you have seventeen. How many did you have at first?','You receive six cards and now have seventeen. How many cards did you have before?','Your collection increases by six cards to seventeen. Find the original size.'],
+ [9,23,'You save €9 more. You now have €23. How much did you have before?','Your savings increase by €9 to €23. What were your savings before the increase?','An increase of €9 brings your savings to €23. Find the initial amount in euro.'],
+ [7,30,'A number plus seven is thirty. What is the number?','A number increased by seven equals thirty. Find the number.','Solve x + 7 = 30.'],
+ [18,43,'What number do you add eighteen to if the total is forty-three?','Eighteen is added to a number to give forty-three. Find the number.','Solve x + 18 = 43.'],
+ [8,31,'Ava has 31 counters. She has 8 more than Ben. How many does Ben have?','Ava has 31 counters, which is 8 more than Ben has. How many counters does Ben have?','Ava’s 31 counters exceed Ben’s total by 8. Find Ben’s total.']
+];
+const attempts=paperTasks.map(()=>({typed:'',checked:false,open:false}));
+window.addEventListener('beforeprint',()=>{$('printList').innerHTML=paperTasks.map(a=>'<li>'+math(a[level+2])+'</li>').join('')});
+$('print').onclick=()=>window.print();
+function renderPaper(){
+ $('paperhint').textContent=T('Use a pen and paper. Write a number sentence, work it out and check it. Type each answer here.','Work on paper first. Write an equation, solve it, then check your answer here.','Form and solve each equation on paper. Enter your answers to check them.');
+ $('exit').textContent=T('Make up a different story for your last sum. What does x stand for?','Invent a new story for the final equation. Explain what x represents.','Give a different context for the final equation and interpret x.');
+ $('paperList').replaceChildren();
+ paperTasks.forEach((task,j)=>{
+ const s=attempts[j],[a,b]=task,x=b-a,li=document.createElement('li');
+ li.innerHTML='<p class="ask" id="ask'+j+'">'+math(task[level+2])+'</p><form class="row"><input aria-labelledby="ask'+j+'" inputmode="numeric" autocomplete="off" maxlength="6" required><button class="solid">Check</button><button type="button" class="view" hidden>Working</button></form><div class="respond" role="status"></div><div class="worked" hidden></div>';
+ const find=q=>li.querySelector(q),entry=find('input'),status=find('.respond'),work=find('.worked'),show=find('.view');
+ entry.value=s.typed;
+ const update=()=>{
+ let n=Number(s.typed),valid=/^\d+$/.test(s.typed.trim());
+ show.hidden=!s.checked||!valid;work.hidden=show.hidden||!s.open;
+ show.setAttribute('aria-expanded',String(!work.hidden));show.textContent=work.hidden?'Working':'Hide working';
+ if(!s.checked)status.textContent='';
+ else if(!valid)status.textContent=T('Type a whole number.','Enter a whole number using digits.','Enter a non-negative integer.');
+ else if(n===x)status.textContent='✓ '+T('That works. ','Correct. ','Verified. ')+x+' + '+a+' = '+b+'.';
+ else status.textContent=n+' + '+a+' = '+(n+a)+'. '+(j===5?T('Ben has fewer counters. Try again.','Ava has more, so start with Ben’s number and add eight.','Ben’s total plus eight must equal Ava’s total.'):T('We need '+b+'. Try again.','The total should be '+b+'. Try undoing the addition.','The target is '+b+'. Apply the inverse operation.'));
+ work.innerHTML=work.hidden?'':['x + '+a+' = '+b,'x + '+a+' − '+a+' = '+b+' − '+a,'x = '+b+' − '+a,'x = '+x].map(equation).join('');
+ };
+ entry.oninput=()=>{s.typed=entry.value;s.checked=false;s.open=false;update()};
+ find('form').onsubmit=e=>{e.preventDefault();s.checked=true;s.typed=entry.value;update()};
+ show.onclick=()=>{s.open=!s.open;update()};update();$('paperList').append(li)
+ })
+}
+story();updateMedia();draw();
+</script>
+</body></html>
