@@ -15,3 +15,7 @@ The source for the three sets is questions.js. notation.js contains pre-rendered
 The browser test in tests/check_polynomial_division.py covers keyboard, touch, a wrong middle coefficient and retry, wording, methods, coefficient inputs, topic links, and screen fit. The catalogue tests are tests/check_catalogue.py and tests/check_app_index.py. Review the activity in a classroom before drawing conclusions about student understanding. The exit question asks students to reason about a change in the remainder on paper.
 
 The first release is one catalogue entry and one new activity. Revert the introducing commit to remove the activity and listing together. A future useful check is to ask pupils to explain why a zero constant in a divisor needs a different method.
+
+## Classroom PowerPoint
+
+The download beside the wording selector contains the same 21 questions with one slide per method. Start Slide Show and click or press Space to advance. The normal editing view shows complete solutions. The file is a classroom export. Keep the question data in questions.js authoritative and regenerate the slide export when questions or methods change. The deck contains native text, no scanned pages and no external links.

@@ -88,3 +88,9 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","DejaVu Math
 @media(max-width:345px){.brand svg{display:none}.brand{font-size:12px}}
 @media(max-height:500px){#source{padding:5px;gap:3px}#prompt{font-size:15px}.meta,.bar,.bottom{padding-block:3px}}
 @media print{body{display:block;overflow:visible;background:white}main{box-shadow:none}.bar,.bottom,.settings,#resource{display:none!important}#work{overflow:visible}#board{font-size:16pt!important}#reference{display:none}#formula{font-size:26pt}#fields input{background:#fff}#check,#retry{display:none}}
+
+.deck{color:#065c56;display:inline-flex;align-items:center;gap:4px;justify-content:center;min-height:32px;text-decoration:none;padding:5px 9px;border-radius:6px;border:1px solid #a2cbc7;font-weight:650;white-space:nowrap}
+.deck:hover{background:#e8f7f5}.deck:focus-visible{outline:3px solid #ffae29}.deck .tiny{display:none}
+@media(max-width:600px){.deck{padding:5px 6px}.deck .long{display:none}.deck .tiny{display:inline}}
+@media(max-width:385px){.meta{font-size:12px;margin-inline:6px;gap:3px}.settings{gap:3px}.deck{gap:2px}.settings select{max-width:72px;padding-inline:3px}#resource{font-size:11px;padding-inline:4px}}
+@media(max-width:344px){.meta{flex-wrap:wrap}.settings select{max-width:66px}}
